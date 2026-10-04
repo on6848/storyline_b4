@@ -116,17 +116,19 @@ def build_prompt(paragraphs, name):
     )
 
 
+CODEX_MODEL = "gpt-5.6-sol"  # one a ChatGPT-account login can use (the user config's default may not be)
+
+
 def call_codex_cli(prompt):
     """Run the prompt through the local Codex CLI non-interactively (read-only sandbox, no saved session);
-    the final message is captured from -o. AUTO_SESSIONS_CODEX_MODEL picks the model."""
+    the final message is captured from -o. AUTO_SESSIONS_CODEX_MODEL overrides the model."""
     exe = shutil.which("codex")
     if not exe:
         raise ValueError("codex コマンドが見つかりません。")
     with tempfile.TemporaryDirectory() as tmp:  # run outside the project so it does not pick up this repo's context
         out = os.path.join(tmp, "last_message.txt")
         command = [exe, "exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only", "--color", "never", "-o", out]
-        if os.environ.get("AUTO_SESSIONS_CODEX_MODEL"):
-            command += ["--model", os.environ["AUTO_SESSIONS_CODEX_MODEL"]]
+        command += ["--model", os.environ.get("AUTO_SESSIONS_CODEX_MODEL") or CODEX_MODEL]
         result = subprocess.run(command + ["-"], input=SYSTEM + "\n\n" + prompt, capture_output=True, text=True, timeout=900, cwd=tmp)
         if result.returncode != 0 or not os.path.exists(out):
             raise ValueError((result.stderr or result.stdout).strip()[-300:] or f"exit {result.returncode}")
