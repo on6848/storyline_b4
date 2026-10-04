@@ -1,6 +1,6 @@
 {
-  "title": "日本近現代文学史: 施設粒度",
-  "description": "Wikipedia「日本の近現代文学史」と各人物ページをもとに、指定作者の生涯線、同時期同所の所在地セッション、作品イベントをStoryFlow入力として整理したデータ。 セッション粒度: 施設。",
+  "title": "日本近現代文学史: 施設・詳細粒度",
+  "description": "Wikipedia「日本の近現代文学史」と各人物ページをもとに、指定作者の生涯線、同時期同所の所在地セッション、作品イベントをStoryFlow入力として整理したデータ。 セッション粒度: 施設・詳細。",
   "timeLabels": [
     "1830",
     "1835",
@@ -25,7 +25,8 @@
     "1930",
     "1935",
     "1940",
-    "1945"
+    "1945",
+    "1950"
   ],
   "placeGranularity": [
     "国",
@@ -39,7 +40,8 @@
       "id": 0,
       "name": "福澤諭吉",
       "birthYear": 1835,
-      "deathYear": 1901
+      "deathYear": 1901,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E7%A6%8F%E6%BE%A4%E8%AB%AD%E5%90%89"
     },
     {
       "id": 1,
@@ -57,7 +59,8 @@
       "id": 3,
       "name": "中村正直",
       "birthYear": 1832.47814,
-      "deathYear": 1891.43014
+      "deathYear": 1891.43014,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E6%AD%A3%E7%9B%B4"
     },
     {
       "id": 4,
@@ -87,778 +90,6340 @@
       "id": 8,
       "name": "尾崎紅葉",
       "birthYear": 1868.08333,
+      "deathYear": 1903,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%B0%BE%E5%B4%8E%E7%B4%85%E8%91%89"
+    },
+    {
+      "id": 9,
+      "name": "山田美妙",
+      "birthYear": 1868.64754,
+      "deathYear": 1910.81096
+    },
+    {
+      "id": 10,
+      "name": "幸田露伴",
+      "birthYear": 1867.63836,
+      "deathYear": 1947.57534
+    },
+    {
+      "id": 11,
+      "name": "森鷗外",
+      "birthYear": 1862.12877,
+      "deathYear": 1922.51781,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%A3%AE%E9%B7%97%E5%A4%96"
+    },
+    {
+      "id": 12,
+      "name": "北村透谷",
+      "birthYear": 1868.9918,
+      "deathYear": 1894.36986,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%8C%97%E6%9D%91%E9%80%8F%E8%B0%B7"
+    },
+    {
+      "id": 13,
+      "name": "樋口一葉",
+      "birthYear": 1872.33333,
+      "deathYear": 1896.89344,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%A8%8B%E5%8F%A3%E4%B8%80%E8%91%89"
+    },
+    {
+      "id": 14,
+      "name": "泉鏡花",
+      "birthYear": 1873.8411,
+      "deathYear": 1939.68219,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%B3%89%E9%8F%A1%E8%8A%B1"
+    },
+    {
+      "id": 15,
+      "name": "福澤諭吉（晩香堂）",
+      "branchOf": 0,
+      "birthYear": 1853,
+      "deathYear": 1854.08333
+    },
+    {
+      "id": 16,
+      "name": "福澤諭吉（長崎市）",
+      "branchOf": 0,
+      "birthYear": 1854.08333,
+      "deathYear": 1855.25
+    },
+    {
+      "id": 17,
+      "name": "福澤諭吉（適塾）",
+      "branchOf": 0,
+      "birthYear": 1855.25,
+      "deathYear": 1858
+    },
+    {
+      "id": 18,
+      "name": "福澤諭吉（一小家塾）",
+      "branchOf": 0,
+      "birthYear": 1858,
+      "deathYear": 1868
+    },
+    {
+      "id": 19,
+      "name": "福澤諭吉（外務省）",
+      "branchOf": 0,
+      "birthYear": 1860,
+      "deathYear": 1868.41667
+    },
+    {
+      "id": 20,
+      "name": "福澤諭吉（サンフランシスコ）",
+      "branchOf": 0,
+      "birthYear": 1860.03279,
+      "deathYear": 1860.47541
+    },
+    {
+      "id": 21,
+      "name": "福澤諭吉（香港）",
+      "branchOf": 0,
+      "birthYear": 1862.0137,
+      "deathYear": 1862.03014
+    },
+    {
+      "id": 22,
+      "name": "福澤諭吉（パリ）",
+      "branchOf": 0,
+      "birthYear": 1862.1726,
+      "deathYear": 1862.23836
+    },
+    {
+      "id": 23,
+      "name": "福澤諭吉（ロンドン）",
+      "branchOf": 0,
+      "birthYear": 1862.24932,
+      "deathYear": 1862.33333
+    },
+    {
+      "id": 24,
+      "name": "福澤諭吉（ユトレヒト）",
+      "branchOf": 0,
+      "birthYear": 1862.33333,
+      "deathYear": 1862.41667
+    },
+    {
+      "id": 25,
+      "name": "福澤諭吉（ドイツ）",
+      "branchOf": 0,
+      "birthYear": 1862.41667,
+      "deathYear": 1862.5
+    },
+    {
+      "id": 26,
+      "name": "福澤諭吉（サンクトペテルブルク）",
+      "branchOf": 0,
+      "birthYear": 1862.5,
+      "deathYear": 1862.6411
+    },
+    {
+      "id": 27,
+      "name": "福澤諭吉（リスボン）",
+      "branchOf": 0,
+      "birthYear": 1862.6411,
+      "deathYear": 1862.67123
+    },
+    {
+      "id": 28,
+      "name": "福澤諭吉（サンフランシスコ）",
+      "branchOf": 0,
+      "birthYear": 1867.06027,
+      "deathYear": 1867.56986
+    },
+    {
+      "id": 29,
+      "name": "福澤諭吉（慶應義塾）",
+      "branchOf": 0,
+      "birthYear": 1868,
+      "deathYear": 1871
+    },
+    {
+      "id": 30,
+      "name": "福澤諭吉（福澤屋諭吉）",
+      "branchOf": 0,
+      "birthYear": 1869.83333,
+      "deathYear": 1871
+    },
+    {
+      "id": 31,
+      "name": "福澤諭吉（慶應義塾（三田））",
+      "branchOf": 0,
+      "birthYear": 1871,
+      "deathYear": 1901
+    },
+    {
+      "id": 32,
+      "name": "福澤諭吉（明六社（上野））",
+      "branchOf": 0,
+      "birthYear": 1873,
+      "deathYear": 1879
+    },
+    {
+      "id": 33,
+      "name": "福澤諭吉（日本学士院）",
+      "branchOf": 0,
+      "birthYear": 1879,
+      "deathYear": 1882.16667
+    },
+    {
+      "id": 34,
+      "name": "福澤諭吉（時事新報社）",
+      "branchOf": 0,
+      "birthYear": 1882.16667,
+      "deathYear": 1901
+    },
+    {
+      "id": 35,
+      "name": "福澤諭吉（箱根町）",
+      "branchOf": 0,
+      "birthYear": 1895,
+      "deathYear": 1897
+    },
+    {
+      "id": 36,
+      "name": "中村正直（井部香山塾）",
+      "branchOf": 3,
+      "birthYear": 1846,
+      "deathYear": 1847
+    },
+    {
+      "id": 37,
+      "name": "中村正直（千代田区）",
+      "branchOf": 3,
+      "birthYear": 1847,
+      "deathYear": 1848
+    },
+    {
+      "id": 38,
+      "name": "中村正直（昌平坂学問所）",
+      "branchOf": 3,
+      "birthYear": 1848,
+      "deathYear": 1856
+    },
+    {
+      "id": 39,
+      "name": "中村正直（甲府徽典館）",
+      "branchOf": 3,
+      "birthYear": 1856,
+      "deathYear": 1862
+    },
+    {
+      "id": 40,
+      "name": "中村正直（千代田区）",
+      "branchOf": 3,
+      "birthYear": 1862,
+      "deathYear": 1868.41667
+    },
+    {
+      "id": 41,
+      "name": "中村正直（ロンドン）",
+      "branchOf": 3,
+      "birthYear": 1866.81644,
+      "deathYear": 1868.41667
+    },
+    {
+      "id": 42,
+      "name": "中村正直（麻布）",
+      "branchOf": 3,
+      "birthYear": 1868,
+      "deathYear": 1868.58333
+    },
+    {
+      "id": 43,
+      "name": "中村正直（無所争斎）",
+      "branchOf": 3,
+      "birthYear": 1868.58333,
+      "deathYear": 1869.58333
+    },
+    {
+      "id": 44,
+      "name": "中村正直（静岡学問所）",
+      "branchOf": 3,
+      "birthYear": 1868.66667,
+      "deathYear": 1872.41667
+    },
+    {
+      "id": 45,
+      "name": "中村正直（大蔵省）",
+      "branchOf": 3,
+      "birthYear": 1872.41667,
+      "deathYear": 1873.16667
+    },
+    {
+      "id": 46,
+      "name": "中村正直（明六社）",
+      "branchOf": 3,
+      "birthYear": 1873,
+      "deathYear": 1873.16667
+    },
+    {
+      "id": 47,
+      "name": "中村正直（同人社）",
+      "branchOf": 3,
+      "birthYear": 1873.16667,
+      "deathYear": 1875
+    },
+    {
+      "id": 48,
+      "name": "中村正直（東京大学）",
+      "branchOf": 3,
+      "birthYear": 1875,
+      "deathYear": 1880
+    },
+    {
+      "id": 49,
+      "name": "中村正直（東京女子師範学校）",
+      "branchOf": 3,
+      "birthYear": 1875,
+      "deathYear": 1880
+    },
+    {
+      "id": 50,
+      "name": "中村正直（興亜会）",
+      "branchOf": 3,
+      "birthYear": 1880,
+      "deathYear": 1886
+    },
+    {
+      "id": 51,
+      "name": "中村正直（女子高等師範学校）",
+      "branchOf": 3,
+      "birthYear": 1886,
+      "deathYear": 1890.74247
+    },
+    {
+      "id": 52,
+      "name": "中村正直（貴族院）",
+      "branchOf": 3,
+      "birthYear": 1890.74247,
+      "deathYear": 1891.43014
+    },
+    {
+      "id": 53,
+      "name": "川島忠之助（横浜居留地・横浜正金銀行）",
+      "branchOf": 4,
+      "birthYear": 1875,
+      "deathYear": 1880
+    },
+    {
+      "id": 54,
+      "name": "矢野龍渓（大阪慶應義塾）",
+      "branchOf": 5,
+      "birthYear": 1875,
+      "deathYear": 1880
+    },
+    {
+      "id": 55,
+      "name": "矢野龍渓（慶應義塾・三田）",
+      "branchOf": 5,
+      "birthYear": 1875,
+      "deathYear": 1880
+    },
+    {
+      "id": 56,
+      "name": "末広鉄腸（政府・新聞社周辺）",
+      "branchOf": 6,
+      "birthYear": 1888.32,
+      "deathYear": 1889.17
+    },
+    {
+      "id": 57,
+      "name": "尾崎紅葉（御成門小学校）",
+      "branchOf": 8,
+      "birthYear": 1874,
+      "deathYear": 1878
+    },
+    {
+      "id": 58,
+      "name": "尾崎紅葉（日比谷高等学校）",
+      "branchOf": 8,
+      "birthYear": 1878,
+      "deathYear": 1882
+    },
+    {
+      "id": 59,
+      "name": "尾崎紅葉（崇文館（文京区））",
+      "branchOf": 8,
+      "birthYear": 1881,
+      "deathYear": 1883
+    },
+    {
+      "id": 60,
+      "name": "尾崎紅葉（綏猷堂）",
+      "branchOf": 8,
+      "birthYear": 1881,
+      "deathYear": 1883
+    },
+    {
+      "id": 61,
+      "name": "尾崎紅葉（三田英学校）",
+      "branchOf": 8,
+      "birthYear": 1882,
+      "deathYear": 1883
+    },
+    {
+      "id": 62,
+      "name": "尾崎紅葉（東京大学予備門（一橋））",
+      "branchOf": 8,
+      "birthYear": 1883.66667,
+      "deathYear": 1886
+    },
+    {
+      "id": 63,
+      "name": "尾崎紅葉（硯友社（本郷））",
+      "branchOf": 8,
+      "birthYear": 1885.08333,
       "deathYear": 1903
+    },
+    {
+      "id": 64,
+      "name": "尾崎紅葉（第一高等中学校（一橋））",
+      "branchOf": 8,
+      "birthYear": 1886,
+      "deathYear": 1888
+    },
+    {
+      "id": 65,
+      "name": "尾崎紅葉（東京女子専門学校（千代田区））",
+      "branchOf": 8,
+      "birthYear": 1887.25,
+      "deathYear": 1889.91667
+    },
+    {
+      "id": 66,
+      "name": "尾崎紅葉（帝国大学）",
+      "branchOf": 8,
+      "birthYear": 1888,
+      "deathYear": 1890
+    },
+    {
+      "id": 67,
+      "name": "尾崎紅葉（読売新聞社）",
+      "branchOf": 8,
+      "birthYear": 1889.91667,
+      "deathYear": 1902
+    },
+    {
+      "id": 68,
+      "name": "尾崎紅葉（秋声会）",
+      "branchOf": 8,
+      "birthYear": 1895,
+      "deathYear": 1903
+    },
+    {
+      "id": 69,
+      "name": "尾崎紅葉（塩原）",
+      "branchOf": 8,
+      "birthYear": 1899.41667,
+      "deathYear": 1899.5
+    },
+    {
+      "id": 70,
+      "name": "尾崎紅葉（佐渡市）",
+      "branchOf": 8,
+      "birthYear": 1899.5,
+      "deathYear": 1899.58333
+    },
+    {
+      "id": 71,
+      "name": "尾崎紅葉（修善寺）",
+      "branchOf": 8,
+      "birthYear": 1901.33333,
+      "deathYear": 1903
+    },
+    {
+      "id": 72,
+      "name": "尾崎紅葉（二六新報社）",
+      "branchOf": 8,
+      "birthYear": 1902,
+      "deathYear": 1903
+    },
+    {
+      "id": 73,
+      "name": "山田美妙（芝大門）",
+      "branchOf": 9,
+      "birthYear": 1874,
+      "deathYear": 1891.41667
+    },
+    {
+      "id": 74,
+      "name": "山田美妙（硯友社（芝大門））",
+      "branchOf": 9,
+      "birthYear": 1885.08333,
+      "deathYear": 1886.83333
+    },
+    {
+      "id": 75,
+      "name": "山田美妙（成美社）",
+      "branchOf": 9,
+      "birthYear": 1887,
+      "deathYear": 1888
+    },
+    {
+      "id": 76,
+      "name": "山田美妙（成美社）",
+      "branchOf": 9,
+      "birthYear": 1888.58333,
+      "deathYear": 1891.08333
+    },
+    {
+      "id": 77,
+      "name": "山田美妙（金港堂）",
+      "branchOf": 9,
+      "birthYear": 1890.08333,
+      "deathYear": 1890.25
+    },
+    {
+      "id": 78,
+      "name": "山田美妙（芝大門）",
+      "branchOf": 9,
+      "birthYear": 1891.5,
+      "deathYear": 1897
+    },
+    {
+      "id": 79,
+      "name": "山田美妙（国民新聞社）",
+      "branchOf": 9,
+      "birthYear": 1899,
+      "deathYear": 1901.66667
+    },
+    {
+      "id": 80,
+      "name": "幸田露伴（會田某の塾）",
+      "branchOf": 10,
+      "birthYear": 1868,
+      "deathYear": 1869
+    },
+    {
+      "id": 81,
+      "name": "幸田露伴（神田）",
+      "branchOf": 10,
+      "birthYear": 1868,
+      "deathYear": 1885
+    },
+    {
+      "id": 82,
+      "name": "幸田露伴（関千代の塾）",
+      "branchOf": 10,
+      "birthYear": 1868,
+      "deathYear": 1875
+    },
+    {
+      "id": 83,
+      "name": "幸田露伴（駒形）",
+      "branchOf": 10,
+      "birthYear": 1868,
+      "deathYear": 1869
+    },
+    {
+      "id": 84,
+      "name": "幸田露伴（逓信省官立電信修技学校）",
+      "branchOf": 10,
+      "birthYear": 1882,
+      "deathYear": 1883
+    },
+    {
+      "id": 85,
+      "name": "幸田露伴（余市郡余市町）",
+      "branchOf": 10,
+      "birthYear": 1885,
+      "deathYear": 1887
+    },
+    {
+      "id": 86,
+      "name": "幸田露伴（愛々堂）",
+      "branchOf": 10,
+      "birthYear": 1887,
+      "deathYear": 1888
+    },
+    {
+      "id": 87,
+      "name": "幸田露伴（東京都）",
+      "branchOf": 10,
+      "birthYear": 1888,
+      "deathYear": 1889
+    },
+    {
+      "id": 88,
+      "name": "幸田露伴（京都市）",
+      "branchOf": 10,
+      "birthYear": 1908,
+      "deathYear": 1909
+    },
+    {
+      "id": 89,
+      "name": "幸田露伴（東京都）",
+      "branchOf": 10,
+      "birthYear": 1908,
+      "deathYear": 1909
+    },
+    {
+      "id": 90,
+      "name": "幸田露伴（東京都）",
+      "branchOf": 10,
+      "birthYear": 1937,
+      "deathYear": 1945
+    },
+    {
+      "id": 91,
+      "name": "幸田露伴（伊東市）",
+      "branchOf": 10,
+      "birthYear": 1945,
+      "deathYear": 1946
+    },
+    {
+      "id": 92,
+      "name": "幸田露伴（日本芸術院）",
+      "branchOf": 10,
+      "birthYear": 1945,
+      "deathYear": 1947.57534
+    },
+    {
+      "id": 93,
+      "name": "森鷗外（養老館）",
+      "branchOf": 11,
+      "birthYear": 1867.83333,
+      "deathYear": 1872.75
+    },
+    {
+      "id": 94,
+      "name": "森鷗外（進文学社）",
+      "branchOf": 11,
+      "birthYear": 1872.75,
+      "deathYear": 1873.83333
+    },
+    {
+      "id": 95,
+      "name": "森鷗外（東京大学医学部）",
+      "branchOf": 11,
+      "birthYear": 1873.83333,
+      "deathYear": 1881.50411
+    },
+    {
+      "id": 96,
+      "name": "森鷗外（陸軍省）",
+      "branchOf": 11,
+      "birthYear": 1881.95616,
+      "deathYear": 1916.28142
+    },
+    {
+      "id": 97,
+      "name": "森鷗外（ライプツィヒ大学）",
+      "branchOf": 11,
+      "birthYear": 1884.77596,
+      "deathYear": 1888.5082
+    },
+    {
+      "id": 98,
+      "name": "森鷗外（陸軍大学校）",
+      "branchOf": 11,
+      "birthYear": 1888.75,
+      "deathYear": 1894.58333
+    },
+    {
+      "id": 99,
+      "name": "森鷗外（東京美術学校）",
+      "branchOf": 11,
+      "birthYear": 1889.33333,
+      "deathYear": 1894.58333
+    },
+    {
+      "id": 100,
+      "name": "森鷗外（慶應義塾大学）",
+      "branchOf": 11,
+      "birthYear": 1892.66667,
+      "deathYear": 1894.58333
+    },
+    {
+      "id": 101,
+      "name": "森鷗外（陸軍軍医学校）",
+      "branchOf": 11,
+      "birthYear": 1893.83333,
+      "deathYear": 1899.08333
+    },
+    {
+      "id": 102,
+      "name": "森鷗外（大連市）",
+      "branchOf": 11,
+      "birthYear": 1894.58333,
+      "deathYear": 1895.33333
+    },
+    {
+      "id": 103,
+      "name": "森鷗外（台湾）",
+      "branchOf": 11,
+      "birthYear": 1895.33333,
+      "deathYear": 1895.75616
+    },
+    {
+      "id": 104,
+      "name": "森鷗外（第12師団）",
+      "branchOf": 11,
+      "birthYear": 1899.08333,
+      "deathYear": 1902.23014
+    },
+    {
+      "id": 105,
+      "name": "森鷗外（第1師団）",
+      "branchOf": 11,
+      "birthYear": 1902.16667,
+      "deathYear": 1904.08333
+    },
+    {
+      "id": 106,
+      "name": "森鷗外（瀋陽市）",
+      "branchOf": 11,
+      "birthYear": 1904.08333,
+      "deathYear": 1906.0
+    },
+    {
+      "id": 107,
+      "name": "森鷗外（帝室博物館）",
+      "branchOf": 11,
+      "birthYear": 1917.91667,
+      "deathYear": 1922.51781
+    },
+    {
+      "id": 108,
+      "name": "森鷗外（正倉院）",
+      "branchOf": 11,
+      "birthYear": 1918.83333,
+      "deathYear": 1922.25
+    },
+    {
+      "id": 109,
+      "name": "森鷗外（帝国美術院）",
+      "branchOf": 11,
+      "birthYear": 1919.66667,
+      "deathYear": 1922.51781
+    },
+    {
+      "id": 110,
+      "name": "北村透谷（泰明小学校）",
+      "branchOf": 12,
+      "birthYear": 1881,
+      "deathYear": 1883.66667
+    },
+    {
+      "id": 111,
+      "name": "北村透谷（多摩地域）",
+      "branchOf": 12,
+      "birthYear": 1883,
+      "deathYear": 1885.41667
+    },
+    {
+      "id": 112,
+      "name": "北村透谷（東京専門学校）",
+      "branchOf": 12,
+      "birthYear": 1883.66667,
+      "deathYear": 1894.36986
+    },
+    {
+      "id": 113,
+      "name": "北村透谷（三田）",
+      "branchOf": 12,
+      "birthYear": 1889.75,
+      "deathYear": 1890.83333
+    },
+    {
+      "id": 114,
+      "name": "北村透谷（日本平和会）",
+      "branchOf": 12,
+      "birthYear": 1889.75,
+      "deathYear": 1890.83333
+    },
+    {
+      "id": 115,
+      "name": "北村透谷（普連土女学校）",
+      "branchOf": 12,
+      "birthYear": 1890.83333,
+      "deathYear": 1892.08333
+    },
+    {
+      "id": 116,
+      "name": "北村透谷（日本基督教団聖ヶ丘教会）",
+      "branchOf": 12,
+      "birthYear": 1892.08333,
+      "deathYear": 1892.16667
+    },
+    {
+      "id": 117,
+      "name": "北村透谷（日本平和会）",
+      "branchOf": 12,
+      "birthYear": 1892.16667,
+      "deathYear": 1893
+    },
+    {
+      "id": 118,
+      "name": "北村透谷（文学界）",
+      "branchOf": 12,
+      "birthYear": 1893,
+      "deathYear": 1894.36986
+    },
+    {
+      "id": 119,
+      "name": "北村透谷（花巻教会）",
+      "branchOf": 12,
+      "birthYear": 1893.5,
+      "deathYear": 1893.66667
+    },
+    {
+      "id": 120,
+      "name": "北村透谷（港区）",
+      "branchOf": 12,
+      "birthYear": 1893.98904,
+      "deathYear": 1894
+    },
+    {
+      "id": 121,
+      "name": "樋口一葉（公立本郷小学校）",
+      "branchOf": 13,
+      "birthYear": 1877.16667,
+      "deathYear": 1877.25
+    },
+    {
+      "id": 122,
+      "name": "樋口一葉（私立吉川学校）",
+      "branchOf": 13,
+      "birthYear": 1877.75,
+      "deathYear": 1881.83333
+    },
+    {
+      "id": 123,
+      "name": "樋口一葉（私立青海学校）",
+      "branchOf": 13,
+      "birthYear": 1881.83333,
+      "deathYear": 1883.91667
+    },
+    {
+      "id": 124,
+      "name": "樋口一葉（東京都）",
+      "branchOf": 13,
+      "birthYear": 1884,
+      "deathYear": 1886
+    },
+    {
+      "id": 125,
+      "name": "樋口一葉（萩の舎）",
+      "branchOf": 13,
+      "birthYear": 1886,
+      "deathYear": 1891.28493
+    },
+    {
+      "id": 126,
+      "name": "樋口一葉（東京都）",
+      "branchOf": 13,
+      "birthYear": 1891.28493,
+      "deathYear": 1892.47268
+    },
+    {
+      "id": 127,
+      "name": "樋口一葉（萩の舎）",
+      "branchOf": 13,
+      "birthYear": 1894.33333,
+      "deathYear": 1896.89344
+    },
+    {
+      "id": 128,
+      "name": "泉鏡花（金沢市立馬場小学校）",
+      "branchOf": 14,
+      "birthYear": 1880.25,
+      "deathYear": 1884.66667
+    },
+    {
+      "id": 129,
+      "name": "泉鏡花（白山市）",
+      "branchOf": 14,
+      "birthYear": 1884.41667,
+      "deathYear": 1884.5
+    },
+    {
+      "id": 130,
+      "name": "泉鏡花（金沢市）",
+      "branchOf": 14,
+      "birthYear": 1884.66667,
+      "deathYear": 1889.83333
+    },
+    {
+      "id": 131,
+      "name": "泉鏡花（富山県）",
+      "branchOf": 14,
+      "birthYear": 1889.41667,
+      "deathYear": 1889.5
+    },
+    {
+      "id": 132,
+      "name": "泉鏡花（金沢市）",
+      "branchOf": 14,
+      "birthYear": 1892.91667,
+      "deathYear": 1893
+    },
+    {
+      "id": 133,
+      "name": "泉鏡花（金沢市）",
+      "branchOf": 14,
+      "birthYear": 1893.58333,
+      "deathYear": 1893.66666
+    },
+    {
+      "id": 134,
+      "name": "泉鏡花（金沢市）",
+      "branchOf": 14,
+      "birthYear": 1894,
+      "deathYear": 1894.08333
+    },
+    {
+      "id": 135,
+      "name": "泉鏡花（金沢市）",
+      "branchOf": 14,
+      "birthYear": 1895.41667,
+      "deathYear": 1895.5
+    },
+    {
+      "id": 136,
+      "name": "泉鏡花（逗子市）",
+      "branchOf": 14,
+      "birthYear": 1902,
+      "deathYear": 1903
+    },
+    {
+      "id": 137,
+      "name": "泉鏡花（四谷）",
+      "branchOf": 14,
+      "birthYear": 1923.66575,
+      "deathYear": 1923.67123
+    },
+    {
+      "id": 138,
+      "name": "泉鏡花（十和田湖）",
+      "branchOf": 14,
+      "birthYear": 1927.58333,
+      "deathYear": 1927.66666
+    },
+    {
+      "id": 139,
+      "name": "泉鏡花（修善寺）",
+      "branchOf": 14,
+      "birthYear": 1928,
+      "deathYear": 1929
+    },
+    {
+      "id": 140,
+      "name": "泉鏡花（石川県）",
+      "branchOf": 14,
+      "birthYear": 1929,
+      "deathYear": 1930
+    },
+    {
+      "id": 141,
+      "name": "泉鏡花（帝国芸術院）",
+      "branchOf": 14,
+      "birthYear": 1937,
+      "deathYear": 1939.68219
     }
   ],
   "locations": [
     {
       "id": 0,
-      "name": "中津",
-      "sourceId": 51
+      "name": "サンクトペテルブルク",
+      "modernPath": [
+        "ヨーロッパ",
+        "ロシア",
+        "北西連邦管区",
+        "サンクトペテルブルク"
+      ],
+      "historicalName": "ペテルブルク",
+      "formattedLink": "ペテルブルク = ロシア・北西連邦管区・サンクトペテルブルク",
+      "sourceId": 85
     },
     {
       "id": 1,
-      "name": "中津藩蔵屋敷・適塾",
-      "sourceId": 34
+      "name": "サンフランシスコ",
+      "modernPath": [
+        "北アメリカ",
+        "アメリカ",
+        "カリフォルニア州",
+        "サンフランシスコ"
+      ],
+      "sourceId": 69
     },
     {
       "id": 2,
+      "name": "ドイツ",
+      "modernPath": [
+        "ヨーロッパ",
+        "ドイツ"
+      ],
+      "historicalName": "プロイセン",
+      "formattedLink": "プロイセン = ドイツ",
+      "sourceId": 181
+    },
+    {
+      "id": 3,
+      "name": "ドレスデン",
+      "modernPath": [
+        "ヨーロッパ",
+        "ドイツ",
+        "ザクセン州",
+        "ドレスデン"
+      ],
+      "historicalName": "ドレスデン",
+      "formattedLink": "ドレスデン = ドイツ・ザクセン州・ドレスデン",
+      "sourceId": 183
+    },
+    {
+      "id": 4,
+      "name": "ハルビン市",
+      "sourceId": 81
+    },
+    {
+      "id": 5,
+      "name": "パリ",
+      "modernPath": [
+        "ヨーロッパ",
+        "フランス",
+        "イル＝ド＝フランス",
+        "パリ"
+      ],
+      "sourceId": 296
+    },
+    {
+      "id": 6,
+      "name": "ベルリン",
+      "modernPath": [
+        "ヨーロッパ",
+        "ドイツ",
+        "ベルリン州",
+        "ベルリン"
+      ],
+      "historicalName": "ベルリン",
+      "formattedLink": "ベルリン = ドイツ・ベルリン州・ベルリン",
+      "sourceId": 185
+    },
+    {
+      "id": 7,
+      "name": "ミュンヘン",
+      "modernPath": [
+        "ヨーロッパ",
+        "ドイツ",
+        "バイエルン州",
+        "ミュンヘン"
+      ],
+      "historicalName": "ミュンヘン",
+      "formattedLink": "ミュンヘン = ドイツ・バイエルン州・ミュンヘン",
+      "sourceId": 184
+    },
+    {
+      "id": 8,
+      "name": "ユトレヒト",
+      "modernPath": [
+        "ヨーロッパ",
+        "オランダ",
+        "ユトレヒト州",
+        "ユトレヒト"
+      ],
+      "sourceId": 298
+    },
+    {
+      "id": 9,
+      "name": "ライプツィヒ",
+      "modernPath": [
+        "ヨーロッパ",
+        "ドイツ",
+        "ザクセン州",
+        "ライプツィヒ"
+      ],
+      "historicalName": "ライプツィヒ",
+      "formattedLink": "ライプツィヒ = ドイツ・ザクセン州・ライプツィヒ",
+      "sourceId": 182
+    },
+    {
+      "id": 10,
+      "name": "ライプツィヒ大学",
+      "modernPath": [
+        "ヨーロッパ",
+        "ドイツ",
+        "ザクセン州",
+        "ライプツィヒ",
+        "ミッテ区",
+        "ミッテ区（町字不明）",
+        "ライプツィヒ大学"
+      ],
+      "historicalName": "ライプツィヒ大学",
+      "formattedLink": "ライプツィヒ大学 = ドイツ・ザクセン州・ライプツィヒ・ミッテ区・ライプツィヒ大学",
+      "sourceId": 320
+    },
+    {
+      "id": 11,
+      "name": "リスボン",
+      "modernPath": [
+        "ヨーロッパ",
+        "ポルトガル",
+        "リスボン県",
+        "リスボン"
+      ],
+      "sourceId": 300
+    },
+    {
+      "id": 12,
+      "name": "リヨン・パリ",
+      "sourceId": 62
+    },
+    {
+      "id": 13,
+      "name": "ロシア",
+      "sourceId": 83
+    },
+    {
+      "id": 14,
+      "name": "ロンドン",
+      "modernPath": [
+        "ヨーロッパ",
+        "イギリス",
+        "イングランド",
+        "ロンドン"
+      ],
+      "historicalName": "ロンドン",
+      "formattedLink": "ロンドン = イギリス・イングランド・ロンドン",
+      "sourceId": 60
+    },
+    {
+      "id": 15,
+      "name": "一小家塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "中央区（町字不明）",
+        "一小家塾"
+      ],
+      "historicalName": "一小家塾",
+      "formattedLink": "一小家塾 = 東京都中央区一小家塾",
+      "sourceId": 287
+    },
+    {
+      "id": 16,
+      "name": "三田",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "三田"
+      ],
+      "sourceId": 91
+    },
+    {
+      "id": 17,
+      "name": "三田英学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "三田",
+        "三田英学校"
+      ],
+      "sourceId": 92
+    },
+    {
+      "id": 18,
+      "name": "三番町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "三番町"
+      ],
+      "historicalName": "麹町下六番町",
+      "formattedLink": "麹町下六番町 = 東京都千代田区三番町",
+      "sourceId": 248
+    },
+    {
+      "id": 19,
+      "name": "上野",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野"
+      ],
+      "historicalName": "武蔵国江戸下谷三枚橋横町",
+      "formattedLink": "武蔵国江戸下谷三枚橋横町 = 東京都台東区上野",
+      "sourceId": 166
+    },
+    {
+      "id": 20,
+      "name": "下新町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "石川県",
+        "金沢市",
+        "下新町"
+      ],
+      "historicalName": "石川県金沢市下新町",
+      "formattedLink": "石川県金沢市下新町 = 石川県金沢市下新町",
+      "sourceId": 244
+    },
+    {
+      "id": 21,
+      "name": "下谷",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "下谷"
+      ],
+      "sourceId": 145
+    },
+    {
+      "id": 22,
+      "name": "中央区",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区"
+      ],
+      "historicalName": "江戸築地鉄砲洲",
+      "formattedLink": "江戸築地鉄砲洲 = 東京都中央区",
+      "sourceId": 121
+    },
+    {
+      "id": 23,
+      "name": "中津市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "九州地方",
+        "大分県",
+        "中津市"
+      ],
+      "sourceId": 50
+    },
+    {
+      "id": 24,
+      "name": "二六新報社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "神田美土代町",
+        "二六新報社"
+      ],
+      "historicalName": "二六新報",
+      "formattedLink": "二六新報 = 東京都千代田区神田美土代町",
+      "sourceId": 94
+    },
+    {
+      "id": 25,
+      "name": "五番町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "五番町"
+      ],
+      "historicalName": "麹町（土手三番町）",
+      "formattedLink": "麹町（土手三番町） = 東京都千代田区五番町",
+      "sourceId": 247
+    },
+    {
+      "id": 26,
+      "name": "井部香山塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "築地",
+        "井部香山塾"
+      ],
+      "historicalName": "築地の井部香山の塾",
+      "formattedLink": "築地の井部香山の塾 = 東京都中央区築地",
+      "sourceId": 265
+    },
+    {
+      "id": 27,
+      "name": "京都大学",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "近畿地方",
+        "京都府",
+        "京都市左京区",
+        "吉田本町",
+        "京都大学"
+      ],
+      "historicalName": "京都帝國大学",
+      "formattedLink": "京都帝國大学 = 京都府京都市左京区吉田本町",
+      "sourceId": 148
+    },
+    {
+      "id": 28,
+      "name": "京都市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "近畿地方",
+        "京都府",
+        "京都市"
+      ],
+      "sourceId": 36
+    },
+    {
+      "id": 29,
+      "name": "伊東市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "静岡県",
+        "伊東市"
+      ],
+      "historicalName": "静岡県伊東",
+      "formattedLink": "静岡県伊東 = 静岡県伊東市",
+      "sourceId": 174
+    },
+    {
+      "id": 30,
       "name": "佐伯",
       "sourceId": 53
     },
     {
-      "id": 3,
-      "name": "六本木",
-      "sourceId": 87
+      "id": 31,
+      "name": "佐渡市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "新潟県",
+        "佐渡市"
+      ],
+      "sourceId": 232
     },
     {
-      "id": 4,
+      "id": 32,
+      "name": "余市郡余市町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "北海道地方",
+        "北海道",
+        "余市郡余市町"
+      ],
+      "historicalName": "北海道余市",
+      "formattedLink": "北海道余市 = 北海道余市郡余市町",
+      "sourceId": 152
+    },
+    {
+      "id": 33,
+      "name": "修善寺",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "静岡県",
+        "伊豆市",
+        "修善寺"
+      ],
+      "historicalName": "修善寺",
+      "formattedLink": "修善寺 = 静岡県伊豆市修善寺",
+      "sourceId": 96
+    },
+    {
+      "id": 34,
+      "name": "光永寺",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "九州地方",
+        "長崎県",
+        "長崎市",
+        "桶屋町",
+        "光永寺"
+      ],
+      "sourceId": 281
+    },
+    {
+      "id": 35,
+      "name": "公立巴学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "虎ノ門",
+        "公立巴学校"
+      ],
+      "historicalName": "公立巴学校",
+      "formattedLink": "公立巴学校 = 東京都港区虎ノ門",
+      "sourceId": 125
+    },
+    {
+      "id": 36,
+      "name": "公立本郷小学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷",
+        "公立本郷小学校"
+      ],
+      "sourceId": 334
+    },
+    {
+      "id": 37,
+      "name": "内幸町一丁目5",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "内幸町一丁目5"
+      ],
+      "historicalName": "東京府第二大区一小区内山下町一丁目一番屋敷（東京府庁構内官舎）",
+      "formattedLink": "東京府第二大区一小区内山下町一丁目一番屋敷（東京府庁構内官舎） = 東京都千代田区内幸町一丁目5",
+      "sourceId": 332
+    },
+    {
+      "id": 38,
+      "name": "北九州市小倉北区",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "九州地方",
+        "福岡県",
+        "北九州市小倉北区"
+      ],
+      "historicalName": "福岡県の小倉",
+      "formattedLink": "福岡県の小倉 = 福岡県北九州市小倉北区",
+      "sourceId": 189
+    },
+    {
+      "id": 39,
+      "name": "北京市",
+      "sourceId": 82
+    },
+    {
+      "id": 40,
+      "name": "十和田湖",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "東北地方",
+        "青森県",
+        "十和田市",
+        "十和田湖"
+      ],
+      "historicalName": "十和田湖、秋田",
+      "formattedLink": "十和田湖、秋田 = 青森県十和田市十和田湖",
+      "sourceId": 257
+    },
+    {
+      "id": 41,
+      "name": "千代田区",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区"
+      ],
+      "historicalName": "幕府",
+      "formattedLink": "幕府 = 東京都千代田区",
+      "sourceId": 8
+    },
+    {
+      "id": 42,
+      "name": "千住",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "足立区",
+        "千住"
+      ],
+      "historicalName": "南足立郡千住町の橘井堂医院",
+      "formattedLink": "南足立郡千住町の橘井堂医院 = 東京都足立区千住",
+      "sourceId": 180
+    },
+    {
+      "id": 43,
+      "name": "千駄木",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "千駄木"
+      ],
+      "historicalName": "本郷駒込千駄木町57",
+      "formattedLink": "本郷駒込千駄木町57 = 東京都文京区千駄木",
+      "sourceId": 186
+    },
+    {
+      "id": 44,
+      "name": "台湾",
+      "modernPath": [
+        "アジア",
+        "台湾"
+      ],
+      "historicalName": "台湾",
+      "formattedLink": "台湾 = 台湾",
+      "sourceId": 200
+    },
+    {
+      "id": 45,
+      "name": "同人社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "小石川",
+        "同人社"
+      ],
+      "sourceId": 270
+    },
+    {
+      "id": 46,
       "name": "名古屋市",
       "sourceId": 73
     },
     {
-      "id": 5,
+      "id": 47,
       "name": "名古屋藩学校・明倫堂",
       "sourceId": 74
     },
     {
-      "id": 6,
+      "id": 48,
+      "name": "四谷",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "新宿区",
+        "四谷"
+      ],
+      "historicalName": "四谷見附付近の公園",
+      "formattedLink": "四谷見附付近の公園 = 東京都新宿区四谷",
+      "sourceId": 254
+    },
+    {
+      "id": 49,
+      "name": "国民新聞社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座",
+        "国民新聞社"
+      ],
+      "historicalName": "国民新聞社",
+      "formattedLink": "国民新聞社 = 東京都中央区銀座",
+      "sourceId": 126
+    },
+    {
+      "id": 50,
       "name": "土佐・高知",
       "sourceId": 41
     },
     {
-      "id": 7,
+      "id": 51,
+      "name": "堂島",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "近畿地方",
+        "大阪府",
+        "大阪市北区",
+        "堂島"
+      ],
+      "historicalName": "大坂堂島新地五丁目",
+      "formattedLink": "大坂堂島新地五丁目 = 大阪府大阪市北区堂島",
+      "sourceId": 278
+    },
+    {
+      "id": 52,
+      "name": "塩原",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "栃木県",
+        "那須塩原市",
+        "塩原"
+      ],
+      "historicalName": "塩原（下野国塩谷郡）",
+      "formattedLink": "塩原（下野国塩谷郡） = 栃木県那須塩原市塩原",
+      "sourceId": 99
+    },
+    {
+      "id": 53,
+      "name": "外務省",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "霞が関",
+        "外務省"
+      ],
+      "historicalName": "幕府外国方",
+      "formattedLink": "幕府外国方 = 東京都千代田区霞が関",
+      "sourceId": 286
+    },
+    {
+      "id": 54,
+      "name": "多摩地域",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "多摩地域"
+      ],
+      "historicalName": "三多摩地方",
+      "formattedLink": "三多摩地方 = 東京都多摩地域",
+      "sourceId": 211
+    },
+    {
+      "id": 55,
+      "name": "大学予備門",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "一ツ橋",
+        "大学予備門"
+      ],
+      "historicalName": "大学予備門",
+      "formattedLink": "大学予備門 = 東京都千代田区一ツ橋",
+      "sourceId": 127
+    },
+    {
+      "id": 56,
+      "name": "大蔵省",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "霞が関",
+        "大蔵省"
+      ],
+      "sourceId": 269
+    },
+    {
+      "id": 57,
+      "name": "大連市",
+      "modernPath": [
+        "アジア",
+        "中国",
+        "遼寧省",
+        "大連市"
+      ],
+      "historicalName": "大連",
+      "formattedLink": "大連 = 中国・遼寧省・大連市",
+      "sourceId": 330
+    },
+    {
+      "id": 58,
+      "name": "大阪市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "近畿地方",
+        "大阪府",
+        "大阪市"
+      ],
+      "historicalName": "大坂中津藩蔵屋敷",
+      "formattedLink": "大坂中津藩蔵屋敷 = 大阪府大阪市",
+      "sourceId": 33
+    },
+    {
+      "id": 59,
       "name": "大阪慶應義塾",
       "sourceId": 67
     },
     {
-      "id": 8,
+      "id": 60,
       "name": "太田宿",
       "sourceId": 20
     },
     {
-      "id": 9,
+      "id": 61,
+      "name": "女子高等師範学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "大塚",
+        "女子高等師範学校"
+      ],
+      "sourceId": 274
+    },
+    {
+      "id": 62,
       "name": "宇和島藩・明倫館",
       "sourceId": 44
     },
     {
-      "id": 10,
+      "id": 63,
+      "name": "富山県",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "富山県"
+      ],
+      "historicalName": "富山",
+      "formattedLink": "富山 = 富山県",
+      "sourceId": 253
+    },
+    {
+      "id": 64,
       "name": "富岡製糸場",
       "sourceId": 56
     },
     {
-      "id": 11,
-      "name": "小石川・同人社",
-      "sourceId": 7
+      "id": 65,
+      "name": "小石川",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "小石川"
+      ],
+      "sourceId": 263
     },
     {
-      "id": 12,
+      "id": 66,
+      "name": "崇文館（文京区）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "文京区（町字不明）",
+        "崇文館（文京区）"
+      ],
+      "historicalName": "崇文館",
+      "formattedLink": "崇文館 = 東京都文京区崇文館（文京区）",
+      "sourceId": 224
+    },
+    {
+      "id": 67,
       "name": "市ヶ谷",
       "sourceId": 71
     },
     {
-      "id": 13,
+      "id": 68,
+      "name": "帝国大学",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷",
+        "帝国大学"
+      ],
+      "historicalName": "帝国大学法科大学政治科",
+      "formattedLink": "帝国大学法科大学政治科 = 東京都文京区本郷",
+      "sourceId": 228
+    },
+    {
+      "id": 69,
+      "name": "帝国美術院",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野公園",
+        "帝国美術院"
+      ],
+      "historicalName": "帝国美術院",
+      "formattedLink": "帝国美術院 = 東京都台東区上野公園",
+      "sourceId": 329
+    },
+    {
+      "id": 70,
+      "name": "帝国芸術院",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野公園",
+        "帝国芸術院"
+      ],
+      "historicalName": "帝国芸術院",
+      "formattedLink": "帝国芸術院 = 東京都台東区上野公園",
+      "sourceId": 251
+    },
+    {
+      "id": 71,
+      "name": "帝室博物館",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野公園",
+        "帝室博物館"
+      ],
+      "historicalName": "帝室博物館",
+      "formattedLink": "帝室博物館 = 東京都台東区上野公園",
+      "sourceId": 328
+    },
+    {
+      "id": 72,
+      "name": "御徒町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "御徒町"
+      ],
+      "historicalName": "下谷区御徒町",
+      "formattedLink": "下谷区御徒町 = 東京都台東区御徒町",
+      "sourceId": 234
+    },
+    {
+      "id": 73,
+      "name": "御成門小学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "芝公園",
+        "御成門小学校"
+      ],
+      "historicalName": "梅泉堂（梅泉学校）",
+      "formattedLink": "梅泉堂（梅泉学校） = 東京都港区芝公園",
+      "sourceId": 222
+    },
+    {
+      "id": 74,
       "name": "徳島慶應義塾",
       "sourceId": 47
     },
     {
-      "id": 14,
+      "id": 75,
+      "name": "愛々堂",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "神田",
+        "愛々堂"
+      ],
+      "sourceId": 160
+    },
+    {
+      "id": 76,
+      "name": "慶應義塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "浜松町",
+        "慶應義塾"
+      ],
+      "historicalName": "慶應義塾(新銭座)",
+      "formattedLink": "慶應義塾(新銭座) = 東京都港区浜松町",
+      "sourceId": 289
+    },
+    {
+      "id": 77,
       "name": "慶應義塾・三田",
       "sourceId": 4
     },
     {
-      "id": 15,
+      "id": 78,
+      "name": "慶應義塾大学",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "三田",
+        "慶應義塾大学"
+      ],
+      "historicalName": "慶應義塾大学部",
+      "formattedLink": "慶應義塾大学部 = 東京都港区三田",
+      "sourceId": 322
+    },
+    {
+      "id": 79,
+      "name": "慶應義塾（三田）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "三田",
+        "慶應義塾（三田）"
+      ],
+      "sourceId": 290
+    },
+    {
+      "id": 80,
+      "name": "成美社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座",
+        "成美社"
+      ],
+      "historicalName": "成美社",
+      "formattedLink": "成美社 = 東京都中央区銀座",
+      "sourceId": 128
+    },
+    {
+      "id": 81,
+      "name": "改進新聞社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座",
+        "改進新聞社"
+      ],
+      "historicalName": "改進新聞社",
+      "formattedLink": "改進新聞社 = 東京都中央区銀座",
+      "sourceId": 129
+    },
+    {
+      "id": 82,
       "name": "政府・新聞社周辺",
       "sourceId": 9
     },
     {
-      "id": 16,
+      "id": 83,
+      "name": "文学界",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "文学界"
+      ],
+      "sourceId": 217
+    },
+    {
+      "id": 84,
+      "name": "新聞『うきよ』",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座",
+        "新聞『うきよ』"
+      ],
+      "historicalName": "新聞『うきよ』",
+      "formattedLink": "新聞『うきよ』 = 東京都中央区銀座",
+      "sourceId": 130
+    },
+    {
+      "id": 85,
+      "name": "日出國新聞",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "九州地方",
+        "熊本県",
+        "熊本市中央区",
+        "熊本市中央区（町字不明）",
+        "日出國新聞"
+      ],
+      "historicalName": "日出國新聞",
+      "formattedLink": "日出國新聞 = 熊本県熊本市中央区日出國新聞",
+      "sourceId": 134
+    },
+    {
+      "id": 86,
       "name": "日本",
       "sourceId": 0
     },
     {
-      "id": 17,
+      "id": 87,
+      "name": "日本基督教団聖ヶ丘教会",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "多摩市",
+        "聖ヶ丘",
+        "日本基督教団聖ヶ丘教会"
+      ],
+      "historicalName": "麻布教会",
+      "formattedLink": "麻布教会 = 東京都多摩市聖ヶ丘",
+      "sourceId": 216
+    },
+    {
+      "id": 88,
+      "name": "日本学士院",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野公園",
+        "日本学士院"
+      ],
+      "historicalName": "東京学士会院",
+      "formattedLink": "東京学士会院 = 東京都台東区上野公園",
+      "sourceId": 293
+    },
+    {
+      "id": 89,
+      "name": "日本平和会",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "三田",
+        "日本平和会"
+      ],
+      "sourceId": 212
+    },
+    {
+      "id": 90,
+      "name": "日本芸術院",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野公園",
+        "日本芸術院"
+      ],
+      "historicalName": "帝国芸術院",
+      "formattedLink": "帝国芸術院 = 東京都台東区上野公園",
+      "sourceId": 157
+    },
+    {
+      "id": 91,
+      "name": "日比谷高等学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "永田町",
+        "日比谷高等学校"
+      ],
+      "historicalName": "府第二中学（府中学）",
+      "formattedLink": "府第二中学（府中学） = 東京都千代田区永田町",
+      "sourceId": 223
+    },
+    {
+      "id": 92,
+      "name": "昌平坂学問所",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "湯島",
+        "昌平坂学問所"
+      ],
+      "sourceId": 266
+    },
+    {
+      "id": 93,
+      "name": "明六社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "神田",
+        "明六社"
+      ],
+      "sourceId": 271
+    },
+    {
+      "id": 94,
+      "name": "明六社（上野）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野",
+        "明六社（上野）"
+      ],
+      "sourceId": 292
+    },
+    {
+      "id": 95,
+      "name": "時事新報社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座",
+        "時事新報社"
+      ],
+      "sourceId": 294
+    },
+    {
+      "id": 96,
+      "name": "晩香堂",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "九州地方",
+        "大分県",
+        "中津市",
+        "中津市（町字不明）",
+        "晩香堂"
+      ],
+      "sourceId": 282
+    },
+    {
+      "id": 97,
+      "name": "普連土女学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "三田",
+        "普連土女学校"
+      ],
+      "sourceId": 213
+    },
+    {
+      "id": 98,
+      "name": "會田某の塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "東上野",
+        "會田某の塾"
+      ],
+      "historicalName": "御徒士町の會田某の塾",
+      "formattedLink": "御徒士町の會田某の塾 = 東京都台東区東上野",
+      "sourceId": 158
+    },
+    {
+      "id": 99,
       "name": "本所",
       "sourceId": 11
     },
     {
-      "id": 18,
+      "id": 100,
+      "name": "本郷",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷"
+      ],
+      "historicalName": "本郷龍岡町",
+      "formattedLink": "本郷龍岡町 = 東京都文京区本郷",
+      "sourceId": 103
+    },
+    {
+      "id": 101,
+      "name": "本郷菊坂",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷菊坂"
+      ],
+      "historicalName": "本郷菊坂町",
+      "formattedLink": "本郷菊坂町 = 東京都文京区本郷菊坂",
+      "sourceId": 333
+    },
+    {
+      "id": 102,
       "name": "東京外国語大学",
       "sourceId": 86
     },
     {
-      "id": 19,
+      "id": 103,
+      "name": "東京大学",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷",
+        "東京大学"
+      ],
+      "sourceId": 273
+    },
+    {
+      "id": 104,
       "name": "東京大学・東京専門学校",
       "sourceId": 6
     },
     {
-      "id": 20,
+      "id": 105,
+      "name": "東京大学予備門（一橋）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "一橋",
+        "東京大学予備門（一橋）"
+      ],
+      "historicalName": "大学予備門",
+      "formattedLink": "大学予備門 = 東京都千代田区一橋",
+      "sourceId": 226
+    },
+    {
+      "id": 106,
+      "name": "東京大学医学部",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷",
+        "東京大学医学部"
+      ],
+      "historicalName": "第一大学区医学校予科",
+      "formattedLink": "第一大学区医学校予科 = 東京都文京区本郷",
+      "sourceId": 191
+    },
+    {
+      "id": 107,
+      "name": "東京女子専門学校（千代田区）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "千代田区（町字不明）",
+        "東京女子専門学校（千代田区）"
+      ],
+      "sourceId": 230
+    },
+    {
+      "id": 108,
+      "name": "東京女子師範学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "大塚",
+        "東京女子師範学校"
+      ],
+      "sourceId": 272
+    },
+    {
+      "id": 109,
+      "name": "東京専門学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "新宿区",
+        "西早稲田",
+        "東京専門学校"
+      ],
+      "sourceId": 210
+    },
+    {
+      "id": 110,
+      "name": "東京府第二中学",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "一ツ橋",
+        "東京府第二中学"
+      ],
+      "historicalName": "東京府第二中学",
+      "formattedLink": "東京府第二中学 = 東京都千代田区一ツ橋",
+      "sourceId": 135
+    },
+    {
+      "id": 111,
+      "name": "東京美術学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野公園",
+        "東京美術学校"
+      ],
+      "historicalName": "東京美術学校",
+      "formattedLink": "東京美術学校 = 東京都台東区上野公園",
+      "sourceId": 196
+    },
+    {
+      "id": 112,
       "name": "東京都",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都"
+      ],
+      "historicalName": "萩の舎(中島家)",
+      "formattedLink": "萩の舎(中島家) = 東京都",
       "sourceId": 2
     },
     {
-      "id": 21,
+      "id": 113,
+      "name": "東京都立日比谷高等学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "永田町",
+        "東京都立日比谷高等学校"
+      ],
+      "historicalName": "府第二中学",
+      "formattedLink": "府第二中学 = 東京都千代田区永田町",
+      "sourceId": 106
+    },
+    {
+      "id": 114,
+      "name": "東向島",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "墨田区",
+        "東向島"
+      ],
+      "historicalName": "向島小梅村",
+      "formattedLink": "向島小梅村 = 東京都墨田区東向島",
+      "sourceId": 178
+    },
+    {
+      "id": 115,
       "name": "松江市",
       "sourceId": 79
     },
     {
-      "id": 22,
+      "id": 116,
+      "name": "横寺町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "新宿区",
+        "横寺町"
+      ],
+      "historicalName": "牛込区横井町",
+      "formattedLink": "牛込区横井町 = 東京都新宿区横寺町",
+      "sourceId": 114
+    },
+    {
+      "id": 117,
       "name": "横浜居留地・横浜正金銀行",
       "sourceId": 14
     },
     {
-      "id": 23,
+      "id": 118,
       "name": "横須賀製鉄所",
       "sourceId": 16
     },
     {
-      "id": 24,
-      "name": "海外",
-      "sourceId": 57
+      "id": 119,
+      "name": "正倉院",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "近畿地方",
+        "奈良県",
+        "奈良市",
+        "雑司町",
+        "正倉院"
+      ],
+      "historicalName": "奈良",
+      "formattedLink": "奈良 = 奈良県奈良市雑司町",
+      "sourceId": 205
     },
     {
-      "id": 25,
+      "id": 120,
+      "name": "泰明小学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座",
+        "泰明小学校"
+      ],
+      "sourceId": 208
+    },
+    {
+      "id": 121,
+      "name": "浜町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "神奈川県",
+        "小田原市",
+        "浜町"
+      ],
+      "historicalName": "相模国小田原唐人町",
+      "formattedLink": "相模国小田原唐人町 = 神奈川県小田原市浜町",
+      "sourceId": 207
+    },
+    {
+      "id": 122,
+      "name": "清国公使館",
+      "sourceId": 66
+    },
+    {
+      "id": 123,
+      "name": "港区",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区"
+      ],
+      "historicalName": "芝新銭座",
+      "formattedLink": "芝新銭座 = 東京都港区",
+      "sourceId": 3
+    },
+    {
+      "id": 124,
+      "name": "瀋陽市",
+      "modernPath": [
+        "アジア",
+        "中国",
+        "遼寧省",
+        "瀋陽市"
+      ],
+      "historicalName": "奉天",
+      "formattedLink": "奉天 = 中国・遼寧省・瀋陽市",
+      "sourceId": 331
+    },
+    {
+      "id": 125,
+      "name": "無所争斎",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "静岡県",
+        "静岡市葵区",
+        "大岩町",
+        "無所争斎"
+      ],
+      "historicalName": "無所争斎",
+      "formattedLink": "無所争斎 = 静岡県静岡市葵区大岩町",
+      "sourceId": 262
+    },
+    {
+      "id": 126,
       "name": "熱海",
       "sourceId": 27
     },
     {
-      "id": 26,
+      "id": 127,
+      "name": "王子義塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "北区",
+        "王子",
+        "王子義塾"
+      ],
+      "historicalName": "王子義塾",
+      "formattedLink": "王子義塾 = 東京都北区王子",
+      "sourceId": 139
+    },
+    {
+      "id": 128,
       "name": "甲府徽典館",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "山梨県",
+        "甲府市",
+        "甲府市（町字不明）",
+        "甲府徽典館"
+      ],
       "sourceId": 30
     },
     {
-      "id": 27,
+      "id": 129,
+      "name": "町田（鹿足郡津和野町）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中国地方",
+        "島根県",
+        "鹿足郡津和野町",
+        "町田（鹿足郡津和野町）"
+      ],
+      "historicalName": "石見国鹿足郡津和野町田村",
+      "formattedLink": "石見国鹿足郡津和野町田村 = 島根県鹿足郡津和野町町田（鹿足郡津和野町）",
+      "sourceId": 317
+    },
+    {
+      "id": 130,
+      "name": "白山市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "石川県",
+        "白山市"
+      ],
+      "historicalName": "石川郡松任",
+      "formattedLink": "石川郡松任 = 石川県白山市",
+      "sourceId": 252
+    },
+    {
+      "id": 131,
+      "name": "石川県",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "石川県"
+      ],
+      "historicalName": "能登半島",
+      "formattedLink": "能登半島 = 石川県",
+      "sourceId": 242
+    },
+    {
+      "id": 132,
+      "name": "硯友社（本郷）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷",
+        "硯友社（本郷）"
+      ],
+      "sourceId": 229
+    },
+    {
+      "id": 133,
+      "name": "硯友社（芝大門）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "芝大門",
+        "硯友社（芝大門）"
+      ],
+      "historicalName": "硯友社",
+      "formattedLink": "硯友社 = 東京都港区芝大門",
+      "sourceId": 140
+    },
+    {
+      "id": 134,
+      "name": "神楽坂",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "新宿区",
+        "神楽坂"
+      ],
+      "historicalName": "牛込神楽坂",
+      "formattedLink": "牛込神楽坂 = 東京都新宿区神楽坂",
+      "sourceId": 245
+    },
+    {
+      "id": 135,
+      "name": "神田",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "神田"
+      ],
+      "sourceId": 159
+    },
+    {
+      "id": 136,
+      "name": "神田須田町二丁目",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "神田須田町二丁目"
+      ],
+      "historicalName": "江戸の神田柳町",
+      "formattedLink": "江戸の神田柳町 = 東京都千代田区神田須田町二丁目",
+      "sourceId": 136
+    },
+    {
+      "id": 137,
+      "name": "福澤屋諭吉",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "福澤屋諭吉"
+      ],
+      "sourceId": 291
+    },
+    {
+      "id": 138,
+      "name": "私立吉川学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "文京区（町字不明）",
+        "私立吉川学校"
+      ],
+      "sourceId": 335
+    },
+    {
+      "id": 139,
+      "name": "私立烏森学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "新橋",
+        "私立烏森学校"
+      ],
+      "historicalName": "私立烏森学校",
+      "formattedLink": "私立烏森学校 = 東京都港区新橋",
+      "sourceId": 142
+    },
+    {
+      "id": 140,
+      "name": "私立青海学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "上野元黒門町",
+        "私立青海学校"
+      ],
+      "sourceId": 337
+    },
+    {
+      "id": 141,
+      "name": "秋声会",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "文京区（町字不明）",
+        "秋声会"
+      ],
+      "sourceId": 231
+    },
+    {
+      "id": 142,
+      "name": "竜泉一丁目",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "竜泉一丁目"
+      ],
+      "historicalName": "下谷龍泉寺町",
+      "formattedLink": "下谷龍泉寺町 = 東京都台東区竜泉一丁目",
+      "sourceId": 236
+    },
+    {
+      "id": 143,
+      "name": "第12師団",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "九州地方",
+        "福岡県",
+        "北九州市小倉北区",
+        "城内",
+        "第12師団"
+      ],
+      "historicalName": "第12師団",
+      "formattedLink": "第12師団 = 福岡県北九州市小倉北区城内",
+      "sourceId": 325
+    },
+    {
+      "id": 144,
+      "name": "第1師団",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "千代田",
+        "第1師団"
+      ],
+      "historicalName": "第1師団",
+      "formattedLink": "第1師団 = 東京都千代田区千代田",
+      "sourceId": 327
+    },
+    {
+      "id": 145,
+      "name": "第一高等中学校（一橋）",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "一橋",
+        "第一高等中学校（一橋）"
+      ],
+      "historicalName": "第一高等中学校",
+      "formattedLink": "第一高等中学校 = 東京都千代田区一橋",
+      "sourceId": 227
+    },
+    {
+      "id": 146,
+      "name": "筑波大学附属小学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "大塚",
+        "筑波大学附属小学校"
+      ],
+      "historicalName": "東京師範学校附属小学校",
+      "formattedLink": "東京師範学校附属小学校 = 東京都文京区大塚",
+      "sourceId": 162
+    },
+    {
+      "id": 147,
+      "name": "箱根町",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "神奈川県",
+        "足柄下郡",
+        "箱根町"
+      ],
+      "sourceId": 302
+    },
+    {
+      "id": 148,
+      "name": "綏猷堂",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "愛宕",
+        "綏猷堂"
+      ],
+      "historicalName": "綏猷堂（岡鹿門塾）",
+      "formattedLink": "綏猷堂（岡鹿門塾） = 東京都港区愛宕",
+      "sourceId": 120
+    },
+    {
+      "id": 149,
+      "name": "臨済寺",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "静岡県",
+        "静岡市葵区",
+        "大岩町",
+        "臨済寺"
+      ],
+      "historicalName": "静岡市大岩町",
+      "formattedLink": "静岡市大岩町 = 静岡県静岡市葵区大岩町",
+      "sourceId": 261
+    },
+    {
+      "id": 150,
+      "name": "興亜会",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "千代田区（町字不明）",
+        "興亜会"
+      ],
+      "sourceId": 275
+    },
+    {
+      "id": 151,
+      "name": "芝公園",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "芝公園"
+      ],
+      "sourceId": 112
+    },
+    {
+      "id": 152,
       "name": "芝大門",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "芝大門"
+      ],
+      "historicalName": "江戸芝中門前町",
+      "formattedLink": "江戸芝中門前町 = 東京都港区芝大門",
       "sourceId": 90
     },
     {
-      "id": 28,
-      "name": "静岡学問所・大岩",
-      "sourceId": 25
+      "id": 153,
+      "name": "花巻教会",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "東北地方",
+        "岩手県",
+        "花巻市",
+        "花巻市（町字不明）",
+        "花巻教会"
+      ],
+      "sourceId": 221
     },
     {
-      "id": 29,
+      "id": 154,
+      "name": "菅野",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "千葉県",
+        "市川市",
+        "菅野"
+      ],
+      "historicalName": "千葉県市川市大字菅野",
+      "formattedLink": "千葉県市川市大字菅野 = 千葉県市川市菅野",
+      "sourceId": 155
+    },
+    {
+      "id": 155,
+      "name": "萩の舎",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷",
+        "萩の舎"
+      ],
+      "historicalName": "萩の舎(中島歌子歌塾)",
+      "formattedLink": "萩の舎(中島歌子歌塾) = 東京都文京区本郷",
+      "sourceId": 241
+    },
+    {
+      "id": 156,
+      "name": "西片一丁目",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "西片一丁目"
+      ],
+      "historicalName": "本郷区丸山福山町",
+      "formattedLink": "本郷区丸山福山町 = 東京都文京区西片一丁目",
+      "sourceId": 237
+    },
+    {
+      "id": 157,
+      "name": "読売新聞社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座",
+        "読売新聞社"
+      ],
+      "sourceId": 123
+    },
+    {
+      "id": 158,
+      "name": "貴族院",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "永田町",
+        "貴族院"
+      ],
+      "sourceId": 276
+    },
+    {
+      "id": 159,
+      "name": "迎羲塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "神田",
+        "迎羲塾"
+      ],
+      "historicalName": "菊地松軒の迎羲塾",
+      "formattedLink": "菊地松軒の迎羲塾 = 東京都千代田区神田",
+      "sourceId": 168
+    },
+    {
+      "id": 160,
+      "name": "逓信省",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "大手町",
+        "逓信省"
+      ],
+      "sourceId": 170
+    },
+    {
+      "id": 161,
+      "name": "逓信省官立電信修技学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "芝",
+        "逓信省官立電信修技学校"
+      ],
+      "historicalName": "逓信省官立電信修技学校",
+      "formattedLink": "逓信省官立電信修技学校 = 東京都港区芝",
+      "sourceId": 172
+    },
+    {
+      "id": 162,
+      "name": "逗子市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "神奈川県",
+        "逗子市"
+      ],
+      "historicalName": "逗子",
+      "formattedLink": "逗子 = 神奈川県逗子市",
+      "sourceId": 246
+    },
+    {
+      "id": 163,
+      "name": "進文学社",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "文京区",
+        "本郷",
+        "進文学社"
+      ],
+      "historicalName": "本郷の進文学社",
+      "formattedLink": "本郷の進文学社 = 東京都文京区本郷",
+      "sourceId": 190
+    },
+    {
+      "id": 164,
+      "name": "適塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "近畿地方",
+        "大阪府",
+        "大阪市中央区",
+        "北浜",
+        "適塾"
+      ],
+      "historicalName": "過所町(適塾)",
+      "formattedLink": "過所町(適塾) = 大阪府大阪市中央区北浜",
+      "sourceId": 285
+    },
+    {
+      "id": 165,
+      "name": "金沢市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "石川県",
+        "金沢市"
+      ],
+      "historicalName": "金沢高等小学校",
+      "formattedLink": "金沢高等小学校 = 石川県金沢市",
+      "sourceId": 243
+    },
+    {
+      "id": 166,
+      "name": "金沢市立馬場小学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "石川県",
+        "金沢市",
+        "東山",
+        "金沢市立馬場小学校"
+      ],
+      "historicalName": "養成小学校",
+      "formattedLink": "養成小学校 = 石川県金沢市東山",
+      "sourceId": 250
+    },
+    {
+      "id": 167,
+      "name": "金港堂",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "日本橋兜町",
+        "金港堂"
+      ],
+      "historicalName": "金港堂",
+      "formattedLink": "金港堂 = 東京都中央区日本橋兜町",
+      "sourceId": 144
+    },
+    {
+      "id": 168,
+      "name": "銀座",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "中央区",
+        "銀座"
+      ],
+      "historicalName": "東京府東京市京橋区弥左衛門町",
+      "formattedLink": "東京府東京市京橋区弥左衛門町 = 東京都中央区銀座",
+      "sourceId": 122
+    },
+    {
+      "id": 169,
+      "name": "長崎市",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "九州地方",
+        "長崎県",
+        "長崎市"
+      ],
+      "sourceId": 280
+    },
+    {
+      "id": 170,
+      "name": "長野県",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "長野県"
+      ],
+      "sourceId": 173
+    },
+    {
+      "id": 171,
+      "name": "関千代の塾",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "東上野",
+        "関千代の塾"
+      ],
+      "historicalName": "下谷泉橋通りの関千代の塾",
+      "formattedLink": "下谷泉橋通りの関千代の塾 = 東京都台東区東上野",
+      "sourceId": 146
+    },
+    {
+      "id": 172,
+      "name": "陸軍大学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "北青山",
+        "陸軍大学校"
+      ],
+      "historicalName": "陸軍大学校",
+      "formattedLink": "陸軍大学校 = 東京都港区北青山",
+      "sourceId": 195
+    },
+    {
+      "id": 173,
+      "name": "陸軍省",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "千代田区",
+        "大手町",
+        "陸軍省"
+      ],
+      "historicalName": "陸軍省",
+      "formattedLink": "陸軍省 = 東京都千代田区大手町",
+      "sourceId": 321
+    },
+    {
+      "id": 174,
+      "name": "陸軍軍医学校",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "新宿区",
+        "戸山",
+        "陸軍軍医学校"
+      ],
+      "historicalName": "軍医学校",
+      "formattedLink": "軍医学校 = 東京都新宿区戸山",
+      "sourceId": 323
+    },
+    {
+      "id": 175,
+      "name": "青山学院大学",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "渋谷区",
+        "渋谷",
+        "青山学院大学"
+      ],
+      "historicalName": "東京英学校",
+      "formattedLink": "東京英学校 = 東京都渋谷区渋谷",
+      "sourceId": 165
+    },
+    {
+      "id": 176,
+      "name": "静岡学問所",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中部地方",
+        "静岡県",
+        "静岡市葵区",
+        "静岡市葵区（町字不明）",
+        "静岡学問所"
+      ],
+      "sourceId": 267
+    },
+    {
+      "id": 177,
       "name": "飯田町",
       "sourceId": 76
+    },
+    {
+      "id": 178,
+      "name": "養老館",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "中国地方",
+        "島根県",
+        "鹿足郡津和野町",
+        "後地",
+        "養老館"
+      ],
+      "historicalName": "養老館",
+      "formattedLink": "養老館 = 島根県鹿足郡津和野町後地",
+      "sourceId": 319
+    },
+    {
+      "id": 179,
+      "name": "香港",
+      "modernPath": [
+        "アジア",
+        "中国",
+        "香港特別行政区",
+        "香港"
+      ],
+      "sourceId": 295
+    },
+    {
+      "id": 180,
+      "name": "駒形",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "台東区",
+        "駒形"
+      ],
+      "historicalName": "浅草諏訪町",
+      "formattedLink": "浅草諏訪町 = 東京都台東区駒形",
+      "sourceId": 167
+    },
+    {
+      "id": 181,
+      "name": "麻布",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "関東地方",
+        "東京都",
+        "港区",
+        "麻布"
+      ],
+      "historicalName": "江戸・麻布",
+      "formattedLink": "江戸・麻布 = 東京都港区麻布",
+      "sourceId": 258
     }
   ],
   "sessions": [
     {
       "id": 0,
-      "location": 1,
+      "location": 51,
       "members": [
         0
       ],
       "start": 2,
-      "end": 3,
+      "end": 4,
       "startYear": 1835,
       "endYear": 1836,
-      "sourceLocation": 34
+      "sourceLocation": 278
     },
     {
       "id": 1,
-      "location": 0,
+      "location": 26,
       "members": [
-        0
+        36
       ],
-      "start": 3,
-      "end": 12,
-      "startYear": 1836,
-      "endYear": 1854,
-      "sourceLocation": 51
+      "start": 8,
+      "end": 9,
+      "startYear": 1846,
+      "endYear": 1847,
+      "sourceLocation": 265
     },
     {
       "id": 2,
-      "location": 3,
+      "location": 41,
       "members": [
-        3
+        37
       ],
-      "start": 1,
-      "end": 13,
-      "startYear": 1832.47814,
-      "endYear": 1855,
-      "sourceLocation": 87
+      "start": 9,
+      "end": 10,
+      "startYear": 1847,
+      "endYear": 1848,
+      "sourceLocation": 8
     },
     {
       "id": 3,
-      "location": 1,
+      "location": 23,
       "members": [
         0
       ],
-      "start": 12,
+      "start": 4,
       "end": 15,
-      "startYear": 1854,
-      "endYear": 1860,
-      "sourceLocation": 34
+      "startYear": 1836,
+      "endYear": 1854.08333,
+      "sourceLocation": 50
     },
     {
       "id": 4,
-      "location": 26,
+      "location": 96,
       "members": [
-        3
+        15
       ],
-      "start": 13,
-      "end": 18,
-      "startYear": 1855,
-      "endYear": 1866.82,
-      "sourceLocation": 30
+      "start": 14,
+      "end": 15,
+      "startYear": 1853,
+      "endYear": 1854.08333,
+      "sourceLocation": 282
     },
     {
       "id": 5,
-      "location": 24,
+      "location": 169,
       "members": [
-        3
+        16
       ],
-      "start": 18,
-      "end": 20,
-      "startYear": 1866.82,
-      "endYear": 1868.5,
-      "groupLocation": 59,
-      "sourceLocation": 57
+      "start": 15,
+      "end": 17,
+      "startYear": 1854.08333,
+      "endYear": 1855.25,
+      "sourceLocation": 280
     },
     {
       "id": 6,
-      "location": 12,
-      "members": [
-        7
-      ],
-      "start": 16,
-      "end": 21,
-      "startYear": 1864.25683,
-      "endYear": 1868.83333,
-      "sourceLocation": 71
-    },
-    {
-      "id": 7,
-      "location": 14,
+      "location": 34,
       "members": [
         0
       ],
       "start": 15,
-      "end": 22,
-      "startYear": 1860,
-      "endYear": 1870,
-      "sourceLocation": 4
+      "end": 17,
+      "startYear": 1854.08333,
+      "endYear": 1855.25,
+      "sourceLocation": 281
+    },
+    {
+      "id": 7,
+      "location": 92,
+      "members": [
+        38
+      ],
+      "start": 10,
+      "end": 19,
+      "startYear": 1848,
+      "endYear": 1856,
+      "sourceLocation": 266
     },
     {
       "id": 8,
-      "location": 17,
+      "location": 58,
       "members": [
-        4
+        0
       ],
-      "start": 11,
-      "end": 22,
-      "startYear": 1853,
-      "endYear": 1870,
-      "sourceLocation": 11
+      "start": 17,
+      "end": 20,
+      "startYear": 1855.25,
+      "endYear": 1858,
+      "sourceLocation": 33
     },
     {
       "id": 9,
-      "location": 6,
+      "location": 164,
       "members": [
-        2
+        17
       ],
-      "start": 6,
-      "end": 22,
-      "startYear": 1847,
-      "endYear": 1870,
-      "sourceLocation": 41
+      "start": 17,
+      "end": 20,
+      "startYear": 1855.25,
+      "endYear": 1858,
+      "sourceLocation": 285
     },
     {
       "id": 10,
-      "location": 9,
+      "location": 1,
       "members": [
-        6
+        20
       ],
-      "start": 8,
-      "end": 22,
-      "startYear": 1849,
-      "endYear": 1870,
-      "sourceLocation": 44
+      "start": 23,
+      "end": 24,
+      "startYear": 1860.03279,
+      "endYear": 1860.47541,
+      "sourceLocation": 69
     },
     {
       "id": 11,
-      "location": 2,
+      "location": 128,
       "members": [
-        5
+        39
       ],
-      "start": 10,
-      "end": 22,
-      "startYear": 1851,
-      "endYear": 1870,
-      "sourceLocation": 53
+      "start": 19,
+      "end": 25,
+      "startYear": 1856,
+      "endYear": 1862,
+      "sourceLocation": 30
     },
     {
       "id": 12,
-      "location": 4,
+      "location": 179,
       "members": [
-        7
+        21
       ],
-      "start": 21,
-      "end": 23,
-      "startYear": 1868.83333,
-      "endYear": 1871.58333,
-      "sourceLocation": 73
+      "start": 26,
+      "end": 27,
+      "startYear": 1862.0137,
+      "endYear": 1862.03014,
+      "sourceLocation": 295
     },
     {
       "id": 13,
       "location": 5,
       "members": [
-        7
+        22
       ],
-      "start": 23,
-      "end": 24,
-      "startYear": 1871.58333,
-      "endYear": 1872.75,
-      "sourceLocation": 74
+      "start": 29,
+      "end": 30,
+      "startYear": 1862.1726,
+      "endYear": 1862.23836,
+      "sourceLocation": 296
     },
     {
       "id": 14,
       "location": 14,
       "members": [
-        0,
-        5
+        23
+      ],
+      "start": 31,
+      "end": 32,
+      "startYear": 1862.24932,
+      "endYear": 1862.33333,
+      "sourceLocation": 60
+    },
+    {
+      "id": 15,
+      "location": 8,
+      "members": [
+        24
+      ],
+      "start": 32,
+      "end": 33,
+      "startYear": 1862.33333,
+      "endYear": 1862.41667,
+      "sourceLocation": 298
+    },
+    {
+      "id": 16,
+      "location": 2,
+      "members": [
+        25
+      ],
+      "start": 33,
+      "end": 34,
+      "startYear": 1862.41667,
+      "endYear": 1862.5,
+      "sourceLocation": 181
+    },
+    {
+      "id": 17,
+      "location": 0,
+      "members": [
+        26
+      ],
+      "start": 34,
+      "end": 35,
+      "startYear": 1862.5,
+      "endYear": 1862.6411,
+      "sourceLocation": 85
+    },
+    {
+      "id": 18,
+      "location": 11,
+      "members": [
+        27
+      ],
+      "start": 35,
+      "end": 36,
+      "startYear": 1862.6411,
+      "endYear": 1862.67123,
+      "sourceLocation": 300
+    },
+    {
+      "id": 19,
+      "location": 1,
+      "members": [
+        28
+      ],
+      "start": 40,
+      "end": 41,
+      "startYear": 1867.06027,
+      "endYear": 1867.56986,
+      "sourceLocation": 69
+    },
+    {
+      "id": 20,
+      "location": 22,
+      "members": [
+        0
+      ],
+      "start": 20,
+      "end": 44,
+      "startYear": 1858,
+      "endYear": 1868,
+      "sourceLocation": 121
+    },
+    {
+      "id": 21,
+      "location": 19,
+      "members": [
+        10
+      ],
+      "start": 42,
+      "end": 44,
+      "startYear": 1867.63836,
+      "endYear": 1868,
+      "sourceLocation": 166
+    },
+    {
+      "id": 22,
+      "location": 181,
+      "members": [
+        3
+      ],
+      "start": 1,
+      "end": 44,
+      "startYear": 1832.47814,
+      "endYear": 1868,
+      "sourceLocation": 258
+    },
+    {
+      "id": 23,
+      "location": 15,
+      "members": [
+        18
+      ],
+      "start": 20,
+      "end": 44,
+      "startYear": 1858,
+      "endYear": 1868,
+      "sourceLocation": 287
+    },
+    {
+      "id": 24,
+      "location": 41,
+      "members": [
+        40
+      ],
+      "start": 25,
+      "end": 46,
+      "startYear": 1862,
+      "endYear": 1868.41667,
+      "sourceLocation": 8
+    },
+    {
+      "id": 25,
+      "location": 14,
+      "members": [
+        41
+      ],
+      "start": 39,
+      "end": 46,
+      "startYear": 1866.81644,
+      "endYear": 1868.41667,
+      "sourceLocation": 60
+    },
+    {
+      "id": 26,
+      "location": 53,
+      "members": [
+        19
       ],
       "start": 22,
-      "end": 25,
+      "end": 46,
+      "startYear": 1860,
+      "endYear": 1868.41667,
+      "sourceLocation": 286
+    },
+    {
+      "id": 27,
+      "location": 181,
+      "members": [
+        42
+      ],
+      "start": 44,
+      "end": 47,
+      "startYear": 1868,
+      "endYear": 1868.58333,
+      "sourceLocation": 258
+    },
+    {
+      "id": 28,
+      "location": 125,
+      "members": [
+        3
+      ],
+      "start": 44,
+      "end": 47,
+      "startYear": 1868,
+      "endYear": 1868.58333,
+      "sourceLocation": 262
+    },
+    {
+      "id": 29,
+      "location": 67,
+      "members": [
+        7
+      ],
+      "start": 37,
+      "end": 50,
+      "startYear": 1864.25683,
+      "endYear": 1868.83333,
+      "sourceLocation": 71
+    },
+    {
+      "id": 30,
+      "location": 21,
+      "members": [
+        10
+      ],
+      "start": 44,
+      "end": 52,
+      "startYear": 1868,
+      "endYear": 1869,
+      "sourceLocation": 145
+    },
+    {
+      "id": 31,
+      "location": 98,
+      "members": [
+        80
+      ],
+      "start": 44,
+      "end": 52,
+      "startYear": 1868,
+      "endYear": 1869,
+      "sourceLocation": 158
+    },
+    {
+      "id": 32,
+      "location": 180,
+      "members": [
+        83
+      ],
+      "start": 44,
+      "end": 52,
+      "startYear": 1868,
+      "endYear": 1869,
+      "sourceLocation": 167
+    },
+    {
+      "id": 33,
+      "location": 149,
+      "members": [
+        3
+      ],
+      "start": 47,
+      "end": 53,
+      "startYear": 1868.58333,
+      "endYear": 1869.58333,
+      "sourceLocation": 261
+    },
+    {
+      "id": 34,
+      "location": 125,
+      "members": [
+        43
+      ],
+      "start": 47,
+      "end": 53,
+      "startYear": 1868.58333,
+      "endYear": 1869.58333,
+      "sourceLocation": 262
+    },
+    {
+      "id": 35,
+      "location": 99,
+      "members": [
+        4
+      ],
+      "start": 14,
+      "end": 55,
+      "startYear": 1853,
+      "endYear": 1870,
+      "sourceLocation": 11
+    },
+    {
+      "id": 36,
+      "location": 50,
+      "members": [
+        2
+      ],
+      "start": 9,
+      "end": 55,
+      "startYear": 1847,
+      "endYear": 1870,
+      "sourceLocation": 41
+    },
+    {
+      "id": 37,
+      "location": 62,
+      "members": [
+        6
+      ],
+      "start": 11,
+      "end": 55,
+      "startYear": 1849,
+      "endYear": 1870,
+      "sourceLocation": 44
+    },
+    {
+      "id": 38,
+      "location": 30,
+      "members": [
+        5
+      ],
+      "start": 13,
+      "end": 55,
+      "startYear": 1851,
+      "endYear": 1870,
+      "sourceLocation": 53
+    },
+    {
+      "id": 39,
+      "location": 123,
+      "members": [
+        0
+      ],
+      "start": 44,
+      "end": 56,
+      "startYear": 1868,
+      "endYear": 1871,
+      "sourceLocation": 3
+    },
+    {
+      "id": 40,
+      "location": 152,
+      "members": [
+        8
+      ],
+      "start": 45,
+      "end": 56,
+      "startYear": 1868.08333,
+      "endYear": 1871,
+      "sourceLocation": 90
+    },
+    {
+      "id": 41,
+      "location": 136,
+      "members": [
+        9
+      ],
+      "start": 48,
+      "end": 56,
+      "startYear": 1868.64754,
+      "endYear": 1871,
+      "sourceLocation": 136
+    },
+    {
+      "id": 42,
+      "location": 76,
+      "members": [
+        29
+      ],
+      "start": 44,
+      "end": 56,
+      "startYear": 1868,
+      "endYear": 1871,
+      "sourceLocation": 289
+    },
+    {
+      "id": 43,
+      "location": 137,
+      "members": [
+        30
+      ],
+      "start": 54,
+      "end": 56,
+      "startYear": 1869.83333,
+      "endYear": 1871,
+      "sourceLocation": 291
+    },
+    {
+      "id": 44,
+      "location": 46,
+      "members": [
+        7
+      ],
+      "start": 50,
+      "end": 57,
+      "startYear": 1868.83333,
+      "endYear": 1871.58333,
+      "sourceLocation": 73
+    },
+    {
+      "id": 45,
+      "location": 176,
+      "members": [
+        44
+      ],
+      "start": 49,
+      "end": 59,
+      "startYear": 1868.66667,
+      "endYear": 1872.41667,
+      "sourceLocation": 267
+    },
+    {
+      "id": 46,
+      "location": 129,
+      "members": [
+        11
+      ],
+      "start": 28,
+      "end": 60,
+      "startYear": 1862.12877,
+      "endYear": 1872.58333,
+      "sourceLocation": 317
+    },
+    {
+      "id": 47,
+      "location": 47,
+      "members": [
+        7
+      ],
+      "start": 57,
+      "end": 61,
+      "startYear": 1871.58333,
+      "endYear": 1872.75,
+      "sourceLocation": 74
+    },
+    {
+      "id": 48,
+      "location": 178,
+      "members": [
+        93
+      ],
+      "start": 43,
+      "end": 61,
+      "startYear": 1867.83333,
+      "endYear": 1872.75,
+      "sourceLocation": 319
+    },
+    {
+      "id": 49,
+      "location": 125,
+      "members": [
+        3
+      ],
+      "start": 53,
+      "end": 63,
+      "startYear": 1869.58333,
+      "endYear": 1873.16667,
+      "sourceLocation": 262
+    },
+    {
+      "id": 50,
+      "location": 56,
+      "members": [
+        45
+      ],
+      "start": 59,
+      "end": 63,
+      "startYear": 1872.41667,
+      "endYear": 1873.16667,
+      "sourceLocation": 269
+    },
+    {
+      "id": 51,
+      "location": 93,
+      "members": [
+        46
+      ],
+      "start": 62,
+      "end": 63,
+      "startYear": 1873,
+      "endYear": 1873.16667,
+      "sourceLocation": 271
+    },
+    {
+      "id": 52,
+      "location": 114,
+      "members": [
+        11
+      ],
+      "start": 60,
+      "end": 64,
+      "startYear": 1872.58333,
+      "endYear": 1873.41667,
+      "sourceLocation": 178
+    },
+    {
+      "id": 53,
+      "location": 163,
+      "members": [
+        94
+      ],
+      "start": 61,
+      "end": 65,
+      "startYear": 1872.75,
+      "endYear": 1873.83333,
+      "sourceLocation": 190
+    },
+    {
+      "id": 54,
+      "location": 152,
+      "members": [
+        8,
+        9
+      ],
+      "start": 56,
+      "end": 67,
+      "startYear": 1871,
+      "endYear": 1874,
+      "sourceLocation": 90
+    },
+    {
+      "id": 55,
+      "location": 77,
+      "members": [
+        5
+      ],
+      "start": 55,
+      "end": 69,
       "startYear": 1870,
       "endYear": 1875,
       "sourceLocation": 4
     },
     {
-      "id": 15,
-      "location": 23,
+      "id": 56,
+      "location": 118,
       "members": [
         4
       ],
-      "start": 22,
-      "end": 25,
+      "start": 55,
+      "end": 69,
       "startYear": 1870,
       "endYear": 1875,
       "sourceLocation": 16
     },
     {
-      "id": 16,
-      "location": 8,
+      "id": 57,
+      "location": 60,
       "members": [
         1
       ],
-      "start": 14,
-      "end": 25,
+      "start": 21,
+      "end": 69,
       "startYear": 1859.47123,
       "endYear": 1875,
       "sourceLocation": 20
     },
     {
-      "id": 17,
-      "location": 28,
+      "id": 58,
+      "location": 139,
       "members": [
-        3
+        9
       ],
-      "start": 20,
-      "end": 25,
-      "startYear": 1868.5,
+      "start": 67,
+      "end": 69,
+      "startYear": 1874,
       "endYear": 1875,
-      "sourceLocation": 25
+      "sourceLocation": 142
     },
     {
-      "id": 18,
-      "location": 29,
+      "id": 59,
+      "location": 171,
+      "members": [
+        82
+      ],
+      "start": 44,
+      "end": 69,
+      "startYear": 1868,
+      "endYear": 1875,
+      "sourceLocation": 146
+    },
+    {
+      "id": 60,
+      "location": 98,
+      "members": [
+        10
+      ],
+      "start": 52,
+      "end": 69,
+      "startYear": 1869,
+      "endYear": 1875,
+      "sourceLocation": 158
+    },
+    {
+      "id": 61,
+      "location": 45,
+      "members": [
+        47
+      ],
+      "start": 63,
+      "end": 69,
+      "startYear": 1873.16667,
+      "endYear": 1875,
+      "sourceLocation": 270
+    },
+    {
+      "id": 62,
+      "location": 177,
       "members": [
         7
       ],
-      "start": 24,
-      "end": 26,
+      "start": 61,
+      "end": 70,
       "startYear": 1872.75,
       "endYear": 1875.33333,
       "sourceLocation": 76
     },
     {
-      "id": 19,
-      "location": 21,
+      "id": 63,
+      "location": 36,
+      "members": [
+        121
+      ],
+      "start": 71,
+      "end": 72,
+      "startYear": 1877.16667,
+      "endYear": 1877.25,
+      "sourceLocation": 334
+    },
+    {
+      "id": 64,
+      "location": 146,
+      "members": [
+        10
+      ],
+      "start": 69,
+      "end": 74,
+      "startYear": 1875,
+      "endYear": 1878,
+      "sourceLocation": 162
+    },
+    {
+      "id": 65,
+      "location": 73,
+      "members": [
+        57
+      ],
+      "start": 67,
+      "end": 74,
+      "startYear": 1874,
+      "endYear": 1878,
+      "sourceLocation": 222
+    },
+    {
+      "id": 66,
+      "location": 115,
       "members": [
         7
       ],
-      "start": 26,
-      "end": 27,
+      "start": 70,
+      "end": 75,
       "startYear": 1875.33333,
       "endYear": 1878.16667,
       "sourceLocation": 79
     },
     {
-      "id": 20,
-      "location": 15,
+      "id": 67,
+      "location": 94,
+      "members": [
+        32
+      ],
+      "start": 62,
+      "end": 76,
+      "startYear": 1873,
+      "endYear": 1879,
+      "sourceLocation": 292
+    },
+    {
+      "id": 68,
+      "location": 77,
+      "members": [
+        55
+      ],
+      "start": 69,
+      "end": 77,
+      "startYear": 1875,
+      "endYear": 1880,
+      "sourceLocation": 4
+    },
+    {
+      "id": 69,
+      "location": 82,
       "members": [
         2,
         6
       ],
-      "start": 22,
-      "end": 28,
+      "start": 55,
+      "end": 77,
       "startYear": 1870,
       "endYear": 1880,
       "sourceLocation": 9
     },
     {
-      "id": 21,
-      "location": 13,
+      "id": 70,
+      "location": 117,
+      "members": [
+        53
+      ],
+      "start": 69,
+      "end": 77,
+      "startYear": 1875,
+      "endYear": 1880,
+      "sourceLocation": 14
+    },
+    {
+      "id": 71,
+      "location": 74,
       "members": [
         5
       ],
-      "start": 25,
-      "end": 28,
+      "start": 69,
+      "end": 77,
       "startYear": 1875,
       "endYear": 1880,
       "sourceLocation": 47
     },
     {
-      "id": 22,
-      "location": 10,
+      "id": 72,
+      "location": 64,
       "members": [
         4
       ],
-      "start": 25,
-      "end": 28,
+      "start": 69,
+      "end": 77,
       "startYear": 1875,
       "endYear": 1880,
       "sourceLocation": 56
     },
     {
-      "id": 23,
-      "location": 20,
+      "id": 73,
+      "location": 59,
+      "members": [
+        54
+      ],
+      "start": 69,
+      "end": 77,
+      "startYear": 1875,
+      "endYear": 1880,
+      "sourceLocation": 67
+    },
+    {
+      "id": 74,
+      "location": 113,
+      "members": [
+        10
+      ],
+      "start": 74,
+      "end": 77,
+      "startYear": 1878,
+      "endYear": 1880,
+      "sourceLocation": 106
+    },
+    {
+      "id": 75,
+      "location": 35,
+      "members": [
+        9
+      ],
+      "start": 69,
+      "end": 77,
+      "startYear": 1875,
+      "endYear": 1880,
+      "sourceLocation": 125
+    },
+    {
+      "id": 76,
+      "location": 42,
+      "members": [
+        11
+      ],
+      "start": 64,
+      "end": 77,
+      "startYear": 1873.41667,
+      "endYear": 1880,
+      "sourceLocation": 180
+    },
+    {
+      "id": 77,
+      "location": 108,
+      "members": [
+        49
+      ],
+      "start": 69,
+      "end": 77,
+      "startYear": 1875,
+      "endYear": 1880,
+      "sourceLocation": 272
+    },
+    {
+      "id": 78,
+      "location": 103,
+      "members": [
+        48
+      ],
+      "start": 69,
+      "end": 77,
+      "startYear": 1875,
+      "endYear": 1880,
+      "sourceLocation": 273
+    },
+    {
+      "id": 79,
+      "location": 121,
+      "members": [
+        12
+      ],
+      "start": 51,
+      "end": 79,
+      "startYear": 1868.9918,
+      "endYear": 1881,
+      "sourceLocation": 207
+    },
+    {
+      "id": 80,
+      "location": 37,
+      "members": [
+        13
+      ],
+      "start": 58,
+      "end": 79,
+      "startYear": 1872.33333,
+      "endYear": 1881,
+      "sourceLocation": 332
+    },
+    {
+      "id": 81,
+      "location": 112,
       "members": [
         7
       ],
-      "start": 27,
-      "end": 29,
+      "start": 75,
+      "end": 80,
       "startYear": 1878.16667,
       "endYear": 1881.33333,
       "sourceLocation": 2
     },
     {
-      "id": 24,
-      "location": 19,
+      "id": 82,
+      "location": 100,
       "members": [
-        1
+        11
       ],
-      "start": 25,
-      "end": 31,
-      "startYear": 1875,
-      "endYear": 1883.66667,
-      "sourceLocation": 6
+      "start": 77,
+      "end": 81,
+      "startYear": 1880,
+      "endYear": 1881.5,
+      "sourceLocation": 103
     },
     {
-      "id": 25,
-      "location": 27,
+      "id": 83,
+      "location": 106,
       "members": [
-        8
+        95
       ],
-      "start": 19,
-      "end": 31,
-      "startYear": 1868.08333,
-      "endYear": 1883.66667,
-      "sourceLocation": 90
+      "start": 65,
+      "end": 82,
+      "startYear": 1873.83333,
+      "endYear": 1881.50411,
+      "sourceLocation": 191
     },
     {
-      "id": 26,
-      "location": 18,
+      "id": 84,
+      "location": 138,
+      "members": [
+        122
+      ],
+      "start": 73,
+      "end": 83,
+      "startYear": 1877.75,
+      "endYear": 1881.83333,
+      "sourceLocation": 335
+    },
+    {
+      "id": 85,
+      "location": 175,
+      "members": [
+        10
+      ],
+      "start": 77,
+      "end": 85,
+      "startYear": 1880,
+      "endYear": 1882,
+      "sourceLocation": 165
+    },
+    {
+      "id": 86,
+      "location": 91,
+      "members": [
+        58
+      ],
+      "start": 74,
+      "end": 85,
+      "startYear": 1878,
+      "endYear": 1882,
+      "sourceLocation": 223
+    },
+    {
+      "id": 87,
+      "location": 88,
+      "members": [
+        33
+      ],
+      "start": 76,
+      "end": 86,
+      "startYear": 1879,
+      "endYear": 1882.16667,
+      "sourceLocation": 293
+    },
+    {
+      "id": 88,
+      "location": 17,
+      "members": [
+        61
+      ],
+      "start": 85,
+      "end": 87,
+      "startYear": 1882,
+      "endYear": 1883,
+      "sourceLocation": 92
+    },
+    {
+      "id": 89,
+      "location": 148,
+      "members": [
+        60
+      ],
+      "start": 79,
+      "end": 87,
+      "startYear": 1881,
+      "endYear": 1883,
+      "sourceLocation": 120
+    },
+    {
+      "id": 90,
+      "location": 159,
+      "members": [
+        10
+      ],
+      "start": 85,
+      "end": 87,
+      "startYear": 1882,
+      "endYear": 1883,
+      "sourceLocation": 168
+    },
+    {
+      "id": 91,
+      "location": 161,
+      "members": [
+        84
+      ],
+      "start": 85,
+      "end": 87,
+      "startYear": 1882,
+      "endYear": 1883,
+      "sourceLocation": 172
+    },
+    {
+      "id": 92,
+      "location": 66,
+      "members": [
+        59
+      ],
+      "start": 79,
+      "end": 87,
+      "startYear": 1881,
+      "endYear": 1883,
+      "sourceLocation": 224
+    },
+    {
+      "id": 93,
+      "location": 120,
+      "members": [
+        110
+      ],
+      "start": 79,
+      "end": 89,
+      "startYear": 1881,
+      "endYear": 1883.66667,
+      "sourceLocation": 208
+    },
+    {
+      "id": 94,
+      "location": 140,
+      "members": [
+        123
+      ],
+      "start": 83,
+      "end": 90,
+      "startYear": 1881.83333,
+      "endYear": 1883.91667,
+      "sourceLocation": 337
+    },
+    {
+      "id": 95,
+      "location": 110,
+      "members": [
+        9
+      ],
+      "start": 77,
+      "end": 91,
+      "startYear": 1880,
+      "endYear": 1884,
+      "sourceLocation": 135
+    },
+    {
+      "id": 96,
+      "location": 130,
+      "members": [
+        129
+      ],
+      "start": 92,
+      "end": 93,
+      "startYear": 1884.41667,
+      "endYear": 1884.5,
+      "sourceLocation": 252
+    },
+    {
+      "id": 97,
+      "location": 42,
+      "members": [
+        11
+      ],
+      "start": 81,
+      "end": 94,
+      "startYear": 1881.5,
+      "endYear": 1884.64481,
+      "sourceLocation": 180
+    },
+    {
+      "id": 98,
+      "location": 166,
+      "members": [
+        128
+      ],
+      "start": 78,
+      "end": 95,
+      "startYear": 1880.25,
+      "endYear": 1884.66667,
+      "sourceLocation": 250
+    },
+    {
+      "id": 99,
+      "location": 6,
+      "members": [
+        11
+      ],
+      "start": 94,
+      "end": 97,
+      "startYear": 1884.64481,
+      "endYear": 1884.89071,
+      "sourceLocation": 185
+    },
+    {
+      "id": 100,
+      "location": 135,
+      "members": [
+        81
+      ],
+      "start": 44,
+      "end": 98,
+      "startYear": 1868,
+      "endYear": 1885,
+      "sourceLocation": 159
+    },
+    {
+      "id": 101,
+      "location": 161,
+      "members": [
+        10
+      ],
+      "start": 87,
+      "end": 98,
+      "startYear": 1883,
+      "endYear": 1885,
+      "sourceLocation": 172
+    },
+    {
+      "id": 102,
+      "location": 54,
+      "members": [
+        111
+      ],
+      "start": 87,
+      "end": 100,
+      "startYear": 1883,
+      "endYear": 1885.41667,
+      "sourceLocation": 211
+    },
+    {
+      "id": 103,
+      "location": 9,
+      "members": [
+        11
+      ],
+      "start": 97,
+      "end": 101,
+      "startYear": 1884.89071,
+      "endYear": 1885.77534,
+      "sourceLocation": 182
+    },
+    {
+      "id": 104,
+      "location": 112,
+      "members": [
+        124
+      ],
+      "start": 91,
+      "end": 102,
+      "startYear": 1884,
+      "endYear": 1886,
+      "sourceLocation": 2
+    },
+    {
+      "id": 105,
+      "location": 102,
       "members": [
         7
       ],
-      "start": 29,
-      "end": 33,
+      "start": 80,
+      "end": 102,
       "startYear": 1881.33333,
       "endYear": 1886,
       "sourceLocation": 86
     },
     {
-      "id": 27,
-      "location": 15,
+      "id": 106,
+      "location": 105,
+      "members": [
+        62
+      ],
+      "start": 89,
+      "end": 102,
+      "startYear": 1883.66667,
+      "endYear": 1886,
+      "sourceLocation": 226
+    },
+    {
+      "id": 107,
+      "location": 150,
+      "members": [
+        50
+      ],
+      "start": 77,
+      "end": 102,
+      "startYear": 1880,
+      "endYear": 1886,
+      "sourceLocation": 275
+    },
+    {
+      "id": 108,
+      "location": 3,
+      "members": [
+        11
+      ],
+      "start": 101,
+      "end": 103,
+      "startYear": 1885.77534,
+      "endYear": 1886.18082,
+      "sourceLocation": 183
+    },
+    {
+      "id": 109,
+      "location": 55,
+      "members": [
+        9
+      ],
+      "start": 91,
+      "end": 104,
+      "startYear": 1884,
+      "endYear": 1886.83333,
+      "sourceLocation": 127
+    },
+    {
+      "id": 110,
+      "location": 133,
+      "members": [
+        74
+      ],
+      "start": 99,
+      "end": 104,
+      "startYear": 1885.08333,
+      "endYear": 1886.83333,
+      "sourceLocation": 140
+    },
+    {
+      "id": 111,
+      "location": 32,
+      "members": [
+        85
+      ],
+      "start": 98,
+      "end": 105,
+      "startYear": 1885,
+      "endYear": 1887,
+      "sourceLocation": 152
+    },
+    {
+      "id": 112,
+      "location": 160,
+      "members": [
+        10
+      ],
+      "start": 98,
+      "end": 105,
+      "startYear": 1885,
+      "endYear": 1887,
+      "sourceLocation": 170
+    },
+    {
+      "id": 113,
+      "location": 7,
+      "members": [
+        11
+      ],
+      "start": 103,
+      "end": 107,
+      "startYear": 1886.18082,
+      "endYear": 1887.28767,
+      "sourceLocation": 184
+    },
+    {
+      "id": 114,
+      "location": 112,
+      "members": [
+        10
+      ],
+      "start": 105,
+      "end": 108,
+      "startYear": 1887,
+      "endYear": 1888,
+      "sourceLocation": 2
+    },
+    {
+      "id": 115,
+      "location": 80,
+      "members": [
+        75
+      ],
+      "start": 105,
+      "end": 108,
+      "startYear": 1887,
+      "endYear": 1888,
+      "sourceLocation": 128
+    },
+    {
+      "id": 116,
+      "location": 133,
+      "members": [
+        9
+      ],
+      "start": 104,
+      "end": 108,
+      "startYear": 1886.83333,
+      "endYear": 1888,
+      "sourceLocation": 140
+    },
+    {
+      "id": 117,
+      "location": 75,
+      "members": [
+        86
+      ],
+      "start": 105,
+      "end": 108,
+      "startYear": 1887,
+      "endYear": 1888,
+      "sourceLocation": 160
+    },
+    {
+      "id": 118,
+      "location": 145,
+      "members": [
+        64
+      ],
+      "start": 102,
+      "end": 108,
+      "startYear": 1886,
+      "endYear": 1888,
+      "sourceLocation": 227
+    },
+    {
+      "id": 119,
+      "location": 82,
       "members": [
         2,
         5,
         6
       ],
-      "start": 28,
-      "end": 34,
+      "start": 77,
+      "end": 109,
       "startYear": 1880,
       "endYear": 1888.32,
       "sourceLocation": 9
     },
     {
-      "id": 28,
-      "location": 24,
+      "id": 120,
+      "location": 1,
       "members": [
         6
       ],
-      "start": 34,
-      "end": 35,
+      "start": 109,
+      "end": 110,
       "startYear": 1888.32,
       "endYear": 1888.37,
-      "groupLocation": 68,
-      "sourceLocation": 57
+      "sourceLocation": 69
     },
     {
-      "id": 29,
-      "location": 15,
+      "id": 121,
+      "location": 14,
+      "members": [
+        6
+      ],
+      "start": 110,
+      "end": 111,
+      "startYear": 1888.37,
+      "endYear": 1888.5082,
+      "sourceLocation": 60
+    },
+    {
+      "id": 122,
+      "location": 6,
+      "members": [
+        11
+      ],
+      "start": 107,
+      "end": 111,
+      "startYear": 1887.28767,
+      "endYear": 1888.5082,
+      "sourceLocation": 185
+    },
+    {
+      "id": 123,
+      "location": 10,
+      "members": [
+        97
+      ],
+      "start": 96,
+      "end": 111,
+      "startYear": 1884.77596,
+      "endYear": 1888.5082,
+      "sourceLocation": 320
+    },
+    {
+      "id": 124,
+      "location": 80,
+      "members": [
+        9
+      ],
+      "start": 108,
+      "end": 112,
+      "startYear": 1888,
+      "endYear": 1888.58333,
+      "sourceLocation": 128
+    },
+    {
+      "id": 125,
+      "location": 14,
+      "members": [
+        6,
+        11
+      ],
+      "start": 111,
+      "end": 113,
+      "startYear": 1888.5082,
+      "endYear": 1888.68579,
+      "sourceLocation": 60
+    },
+    {
+      "id": 126,
+      "location": 112,
+      "members": [
+        87
+      ],
+      "start": 108,
+      "end": 115,
+      "startYear": 1888,
+      "endYear": 1889,
+      "sourceLocation": 2
+    },
+    {
+      "id": 127,
+      "location": 75,
+      "members": [
+        10
+      ],
+      "start": 108,
+      "end": 115,
+      "startYear": 1888,
+      "endYear": 1889,
+      "sourceLocation": 160
+    },
+    {
+      "id": 128,
+      "location": 82,
       "members": [
         2,
-        5
+        5,
+        56
       ],
-      "start": 34,
-      "end": 36,
+      "start": 109,
+      "end": 116,
       "startYear": 1888.32,
       "endYear": 1889.17,
       "sourceLocation": 9
     },
     {
-      "id": 30,
-      "location": 24,
+      "id": 129,
+      "location": 14,
       "members": [
         6
       ],
-      "start": 35,
-      "end": 36,
-      "startYear": 1888.37,
+      "start": 113,
+      "end": 116,
+      "startYear": 1888.68579,
       "endYear": 1889.17,
-      "groupLocation": 59,
-      "sourceLocation": 57
+      "sourceLocation": 60
     },
     {
-      "id": 31,
-      "location": 11,
+      "id": 130,
+      "location": 63,
+      "members": [
+        131
+      ],
+      "start": 118,
+      "end": 119,
+      "startYear": 1889.41667,
+      "endYear": 1889.5,
+      "sourceLocation": 253
+    },
+    {
+      "id": 131,
+      "location": 16,
+      "members": [
+        0
+      ],
+      "start": 56,
+      "end": 120,
+      "startYear": 1871,
+      "endYear": 1889.75,
+      "sourceLocation": 91
+    },
+    {
+      "id": 132,
+      "location": 112,
+      "members": [
+        10
+      ],
+      "start": 115,
+      "end": 121,
+      "startYear": 1889,
+      "endYear": 1889.83333,
+      "sourceLocation": 2
+    },
+    {
+      "id": 133,
+      "location": 165,
+      "members": [
+        130
+      ],
+      "start": 95,
+      "end": 121,
+      "startYear": 1884.66667,
+      "endYear": 1889.83333,
+      "sourceLocation": 243
+    },
+    {
+      "id": 134,
+      "location": 20,
+      "members": [
+        14
+      ],
+      "start": 66,
+      "end": 121,
+      "startYear": 1873.8411,
+      "endYear": 1889.83333,
+      "sourceLocation": 244
+    },
+    {
+      "id": 135,
+      "location": 107,
+      "members": [
+        65
+      ],
+      "start": 106,
+      "end": 122,
+      "startYear": 1887.25,
+      "endYear": 1889.91667,
+      "sourceLocation": 230
+    },
+    {
+      "id": 136,
+      "location": 68,
+      "members": [
+        66
+      ],
+      "start": 108,
+      "end": 123,
+      "startYear": 1888,
+      "endYear": 1890,
+      "sourceLocation": 228
+    },
+    {
+      "id": 137,
+      "location": 167,
+      "members": [
+        9
+      ],
+      "start": 112,
+      "end": 124,
+      "startYear": 1888.58333,
+      "endYear": 1890.08333,
+      "sourceLocation": 144
+    },
+    {
+      "id": 138,
+      "location": 167,
+      "members": [
+        77
+      ],
+      "start": 124,
+      "end": 125,
+      "startYear": 1890.08333,
+      "endYear": 1890.25,
+      "sourceLocation": 144
+    },
+    {
+      "id": 139,
+      "location": 72,
+      "members": [
+        13
+      ],
+      "start": 79,
+      "end": 126,
+      "startYear": 1881,
+      "endYear": 1890.66667,
+      "sourceLocation": 234
+    },
+    {
+      "id": 140,
+      "location": 61,
+      "members": [
+        51
+      ],
+      "start": 102,
+      "end": 127,
+      "startYear": 1886,
+      "endYear": 1890.74247,
+      "sourceLocation": 274
+    },
+    {
+      "id": 141,
+      "location": 42,
+      "members": [
+        11
+      ],
+      "start": 113,
+      "end": 128,
+      "startYear": 1888.68579,
+      "endYear": 1890.75,
+      "sourceLocation": 180
+    },
+    {
+      "id": 142,
+      "location": 16,
+      "members": [
+        0,
+        113
+      ],
+      "start": 120,
+      "end": 129,
+      "startYear": 1889.75,
+      "endYear": 1890.83333,
+      "sourceLocation": 91
+    },
+    {
+      "id": 143,
+      "location": 168,
+      "members": [
+        12
+      ],
+      "start": 79,
+      "end": 129,
+      "startYear": 1881,
+      "endYear": 1890.83333,
+      "sourceLocation": 122
+    },
+    {
+      "id": 144,
+      "location": 89,
+      "members": [
+        114
+      ],
+      "start": 120,
+      "end": 129,
+      "startYear": 1889.75,
+      "endYear": 1890.83333,
+      "sourceLocation": 212
+    },
+    {
+      "id": 145,
+      "location": 152,
+      "members": [
+        8,
+        73
+      ],
+      "start": 67,
+      "end": 130,
+      "startYear": 1874,
+      "endYear": 1891,
+      "sourceLocation": 90
+    },
+    {
+      "id": 146,
+      "location": 80,
+      "members": [
+        76
+      ],
+      "start": 112,
+      "end": 131,
+      "startYear": 1888.58333,
+      "endYear": 1891.08333,
+      "sourceLocation": 128
+    },
+    {
+      "id": 147,
+      "location": 81,
+      "members": [
+        9
+      ],
+      "start": 124,
+      "end": 131,
+      "startYear": 1890.08333,
+      "endYear": 1891.08333,
+      "sourceLocation": 129
+    },
+    {
+      "id": 148,
+      "location": 112,
+      "members": [
+        10,
+        14
+      ],
+      "start": 121,
+      "end": 132,
+      "startYear": 1889.83333,
+      "endYear": 1891.28493,
+      "sourceLocation": 2
+    },
+    {
+      "id": 149,
+      "location": 155,
+      "members": [
+        125
+      ],
+      "start": 102,
+      "end": 132,
+      "startYear": 1886,
+      "endYear": 1891.28493,
+      "sourceLocation": 241
+    },
+    {
+      "id": 150,
+      "location": 152,
+      "members": [
+        73
+      ],
+      "start": 130,
+      "end": 133,
+      "startYear": 1891,
+      "endYear": 1891.41667,
+      "sourceLocation": 90
+    },
+    {
+      "id": 151,
+      "location": 80,
+      "members": [
+        9
+      ],
+      "start": 131,
+      "end": 133,
+      "startYear": 1891.08333,
+      "endYear": 1891.41667,
+      "sourceLocation": 128
+    },
+    {
+      "id": 152,
+      "location": 65,
       "members": [
         3
       ],
-      "start": 25,
-      "end": 38,
-      "startYear": 1875,
+      "start": 63,
+      "end": 134,
+      "startYear": 1873.16667,
       "endYear": 1891.43014,
-      "sourceLocation": 7
+      "sourceLocation": 263
     },
     {
-      "id": 32,
-      "location": 15,
+      "id": 153,
+      "location": 158,
+      "members": [
+        52
+      ],
+      "start": 127,
+      "end": 134,
+      "startYear": 1890.74247,
+      "endYear": 1891.43014,
+      "sourceLocation": 276
+    },
+    {
+      "id": 154,
+      "location": 152,
+      "members": [
+        9
+      ],
+      "start": 133,
+      "end": 135,
+      "startYear": 1891.41667,
+      "endYear": 1891.5,
+      "sourceLocation": 90
+    },
+    {
+      "id": 155,
+      "location": 112,
+      "members": [
+        10,
+        14,
+        126
+      ],
+      "start": 132,
+      "end": 136,
+      "startYear": 1891.28493,
+      "endYear": 1891.79726,
+      "sourceLocation": 2
+    },
+    {
+      "id": 156,
+      "location": 116,
+      "members": [
+        8
+      ],
+      "start": 130,
+      "end": 136,
+      "startYear": 1891,
+      "endYear": 1891.79726,
+      "sourceLocation": 114
+    },
+    {
+      "id": 157,
+      "location": 97,
+      "members": [
+        115
+      ],
+      "start": 129,
+      "end": 137,
+      "startYear": 1890.83333,
+      "endYear": 1892.08333,
+      "sourceLocation": 213
+    },
+    {
+      "id": 158,
+      "location": 87,
+      "members": [
+        116
+      ],
+      "start": 137,
+      "end": 138,
+      "startYear": 1892.08333,
+      "endYear": 1892.16667,
+      "sourceLocation": 216
+    },
+    {
+      "id": 159,
+      "location": 112,
+      "members": [
+        10,
+        126
+      ],
+      "start": 136,
+      "end": 139,
+      "startYear": 1891.79726,
+      "endYear": 1892.47268,
+      "sourceLocation": 2
+    },
+    {
+      "id": 160,
+      "location": 89,
+      "members": [
+        117
+      ],
+      "start": 138,
+      "end": 142,
+      "startYear": 1892.16667,
+      "endYear": 1893,
+      "sourceLocation": 212
+    },
+    {
+      "id": 161,
+      "location": 165,
+      "members": [
+        132
+      ],
+      "start": 141,
+      "end": 142,
+      "startYear": 1892.91667,
+      "endYear": 1893,
+      "sourceLocation": 243
+    },
+    {
+      "id": 162,
+      "location": 101,
+      "members": [
+        13
+      ],
+      "start": 126,
+      "end": 143,
+      "startYear": 1890.66667,
+      "endYear": 1893.5,
+      "sourceLocation": 333
+    },
+    {
+      "id": 163,
+      "location": 165,
+      "members": [
+        133
+      ],
+      "start": 144,
+      "end": 145,
+      "startYear": 1893.58333,
+      "endYear": 1893.66666,
+      "sourceLocation": 243
+    },
+    {
+      "id": 164,
+      "location": 153,
+      "members": [
+        119
+      ],
+      "start": 143,
+      "end": 146,
+      "startYear": 1893.5,
+      "endYear": 1893.66667,
+      "sourceLocation": 221
+    },
+    {
+      "id": 165,
+      "location": 123,
+      "members": [
+        120
+      ],
+      "start": 148,
+      "end": 149,
+      "startYear": 1893.98904,
+      "endYear": 1894,
+      "sourceLocation": 3
+    },
+    {
+      "id": 166,
+      "location": 165,
+      "members": [
+        134
+      ],
+      "start": 149,
+      "end": 150,
+      "startYear": 1894,
+      "endYear": 1894.08333,
+      "sourceLocation": 243
+    },
+    {
+      "id": 167,
+      "location": 142,
+      "members": [
+        13
+      ],
+      "start": 143,
+      "end": 151,
+      "startYear": 1893.5,
+      "endYear": 1894.33333,
+      "sourceLocation": 236
+    },
+    {
+      "id": 168,
+      "location": 151,
+      "members": [
+        12
+      ],
+      "start": 129,
+      "end": 152,
+      "startYear": 1890.83333,
+      "endYear": 1894.36986,
+      "sourceLocation": 112
+    },
+    {
+      "id": 169,
+      "location": 109,
+      "members": [
+        112
+      ],
+      "start": 89,
+      "end": 152,
+      "startYear": 1883.66667,
+      "endYear": 1894.36986,
+      "sourceLocation": 210
+    },
+    {
+      "id": 170,
+      "location": 83,
+      "members": [
+        118
+      ],
+      "start": 142,
+      "end": 152,
+      "startYear": 1893,
+      "endYear": 1894.36986,
+      "sourceLocation": 217
+    },
+    {
+      "id": 171,
+      "location": 172,
+      "members": [
+        98
+      ],
+      "start": 114,
+      "end": 153,
+      "startYear": 1888.75,
+      "endYear": 1894.58333,
+      "sourceLocation": 195
+    },
+    {
+      "id": 172,
+      "location": 111,
+      "members": [
+        99
+      ],
+      "start": 117,
+      "end": 153,
+      "startYear": 1889.33333,
+      "endYear": 1894.58333,
+      "sourceLocation": 196
+    },
+    {
+      "id": 173,
+      "location": 78,
+      "members": [
+        100
+      ],
+      "start": 140,
+      "end": 153,
+      "startYear": 1892.66667,
+      "endYear": 1894.58333,
+      "sourceLocation": 322
+    },
+    {
+      "id": 174,
+      "location": 82,
       "members": [
         2,
         5,
         6
       ],
-      "start": 36,
-      "end": 39,
+      "start": 116,
+      "end": 154,
       "startYear": 1889.17,
       "endYear": 1895,
       "sourceLocation": 9
     },
     {
-      "id": 33,
-      "location": 24,
+      "id": 175,
+      "location": 12,
       "members": [
         4
       ],
-      "start": 28,
-      "end": 39,
+      "start": 77,
+      "end": 154,
       "startYear": 1880,
       "endYear": 1895,
-      "groupLocation": 61,
-      "sourceLocation": 57
+      "sourceLocation": 62
     },
     {
-      "id": 34,
-      "location": 15,
+      "id": 176,
+      "location": 57,
+      "members": [
+        102
+      ],
+      "start": 153,
+      "end": 155,
+      "startYear": 1894.58333,
+      "endYear": 1895.33333,
+      "sourceLocation": 330
+    },
+    {
+      "id": 177,
+      "location": 165,
+      "members": [
+        135
+      ],
+      "start": 156,
+      "end": 157,
+      "startYear": 1895.41667,
+      "endYear": 1895.5,
+      "sourceLocation": 243
+    },
+    {
+      "id": 178,
+      "location": 44,
+      "members": [
+        103
+      ],
+      "start": 155,
+      "end": 158,
+      "startYear": 1895.33333,
+      "endYear": 1895.75616,
+      "sourceLocation": 200
+    },
+    {
+      "id": 179,
+      "location": 82,
       "members": [
         2,
         6
       ],
-      "start": 39,
-      "end": 40,
+      "start": 154,
+      "end": 159,
       "startYear": 1895,
       "endYear": 1896,
       "sourceLocation": 9
     },
     {
-      "id": 35,
-      "location": 15,
+      "id": 180,
+      "location": 112,
+      "members": [
+        10
+      ],
+      "start": 139,
+      "end": 160,
+      "startYear": 1892.47268,
+      "endYear": 1896.33333,
+      "sourceLocation": 2
+    },
+    {
+      "id": 181,
+      "location": 116,
+      "members": [
+        8,
+        14
+      ],
+      "start": 136,
+      "end": 160,
+      "startYear": 1891.79726,
+      "endYear": 1896.33333,
+      "sourceLocation": 114
+    },
+    {
+      "id": 182,
+      "location": 156,
+      "members": [
+        13
+      ],
+      "start": 151,
+      "end": 161,
+      "startYear": 1894.33333,
+      "endYear": 1896.89344,
+      "sourceLocation": 237
+    },
+    {
+      "id": 183,
+      "location": 155,
+      "members": [
+        127
+      ],
+      "start": 151,
+      "end": 161,
+      "startYear": 1894.33333,
+      "endYear": 1896.89344,
+      "sourceLocation": 241
+    },
+    {
+      "id": 184,
+      "location": 152,
+      "members": [
+        78
+      ],
+      "start": 135,
+      "end": 162,
+      "startYear": 1891.5,
+      "endYear": 1897,
+      "sourceLocation": 90
+    },
+    {
+      "id": 185,
+      "location": 49,
+      "members": [
+        9
+      ],
+      "start": 135,
+      "end": 162,
+      "startYear": 1891.5,
+      "endYear": 1897,
+      "sourceLocation": 126
+    },
+    {
+      "id": 186,
+      "location": 147,
+      "members": [
+        35
+      ],
+      "start": 154,
+      "end": 162,
+      "startYear": 1895,
+      "endYear": 1897,
+      "sourceLocation": 302
+    },
+    {
+      "id": 187,
+      "location": 85,
+      "members": [
+        9
+      ],
+      "start": 162,
+      "end": 164,
+      "startYear": 1897,
+      "endYear": 1899,
+      "sourceLocation": 134
+    },
+    {
+      "id": 188,
+      "location": 43,
+      "members": [
+        11
+      ],
+      "start": 128,
+      "end": 165,
+      "startYear": 1890.75,
+      "endYear": 1899.08333,
+      "sourceLocation": 186
+    },
+    {
+      "id": 189,
+      "location": 174,
+      "members": [
+        101
+      ],
+      "start": 147,
+      "end": 165,
+      "startYear": 1893.83333,
+      "endYear": 1899.08333,
+      "sourceLocation": 323
+    },
+    {
+      "id": 190,
+      "location": 52,
+      "members": [
+        69
+      ],
+      "start": 166,
+      "end": 167,
+      "startYear": 1899.41667,
+      "endYear": 1899.5,
+      "sourceLocation": 99
+    },
+    {
+      "id": 191,
+      "location": 31,
+      "members": [
+        70
+      ],
+      "start": 167,
+      "end": 168,
+      "startYear": 1899.5,
+      "endYear": 1899.58333,
+      "sourceLocation": 232
+    },
+    {
+      "id": 192,
+      "location": 82,
       "members": [
         2
       ],
-      "start": 40,
-      "end": 41,
+      "start": 159,
+      "end": 171,
       "startYear": 1896,
       "endYear": 1900,
       "sourceLocation": 9
     },
     {
-      "id": 36,
-      "location": 24,
+      "id": 193,
+      "location": 122,
       "members": [
         5
       ],
-      "start": 39,
-      "end": 41,
+      "start": 154,
+      "end": 171,
       "startYear": 1895,
       "endYear": 1900,
-      "groupLocation": 65,
-      "sourceLocation": 57
+      "sourceLocation": 66
     },
     {
-      "id": 37,
-      "location": 14,
-      "members": [
-        0
-      ],
-      "start": 25,
-      "end": 42,
-      "startYear": 1875,
-      "endYear": 1901,
-      "sourceLocation": 4
-    },
-    {
-      "id": 38,
-      "location": 15,
+      "id": 194,
+      "location": 82,
       "members": [
         2,
         5
       ],
-      "start": 41,
-      "end": 42,
+      "start": 171,
+      "end": 172,
       "startYear": 1900,
       "endYear": 1901,
       "sourceLocation": 9
     },
     {
-      "id": 39,
-      "location": 24,
-      "members": [
-        7
-      ],
-      "start": 33,
-      "end": 45,
-      "startYear": 1886,
-      "endYear": 1902.33333,
-      "groupLocation": 83,
-      "sourceLocation": 57
-    },
-    {
-      "id": 40,
-      "location": 19,
-      "members": [
-        1,
-        8
-      ],
-      "start": 31,
-      "end": 47,
-      "startYear": 1883.66667,
-      "endYear": 1903,
-      "sourceLocation": 6
-    },
-    {
-      "id": 41,
-      "location": 24,
-      "members": [
-        7
-      ],
-      "start": 45,
-      "end": 48,
-      "startYear": 1902.33333,
-      "endYear": 1903.5,
-      "groupLocation": 65,
-      "sourceLocation": 57
-    },
-    {
-      "id": 42,
+      "id": 195,
       "location": 16,
       "members": [
+        0
+      ],
+      "start": 129,
+      "end": 172,
+      "startYear": 1890.83333,
+      "endYear": 1901,
+      "sourceLocation": 91
+    },
+    {
+      "id": 196,
+      "location": 79,
+      "members": [
+        31
+      ],
+      "start": 56,
+      "end": 172,
+      "startYear": 1871,
+      "endYear": 1901,
+      "sourceLocation": 290
+    },
+    {
+      "id": 197,
+      "location": 95,
+      "members": [
+        34
+      ],
+      "start": 86,
+      "end": 172,
+      "startYear": 1882.16667,
+      "endYear": 1901,
+      "sourceLocation": 294
+    },
+    {
+      "id": 198,
+      "location": 127,
+      "members": [
+        9
+      ],
+      "start": 164,
+      "end": 173,
+      "startYear": 1899,
+      "endYear": 1901.08333,
+      "sourceLocation": 139
+    },
+    {
+      "id": 199,
+      "location": 49,
+      "members": [
+        79
+      ],
+      "start": 164,
+      "end": 175,
+      "startYear": 1899,
+      "endYear": 1901.66667,
+      "sourceLocation": 126
+    },
+    {
+      "id": 200,
+      "location": 157,
+      "members": [
+        67
+      ],
+      "start": 122,
+      "end": 176,
+      "startYear": 1889.91667,
+      "endYear": 1902,
+      "sourceLocation": 123
+    },
+    {
+      "id": 201,
+      "location": 38,
+      "members": [
+        11
+      ],
+      "start": 165,
+      "end": 177,
+      "startYear": 1899.08333,
+      "endYear": 1902.16667,
+      "sourceLocation": 189
+    },
+    {
+      "id": 202,
+      "location": 143,
+      "members": [
+        104
+      ],
+      "start": 165,
+      "end": 179,
+      "startYear": 1899.08333,
+      "endYear": 1902.23014,
+      "sourceLocation": 325
+    },
+    {
+      "id": 203,
+      "location": 13,
+      "members": [
         7
       ],
-      "start": 48,
-      "end": 50,
+      "start": 102,
+      "end": 180,
+      "startYear": 1886,
+      "endYear": 1902.33333,
+      "sourceLocation": 83
+    },
+    {
+      "id": 204,
+      "location": 4,
+      "members": [
+        7
+      ],
+      "start": 180,
+      "end": 181,
+      "startYear": 1902.33333,
+      "endYear": 1902.66667,
+      "sourceLocation": 81
+    },
+    {
+      "id": 205,
+      "location": 112,
+      "members": [
+        10,
+        14
+      ],
+      "start": 160,
+      "end": 182,
+      "startYear": 1896.33333,
+      "endYear": 1903,
+      "sourceLocation": 2
+    },
+    {
+      "id": 206,
+      "location": 24,
+      "members": [
+        72
+      ],
+      "start": 176,
+      "end": 182,
+      "startYear": 1902,
+      "endYear": 1903,
+      "sourceLocation": 94
+    },
+    {
+      "id": 207,
+      "location": 33,
+      "members": [
+        71
+      ],
+      "start": 174,
+      "end": 182,
+      "startYear": 1901.33333,
+      "endYear": 1903,
+      "sourceLocation": 96
+    },
+    {
+      "id": 208,
+      "location": 116,
+      "members": [
+        8
+      ],
+      "start": 160,
+      "end": 182,
+      "startYear": 1896.33333,
+      "endYear": 1903,
+      "sourceLocation": 114
+    },
+    {
+      "id": 209,
+      "location": 132,
+      "members": [
+        63
+      ],
+      "start": 99,
+      "end": 182,
+      "startYear": 1885.08333,
+      "endYear": 1903,
+      "sourceLocation": 229
+    },
+    {
+      "id": 210,
+      "location": 141,
+      "members": [
+        68
+      ],
+      "start": 154,
+      "end": 182,
+      "startYear": 1895,
+      "endYear": 1903,
+      "sourceLocation": 231
+    },
+    {
+      "id": 211,
+      "location": 162,
+      "members": [
+        136
+      ],
+      "start": 176,
+      "end": 182,
+      "startYear": 1902,
+      "endYear": 1903,
+      "sourceLocation": 246
+    },
+    {
+      "id": 212,
+      "location": 39,
+      "members": [
+        7
+      ],
+      "start": 181,
+      "end": 183,
+      "startYear": 1902.66667,
+      "endYear": 1903.5,
+      "sourceLocation": 82
+    },
+    {
+      "id": 213,
+      "location": 144,
+      "members": [
+        105
+      ],
+      "start": 177,
+      "end": 184,
+      "startYear": 1902.16667,
+      "endYear": 1904.08333,
+      "sourceLocation": 327
+    },
+    {
+      "id": 214,
+      "location": 134,
+      "members": [
+        14
+      ],
+      "start": 182,
+      "end": 186,
+      "startYear": 1903,
+      "endYear": 1905.5,
+      "sourceLocation": 245
+    },
+    {
+      "id": 215,
+      "location": 124,
+      "members": [
+        106
+      ],
+      "start": 184,
+      "end": 187,
+      "startYear": 1904.08333,
+      "endYear": 1906.0,
+      "sourceLocation": 331
+    },
+    {
+      "id": 216,
+      "location": 112,
+      "members": [
+        10
+      ],
+      "start": 182,
+      "end": 189,
+      "startYear": 1903,
+      "endYear": 1908,
+      "sourceLocation": 2
+    },
+    {
+      "id": 217,
+      "location": 86,
+      "members": [
+        7
+      ],
+      "start": 183,
+      "end": 190,
       "startYear": 1903.5,
       "endYear": 1908.41667,
       "sourceLocation": 0
     },
     {
-      "id": 43,
-      "location": 24,
+      "id": 218,
+      "location": 112,
+      "members": [
+        89
+      ],
+      "start": 189,
+      "end": 192,
+      "startYear": 1908,
+      "endYear": 1909,
+      "sourceLocation": 2
+    },
+    {
+      "id": 219,
+      "location": 28,
+      "members": [
+        88
+      ],
+      "start": 189,
+      "end": 192,
+      "startYear": 1908,
+      "endYear": 1909,
+      "sourceLocation": 36
+    },
+    {
+      "id": 220,
+      "location": 27,
+      "members": [
+        10
+      ],
+      "start": 189,
+      "end": 192,
+      "startYear": 1908,
+      "endYear": 1909,
+      "sourceLocation": 148
+    },
+    {
+      "id": 221,
+      "location": 162,
+      "members": [
+        14
+      ],
+      "start": 186,
+      "end": 193,
+      "startYear": 1905.5,
+      "endYear": 1909.08333,
+      "sourceLocation": 246
+    },
+    {
+      "id": 222,
+      "location": 0,
       "members": [
         7
       ],
-      "start": 50,
-      "end": 52,
+      "start": 190,
+      "end": 194,
       "startYear": 1908.41667,
       "endYear": 1909.35342,
-      "groupLocation": 83,
-      "sourceLocation": 57
+      "sourceLocation": 85
     },
     {
-      "id": 44,
-      "location": 15,
+      "id": 223,
+      "location": 25,
+      "members": [
+        14
+      ],
+      "start": 193,
+      "end": 196,
+      "startYear": 1909.08333,
+      "endYear": 1910.33333,
+      "sourceLocation": 247
+    },
+    {
+      "id": 224,
+      "location": 84,
+      "members": [
+        9
+      ],
+      "start": 173,
+      "end": 197,
+      "startYear": 1901.08333,
+      "endYear": 1910.81096,
+      "sourceLocation": 130
+    },
+    {
+      "id": 225,
+      "location": 173,
+      "members": [
+        96
+      ],
+      "start": 84,
+      "end": 199,
+      "startYear": 1881.95616,
+      "endYear": 1916.28142,
+      "sourceLocation": 321
+    },
+    {
+      "id": 226,
+      "location": 119,
+      "members": [
+        108
+      ],
+      "start": 201,
+      "end": 204,
+      "startYear": 1918.83333,
+      "endYear": 1922.25,
+      "sourceLocation": 205
+    },
+    {
+      "id": 227,
+      "location": 43,
+      "members": [
+        11
+      ],
+      "start": 177,
+      "end": 205,
+      "startYear": 1902.16667,
+      "endYear": 1922.51781,
+      "sourceLocation": 186
+    },
+    {
+      "id": 228,
+      "location": 71,
+      "members": [
+        107
+      ],
+      "start": 200,
+      "end": 205,
+      "startYear": 1917.91667,
+      "endYear": 1922.51781,
+      "sourceLocation": 328
+    },
+    {
+      "id": 229,
+      "location": 69,
+      "members": [
+        109
+      ],
+      "start": 202,
+      "end": 205,
+      "startYear": 1919.66667,
+      "endYear": 1922.51781,
+      "sourceLocation": 329
+    },
+    {
+      "id": 230,
+      "location": 48,
+      "members": [
+        137
+      ],
+      "start": 206,
+      "end": 207,
+      "startYear": 1923.66575,
+      "endYear": 1923.67123,
+      "sourceLocation": 254
+    },
+    {
+      "id": 231,
+      "location": 40,
+      "members": [
+        138
+      ],
+      "start": 209,
+      "end": 210,
+      "startYear": 1927.58333,
+      "endYear": 1927.66666,
+      "sourceLocation": 257
+    },
+    {
+      "id": 232,
+      "location": 33,
+      "members": [
+        139
+      ],
+      "start": 211,
+      "end": 212,
+      "startYear": 1928,
+      "endYear": 1929,
+      "sourceLocation": 96
+    },
+    {
+      "id": 233,
+      "location": 131,
+      "members": [
+        140
+      ],
+      "start": 212,
+      "end": 213,
+      "startYear": 1929,
+      "endYear": 1930,
+      "sourceLocation": 242
+    },
+    {
+      "id": 234,
+      "location": 82,
       "members": [
         5
       ],
-      "start": 42,
-      "end": 58,
+      "start": 172,
+      "end": 214,
       "startYear": 1901,
       "endYear": 1931,
       "sourceLocation": 9
     },
     {
-      "id": 45,
-      "location": 19,
+      "id": 235,
+      "location": 104,
       "members": [
         1
       ],
-      "start": 47,
-      "end": 59,
-      "startYear": 1903,
+      "start": 69,
+      "end": 215,
+      "startYear": 1875,
       "endYear": 1935,
       "sourceLocation": 6
     },
     {
-      "id": 46,
-      "location": 25,
+      "id": 236,
+      "location": 126,
       "members": [
         1
       ],
-      "start": 59,
-      "end": 60,
+      "start": 215,
+      "end": 216,
       "startYear": 1935,
       "endYear": 1935.1589,
       "sourceLocation": 27
     },
     {
-      "id": 47,
-      "location": 22,
+      "id": 237,
+      "location": 112,
+      "members": [
+        10
+      ],
+      "start": 192,
+      "end": 217,
+      "startYear": 1909,
+      "endYear": 1937,
+      "sourceLocation": 2
+    },
+    {
+      "id": 238,
+      "location": 117,
       "members": [
         4
       ],
-      "start": 39,
-      "end": 61,
+      "start": 154,
+      "end": 218,
       "startYear": 1895,
       "endYear": 1938,
       "sourceLocation": 14
+    },
+    {
+      "id": 239,
+      "location": 18,
+      "members": [
+        14
+      ],
+      "start": 196,
+      "end": 219,
+      "startYear": 1910.33333,
+      "endYear": 1939.68219,
+      "sourceLocation": 248
+    },
+    {
+      "id": 240,
+      "location": 70,
+      "members": [
+        141
+      ],
+      "start": 217,
+      "end": 219,
+      "startYear": 1937,
+      "endYear": 1939.68219,
+      "sourceLocation": 251
+    },
+    {
+      "id": 241,
+      "location": 112,
+      "members": [
+        90
+      ],
+      "start": 217,
+      "end": 221,
+      "startYear": 1937,
+      "endYear": 1945,
+      "sourceLocation": 2
+    },
+    {
+      "id": 242,
+      "location": 90,
+      "members": [
+        10
+      ],
+      "start": 217,
+      "end": 221,
+      "startYear": 1937,
+      "endYear": 1945,
+      "sourceLocation": 157
+    },
+    {
+      "id": 243,
+      "location": 170,
+      "members": [
+        10
+      ],
+      "start": 221,
+      "end": 222,
+      "startYear": 1945,
+      "endYear": 1946,
+      "sourceLocation": 173
+    },
+    {
+      "id": 244,
+      "location": 29,
+      "members": [
+        91
+      ],
+      "start": 221,
+      "end": 222,
+      "startYear": 1945,
+      "endYear": 1946,
+      "sourceLocation": 174
+    },
+    {
+      "id": 245,
+      "location": 29,
+      "members": [
+        10
+      ],
+      "start": 222,
+      "end": 223,
+      "startYear": 1946,
+      "endYear": 1946.07397,
+      "sourceLocation": 174
+    },
+    {
+      "id": 246,
+      "location": 154,
+      "members": [
+        10
+      ],
+      "start": 223,
+      "end": 224,
+      "startYear": 1946.07397,
+      "endYear": 1947.57534,
+      "sourceLocation": 155
+    },
+    {
+      "id": 247,
+      "location": 90,
+      "members": [
+        92
+      ],
+      "start": 221,
+      "end": 224,
+      "startYear": 1945,
+      "endYear": 1947.57534,
+      "sourceLocation": 157
     }
   ],
   "events": [
-    {
-      "character": 0,
-      "year": 1866,
-      "title": "西洋事情"
-    },
-    {
-      "character": 0,
-      "year": 1872,
-      "title": "学問のすゝめ"
-    },
-    {
-      "character": 0,
-      "year": 1875,
-      "title": "文明論之概略"
-    },
-    {
-      "character": 0,
-      "year": 1899,
-      "title": "福翁自伝"
-    },
     {
       "character": 1,
       "year": 1884,
@@ -898,16 +6463,6 @@
       "character": 2,
       "year": 1887,
       "title": "三酔人経綸問答"
-    },
-    {
-      "character": 3,
-      "year": 1871,
-      "title": "西国立志編"
-    },
-    {
-      "character": 3,
-      "year": 1872,
-      "title": "自由之理"
     },
     {
       "character": 4,
@@ -958,6 +6513,1350 @@
       "character": 6,
       "year": 1887,
       "title": "花間鶯"
+    },
+    {
+      "id": "event_publication_soshu_no_shi",
+      "character": 12,
+      "year": 1889.26849,
+      "title": "楚囚之詩",
+      "type": "publication",
+      "description": "長編叙事詩。自費出版するが、出版直後に後悔し自ら回収する。「『楚囚之詩』を自費出版するが、出版直後に後悔し自ら回収する」"
+    },
+    {
+      "id": "event_publication_horaikyoku",
+      "character": 12,
+      "year": 1891.40548,
+      "title": "蓬莱曲",
+      "type": "publication",
+      "description": "戯曲。自費出版。「5月29日、『蓬莱曲』を自費出版する」"
+    },
+    {
+      "id": "event_work_enseishika_to_josei",
+      "character": 12,
+      "year": 1892.08333,
+      "title": "厭世詩家と女性",
+      "type": "work",
+      "description": "評論。『女学雑誌』に発表。「評論「厭世詩家と女性」を『女学雑誌』に発表、注目される」"
+    },
+    {
+      "id": "event_work_shinki_myohen_wo_ronzu",
+      "character": 12,
+      "year": 1892.66667,
+      "title": "心機妙変を論ず",
+      "type": "work",
+      "description": "評論。『女学雑誌』に発表。「『女学雑誌』に「心機妙変を論ず」を発表」"
+    },
+    {
+      "id": "event_work_jinsei_ni_aiwataru_to_wa_nan_no_iizo",
+      "character": 12,
+      "year": 1893.08333,
+      "title": "人生に相渉るとは何の謂ぞ",
+      "type": "work",
+      "description": "評論。山路愛山への反論として『文学界』に発表。「創刊して間もない『文学界』に「人生に相渉るとは何の謂ぞ」を発表」"
+    },
+    {
+      "id": "event_work_naibu_seimeiron",
+      "character": 12,
+      "year": 1893,
+      "title": "内部生命論",
+      "type": "work",
+      "description": "評論。内面的生命における自由と幸福を重んじた。「『内部生命論』では、内面的生命における自由と幸福を重んじた」"
+    },
+    {
+      "id": "event_work_manba",
+      "character": 12,
+      "year": 1893,
+      "title": "漫罵",
+      "type": "work",
+      "description": "評論。『人生に相渉るとは何の謂ぞ』『内部生命論』と共に発表。「『漫罵』（全て1893年）などの評論を立て続けに発表した」"
+    },
+    {
+      "id": "event_work_aishi_jo",
+      "character": 12,
+      "year": 1893.66667,
+      "title": "哀詞序",
+      "type": "work",
+      "description": "教え子富井まつ子の病没を悼んだ文。「翌月「哀詞序」を書く」"
+    },
+    {
+      "id": "event_work_emerson",
+      "character": 12,
+      "year": 1893.91667,
+      "title": "エマルソン",
+      "type": "work",
+      "description": "エマーソンについての評論。「エマルソンについての評論『エマルソン』を脱稿後、12月28日に自殺未遂を起こし入院」"
+    },
+    {
+      "id": "event_milestone_jiyu_minken_ridatsu",
+      "character": 12,
+      "year": 1885.41667,
+      "title": "自由民権運動からの離脱",
+      "type": "milestone",
+      "description": "大阪事件への参加を誘われるが運動を離れる。「透谷も参加を誘われるが悩んだすえ運動を離れる」"
+    },
+    {
+      "id": "event_milestone_jusen",
+      "character": 12,
+      "year": 1888.16667,
+      "title": "受洗",
+      "type": "milestone",
+      "description": "数寄屋橋教会（現：日本基督教団巣鴨教会）で洗礼を受ける。「数寄屋橋教会（現：日本基督教団巣鴨教会）で洗礼を受ける」"
+    },
+    {
+      "id": "event_milestone_kekkon",
+      "character": 12,
+      "year": 1888.83333,
+      "title": "石坂ミナと結婚",
+      "type": "milestone",
+      "description": "「同年11月、ミナと結婚」"
+    },
+    {
+      "id": "event_milestone_bungakukai_sokan",
+      "character": 12,
+      "year": 1893,
+      "title": "文学界創刊",
+      "type": "milestone",
+      "description": "島崎藤村、星野天知らと雑誌創刊。「島崎藤村、星野天知らと雑誌「文学界」を創刊し、同人たちの浪漫主義運動を主導した」"
+    },
+    {
+      "id": "event_milestone_choujo_tanjo",
+      "character": 12,
+      "year": 1892.41667,
+      "title": "長女英子誕生",
+      "type": "milestone",
+      "description": "「6月、長女の英子が生まれる」"
+    },
+    {
+      "id": "event_milestone_jisatsu_misui",
+      "character": 12,
+      "year": 1893.98904,
+      "title": "自殺未遂",
+      "type": "milestone",
+      "description": "「12月28日に自殺未遂を起こし入院」"
+    },
+    {
+      "id": "event_milestone_shikyo",
+      "character": 12,
+      "year": 1894.36986,
+      "title": "死去",
+      "type": "milestone",
+      "description": "「5月16日の早朝に自宅の庭で縊死した。25歳没」"
+    },
+    {
+      "id": "event_publication_garakuta_bunko",
+      "character": 8,
+      "year": 1885.33333,
+      "title": "我楽多文庫",
+      "type": "publication",
+      "description": "回覧雑誌。硯友社が発刊。「5月、『我楽多文庫』を発刊。」"
+    },
+    {
+      "id": "event_work_enoshima_miyage",
+      "character": 8,
+      "year": 1885.33333,
+      "title": "江島土産滑稽貝屏風",
+      "type": "work",
+      "description": "小説。「『我楽多文庫』1885年5月2日-1886年5月25日に『江島土産滑稽貝屏風』を連載した。」"
+    },
+    {
+      "id": "event_work_furyu_kyoningyo",
+      "character": 8,
+      "year": 1888.33333,
+      "title": "風流京人形",
+      "type": "work",
+      "description": "小説。「1888年（明治21年）5月25日、『我楽多文庫』を販売することになり、そこに『風流京人形』を連載、注目を浴びるようになる。」"
+    },
+    {
+      "id": "event_publication_ninin_bikuni",
+      "character": 8,
+      "year": 1889.25,
+      "title": "二人比丘尼色懺悔",
+      "type": "publication",
+      "description": "小説。吉岡書店『新著百種』第1冊として刊行。「4月、『二人比丘尼色懺悔』を刊行。」"
+    },
+    {
+      "id": "event_work_kyara_makura",
+      "character": 8,
+      "year": 1890.5,
+      "title": "伽羅枕",
+      "type": "work",
+      "description": "小説。『読売新聞』に連載（1890年7月5日-9月23日）。"
+    },
+    {
+      "id": "event_work_sannin_zuma",
+      "character": 8,
+      "year": 1892.16667,
+      "title": "三人妻",
+      "type": "work",
+      "description": "小説。「3月、『三人妻』を『読売新聞』に連載。」"
+    },
+    {
+      "id": "event_work_kokoro_no_yami",
+      "character": 8,
+      "year": 1893.41667,
+      "title": "心の闇",
+      "type": "work",
+      "description": "小説。「6月、『心の闇』を『読売新聞』に連載。」"
+    },
+    {
+      "id": "event_work_tajo_takon",
+      "character": 8,
+      "year": 1896.08333,
+      "title": "多情多恨",
+      "type": "work",
+      "description": "小説。『読売新聞』に連載。『源氏物語』の影響で心理描写に主を置いた作品。"
+    },
+    {
+      "id": "event_work_konjiki_yasha",
+      "character": 8,
+      "year": 1897,
+      "title": "金色夜叉",
+      "type": "work",
+      "description": "小説。『読売新聞』で連載開始。「金色夜叉の連載が『読売新聞』で始まる。」"
+    },
+    {
+      "id": "event_work_zokuzoku_konjiki_yasha",
+      "character": 8,
+      "year": 1903,
+      "title": "続々金色夜叉",
+      "type": "work",
+      "description": "小説。『金色夜叉』の続編を連載（『続々金色夜叉』として刊行）したが、3月、胃癌と診断されて中断。"
+    },
+    {
+      "id": "event_milestone_kenyusha",
+      "character": 8,
+      "year": 1885.08333,
+      "title": "硯友社結成",
+      "type": "milestone",
+      "description": "「山田美妙、石橋思案、丸岡九華らとともに硯友社を結成」"
+    },
+    {
+      "id": "event_milestone_marriage",
+      "character": 8,
+      "year": 1891.1863,
+      "title": "樺島喜久と結婚",
+      "type": "milestone",
+      "description": "「1891年（明治24年）3月10日、樺島喜久と結婚。」"
+    },
+    {
+      "id": "event_work_kanmuri_yazaemon",
+      "character": 14,
+      "year": 1893.33333,
+      "title": "冠弥左衛門",
+      "type": "work",
+      "description": "処女作。京都日出新聞に連載。"
+    },
+    {
+      "id": "event_work_ikiningyo",
+      "character": 14,
+      "year": 1893,
+      "title": "活人形",
+      "type": "work",
+      "description": "小説。探偵文庫に発表。"
+    },
+    {
+      "id": "event_work_kindokei",
+      "character": 14,
+      "year": 1893,
+      "title": "金時計",
+      "type": "work",
+      "description": "小説。少年文学に発表。"
+    },
+    {
+      "id": "event_work_tanin_no_tsuma",
+      "character": 14,
+      "year": 1893,
+      "title": "他人の妻",
+      "type": "work",
+      "description": "紀行をもとに執筆。"
+    },
+    {
+      "id": "event_work_yobihei",
+      "character": 14,
+      "year": 1894,
+      "title": "予備兵",
+      "type": "work",
+      "description": "小説。読売新聞に掲載。"
+    },
+    {
+      "id": "event_work_giketsu_kyaketsu",
+      "character": 14,
+      "year": 1894,
+      "title": "義血侠血",
+      "type": "work",
+      "description": "小説。読売新聞に掲載。"
+    },
+    {
+      "id": "event_work_yako_junsa",
+      "character": 14,
+      "year": 1895,
+      "title": "夜行巡査",
+      "type": "work",
+      "description": "小説。文芸倶楽部に発表。"
+    },
+    {
+      "id": "event_work_gekasitsu",
+      "character": 14,
+      "year": 1895,
+      "title": "外科室",
+      "type": "work",
+      "description": "小説。文芸倶楽部に発表。"
+    },
+    {
+      "id": "event_work_kaijo_hatsuden",
+      "character": 14,
+      "year": 1896,
+      "title": "海城発電",
+      "type": "work",
+      "description": "小説。太陽に発表。"
+    },
+    {
+      "id": "event_work_biwaden",
+      "character": 14,
+      "year": 1896,
+      "title": "琵琶伝",
+      "type": "work",
+      "description": "小説。国民之友に発表。"
+    },
+    {
+      "id": "event_work_bakeginnan",
+      "character": 14,
+      "year": 1896,
+      "title": "化銀杏",
+      "type": "work",
+      "description": "小説。青年小説に発表。"
+    },
+    {
+      "id": "event_work_teraha_kyogen",
+      "character": 14,
+      "year": 1896.75,
+      "title": "照葉狂言",
+      "type": "work",
+      "description": "小説。読売新聞に連載開始。"
+    },
+    {
+      "id": "event_work_kecho",
+      "character": 14,
+      "year": 1897,
+      "title": "化鳥",
+      "type": "work",
+      "description": "小説。発表。"
+    },
+    {
+      "id": "event_work_oizuru_zoshi",
+      "character": 14,
+      "year": 1897,
+      "title": "笈ずる草紙",
+      "type": "work",
+      "description": "小説。発表。"
+    },
+    {
+      "id": "event_work_tatsumi_kodan",
+      "character": 14,
+      "year": 1898,
+      "title": "辰巳巷談",
+      "type": "work",
+      "description": "小説。発表。"
+    },
+    {
+      "id": "event_publication_yushima_mode",
+      "character": 14,
+      "year": 1899,
+      "title": "湯島詣",
+      "type": "publication",
+      "description": "小説。春陽堂から書きおろし刊行。"
+    },
+    {
+      "id": "event_work_koya_hijiri",
+      "character": 14,
+      "year": 1900,
+      "title": "高野聖",
+      "type": "work",
+      "description": "小説。新小説に発表。"
+    },
+    {
+      "id": "event_work_sodekuzukaze",
+      "character": 14,
+      "year": 1901,
+      "title": "袖屑風",
+      "type": "work",
+      "description": "小説。新小説に発表。"
+    },
+    {
+      "id": "event_work_kishomon",
+      "character": 14,
+      "year": 1902,
+      "title": "起請文",
+      "type": "work",
+      "description": "小説。新小説に発表。"
+    },
+    {
+      "id": "event_work_furyusen",
+      "character": 14,
+      "year": 1903.83333,
+      "title": "風流線",
+      "type": "work",
+      "description": "小説。国民新聞に連載開始。"
+    },
+    {
+      "id": "event_work_kosetsuroku",
+      "character": 14,
+      "year": 1904,
+      "title": "紅雪録",
+      "type": "work",
+      "description": "小説。正続発表。"
+    },
+    {
+      "id": "event_work_gintanzaku",
+      "character": 14,
+      "year": 1905,
+      "title": "銀短冊",
+      "type": "work",
+      "description": "小説。文芸倶楽部に連載。"
+    },
+    {
+      "id": "event_work_yorakuhin",
+      "character": 14,
+      "year": 1905,
+      "title": "瓔珞品",
+      "type": "work",
+      "description": "小説。新小説に連載。"
+    },
+    {
+      "id": "event_work_shunchu",
+      "character": 14,
+      "year": 1906,
+      "title": "春昼",
+      "type": "work",
+      "description": "小説。新小説に発表。"
+    },
+    {
+      "id": "event_work_onnakeizu",
+      "character": 14,
+      "year": 1907,
+      "title": "婦系図",
+      "type": "work",
+      "description": "小説。やまと新聞に連載開始。"
+    },
+    {
+      "id": "event_publication_kusamikyu",
+      "character": 14,
+      "year": 1908,
+      "title": "草迷宮",
+      "type": "publication",
+      "description": "小説。春陽堂より刊行。"
+    },
+    {
+      "id": "event_work_shirasagi",
+      "character": 14,
+      "year": 1909,
+      "title": "白鷺",
+      "type": "work",
+      "description": "小説。東京朝日新聞に発表。"
+    },
+    {
+      "id": "event_work_uta_andon",
+      "character": 14,
+      "year": 1910,
+      "title": "歌行燈",
+      "type": "work",
+      "description": "小説。新小説に発表。"
+    },
+    {
+      "id": "event_work_samisenbori",
+      "character": 14,
+      "year": 1910,
+      "title": "三味線堀",
+      "type": "work",
+      "description": "小説。三田文学に発表。"
+    },
+    {
+      "id": "event_publication_shuchinbon_kyokashu",
+      "character": 14,
+      "year": 1910,
+      "title": "袖珍本鏡花集",
+      "type": "publication",
+      "description": "作品集。五巻の発行が始まる。"
+    },
+    {
+      "id": "event_publication_ginreishu",
+      "character": 14,
+      "year": 1911,
+      "title": "銀鈴集",
+      "type": "publication",
+      "description": "作品集。隆文館より刊行。"
+    },
+    {
+      "id": "event_work_sannin_no_moku_no_hanashi",
+      "character": 14,
+      "year": 1912,
+      "title": "三人の盲の話",
+      "type": "work",
+      "description": "小説。中央公論に発表。"
+    },
+    {
+      "id": "event_work_indo_sarasa",
+      "character": 14,
+      "year": 1913,
+      "title": "印度更紗",
+      "type": "work",
+      "description": "小説。中央公論に発表。"
+    },
+    {
+      "id": "event_work_yashagaike",
+      "character": 14,
+      "year": 1913,
+      "title": "夜叉ヶ池",
+      "type": "work",
+      "description": "戯曲。演芸倶楽部に発表。"
+    },
+    {
+      "id": "event_work_kaijin_besso",
+      "character": 14,
+      "year": 1913,
+      "title": "海神別荘",
+      "type": "work",
+      "description": "戯曲。中央公論に発表。"
+    },
+    {
+      "id": "event_publication_nihonbashi",
+      "character": 14,
+      "year": 1914,
+      "title": "日本橋",
+      "type": "publication",
+      "description": "小説。千章館より刊行。"
+    },
+    {
+      "id": "event_work_yugao",
+      "character": 14,
+      "year": 1915,
+      "title": "夕顔",
+      "type": "work",
+      "description": "小説。三田文学に発表。"
+    },
+    {
+      "id": "event_publication_kyoka_senshu",
+      "character": 14,
+      "year": 1915,
+      "title": "鏡花選集",
+      "type": "publication",
+      "description": "作品集。春陽堂より刊行。"
+    },
+    {
+      "id": "event_publication_yurishu",
+      "character": 14,
+      "year": 1915,
+      "title": "遊里集",
+      "type": "publication",
+      "description": "作品集。春陽堂より刊行。"
+    },
+    {
+      "id": "event_work_hagiusu_naishobanashi",
+      "character": 14,
+      "year": 1916,
+      "title": "萩薄内証話",
+      "type": "work",
+      "description": "小説。発表。"
+    },
+    {
+      "id": "event_work_tenshu_monogatari",
+      "character": 14,
+      "year": 1917,
+      "title": "天守物語",
+      "type": "work",
+      "description": "戯曲。新小説に発表。"
+    },
+    {
+      "id": "event_work_yosuga_no_onna",
+      "character": 14,
+      "year": 1919,
+      "title": "由縁の女",
+      "type": "work",
+      "description": "小説。婦人画報に連載開始。"
+    },
+    {
+      "id": "event_work_hakushaku_no_kanzashi",
+      "character": 14,
+      "year": 1920,
+      "title": "伯爵の釵",
+      "type": "work",
+      "description": "小説。婦女界に発表。"
+    },
+    {
+      "id": "event_work_minobu_no_uguisu",
+      "character": 14,
+      "year": 1922,
+      "title": "身延の鶯",
+      "type": "work",
+      "description": "小説。東京日日新聞に連載開始。"
+    },
+    {
+      "id": "event_work_rosuku",
+      "character": 14,
+      "year": 1922,
+      "title": "露宿",
+      "type": "work",
+      "description": "小説。発表。"
+    },
+    {
+      "id": "event_work_izayoi",
+      "character": 14,
+      "year": 1922,
+      "title": "十六夜",
+      "type": "work",
+      "description": "小説. 発表。"
+    },
+    {
+      "id": "event_work_mayukakushi_no_rei",
+      "character": 14,
+      "year": 1924,
+      "title": "眉かくしの霊",
+      "type": "work",
+      "description": "小説。苦楽に発表。"
+    },
+    {
+      "id": "event_publication_bancho_yako",
+      "character": 14,
+      "year": 1925,
+      "title": "番町夜講",
+      "type": "publication",
+      "description": "小説。改造社より刊行。"
+    },
+    {
+      "id": "event_publication_kyoka_zenshu_shunyo",
+      "character": 14,
+      "year": 1925,
+      "title": "鏡花全集",
+      "type": "publication",
+      "description": "全集。春陽堂より刊行開始。"
+    },
+    {
+      "id": "event_work_tashinkyo",
+      "character": 14,
+      "year": 1927,
+      "title": "多神教",
+      "type": "work",
+      "description": "小説。文藝春秋に執筆。"
+    },
+    {
+      "id": "event_work_kinoko_seppo",
+      "character": 14,
+      "year": 1930,
+      "title": "木の子説法",
+      "type": "work",
+      "description": "小説。文藝春秋に発表。"
+    },
+    {
+      "id": "event_work_kai_no_ana_ni_kappa_no_iru_koto",
+      "character": 14,
+      "year": 1931,
+      "title": "貝の穴に河童の居る事",
+      "type": "work",
+      "description": "小説。古東多万に発表。"
+    },
+    {
+      "id": "event_work_kikuawase",
+      "character": 14,
+      "year": 1932,
+      "title": "菊あはせ",
+      "type": "work",
+      "description": "小説。文藝春秋に発表。"
+    },
+    {
+      "id": "event_work_onokotogiku",
+      "character": 14,
+      "year": 1934,
+      "title": "斧琴菊",
+      "type": "work",
+      "description": "小説。中央公論に発表。"
+    },
+    {
+      "id": "event_work_oshinobi",
+      "character": 14,
+      "year": 1936,
+      "title": "お忍び",
+      "type": "work",
+      "description": "戯曲。中央公論に発表。"
+    },
+    {
+      "id": "event_work_usubenyashiki",
+      "character": 14,
+      "year": 1937,
+      "title": "薄紅梅",
+      "type": "work",
+      "description": "小説。東京日日新聞、大阪毎日新聞に連載。"
+    },
+    {
+      "id": "event_work_yukiyanagi",
+      "character": 14,
+      "year": 1937,
+      "title": "雪柳",
+      "type": "work",
+      "description": "小説。中央公論に発表。"
+    },
+    {
+      "id": "event_work_ruko_shinso",
+      "character": 14,
+      "year": 1939.5,
+      "title": "縷紅新草",
+      "type": "work",
+      "description": "小説。中央公論に発表。"
+    },
+    {
+      "id": "event_publication_seikoku_risshihen",
+      "character": 3,
+      "year": 1870.85479,
+      "title": "西国立志編",
+      "type": "publication",
+      "description": "翻訳書。サミュエル・スマイルズ『Self Help』の邦訳として出版、100万部以上を売り上げた。序文の「天は自ら助くる者を助く」の訳で知られる。"
+    },
+    {
+      "id": "event_publication_jiyu_no_kotowari",
+      "character": 3,
+      "year": 1871,
+      "title": "自由之理",
+      "type": "publication",
+      "description": "ジョン・スチュアート・ミル『On Liberty』の翻訳。本文中での明示の月は無く1870年の出版と1872年の大蔵省出仕の間の記述から推定。「最大多数の最大幸福」の功利主義思想を紹介。"
+    },
+    {
+      "id": "event_milestone_doujinsha_founding",
+      "character": 3,
+      "year": 1873.16667,
+      "title": "同人社設立",
+      "type": "milestone",
+      "description": "大蔵省退官後に小石川の私邸に同人社を開設、三田の慶應義塾・攻玉社と並ぶ三大義塾と称された。"
+    },
+    {
+      "id": "event_milestone_meirokusha_founding",
+      "character": 3,
+      "year": 1873,
+      "title": "明六社設立",
+      "type": "milestone",
+      "description": "国内における学術団体の嚆矢とされる明六社の設立に参加、福澤諭吉、森有礼、西周、加藤弘之らとともに主要メンバーとなる。"
+    },
+    {
+      "id": "event_milestone_baptism",
+      "character": 3,
+      "year": 1874.98082,
+      "title": "受洗",
+      "type": "milestone",
+      "description": "養子の一吉と共にコクランから洗礼を受け、カナダ・メソジスト教会の日本人最初の信徒になる。洗礼名はジョン。"
+    },
+    {
+      "id": "event_milestone_house_of_peers",
+      "character": 3,
+      "year": 1890.74247,
+      "title": "貴族院勅選議員任命",
+      "type": "milestone",
+      "description": "貴族院勅選議員に任じられ、死去するまで在任した。"
+    },
+    {
+      "id": "event_milestone_marriage_2",
+      "character": 0,
+      "year": 1861,
+      "title": "お錦と結婚",
+      "type": "milestone",
+      "description": "中津藩士、土岐太郎八の次女・お錦と結婚した"
+    },
+    {
+      "id": "event_milestone_tekijuku_jukutou",
+      "character": 0,
+      "year": 1857,
+      "title": "適塾塾頭就任",
+      "type": "milestone",
+      "description": "安政4年、諭吉は最年少22歳で適塾の塾頭となり、後任に長与専斎を指名した"
+    },
+    {
+      "id": "event_publication_zoutei_kaei_tsuugo",
+      "character": 0,
+      "year": 1860,
+      "title": "増訂華英通語",
+      "type": "publication",
+      "description": "『増訂華英通語』を出版した。これは諭吉が初めて出版した書物である"
+    },
+    {
+      "id": "event_publication_seiyou_jijou",
+      "character": 0,
+      "year": 1863,
+      "title": "西洋事情",
+      "type": "publication",
+      "description": "見聞したことを…『西洋事情』、『西航記』にまとめた"
+    },
+    {
+      "id": "event_publication_saikouki",
+      "character": 0,
+      "year": 1863,
+      "title": "西航記",
+      "type": "publication",
+      "description": "見聞したことを…『西洋事情』、『西航記』にまとめた"
+    },
+    {
+      "id": "event_work_choushuu_saisei_kengisho",
+      "character": 0,
+      "year": 1865,
+      "title": "長州再征に関する建白書",
+      "type": "work",
+      "description": "幕臣としての立場からその方策を献言した『長州再征に関する建白書』では、大名同盟論の採用に反対し"
+    },
+    {
+      "id": "event_milestone_keio_naming",
+      "character": 0,
+      "year": 1868,
+      "title": "慶應義塾命名",
+      "type": "milestone",
+      "description": "慶応4年（1868年）には蘭学塾を慶應義塾と名づけ、教育活動に専念する"
+    },
+    {
+      "id": "event_publication_youhei_meikan",
+      "character": 0,
+      "year": 1869,
+      "title": "洋兵明鑑",
+      "type": "publication",
+      "description": "熊本藩の依頼で本格的な西洋戦術書『洋兵明鑑』を小幡篤次郎・小幡甚三郎と共訳した"
+    },
+    {
+      "id": "event_publication_rangaku_koto_hajime",
+      "character": 0,
+      "year": 1869,
+      "title": "蘭学事始",
+      "type": "publication",
+      "description": "杉田廉卿、他の有志たちと一緒になってまとめて、『蘭学事始』（上下2巻）の題名で刊行した"
+    },
+    {
+      "id": "event_work_kokkairon",
+      "character": 0,
+      "year": 1874,
+      "title": "国会論",
+      "type": "work",
+      "description": "国会開設運動の先頭に立って『郵便報知新聞』に「国会論」と題する社説を掲載"
+    },
+    {
+      "id": "event_work_kokkai_kaisetsu_jouka_sho",
+      "character": 0,
+      "year": 1874,
+      "title": "国会を開設するの允可を上願する書",
+      "type": "work",
+      "description": "愛国社から頼まれて『国会を開設するの允可を上願する書』の起草に助力した"
+    },
+    {
+      "id": "event_milestone_okubo_meeting",
+      "character": 0,
+      "year": 1876.08333,
+      "title": "大久保利通と会談",
+      "type": "milestone",
+      "description": "初めて大久保利通と会談した"
+    },
+    {
+      "id": "event_publication_minjou_isshin",
+      "character": 0,
+      "year": 1879,
+      "title": "民情一新",
+      "type": "publication",
+      "description": "『民情一新』刊"
+    },
+    {
+      "id": "event_milestone_tokyo_fukai_decline",
+      "character": 0,
+      "year": 1879,
+      "title": "東京府会副議長選出を辞退",
+      "type": "milestone",
+      "description": "東京府会副議長に選出されるが辞退"
+    },
+    {
+      "id": "event_milestone_keio_ijihouan",
+      "character": 0,
+      "year": 1880.89344,
+      "title": "慶應義塾維持法案発表",
+      "type": "milestone",
+      "description": "広く寄付を求める「慶應義塾維持法案」を11月23日に発表して、門下生たちが奔走した結果、危機を乗り切る"
+    },
+    {
+      "id": "event_milestone_senshu_gakko",
+      "character": 0,
+      "year": 1880,
+      "title": "専修学校創設協力",
+      "type": "milestone",
+      "description": "専修学校（現：専修大学）の創設に協力し、京橋区の諭吉の簿記講習所、また木挽町の明治会堂を専修学校の創立者4人に提供した"
+    },
+    {
+      "id": "event_milestone_keio_karikenpou",
+      "character": 0,
+      "year": 1881.06027,
+      "title": "慶應義塾仮憲法制定",
+      "type": "milestone",
+      "description": "「慶應義塾仮憲法」を制定、引き続き諭吉が社頭となる"
+    },
+    {
+      "id": "event_milestone_meiji14_seihen",
+      "character": 0,
+      "year": 1881.58333,
+      "title": "明治十四年の政変・政府要人と絶交",
+      "type": "milestone",
+      "description": "明治十四年の政変が起き、政府要人と絶交する"
+    },
+    {
+      "id": "event_milestone_nippon_railway",
+      "character": 0,
+      "year": 1881,
+      "title": "日本鉄道会社設立助力",
+      "type": "milestone",
+      "description": "上野-青森間の日本鉄道会社設立に助力"
+    },
+    {
+      "id": "event_milestone_koho_shinbun_collapse",
+      "character": 0,
+      "year": 1881,
+      "title": "公報新聞発行話の消滅",
+      "type": "milestone",
+      "description": "大隈が失脚し、伊藤と井上は横を向くという状態になったため、先の3人との会談での公報の話も立ち消えとなった"
+    },
+    {
+      "id": "event_milestone_jijishinpo_sokan",
+      "character": 0,
+      "year": 1882.16667,
+      "title": "時事新報創刊",
+      "type": "milestone",
+      "description": "日刊新聞『時事新報』を創刊し、不偏不党・国権皇張の理念のもと、世論を先導した"
+    },
+    {
+      "id": "event_publication_teishitsuron",
+      "character": 0,
+      "year": 1882,
+      "title": "帝室論",
+      "type": "publication",
+      "description": "『帝室論』刊"
+    },
+    {
+      "id": "event_milestone_toyo_senmon_gakko",
+      "character": 0,
+      "year": 1882.80274,
+      "title": "東京専門学校開校式参列",
+      "type": "milestone",
+      "description": "東京専門学校開校式に参列"
+    },
+    {
+      "id": "event_milestone_kim_okgyun_harbor",
+      "character": 0,
+      "year": 1884.91667,
+      "title": "金玉均を三田邸宅に匿う",
+      "type": "milestone",
+      "description": "甲申事変の失敗で日本に亡命した金玉均を数か月の間、三田の邸宅に匿まった"
+    },
+    {
+      "id": "event_milestone_eikoku_horitsu_gakko",
+      "character": 0,
+      "year": 1885.71507,
+      "title": "英吉利法律学校開校式参列",
+      "type": "milestone",
+      "description": "英吉利法律学校開校式に参列"
+    },
+    {
+      "id": "event_work_nihon_fujin_ron",
+      "character": 0,
+      "year": 1885.42192,
+      "title": "日本婦人論",
+      "type": "work",
+      "description": "『時事新報』1885年6月4日-6月12日、7月7日-7月17日に「日本婦人論」を発表、後編は8月刊"
+    },
+    {
+      "id": "event_milestone_meiji_horitsu_gakko",
+      "character": 0,
+      "year": 1886.94247,
+      "title": "明治法律学校南甲賀町校舎移転開校式参列",
+      "type": "milestone",
+      "description": "明治法律学校南甲賀町校舎移転開校式に参列"
+    },
+    {
+      "id": "event_milestone_ito_ball_decline",
+      "character": 0,
+      "year": 1887,
+      "title": "仮装舞踏会欠席",
+      "type": "milestone",
+      "description": "伊藤博文首相主催の仮装舞踏会を家事の都合を理由として欠席する"
+    },
+    {
+      "id": "event_milestone_keio_kiyaku",
+      "character": 0,
+      "year": 1889.58333,
+      "title": "慶應義塾規約制定",
+      "type": "milestone",
+      "description": "「慶應義塾規約」を制定"
+    },
+    {
+      "id": "event_milestone_keio_daigakubu",
+      "character": 0,
+      "year": 1890,
+      "title": "慶應義塾大学部発足",
+      "type": "milestone",
+      "description": "慶應義塾に大学部発足、文学科・理財科・法律科の3科を置く"
+    },
+    {
+      "id": "event_milestone_densenbyo_kenkyujo",
+      "character": 0,
+      "year": 1892.75,
+      "title": "伝染病研究所設立",
+      "type": "milestone",
+      "description": "福澤諭吉は東京柴山内に「伝染病研究所」（伝研）を設立し、北里を所長に迎えた"
+    },
+    {
+      "id": "event_milestone_tsukuzugaoka_youjouen",
+      "character": 0,
+      "year": 1893,
+      "title": "土筆ヶ岡養生園開設",
+      "type": "milestone",
+      "description": "「土筆ヶ岡養生園」を開設する"
+    },
+    {
+      "id": "event_milestone_kyoshuho_purchase",
+      "character": 0,
+      "year": 1894,
+      "title": "競秀峰買い取り",
+      "type": "milestone",
+      "description": "郷里、中津の景勝・競秀峰を自然保護のため買い取る"
+    },
+    {
+      "id": "event_milestone_kim_okgyun_assassination_mourning",
+      "character": 0,
+      "year": 1894.16667,
+      "title": "金玉均暗殺を悼む",
+      "type": "milestone",
+      "description": "日本亡命中の金玉均が朝鮮政府に上海におびき出されて暗殺される事件があり…諭吉も金玉均の死を悼み、相識の僧に法名と位牌を作らせて自家の仏壇に安置している"
+    },
+    {
+      "id": "event_work_nihon_shinmin_kakugo",
+      "character": 0,
+      "year": 1894.58333,
+      "title": "日本臣民の覚悟",
+      "type": "work",
+      "description": "開戦早々に時事新報上で『日本臣民の覚悟』を発表"
+    },
+    {
+      "id": "event_milestone_hokokukai",
+      "character": 0,
+      "year": 1894,
+      "title": "報国会結成",
+      "type": "milestone",
+      "description": "三井八郎右衛門、岩崎久弥、渋沢栄一らとともに戦費募金組織「報国会」を結成した"
+    },
+    {
+      "id": "event_milestone_kanreki",
+      "character": 0,
+      "year": 1895.94521,
+      "title": "還暦祝い",
+      "type": "milestone",
+      "description": "明治28年（1895年）12月12日に改めて還暦祝いを行った"
+    },
+    {
+      "id": "event_milestone_keio_gakusei_kaikaku",
+      "character": 0,
+      "year": 1898.33333,
+      "title": "慶應義塾学制改革(政治科増設)",
+      "type": "milestone",
+      "description": "慶應義塾の学制を改革し、一貫教育制度を樹立、政治科を増設"
+    },
+    {
+      "id": "event_milestone_katsu_kaishu_death",
+      "character": 0,
+      "year": 1899.05479,
+      "title": "勝海舟没",
+      "type": "milestone",
+      "description": "勝海舟没"
+    },
+    {
+      "id": "event_milestone_koshitsu_kashikin",
+      "character": 0,
+      "year": 1899,
+      "title": "皇室より金5万円下賜",
+      "type": "milestone",
+      "description": "多年にわたる著訳教育の功労により、皇室から金5万円を下賜される"
+    },
+    {
+      "id": "event_publication_shushin_youryou",
+      "character": 0,
+      "year": 1899,
+      "title": "修身要領",
+      "type": "publication",
+      "description": "『修身要領』完成。1900年2月24日、三田演説会で『修身要領』を発表"
+    },
+    {
+      "id": "event_work_bunkenron",
+      "character": 0,
+      "year": 1877,
+      "title": "分権論",
+      "type": "work",
+      "description": "地方分権が士族の不満を救うと論じ"
+    },
+    {
+      "id": "event_work_teichuukouron",
+      "character": 0,
+      "year": 1877,
+      "title": "丁丑公論",
+      "type": "work",
+      "description": "続く『丁丑公論』では政府が掌を返して西南戦争で西郷を追い込むのはおかしいと主張した"
+    },
+    {
+      "id": "event_work_joseigakuhyouron",
+      "character": 0,
+      "year": 1897,
+      "title": "女大学評論",
+      "type": "work",
+      "description": "男女道徳の一新を企図して『女大学評論 新女大学』を著したり"
+    },
+    {
+      "id": "event_work_shin_onna_daigaku",
+      "character": 0,
+      "year": 1897,
+      "title": "新女大学",
+      "type": "work",
+      "description": "男女道徳の一新を企図して『女大学評論 新女大学』を著したり"
+    },
+    {
+      "id": "event_milestone_seiki_sougeikai",
+      "character": 0,
+      "year": 1900.99726,
+      "title": "世紀送迎会",
+      "type": "milestone",
+      "description": "翌年の幕明けにかけて慶應義塾生らと19世紀と20世紀の「世紀送迎会」を開催"
+    },
+    {
+      "id": "event_work_omokage",
+      "character": 11,
+      "year": 1889.58333,
+      "title": "於母影",
+      "type": "work",
+      "description": "訳詩集。民友社の雑誌『国民之友』夏期文芸付録に発表。"
+    },
+    {
+      "id": "event_work_maihime",
+      "character": 11,
+      "year": 1890.0,
+      "title": "舞姫",
+      "type": "work",
+      "description": "小説。ドイツ留学の経験を背景に『国民之友』に発表。"
+    },
+    {
+      "id": "event_work_utakata_no_ki",
+      "character": 11,
+      "year": 1890.58333,
+      "title": "うたかたの記",
+      "type": "work",
+      "description": "小説。『しがらみ草紙』に発表。"
+    },
+    {
+      "id": "event_work_fudukai",
+      "character": 11,
+      "year": 1891.0,
+      "title": "文づかひ",
+      "type": "work",
+      "description": "小説。「新著百種」12号に発表。"
+    },
+    {
+      "id": "event_work_sokkyo_shijin",
+      "character": 11,
+      "year": 1892.83333,
+      "title": "即興詩人",
+      "type": "work",
+      "description": "翻訳小説。アンデルセン原作。『しがらみ草紙』に連載開始。"
+    },
+    {
+      "id": "event_work_vita_sexualis",
+      "character": 11,
+      "year": 1909.5,
+      "title": "ヰタ・セクスアリス",
+      "type": "work",
+      "description": "小説。『スバル』7月号に発表、のち発売禁止処分を受ける。"
+    },
+    {
+      "id": "event_work_gan",
+      "character": 11,
+      "year": 1911.66667,
+      "title": "雁",
+      "type": "work",
+      "description": "長編小説。『スバル』に連載開始。"
+    },
+    {
+      "id": "event_work_okitsu_yagaoemon_no_isho",
+      "character": 11,
+      "year": 1912.75,
+      "title": "興津弥五右衛門の遺書",
+      "type": "work",
+      "description": "歴史小説。乃木希典の殉死に影響を受けて執筆、『中央公論』に発表。"
+    },
+    {
+      "id": "event_work_abe_ichizoku",
+      "character": 11,
+      "year": 1913.0,
+      "title": "阿部一族",
+      "type": "work",
+      "description": "歴史小説。『中央公論』に発表。"
+    },
+    {
+      "id": "event_work_sansho_dayu",
+      "character": 11,
+      "year": 1915.0,
+      "title": "山椒大夫",
+      "type": "work",
+      "description": "歴史小説。『中央公論』に発表。"
+    },
+    {
+      "id": "event_work_takasebune",
+      "character": 11,
+      "year": 1916.0,
+      "title": "高瀬舟",
+      "type": "work",
+      "description": "歴史小説。『中央公論』に発表。"
+    },
+    {
+      "id": "event_work_shibue_chusai",
+      "character": 11,
+      "year": 1916.03279,
+      "title": "渋江抽斎",
+      "type": "work",
+      "description": "史伝。東京日日新聞と大阪毎日新聞に連載開始。"
+    },
+    {
+      "id": "event_milestone_taro_death",
+      "character": 13,
+      "year": 1887.9863,
+      "title": "長兄泉太郎死去",
+      "type": "milestone",
+      "description": "「12月27日、肺結核で死去した」長男泉太郎の死。"
+    },
+    {
+      "id": "event_milestone_souzoku",
+      "character": 13,
+      "year": 1887.91667,
+      "title": "樋口家相続戸主となる",
+      "type": "milestone",
+      "description": "「一葉は父を後見に相続戸主となる」"
+    },
+    {
+      "id": "event_milestone_chichi_death",
+      "character": 13,
+      "year": 1889.5,
+      "title": "父則義死去",
+      "type": "milestone",
+      "description": "「出資金を騙し取られて失敗し、負債を残して同年7月に死去する」"
+    },
+    {
+      "id": "event_work_yamizakura",
+      "character": 13,
+      "year": 1892.16667,
+      "title": "闇桜",
+      "type": "work",
+      "description": "小説。半井桃水創刊の同人誌『武蔵野』創刊号に「一葉」の筆名で発表。"
+    },
+    {
+      "id": "event_work_wakareshimo",
+      "character": 13,
+      "year": 1892.2459,
+      "title": "別れ霜",
+      "type": "work",
+      "description": "小説。「浅香のぬま子」の筆名で改進新聞に発表。1892年3月31日から同年4月17日にかけて連載。"
+    },
+    {
+      "id": "event_work_umoregi",
+      "character": 13,
+      "year": 1892.83333,
+      "title": "うもれ木",
+      "type": "work",
+      "description": "小説。幸田露伴風の理想主義的作品。雑誌『都之花』第95号から3回連載で発表。初めて原稿料11円50銭を受け取る。"
+    },
+    {
+      "id": "event_work_yukinohi",
+      "character": 13,
+      "year": 1893.0,
+      "title": "雪の日",
+      "type": "work",
+      "description": "小説。三宅花圃の紹介で『文学界』創刊号に発表。"
+    },
+    {
+      "id": "event_work_kotonone",
+      "character": 13,
+      "year": 1893.91667,
+      "title": "琴の音",
+      "type": "work",
+      "description": "小説。「年末、『琴の音』を『文学界』に発表」"
+    },
+    {
+      "id": "event_work_otsugomori",
+      "character": 13,
+      "year": 1894.91667,
+      "title": "大つごもり",
+      "type": "work",
+      "description": "小説。「同年12月に『大つごもり』を『文学界』に発表する」"
+    },
+    {
+      "id": "event_work_takekurabe_serial",
+      "character": 13,
+      "year": 1895.0,
+      "title": "たけくらべ",
+      "type": "work",
+      "description": "小説。「この年は1月から『たけくらべ』を7回にわたり発表し」（『文学界』連載）。"
+    },
+    {
+      "id": "event_work_yukugumo",
+      "character": 13,
+      "year": 1895.0,
+      "title": "ゆく雲",
+      "type": "work",
+      "description": "小説。「乙羽の依頼で『ゆく雲』を執筆した」"
+    },
+    {
+      "id": "event_work_kyotsukue",
+      "character": 13,
+      "year": 1895.0,
+      "title": "経つくえ",
+      "type": "work",
+      "description": "小説。「大橋ときの依頼で『経つくえ』を書き改めた上で『文藝倶楽部』に再掲載させた」"
+    },
+    {
+      "id": "event_work_nigorie",
+      "character": 13,
+      "year": 1895.58333,
+      "title": "にごりえ",
+      "type": "work",
+      "description": "小説。「7月下旬に未完成の『にごりえ』原稿は届け、8月2日には残りの原稿が渡された」"
+    },
+    {
+      "id": "event_work_jusanya",
+      "character": 13,
+      "year": 1895.0,
+      "title": "十三夜",
+      "type": "work",
+      "description": "小説。「このほか『にごりえ』『十三夜』などを発表している」"
+    },
+    {
+      "id": "event_publication_takekurabe_compiled",
+      "character": 13,
+      "year": 1896.0,
+      "title": "たけくらべ",
+      "type": "publication",
+      "description": "「『文藝倶楽部』に『たけくらべ』が一括掲載されると、森鷗外や幸田露伴は同人誌『めさまし草』で一葉を高く評価した」"
+    },
+    {
+      "id": "event_work_wareukara",
+      "character": 13,
+      "year": 1896.33333,
+      "title": "われから",
+      "type": "work",
+      "description": "小説。「5月には『われから』を『文藝倶楽部』で」発表。"
+    },
+    {
+      "id": "event_work_tsuzokushokanbun",
+      "character": 13,
+      "year": 1896.33333,
+      "title": "通俗書簡文",
+      "type": "work",
+      "description": "「『通俗書簡文』を『日用百科全書』で発表」"
+    },
+    {
+      "id": "event_milestone_death",
+      "character": 13,
+      "year": 1896.89344,
+      "title": "樋口一葉死去",
+      "type": "milestone",
+      "description": "「11月23日、丸山福山町の自宅において、24歳と6か月で死去」"
     }
   ],
   "locationTree": {
@@ -1083,6 +7982,614 @@
       {
         "id": 29,
         "children": []
+      },
+      {
+        "id": 30,
+        "children": []
+      },
+      {
+        "id": 31,
+        "children": []
+      },
+      {
+        "id": 32,
+        "children": []
+      },
+      {
+        "id": 33,
+        "children": []
+      },
+      {
+        "id": 34,
+        "children": []
+      },
+      {
+        "id": 35,
+        "children": []
+      },
+      {
+        "id": 36,
+        "children": []
+      },
+      {
+        "id": 37,
+        "children": []
+      },
+      {
+        "id": 38,
+        "children": []
+      },
+      {
+        "id": 39,
+        "children": []
+      },
+      {
+        "id": 40,
+        "children": []
+      },
+      {
+        "id": 41,
+        "children": []
+      },
+      {
+        "id": 42,
+        "children": []
+      },
+      {
+        "id": 43,
+        "children": []
+      },
+      {
+        "id": 44,
+        "children": []
+      },
+      {
+        "id": 45,
+        "children": []
+      },
+      {
+        "id": 46,
+        "children": []
+      },
+      {
+        "id": 47,
+        "children": []
+      },
+      {
+        "id": 48,
+        "children": []
+      },
+      {
+        "id": 49,
+        "children": []
+      },
+      {
+        "id": 50,
+        "children": []
+      },
+      {
+        "id": 51,
+        "children": []
+      },
+      {
+        "id": 52,
+        "children": []
+      },
+      {
+        "id": 53,
+        "children": []
+      },
+      {
+        "id": 54,
+        "children": []
+      },
+      {
+        "id": 55,
+        "children": []
+      },
+      {
+        "id": 56,
+        "children": []
+      },
+      {
+        "id": 57,
+        "children": []
+      },
+      {
+        "id": 58,
+        "children": []
+      },
+      {
+        "id": 59,
+        "children": []
+      },
+      {
+        "id": 60,
+        "children": []
+      },
+      {
+        "id": 61,
+        "children": []
+      },
+      {
+        "id": 62,
+        "children": []
+      },
+      {
+        "id": 63,
+        "children": []
+      },
+      {
+        "id": 64,
+        "children": []
+      },
+      {
+        "id": 65,
+        "children": []
+      },
+      {
+        "id": 66,
+        "children": []
+      },
+      {
+        "id": 67,
+        "children": []
+      },
+      {
+        "id": 68,
+        "children": []
+      },
+      {
+        "id": 69,
+        "children": []
+      },
+      {
+        "id": 70,
+        "children": []
+      },
+      {
+        "id": 71,
+        "children": []
+      },
+      {
+        "id": 72,
+        "children": []
+      },
+      {
+        "id": 73,
+        "children": []
+      },
+      {
+        "id": 74,
+        "children": []
+      },
+      {
+        "id": 75,
+        "children": []
+      },
+      {
+        "id": 76,
+        "children": []
+      },
+      {
+        "id": 77,
+        "children": []
+      },
+      {
+        "id": 78,
+        "children": []
+      },
+      {
+        "id": 79,
+        "children": []
+      },
+      {
+        "id": 80,
+        "children": []
+      },
+      {
+        "id": 81,
+        "children": []
+      },
+      {
+        "id": 82,
+        "children": []
+      },
+      {
+        "id": 83,
+        "children": []
+      },
+      {
+        "id": 84,
+        "children": []
+      },
+      {
+        "id": 85,
+        "children": []
+      },
+      {
+        "id": 86,
+        "children": []
+      },
+      {
+        "id": 87,
+        "children": []
+      },
+      {
+        "id": 88,
+        "children": []
+      },
+      {
+        "id": 89,
+        "children": []
+      },
+      {
+        "id": 90,
+        "children": []
+      },
+      {
+        "id": 91,
+        "children": []
+      },
+      {
+        "id": 92,
+        "children": []
+      },
+      {
+        "id": 93,
+        "children": []
+      },
+      {
+        "id": 94,
+        "children": []
+      },
+      {
+        "id": 95,
+        "children": []
+      },
+      {
+        "id": 96,
+        "children": []
+      },
+      {
+        "id": 97,
+        "children": []
+      },
+      {
+        "id": 98,
+        "children": []
+      },
+      {
+        "id": 99,
+        "children": []
+      },
+      {
+        "id": 100,
+        "children": []
+      },
+      {
+        "id": 101,
+        "children": []
+      },
+      {
+        "id": 102,
+        "children": []
+      },
+      {
+        "id": 103,
+        "children": []
+      },
+      {
+        "id": 104,
+        "children": []
+      },
+      {
+        "id": 105,
+        "children": []
+      },
+      {
+        "id": 106,
+        "children": []
+      },
+      {
+        "id": 107,
+        "children": []
+      },
+      {
+        "id": 108,
+        "children": []
+      },
+      {
+        "id": 109,
+        "children": []
+      },
+      {
+        "id": 110,
+        "children": []
+      },
+      {
+        "id": 111,
+        "children": []
+      },
+      {
+        "id": 112,
+        "children": []
+      },
+      {
+        "id": 113,
+        "children": []
+      },
+      {
+        "id": 114,
+        "children": []
+      },
+      {
+        "id": 115,
+        "children": []
+      },
+      {
+        "id": 116,
+        "children": []
+      },
+      {
+        "id": 117,
+        "children": []
+      },
+      {
+        "id": 118,
+        "children": []
+      },
+      {
+        "id": 119,
+        "children": []
+      },
+      {
+        "id": 120,
+        "children": []
+      },
+      {
+        "id": 121,
+        "children": []
+      },
+      {
+        "id": 122,
+        "children": []
+      },
+      {
+        "id": 123,
+        "children": []
+      },
+      {
+        "id": 124,
+        "children": []
+      },
+      {
+        "id": 125,
+        "children": []
+      },
+      {
+        "id": 126,
+        "children": []
+      },
+      {
+        "id": 127,
+        "children": []
+      },
+      {
+        "id": 128,
+        "children": []
+      },
+      {
+        "id": 129,
+        "children": []
+      },
+      {
+        "id": 130,
+        "children": []
+      },
+      {
+        "id": 131,
+        "children": []
+      },
+      {
+        "id": 132,
+        "children": []
+      },
+      {
+        "id": 133,
+        "children": []
+      },
+      {
+        "id": 134,
+        "children": []
+      },
+      {
+        "id": 135,
+        "children": []
+      },
+      {
+        "id": 136,
+        "children": []
+      },
+      {
+        "id": 137,
+        "children": []
+      },
+      {
+        "id": 138,
+        "children": []
+      },
+      {
+        "id": 139,
+        "children": []
+      },
+      {
+        "id": 140,
+        "children": []
+      },
+      {
+        "id": 141,
+        "children": []
+      },
+      {
+        "id": 142,
+        "children": []
+      },
+      {
+        "id": 143,
+        "children": []
+      },
+      {
+        "id": 144,
+        "children": []
+      },
+      {
+        "id": 145,
+        "children": []
+      },
+      {
+        "id": 146,
+        "children": []
+      },
+      {
+        "id": 147,
+        "children": []
+      },
+      {
+        "id": 148,
+        "children": []
+      },
+      {
+        "id": 149,
+        "children": []
+      },
+      {
+        "id": 150,
+        "children": []
+      },
+      {
+        "id": 151,
+        "children": []
+      },
+      {
+        "id": 152,
+        "children": []
+      },
+      {
+        "id": 153,
+        "children": []
+      },
+      {
+        "id": 154,
+        "children": []
+      },
+      {
+        "id": 155,
+        "children": []
+      },
+      {
+        "id": 156,
+        "children": []
+      },
+      {
+        "id": 157,
+        "children": []
+      },
+      {
+        "id": 158,
+        "children": []
+      },
+      {
+        "id": 159,
+        "children": []
+      },
+      {
+        "id": 160,
+        "children": []
+      },
+      {
+        "id": 161,
+        "children": []
+      },
+      {
+        "id": 162,
+        "children": []
+      },
+      {
+        "id": 163,
+        "children": []
+      },
+      {
+        "id": 164,
+        "children": []
+      },
+      {
+        "id": 165,
+        "children": []
+      },
+      {
+        "id": 166,
+        "children": []
+      },
+      {
+        "id": 167,
+        "children": []
+      },
+      {
+        "id": 168,
+        "children": []
+      },
+      {
+        "id": 169,
+        "children": []
+      },
+      {
+        "id": 170,
+        "children": []
+      },
+      {
+        "id": 171,
+        "children": []
+      },
+      {
+        "id": 172,
+        "children": []
+      },
+      {
+        "id": 173,
+        "children": []
+      },
+      {
+        "id": 174,
+        "children": []
+      },
+      {
+        "id": 175,
+        "children": []
+      },
+      {
+        "id": 176,
+        "children": []
+      },
+      {
+        "id": 177,
+        "children": []
+      },
+      {
+        "id": 178,
+        "children": []
+      },
+      {
+        "id": 179,
+        "children": []
+      },
+      {
+        "id": 180,
+        "children": []
+      },
+      {
+        "id": 181,
+        "children": []
       }
     ]
   },
@@ -1094,7 +8601,16 @@
     "https://ja.wikipedia.org/wiki/中村正直",
     "https://ja.wikipedia.org/wiki/川島忠之助",
     "https://ja.wikipedia.org/wiki/矢野龍渓",
-    "https://ja.wikipedia.org/wiki/末広鉄腸"
+    "https://ja.wikipedia.org/wiki/末広鉄腸",
+    "https://ja.wikipedia.org/wiki/%E5%B0%BE%E5%B4%8E%E7%B4%85%E8%91%89",
+    "https://ja.wikipedia.org/wiki/%E5%B1%B1%E7%94%B0%E7%BE%8E%E5%A6%99",
+    "https://ja.wikipedia.org/wiki/%E5%B9%B8%E7%94%B0%E9%9C%B2%E4%BC%B4",
+    "https://ja.wikipedia.org/wiki/%E6%A3%AE%E9%B7%97%E5%A4%96",
+    "https://ja.wikipedia.org/wiki/%E5%8C%97%E6%9D%91%E9%80%8F%E8%B0%B7",
+    "https://ja.wikipedia.org/wiki/%E6%A8%8B%E5%8F%A3%E4%B8%80%E8%91%89",
+    "https://ja.wikipedia.org/wiki/%E6%B3%89%E9%8F%A1%E8%8A%B1",
+    "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E6%AD%A3%E7%9B%B4",
+    "https://ja.wikipedia.org/wiki/%E7%A6%8F%E6%BE%A4%E8%AB%AD%E5%90%89"
   ],
   "locationEvidence": [
     {
@@ -1189,101 +8705,233 @@
       "evidence": "東京大学予備門に入学"
     }
   ],
-  "granularity": "施設",
-  "secondarySessions": [
-    {
-      "character": 4,
-      "location": 22,
-      "startYear": 1875,
-      "endYear": 1880,
-      "sourceLocation": 14
-    },
-    {
-      "character": 5,
-      "location": 7,
-      "startYear": 1875,
-      "endYear": 1880,
-      "sourceLocation": 67
-    },
-    {
-      "character": 6,
-      "location": 15,
-      "startYear": 1888.32,
-      "endYear": 1890,
-      "sourceLocation": 9
-    },
-    {
-      "character": 6,
-      "location": 15,
-      "startYear": 1895,
-      "endYear": 1896,
-      "sourceLocation": 9
-    }
-  ],
+  "granularity": "施設・詳細",
   "timeValues": [
     1830,
     1832.47814,
     1835,
+    1835.02466,
     1836,
+    1838,
     1840,
     1845,
+    1846,
     1847,
     1848,
     1849,
     1850,
     1851,
     1853,
-    1854,
+    1854.08333,
     1855,
+    1855.25,
+    1855.33333,
+    1856,
+    1858,
     1859.47123,
     1860,
+    1860.03279,
+    1860.47541,
+    1862,
+    1862.0137,
+    1862.03014,
+    1862.12877,
+    1862.1726,
+    1862.23836,
+    1862.24932,
+    1862.33333,
+    1862.41667,
+    1862.5,
+    1862.6411,
+    1862.67123,
     1864.25683,
     1865,
-    1866.82,
+    1866.81644,
+    1867.06027,
+    1867.56986,
+    1867.63836,
+    1867.83333,
+    1868,
     1868.08333,
-    1868.5,
+    1868.41667,
+    1868.58333,
+    1868.64754,
+    1868.66667,
     1868.83333,
+    1868.9918,
+    1869,
+    1869.58333,
+    1869.83333,
     1870,
+    1871,
     1871.58333,
+    1872.33333,
+    1872.41667,
+    1872.58333,
     1872.75,
+    1873,
+    1873.16667,
+    1873.41667,
+    1873.83333,
+    1873.8411,
+    1874,
+    1874.98082,
     1875,
     1875.33333,
+    1877.16667,
+    1877.25,
+    1877.75,
+    1878,
     1878.16667,
+    1879,
     1880,
+    1880.25,
+    1881,
     1881.33333,
+    1881.5,
+    1881.50411,
+    1881.83333,
+    1881.95616,
+    1882,
+    1882.16667,
+    1883,
     1883.08493,
     1883.66667,
+    1883.91667,
+    1884,
+    1884.41667,
+    1884.5,
+    1884.64481,
+    1884.66667,
+    1884.77596,
+    1884.89071,
     1885,
+    1885.08333,
+    1885.41667,
+    1885.77534,
     1886,
+    1886.18082,
+    1886.83333,
+    1887,
+    1887.25,
+    1887.28767,
+    1888,
     1888.32,
     1888.37,
+    1888.5082,
+    1888.58333,
+    1888.68579,
+    1888.75,
+    1889,
     1889.17,
+    1889.33333,
+    1889.41667,
+    1889.5,
+    1889.75,
+    1889.83333,
+    1889.91667,
     1890,
+    1890.08333,
+    1890.25,
+    1890.66667,
+    1890.74247,
+    1890.75,
+    1890.83333,
+    1891,
+    1891.08333,
+    1891.28493,
+    1891.41667,
     1891.43014,
+    1891.5,
+    1891.79726,
+    1892.08333,
+    1892.16667,
+    1892.47268,
+    1892.66667,
+    1892.91667,
+    1893,
+    1893.5,
+    1893.58333,
+    1893.66666,
+    1893.66667,
+    1893.83333,
+    1893.98904,
+    1894,
+    1894.08333,
+    1894.33333,
+    1894.36986,
+    1894.58333,
     1895,
+    1895.33333,
+    1895.41667,
+    1895.5,
+    1895.75616,
     1896,
+    1896.33333,
+    1896.89344,
+    1897,
+    1898.73425,
+    1899,
+    1899.08333,
+    1899.41667,
+    1899.5,
+    1899.58333,
+    1899.6,
+    1899.60274,
     1900,
     1901,
+    1901.08333,
+    1901.33333,
+    1901.66667,
     1902,
+    1902.16667,
     1902.167,
+    1902.23014,
     1902.33333,
     1902.66667,
     1903,
     1903.5,
+    1904.08333,
     1905,
+    1905.5,
+    1906.0,
+    1907.75,
+    1908,
     1908.41667,
     1908.5,
+    1909,
+    1909.08333,
     1909.35342,
     1910,
+    1910.33333,
+    1910.81096,
     1915,
+    1916.28142,
+    1917.91667,
+    1918.83333,
+    1919.66667,
     1920,
+    1922.25,
+    1922.51781,
+    1923.66575,
+    1923.67123,
     1925,
+    1927.58333,
+    1927.66666,
+    1928,
+    1929,
     1930,
     1931,
     1935,
     1935.1589,
+    1937,
     1938,
+    1939.68219,
     1940,
-    1945
+    1945,
+    1946,
+    1946.07397,
+    1947.57534,
+    1950
   ]
 }

@@ -6,9 +6,11 @@ import json
 import os
 import re
 import socket
+import time
 from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, quote, unquote, urlencode, urljoin, urlsplit
+from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
@@ -20,7 +22,7 @@ USER_AGENT = "StorylineEditor/0.1 (local research visualization)"
 # back to the regex pipeline on any failure so imports keep working offline.
 # Uses Gemini's free tier (https://aistudio.google.com/apikey) so this costs nothing.
 GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-GEMINI_DEFAULT_MODEL = "gemini-2.0-flash"
+GEMINI_DEFAULT_MODEL = "gemini-flash-latest"
 LLM_MAX_PARAGRAPHS = 400
 YEAR_RE = re.compile(r"(?<!\d)(1[6-9]\d{2}|20\d{2})年(?:（[^）]{0,24}）)?")
 ERA_RE = re.compile(r"(明治|大正|昭和|平成|令和)(元|\d{1,2})年")
@@ -333,34 +335,61 @@ def _llm_user_prompt(paragraphs, person, locations):
     )
 
 
-def call_llm_extractor(paragraphs, person, locations):
-    """Call the configured LLM to extract (time, place, evidence) quadruples.
+def parse_json_text(text):
+    """Parse the JSON array/object in an LLM reply, tolerating surrounding prose or code fences."""
+    start = re.search(r"[\[{]", text)
+    end = text.rfind("]" if start and start.group(0) == "[" else "}")
+    if not start or end < start.start():
+        raise ValueError("LLMの応答からJSONを抽出できませんでした。")
+    return json.loads(text[start.start():end + 1])
 
-    Returns None when no API key is configured (silent fallback to regex).
-    Raises on any API/parse failure so the caller can log and still fall back.
+
+def call_gemini_json(system, prompt):
+    """Send one prompt to Gemini and parse the JSON array/object in its reply.
+
+    Returns None when no API key is configured. Raises on API/parse failure.
     """
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         return None
     model = os.environ.get("ARTICLE_IMPORT_LLM_MODEL", GEMINI_DEFAULT_MODEL)
     url = GEMINI_API_URL.format(model=model) + "?" + urlencode({"key": api_key})
-    body = json.dumps({
-        "systemInstruction": {"parts": [{"text": _llm_system_prompt()}]},
-        "contents": [{"parts": [{"text": _llm_user_prompt(paragraphs, person, locations)}]}],
-        "generationConfig": {"temperature": 0, "maxOutputTokens": 4096},
-    }).encode("utf-8")
-    request = Request(url, data=body, headers={"content-type": "application/json"})
-    with build_opener().open(request, timeout=60) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0, "maxOutputTokens": 32768},
+    }
+    request = Request(url, data=json.dumps(body).encode("utf-8"), headers={"content-type": "application/json"})
+    try:
+        for attempt in range(4):  # 503 ("high demand") is transient; 429 is usually the daily free quota, so fail fast
+            try:
+                with build_opener().open(request, timeout=120) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                break
+            except HTTPError as error:
+                if error.code != 503 or attempt == 3:
+                    raise
+                time.sleep(5 * 2 ** attempt)
+    except HTTPError as error:  # surface Gemini's own message (billing, retired model, ...) to the editor
+        try:
+            message = json.loads(error.read().decode("utf-8"))["error"]["message"]
+        except (ValueError, KeyError, TypeError):
+            message = str(error)
+        raise ValueError(f"Gemini API ({model}): {message.strip()}") from error
     raw_candidates = payload.get("candidates") or []
     if not raw_candidates:
         raise ValueError("Geminiから有効な応答がありませんでした。")
     parts = raw_candidates[0].get("content", {}).get("parts", [])
-    text = "".join(part.get("text", "") for part in parts)
-    match = re.search(r"\[.*\]", text, re.S)
-    if not match:
-        raise ValueError("LLMの応答からJSON配列を抽出できませんでした。")
-    return json.loads(match.group(0))
+    return parse_json_text("".join(part.get("text", "") for part in parts))
+
+
+def call_llm_extractor(paragraphs, person, locations):
+    """Call the configured LLM to extract (time, place, evidence) quadruples.
+
+    Returns None when no API key is configured (silent fallback to regex).
+    Raises on any API/parse failure so the caller can log and still fall back.
+    """
+    return call_gemini_json(_llm_system_prompt(), _llm_user_prompt(paragraphs, person, locations))
 
 
 def _resolve_location_name(location_name, aliases, by_name):
