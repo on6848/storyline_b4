@@ -6,49 +6,100 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Storyline可視化メーカー</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="lib/d3.v3.js"></script>
   <script src="lib/jquery-ui-1.11.4/external/jquery/jquery.js"></script>
   <script src="lib/osqp/osqp.js"></script>
   <script src="lib/storyline_focus.js"></script>
-  <!-- The layout engine (and its styles) is index_region_alpha_demo.html's main script, loaded at start-up. -->
+  <!-- Layout (orders + y) comes from the thesis engine, index_region_alpha_demo.html's main script.
+       Drawing is our own: the look of the Star Wars storyline in the 卒研 slides. -->
   <style id="makerStyle">
-    /* 卒研発表スライド（deck.css）の配色と見出しに合わせる */
-    :root { --bg: #FAFAF7; --ink: #1F2328; --navy: #1F4E79; --accent: #C8641E; --sub: #5A6068; --rule: #8A929C; }
+    :root { --bg: #FFFFFF; --ink: #1F2328; --navy: #1F4E79; --accent: #C8641E; --sub: #4A515A; --rule: #8A929C; --band: #D5DAE0; }
     * { box-sizing: border-box; min-width: 0; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; overflow-x: clip; }
     .band { padding: clamp(24px, 4vw, 48px) max(5vw, 16px); }
-    header .rule { width: 120px; height: 6px; background: var(--navy); margin-bottom: 20px; }
-    h1 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.25; margin: 0 0 12px; }
-    .lead { font-size: 18px; margin: 0; max-width: 60em; }
-    .lead b { color: var(--navy); }
-    h2 { font-size: 26px; line-height: 1.3; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+    .rule { width: 120px; height: 6px; background: var(--navy); margin-bottom: 20px; }
+    h1 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.25; margin: 0 0 10px; }
+    .lead { font-size: 18px; margin: 0; max-width: 62em; }
+    b { color: var(--navy); }
+    h2 { font-size: 26px; line-height: 1.3; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+    h3 { font-size: 18px; color: var(--navy); margin: 0 0 8px; }
     .note { color: var(--sub); font-size: 14px; margin: 6px 0 0; }
-    #canvases { padding: 0; overflow-x: auto; }
-    #canvases .panel { border: 0; box-shadow: none; background: transparent; padding: 0; margin: 0; }
-    #empty, #error { font-size: 18px; color: var(--sub); padding: 40px 0; }
-    #error { color: #B3261E; }
+    .views { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; margin-bottom: 12px; }
+    .seg { display: inline-flex; align-items: center; gap: 0; }
+    .seg > span { margin-right: 10px; font-weight: 700; }
+    .seg button { border-radius: 0; margin-left: -1px; }
+    .seg button:first-of-type { border-radius: 3px 0 0 3px; }
+    .seg button:last-of-type { border-radius: 0 3px 3px 0; }
+    .seg button[aria-pressed=true] { background: var(--navy); color: #fff; }
+    #fig { overflow-x: auto; }
+    #fig svg { display: block; }
+    input.memo { width: 8em; font-size: 14px; color: var(--sub); border-style: dashed; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 8px; font-size: 16px; }
+    .legend i { display: inline-block; width: 26px; height: 5px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+    #fig svg text { font-family: inherit; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    #fig svg:has(.ln:hover) .ln:not(:hover) { opacity: .18; }
+    .ln { transition: opacity .15s; cursor: pointer; }
+    .cap { font-size: 15px; margin: 6px 0 0; }
+    #msg { font-size: 18px; color: var(--sub); padding: 32px 0; }
+    #msg.err { color: #B3261E; }
     .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    @media (min-width: 1000px) { .cols { grid-template-columns: 260px minmax(0, 1fr); } }
     .scroll { overflow-x: auto; }
     table { border-collapse: collapse; }
-    th, td { padding: 4px 6px; text-align: left; white-space: nowrap; }
-    thead th { font-size: 14px; color: var(--sub); font-weight: 700; border-bottom: 1px solid var(--rule); }
-    input[type=text], select { font: inherit; font-size: 16px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink); }
-    input[type=text] { width: 9em; }
-    select { width: 7.5em; }
+    th, td { padding: 3px 4px; text-align: left; white-space: nowrap; vertical-align: middle; }
+    thead th { font-size: 13px; color: var(--sub); font-weight: 500; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+    input[type=text], select { font: inherit; font-size: 16px; padding: 3px 6px; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink); }
+    input[type=text] { width: 8em; }
+    input.t { width: 4.5em; }
+    input[type=color] { width: 32px; height: 32px; padding: 0; border: 1px solid var(--rule); border-radius: 3px; background: #fff; vertical-align: middle; }
+    select { width: 8em; }
     select.absent { color: var(--rule); }
-    button, .btn { font: inherit; font-size: 15px; padding: 6px 14px; border: 1px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); cursor: pointer; min-height: 36px; }
+    select.endsel { width: 7.5em; }
+    button, .btn { font: inherit; font-size: 15px; padding: 5px 14px; border: 1px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); cursor: pointer; min-height: 36px; }
     button:hover, .btn:hover { background: #EAF0F6; }
     button.primary { background: var(--navy); color: #fff; }
-    button.x { border: 0; color: var(--sub); padding: 4px 8px; font-size: 18px; line-height: 1; }
-    button.x:hover { color: #B3261E; background: transparent; }
+    button.x { border: 0; color: var(--sub); padding: 2px 6px; font-size: 17px; min-height: 0; line-height: 1; background: transparent; }
+    button.x:hover { color: #B3261E; }
+    .colhead { display: flex; flex-direction: column; gap: 3px; }
+    .colhead div { display: flex; align-items: center; gap: 2px; }
     .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
-    .places li { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
-    .places ul { list-style: none; padding: 0; margin: 0; }
-    .swatch { width: 14px; height: 14px; border-radius: 2px; flex: none; }
-    footer { display: flex; justify-content: space-between; gap: 16px; color: #6A7079; font-size: 14px; padding-top: 0; }
-    #status { color: var(--accent); font-size: 14px; }
+    /* location tree: root at left, one column per granularity level */
+    .ltree { --nw: 172px; --col: calc(var(--nw) + 28px); width: max-content; padding: 4px 2px 8px; }
+    .lhead { display: grid; margin-bottom: 8px; }
+    .lhead input { width: var(--nw); font-size: 14px; font-weight: 700; color: var(--sub); border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 2px 4px; background: transparent; }
+    .lhead input.on { color: var(--navy); border-bottom: 2px solid var(--navy); }
+    .lroot { min-height: 52px; border-radius: 4px; padding-bottom: 12px; }
+    .lroot.drop-root { outline: 2px dashed var(--accent); outline-offset: 2px; }
+    .tn { display: flex; align-items: center; }
+    .lroot > .tn { padding: 3px 0; }
+    .tk { display: flex; flex-direction: column; padding-left: 28px; position: relative; }
+    .tk::before { content: ""; position: absolute; left: 0; top: 50%; width: 14px; border-top: 2px solid var(--rule); }
+    .tk > .tn { position: relative; padding: 3px 0 3px 14px; }
+    .tk > .tn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--rule); }
+    .tk > .tn:first-child::before { top: 50%; }
+    .tk > .tn:last-child::before { bottom: 50%; }
+    .tk > .tn::after { content: ""; position: absolute; left: 0; top: 50%; width: 14px; border-top: 2px solid var(--rule); }
+    .nb { width: var(--nw); flex: none; display: flex; align-items: center; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 0; }
+    .nb.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+    .nb input[type=text] { border: 0; width: 100%; padding: 3px 2px; font-size: 15px; background: transparent; }
+    .nb .x { padding: 2px 4px; font-size: 15px; }
+    .grip { cursor: grab; color: var(--rule); padding: 4px 3px 4px 6px; user-select: none; font-size: 15px; line-height: 1; }
+    .grip:hover { color: var(--navy); }
+    .nb.dragging { opacity: .35; }
+    .nb.drop-in { outline: 3px solid var(--accent); outline-offset: 1px; }
+    .nb.drop-before { box-shadow: 0 -4px 0 var(--accent); }
+    .nb.drop-after { box-shadow: 0 4px 0 var(--accent); }
+    select.drop-cell { outline: 3px solid var(--accent); }
+    .chip { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 12px; border: 1px dashed var(--navy); border-radius: 4px; color: var(--navy); background: #fff; cursor: grab; user-select: none; font-size: 15px; }
+    .levels { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+    .levels input { width: 6.5em; }
+    .projects { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+    .projects .pj { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.35; max-width: 18em; border-color: var(--rule); color: var(--ink); }
+    .projects .pj small { color: var(--sub); font-size: 12px; }
+    .projects .pj[aria-pressed=true] { border: 2px solid var(--navy); }
+    .projects .pj[aria-pressed=true] small { color: var(--navy); }
+    button.danger { border-color: #B3261E; color: #B3261E; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: var(--sub); font-size: 14px; padding-top: 0; }
   </style>
 </head>
 
@@ -56,247 +107,795 @@
   <header class="band">
     <div class="rule"></div>
     <h1>Storyline可視化メーカー</h1>
-    <p class="lead">人物ごとに<b>「どの時刻にどの場所にいたか」</b>を表に入れると、同じ場所に集まった人物の線が束になり、交差と揺れを抑えたStoryline可視化が描ける。</p>
+    <p class="lead">人物ごとに<b>「どの場面でどの場所にいたか」</b>を入れると、同じ場所にいる人物の線が背景帯の中で束になる。<b>場所の粒度</b>と<b>横軸（登場順／話の中の時刻）</b>を切り替えても、線の上下の並びはできるだけ保たれる。</p>
   </header>
 
   <section class="band" style="padding-top:0">
-    <h2>可視化 <span id="status"></span></h2>
-    <div id="canvases"></div>
-    <div id="empty" hidden>人物の行で場所を選ぶと、ここに線が描かれる。</div>
-    <div id="error" hidden></div>
-    <p class="note">線にカーソルを合わせると、その人物が強調される。</p>
+    <h2>プロジェクト</h2>
+    <div class="projects" id="projectList"></div>
+    <p class="note" id="storeNote">プロジェクトはこの端末のブラウザ内に保存される（サーバーには送られない）。別の端末へ移すときは「JSONを書き出す」「JSONを読み込む」を使う。</p>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="views">
+      <div class="seg" id="levelSeg"><span>粒度</span></div>
+      <div class="seg" id="axisSeg"><span>横軸</span>
+        <button data-axis="narr">登場順</button><button data-axis="story">話の中の時刻</button>
+      </div>
+      <div class="seg" id="labelSeg"><span>名前</span>
+        <button data-v="left">左端</button><button data-v="both">両端</button><button data-v="legend">凡例</button>
+      </div>
+      <div class="seg" id="endSeg"><span>終点</span>
+        <button data-v="dot" title="塗りの丸">●</button><button data-v="ring" title="白抜きの丸">○</button><button data-v="bar" title="縦線">｜</button><button data-v="cross" title="バツ">×</button><button data-v="none">なし</button>
+      </div>
+    </div>
+    <div id="fig"></div>
+    <datalist id="palette"></datalist>
+    <div id="msg" hidden></div>
+    <p class="cap" id="cap"></p>
+    <p class="note">線にカーソルを合わせると、その人物だけが残る。登場順で並べたとき、話の中の時刻が前後する場面（回想など）は目盛りの下の数字で分かる。</p>
   </section>
 
   <section class="band" style="padding-top:0">
     <h2>データセットをつくる</h2>
+    <p style="margin:0 0 18px"><label>プロジェクト名（作品名）　<input type="text" id="title" style="width:16em"></label></p>
     <div class="cols">
-      <div class="places">
-        <h3 style="font-size:18px;color:var(--navy);margin:0 0 8px">場所</h3>
-        <ul id="placeList"></ul>
-        <button id="addPlace">＋ 場所を追加</button>
+      <div class="tree">
+        <h3>場所の階層（location tree）</h3>
+        <p class="note" style="margin:0 0 12px">⠿ をつまんでドラッグすると付け替え・並べ替えができる（枠の中央に落とすと子、上下の端に落とすと前後）。場所を表のマスに落とすと、その場面の居場所になる。列の見出しは粒度の名前で、<b>紺の枠</b>がいま図の背景帯になっている粒度。</p>
+        <div class="bar" style="margin:0 0 12px">
+          <span class="chip" draggable="true" id="newChip" title="ツリーの好きな位置にドラッグして置く">⠿ 新しい場所（ドラッグして置く）</span>
+          <button id="addPlace">＋ 最上位に追加</button>
+        </div>
+        <div class="scroll"><div class="ltree" id="ltree"></div></div>
       </div>
       <div>
-        <h3 style="font-size:18px;color:var(--navy);margin:0 0 8px">人物 × 時刻（マスで居場所を選ぶ。「—」は登場しない）</h3>
+        <h3>人物 × 場面（左から登場順。マスで居場所を選ぶ。「—」は登場しない）</h3>
         <div class="scroll"><table id="grid"></table></div>
         <div class="bar">
           <button id="addChar">＋ 人物を追加</button>
-          <button id="addTime">＋ 時刻を追加</button>
-          <button id="delTime">− 最後の時刻を削除</button>
+          <button id="addScene">＋ 場面を追加</button>
         </div>
+        <p class="note">各場面の「時刻」は話の中の時刻（数値。小さいほど昔）。登場順と食い違ってよい。</p>
       </div>
     </div>
     <div class="bar" style="margin-top:28px">
       <button class="primary" id="exportBtn">JSONを書き出す</button>
-      <label class="btn">JSONを読み込む<input type="file" id="importFile" accept=".json,application/json" hidden></label>
-      <button id="sampleBtn">サンプルに戻す</button>
-      <button id="clearBtn">空にする</button>
+      <label class="btn">JSONを読み込む（新しいプロジェクトに）<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <button class="danger" id="deleteBtn">このプロジェクトを削除</button>
     </div>
-    <p class="note">書き出したJSONは storyline_b4 の既存データセットと同じ形式（characters / locations / sessions / locationTree）。入力内容はこのブラウザに自動保存される。</p>
+    <p class="note">書き出すJSONは storyline_b4 の既存データセットと同じ形式（最も細かい粒度・登場順）。このページで編集し直すための情報も maker 欄に入る。入力は自動保存される。</p>
   </section>
 
   <footer class="band">
-    <span>粒度を切り替えても線の配置を保つStoryline可視化（StoryFlowを基にした学部研究のレイアウト手法）</span>
+    <span>複数粒度の空間スケールを持つStoryline可視化のためのレイアウト一貫性向上手法（学部研究）</span>
     <a href="https://on6848.github.io/storyline_b4/index_region_alpha_demo.html" style="color:var(--navy)">研究デモ</a>
   </footer>
 
   <script>
     window.STORYLINE_EMBED = true; // the engine's own auto-render stays off
     {
-      var KEY = "storylineMaker.v1";
-      var SAMPLE = {
-        chars: ["佐藤", "鈴木", "高橋", "田中", "伊藤", "渡辺"],
-        places: ["教室", "部室", "図書館", "体育館"],
-        T: 8,
-        // grid[人物][時刻] = 場所の番号（-1 は不在）
-        grid: [
-          [0, 0, 1, 1, 1, 3, 3, 0],
-          [0, 0, 1, 1, 2, 3, 3, 0],
-          [0, 2, 2, 1, 2, 2, 3, 0],
-          [-1, 2, 2, 2, 2, 3, 3, 0],
-          [1, 1, 1, 0, 0, 0, 3, -1],
-          [1, 1, 0, 0, 0, 0, 3, -1]
-        ]
-      };
-      var state, defaults, timer;
-      var $ = function (id) { return document.getElementById(id); };
+      var KEY = "storylineMaker";
+      var PALETTE = ["#1F2328", "#3B7DD8", "#C9A800", "#9C5A2A", "#C8641E", "#2A9D8F", "#7A5CC2", "#9AA0A6", "#1F4E79", "#B3261E"];
+      // Anchor weights as in storyline_drilldown.html: a view switch moves every line a little, an edit less.
+      var ANCHOR = { viewAlpha: 0.3, editAlpha: 0.6, muLevel: 4, muBelow: 0.2 };
+      var DIN_PX = 20; // px between lines of one session (engine din = 34 QP units)
+      var SAMPLE = (function () {
+        var P = [["関東地方", null], ["東京都", 0], ["調布市", 1], ["八王子市", 1], ["神奈川県", 0], ["横浜市", 4],
+        ["関西地方", null], ["大阪府", 6], ["大阪市", 7], ["京都府", 6], ["京都市", 9]];
+        var S = [["上京", 3], ["再会", 4], ["回想：高校", 1], ["回想：卒業", 2], ["帰省", 5], ["旅行", 6], ["結末", 7]];
+        var _ = null, C = [ // 場面ごとの場所（P の番号）
+          ["A", [2, 2, 8, 8, 8, 10, 2]], ["B", [2, 2, 8, 10, 8, 10, 2]], ["C", [3, 2, _, _, 3, 10, 3]],
+          ["D", [5, 5, 10, 10, 5, 5, 2]], ["E", [_, 3, 8, 8, 8, 8, _]], ["F", [8, 8, 10, 10, 8, 10, 5]]];
+        var st = { title: "ある6人の物語（サンプル）", levels: ["地方", "都道府県", "市区町村"], view: { level: 2, axis: "narr" },
+          places: P.map(function (p, i) { return { id: i, name: p[0], parent: p[1] }; }),
+          scenes: S.map(function (s, i) { return { id: i, label: s[0], time: String(s[1]) }; }),
+          chars: C.map(function (c, i) { return { id: i, name: c[0], color: PALETTE[i], end: c[0] === "E" ? "exit" : "" }; }), cells: {}, next: 100 };
+        C.forEach(function (c, i) { st.cells[i] = {}; c[1].forEach(function (p, s) { if (p !== null) st.cells[i][s] = p; }); });
+        return st;
+      })();
+
+      var state, defaults, current = null, timer, anim;
+      var byId = function (id) { return document.getElementById(id); };
       var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-      var placeColor = d3.scale.category10();
+      var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+      var P = function (id) { return state.places.find(function (p) { return p.id === id; }); };
+      var cell = function (c, s) { var v = (state.cells[c] || {})[s]; return v === undefined || !P(v) ? null : v; };
 
-      function load() {
-        try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.grid) return s; } catch (e) { }
-        return clone(SAMPLE);
+      // ---- projects: an index plus one localStorage entry per project, all on this device ----
+      var projects = [], pid = null, canStore = true;
+      var PK = function (id) { return KEY + ".p." + id; };
+      function readJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+      function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+      function save() {
+        var p = projects.find(function (q) { return q.id === pid; });
+        if (p) { p.title = state.title; p.updated = Date.now(); }
+        var ok = writeJSON(PK(pid), state) && writeJSON(KEY + ".index", { list: projects, last: pid });
+        if (!ok && canStore) { canStore = false; byId("storeNote").textContent = "このブラウザでは保存できない（プライベートモードや容量不足）。閉じる前に「JSONを書き出す」で保存すること。"; }
+        renderProjects();
       }
-      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { } }
+      function emptyState(title) {
+        return { title: title, levels: [], view: { level: 0, axis: "narr" }, places: [{ id: 0, name: "場所1", parent: null }], scenes: [{ id: 1, label: "場面1", time: "1" }],
+          chars: [{ id: 2, name: "人物1", color: PALETTE[0] }], cells: {}, next: 3 };
+      }
+      function createProject(st) {
+        pid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        projects.unshift({ id: pid, title: st.title, updated: Date.now() });
+        openState(st);
+      }
+      function openProject(id) {
+        var st = readJSON(PK(id));
+        if (!st || !st.scenes) return;
+        pid = id; openState(st);
+      }
+      function openState(st) {
+        state = st; current = null; confirmDelete = false;
+        save(); renderEditor(); renderViews(); relayout(0);
+      }
+      var confirmDelete = false;
+      function deleteProject() {
+        var btn = byId("deleteBtn");
+        if (!confirmDelete) { confirmDelete = true; btn.textContent = "もう一度押すと「" + (state.title || "無題") + "」を削除"; return; }
+        try { localStorage.removeItem(PK(pid)); } catch (e) { }
+        projects = projects.filter(function (p) { return p.id !== pid; });
+        if (projects.length) openProject(projects[0].id); else createProject(emptyState("新しいプロジェクト"));
+      }
+      function renderProjects() {
+        var box = byId("projectList"); box.innerHTML = "";
+        box.append(el("button", { className: "primary", textContent: "＋ 新しいプロジェクト", on: { click: function () { createProject(emptyState("新しいプロジェクト")); } } }));
+        box.append(el("button", { textContent: "＋ サンプルから作る", on: { click: function () { createProject(clone(SAMPLE)); } } }));
+        projects.slice().sort(function (a, b) { return b.updated - a.updated; }).forEach(function (p) {
+          box.append(el("button", { className: "pj", "aria-pressed": String(p.id === pid), on: { click: function () { if (p.id !== pid) openProject(p.id); } } }, [
+            el("span", { textContent: p.title || "無題" }),
+            el("small", { textContent: "更新 " + new Date(p.updated).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) })
+          ]));
+        });
+        byId("deleteBtn").textContent = confirmDelete ? byId("deleteBtn").textContent : "このプロジェクトを削除";
+      }
 
-      // 表 → engine dataset. 同じ時刻・同じ場所の人物が1セッション。顔ぶれが変わらない間は1つにまとめる。
-      function toDataset(st) {
-        var sessions = [], open = {}, usedC = {}, usedL = {};
-        for (var t = 0; t < st.T; t++) {
-          var groups = {};
-          st.grid.forEach(function (row, c) {
-            var p = row[t];
-            if (p == null || p < 0 || p >= st.places.length) return;
-            (groups[p] = groups[p] || []).push(c);
+      // ---- hierarchy ----
+      function chain(id) { // root .. id
+        var out = [], p = P(id), guard = 0;
+        while (p && guard++ < 64) { out.unshift(p.id); p = p.parent === null ? null : P(p.parent); }
+        return out;
+      }
+      function depthOf(id) { return chain(id).length - 1; }
+      function maxDepth() { return state.places.reduce(function (m, p) { return Math.max(m, depthOf(p.id)); }, 0); }
+      function atLevel(id, L) { var c = chain(id); return c[Math.min(L, c.length - 1)]; }
+      function isUnder(id, anc) { return chain(id).indexOf(anc) >= 0; }
+      function treeOrder() { // places depth-first, for lists and selects
+        var out = [];
+        (function walk(parent, d) {
+          state.places.filter(function (p) { return p.parent === parent; }).forEach(function (p) { out.push({ p: p, d: d }); walk(p.id, d + 1); });
+        })(null, 0);
+        return out;
+      }
+      function levelName(L) { return state.levels[L] || "階層" + (L + 1); }
+
+      // ---- frames: scenes in the order of the chosen axis ----
+      function framesOf(axis) {
+        var idx = {}; state.scenes.forEach(function (s, i) { idx[s.id] = i; });
+        if (axis !== "story") return state.scenes.slice();
+        var num = function (s) { var v = parseFloat(s.time); return isFinite(v) ? v : Infinity; };
+        return state.scenes.slice().sort(function (a, b) { return num(a) - num(b) || idx[a.id] - idx[b.id]; });
+      }
+
+      // Table → engine dataset (dense ids). One session = the people at one (level-mapped) place in one frame;
+      // frames in a row with the same place and members are one session.
+      function build(view) {
+        var fr = framesOf(view.axis), L = view.level;
+        var groups = fr.map(function (s) {
+          var g = new Map();
+          state.chars.forEach(function (c) {
+            var p = cell(c.id, s.id); if (p === null) return;
+            var m = atLevel(p, L); if (!g.has(m)) g.set(m, []); g.get(m).push(c.id);
           });
+          return g;
+        });
+        var charIdx = new Map(), locIdx = new Map();
+        state.chars.forEach(function (c) { if (groups.some(function (g) { return Array.from(g.values()).some(function (a) { return a.indexOf(c.id) >= 0; }); })) charIdx.set(c.id, charIdx.size); });
+        groups.forEach(function (g) { g.forEach(function (_, m) { if (!locIdx.has(m)) locIdx.set(m, locIdx.size); }); });
+        var sessions = [], open = {};
+        groups.forEach(function (g, t) {
           var next = {};
-          Object.keys(groups).forEach(function (p) {
-            var k = p + "|" + groups[p].join(",");
+          g.forEach(function (mem, m) {
+            var members = mem.map(function (c) { return charIdx.get(c); }), k = m + "|" + members.join(",");
             var s = open[k];
-            if (s) s.end = t + 1;
-            else { s = { id: sessions.length, location: +p, members: groups[p], start: t, end: t + 1 }; sessions.push(s); }
+            if (s) s.end = t + 1; else { s = { id: sessions.length, location: locIdx.get(m), members: members, start: t, end: t + 1 }; sessions.push(s); }
             next[k] = s;
-            usedL[p] = true;
-            groups[p].forEach(function (c) { usedC[c] = true; });
           });
           open = next;
+        });
+        function node(pid) {
+          var kids = state.places.filter(function (p) { return p.parent === pid; }).map(function (p) { return node(p.id); }).filter(Boolean);
+          var used = locIdx.has(pid);
+          if (!used && !kids.length) return null;
+          return used ? { id: locIdx.get(pid), name: P(pid).name, children: kids } : { name: P(pid).name, children: kids };
         }
-        var locations = st.places.map(function (n, i) { return { id: i, name: n || "場所" + (i + 1) }; }).filter(function (l) { return usedL[l.id]; });
-        return {
-          characters: st.chars.map(function (n, i) { return { id: i, name: n || "人物" + (i + 1) }; }).filter(function (c) { return usedC[c.id]; }),
-          locations: locations,
+        var ds = {
+          characters: Array.from(charIdx).map(function (e) { return { id: e[1], name: state.chars.find(function (c) { return c.id === e[0]; }).name }; }),
+          locations: Array.from(locIdx).map(function (e) { return { id: e[1], name: P(e[0]).name }; }),
           sessions: sessions,
-          locationTree: { id: "root", name: "Root", children: locations.map(function (l) { return { id: l.id, name: l.name, children: [] }; }) }
+          locationTree: { id: "root", name: "Root", children: state.places.filter(function (p) { return p.parent === null; }).map(function (p) { return node(p.id); }).filter(Boolean) }
         };
+        return { ds: ds, fr: fr, groups: groups, charIdx: charIdx };
       }
 
-      // engine dataset → 表（読み込み用）。1人が同時刻に2か所にいる場合は後のセッションを採る。
-      function fromDataset(ds) {
-        if (!ds || !Array.isArray(ds.characters) || !Array.isArray(ds.locations) || !Array.isArray(ds.sessions)) throw new Error("characters / locations / sessions が見つからない");
-        var ci = {}, li = {}, t0 = Infinity, t1 = -Infinity;
-        ds.characters.forEach(function (c, i) { ci[c.id] = i; });
-        ds.locations.forEach(function (l, i) { li[l.id] = i; });
-        ds.sessions.forEach(function (s) { t0 = Math.min(t0, s.start); t1 = Math.max(t1, s.end); });
-        var T = isFinite(t0) ? Math.min(200, t1 - t0) : 4;
-        var grid = ds.characters.map(function () { var r = []; for (var t = 0; t < T; t++) r.push(-1); return r; });
-        ds.sessions.forEach(function (s) {
-          (s.members || []).forEach(function (m) {
-            if (ci[m] === undefined || li[s.location] === undefined) return;
-            for (var t = s.start; t < s.end && t - t0 < T; t++) grid[ci[m]][t - t0] = li[s.location];
+      // Lay out a view; with prev, anchored to what is on screen (each scene's order and y there).
+      // Lay out a view. Several candidates, keep the one with the fewest crossings:
+      //  anchored  - pulled toward what is on screen (order + y per scene), the thesis' consistency
+      //  fresh     - the engine on its own
+      //  sweep     - the engine started from our barycenter sweeps (baseOrderOverride)
+      // Ties: less vertical movement, then the anchored one (the picture stays put).
+      function layout(view, prev, alpha) {
+        var b = build(view);
+        if (!b.ds.sessions.length) return null;
+        var t0 = Math.min.apply(null, b.ds.sessions.map(function (s) { return s.start; }));
+        var t1 = Math.max.apply(null, b.ds.sessions.map(function (s) { return s.end; }));
+        var inv = Array.from(b.charIdx.keys());
+        function run(anchor, override, weight, algo) {
+          var opts = jQuery.extend(true, {}, defaults);
+          opts.characters.toKeep = null;
+          if (algo) jQuery.extend(opts.algorithm, algo);
+          if (anchor) { opts.algorithm.anchor = anchor; opts.algorithm.consistencyWeight = Math.max(opts.algorithm.consistencyWeight, weight === undefined ? alpha : weight); }
+          if (override) opts.algorithm.baseOrderOverride = override;
+          var a = annotateDataset(clone(b.ds), opts), byScene = {};
+          a.d3.time.forEach(function (m, i) {
+            var s = b.fr[i + a.d3.timeStart];
+            if (!s || !m.d3 || !m.d3.y || !m.sortedCharacters) return;
+            var y = {};
+            m.sortedCharacters.forEach(function (c) { y[inv[c]] = m.d3.y[c]; });
+            byScene[s.id] = { order: m.sortedCharacters.map(function (c) { return inv[c]; }), y: y };
+          });
+          var lay = { view: clone(view), fr: b.fr.map(function (s) { return s.id; }), groups: b.groups, byScene: byScene };
+          lay.crossings = crossingsOf(lay); lay.wiggle = wiggleOf(lay);
+          return lay;
+        }
+        var cands = [];
+        if (prev) {
+          var order = [], y = [], mu = [];
+          for (var t = t0; t < t1; t++) {
+            var p = prev.byScene[b.fr[t].id];
+            if (!p) { order.push(null); y.push(null); mu.push(null); continue; }
+            var o = p.order.filter(function (c) { return b.charIdx.has(c); });
+            var ys = {}, ms = {};
+            o.forEach(function (c, i) { ys[b.charIdx.get(c)] = p.y[c]; ms[b.charIdx.get(c)] = ANCHOR.muLevel * Math.pow(1 - (o.length > 1 ? i / (o.length - 1) : 0), 2) + ANCHOR.muBelow; });
+            order.push(o.map(function (c) { return b.charIdx.get(c); })); y.push(ys); mu.push(ms);
+          }
+          cands.push(run({ order: order, y: y, mu: mu, groupOf: {} }));
+        }
+        cands.push(run(null));
+        // seed the sweeps with what is on screen, so a view switch starts from the current picture
+        var seed = prev ? b.fr.map(function (sc) { var q = prev.byScene[sc.id]; return q ? q.order : []; }) : null;
+        var sw = sweepOrders(b.groups, seed);
+        var swDense = sw.slice(t0, t1).map(function (o) { return o.filter(function (c) { return b.charIdx.has(c); }).map(function (c) { return b.charIdx.get(c); }); });
+        cands.push(run(null, swDense));
+        // the sweep orders as the anchor order, followed as closely as the engine allows (weight 1)
+        cands.push(run({ order: swDense, groupOf: {} }, null, 1));
+        // same orders with the engine's own order search off: it only places the lines (QP)
+        // the sweep orders kept as they are; only the heights are solved here (placeLines)
+        var own = { view: clone(view), fr: b.fr.map(function (sc) { return sc.id; }), groups: b.groups, byScene: placeLines(b.fr, b.groups, sw) };
+        own.crossings = crossingsOf(own); own.wiggle = wiggleOf(own);
+        cands.push(own);
+        var best = cands[0];
+        cands.forEach(function (c) { if (c.crossings < best.crossings || (c.crossings === best.crossings && c.wiggle < best.wiggle - 1e-6)) best = c; });
+        console.log("[maker] crossings per candidate:", cands.map(function (c) { return c.crossings; }).join(" / "), "-> picked", best.crossings);
+        return best;
+      }
+
+      // Crossings between neighbouring scenes: a pair present in both whose up/down order flips.
+      function presentAt(g) { var s = {}; g.forEach(function (m) { m.forEach(function (c) { s[c] = true; }); }); return s; }
+      function crossOrders(oa, ob, pa, pb) {
+        var common = oa.filter(function (c) { return pa[c] && pb[c]; }), pos = {}, n = 0;
+        ob.forEach(function (c, i) { pos[c] = i; });
+        for (var i = 0; i < common.length; i++) for (var j = i + 1; j < common.length; j++) if (pos[common[i]] > pos[common[j]]) n++;
+        return n;
+      }
+      function crossingsOf(lay) {
+        var n = 0;
+        for (var t = 1; t < lay.fr.length; t++) {
+          var a = lay.byScene[lay.fr[t - 1]], b = lay.byScene[lay.fr[t]];
+          if (a && b) n += crossOrders(a.order, b.order, presentAt(lay.groups[t - 1]), presentAt(lay.groups[t]));
+        }
+        return n;
+      }
+      function wiggleOf(lay) {
+        var w = 0;
+        for (var t = 1; t < lay.fr.length; t++) {
+          var a = lay.byScene[lay.fr[t - 1]], b = lay.byScene[lay.fr[t]], pa = presentAt(lay.groups[t - 1]), pb = presentAt(lay.groups[t]);
+          if (a && b) Object.keys(pa).forEach(function (c) { if (pb[c] && a.y[c] !== undefined && b.y[c] !== undefined) w += Math.abs(a.y[c] - b.y[c]); });
+        }
+        return w;
+      }
+      // Heights for fixed orders: each line is pulled toward its height in the neighbouring scenes;
+      // inside a session lines are din apart, sessions at least dout apart (isotonic regression, PAV).
+      function placeLines(fr, groups, orders) {
+        var DIN = defaults.algorithm.din || 34, DOUT = (defaults.algorithm.dout || 76) + 22, T = fr.length; // +22: room for the place label between bands
+        var blocks = groups.map(function (g, t) { // per frame: blocks in order, each = members in order
+          var of = {}, list = [];
+          g.forEach(function (m, place) { m.forEach(function (c) { of[c] = place; }); });
+          orders[t].forEach(function (c) { var last = list[list.length - 1]; if (last && last.place === of[c]) last.mem.push(c); else list.push({ place: of[c], mem: [c] }); });
+          return list;
+        });
+        var y = blocks.map(function (bl) { var r = {}, acc = 0; bl.forEach(function (b, i) { if (i) acc += DOUT; b.mem.forEach(function (c, k) { if (k) acc += DIN; r[c] = acc; }); }); return r; });
+        for (var it = 0; it < 80; it++) {
+          for (var t = 0; t < T; t++) {
+            var bl = blocks[t]; if (!bl.length) continue;
+            // desired top of each block = mean over members of (neighbour height - offset in block)
+            var z = [], w = [], shift = 0;
+            bl.forEach(function (b, i) {
+              var sum = 0, n = 0;
+              b.mem.forEach(function (c, k) {
+                [t - 1, t + 1].forEach(function (u) { if (u >= 0 && u < T && y[u][c] !== undefined) { sum += y[u][c] - k * DIN; n++; } });
+              });
+              var top = n ? sum / n : y[t][b.mem[0]];
+              z.push(top - shift); w.push(b.mem.length);
+              shift += (b.mem.length - 1) * DIN + DOUT;
+            });
+            // PAV: make z non-decreasing (keeps the order and the gaps)
+            var st = [];
+            z.forEach(function (v, i) { st.push({ v: v, w: w[i], n: 1 }); while (st.length > 1 && st[st.length - 2].v > st[st.length - 1].v) { var a = st.pop(), p = st.pop(); st.push({ v: (a.v * a.w + p.v * p.w) / (a.w + p.w), w: a.w + p.w, n: a.n + p.n }); } });
+            var fit = []; st.forEach(function (g) { for (var k = 0; k < g.n; k++) fit.push(g.v); });
+            shift = 0;
+            bl.forEach(function (b, i) { var top = fit[i] + shift; b.mem.forEach(function (c, k) { y[t][c] = top + k * DIN; }); shift += (b.mem.length - 1) * DIN + DOUT; });
+          }
+        }
+        var byScene = {};
+        fr.forEach(function (sc, t) { byScene[sc.id] = { order: orders[t].slice(), y: y[t] }; });
+        return byScene;
+      }
+
+      // Barycenter sweeps with each session (people at one place) kept together; best of 8 round trips.
+      function sweepOrders(groups, seed) {
+        var T = groups.length, pres = groups.map(presentAt);
+        var orders = groups.map(function (g) { return [].concat.apply([], Array.from(g.values())); });
+        if (seed) for (var s0 = 0; s0 < T; s0++) if (seed[s0] && seed[s0].length) arrange(s0, seed[s0]);
+        function arrange(t, ref) {
+          var pos = {}, cur = {};
+          ref.forEach(function (c, i) { pos[c] = i; });
+          orders[t].forEach(function (c, i) { cur[c] = i; });
+          var key = function (c) { return pos[c] !== undefined ? pos[c] : cur[c] * ref.length / Math.max(1, orders[t].length); };
+          var blocks = Array.from(groups[t]).map(function (e) {
+            var mem = e[1].slice().sort(function (x, y) { return key(x) - key(y) || cur[x] - cur[y]; });
+            return { mem: mem, chain: chain(e[0]), sum: mem.reduce(function (s, c) { return s + key(c); }, 0) };
+          });
+          // places under one parent stay together (as the engine's location tree does):
+          // compare two blocks at their first differing ancestor, by the mean key of everyone under it
+          var agg = {};
+          blocks.forEach(function (b) { b.chain.forEach(function (a) { agg[a] = agg[a] || { s: 0, n: 0 }; agg[a].s += b.sum; agg[a].n += b.mem.length; }); });
+          var mean = function (a) { return agg[a].s / agg[a].n; };
+          blocks.sort(function (x, y) {
+            for (var i = 0; i < Math.min(x.chain.length, y.chain.length); i++) if (x.chain[i] !== y.chain[i]) return mean(x.chain[i]) - mean(y.chain[i]);
+            return mean(x.chain[x.chain.length - 1]) - mean(y.chain[y.chain.length - 1]);
+          });
+          orders[t] = [].concat.apply([], blocks.map(function (b) { return b.mem; }));
+        }
+        function total() { var n = 0; for (var t = 1; t < T; t++) n += crossOrders(orders[t - 1], orders[t], pres[t - 1], pres[t]); return n; }
+        var best = orders.map(function (o) { return o.slice(); }), bestN = total();
+        for (var it = 0; it < 8; it++) {
+          for (var t = 1; t < T; t++) arrange(t, orders[t - 1]);
+          for (t = T - 2; t >= 0; t--) arrange(t, orders[t + 1]);
+          var n = total();
+          if (n < bestN) { bestN = n; best = orders.map(function (o) { return o.slice(); }); }
+        }
+        console.log("[maker] sweep orders alone:", bestN, "crossings");
+        return best;
+      }
+
+      // ---- drawing (the slide's look) ----
+      function geometry(lay) {
+        var fig = byId("fig"), longest = state.chars.reduce(function (m, c) { return Math.max(m, String(c.name).length); }, 1);
+        var gutter = Math.min(200, 28 + longest * 17), n = lay.fr.length;
+        var W = Math.max(84, Math.floor((fig.clientWidth - gutter - 100) / n));
+        var lo = Infinity, hi = -Infinity, k = DIN_PX / (defaults.algorithm.din || 34);
+        lay.groups.forEach(function (g, t) {
+          var s = lay.byScene[lay.fr[t]]; if (!s) return;
+          g.forEach(function (mem) { mem.forEach(function (c) { if (s.y[c] !== undefined) { lo = Math.min(lo, s.y[c]); hi = Math.max(hi, s.y[c]); } }); });
+        });
+        var top = 46, x = {}, y = {};
+        lay.fr.forEach(function (sid, t) {
+          x[sid] = gutter + t * W; y[sid] = {};
+          var s = lay.byScene[sid];
+          if (s) Object.keys(s.y).forEach(function (c) { y[sid][c] = top + (s.y[c] - lo) * k; });
+        });
+        return { fr: lay.fr, groups: lay.groups, x: x, y: y, W: W, gutter: gutter, width: gutter + n * W + 100, height: top + (hi - lo) * k + 110 };
+      }
+
+      function mix(a, b, u) {
+        var g = { fr: b.fr, groups: b.groups, W: b.W, gutter: b.gutter, width: Math.max(a.width, b.width), height: a.height + (b.height - a.height) * u, x: {}, y: {} };
+        b.fr.forEach(function (sid) {
+          g.x[sid] = a.x[sid] === undefined ? b.x[sid] : a.x[sid] + (b.x[sid] - a.x[sid]) * u;
+          g.y[sid] = {};
+          Object.keys(b.y[sid]).forEach(function (c) { var ya = a.y[sid] && a.y[sid][c]; g.y[sid][c] = ya === undefined ? b.y[sid][c] : ya + (b.y[sid][c] - ya) * u; });
+        });
+        return g;
+      }
+
+      function render(g, view) {
+        var W = g.W, gap = Math.min(16, W * 0.22), pad = 11, r = 8, n = g.fr.length, out = [];
+        var sceneOf = {}; state.scenes.forEach(function (s, i) { sceneOf[s.id] = { s: s, i: i }; });
+        // bands: one per place over each run of frames where it holds people
+        var runs = [];
+        g.groups.forEach(function (gr, t) {
+          gr.forEach(function (mem, m) {
+            var ys = mem.map(function (c) { return g.y[g.fr[t]][c]; }).filter(function (v) { return v !== undefined; });
+            if (!ys.length) return;
+            var seg = { t: t, top: Math.min.apply(null, ys) - pad, bot: Math.max.apply(null, ys) + pad };
+            var last = runs.find(function (R) { return R.m === m && R.segs[R.segs.length - 1].t === t - 1; });
+            if (last) last.segs.push(seg); else runs.push({ m: m, segs: [seg] });
           });
         });
-        return { chars: ds.characters.map(function (c) { return String(c.name); }), places: ds.locations.map(function (l) { return String(l.name); }), T: T, grid: grid };
+        runs.forEach(function (R) {
+          var X0 = function (s) { return g.x[g.fr[s.t]] + 3; }, X1 = function (s) { return g.x[g.fr[s.t]] + W - 3; };
+          var d = edge(R.segs, "top", X0, X1, gap), back = edge(R.segs.slice().reverse(), "bot", X1, X0, gap);
+          out.push('<path d="' + d + back.replace(/^M/, "L") + 'Z" fill="var(--band)" stroke="var(--band)" stroke-width="' + r + '" stroke-linejoin="round"/>');
+          out.push('<text x="' + (X0(R.segs[0]) + 2) + '" y="' + (R.segs[0].top - 10) + '" font-size="14" fill="var(--sub)">' + esc(P(R.m) ? P(R.m).name : "") + "</text>");
+        });
+        // lines
+        state.chars.forEach(function (c) {
+          var segs = [];
+          g.fr.forEach(function (sid, t) { var yy = g.y[sid][c.id]; if (yy !== undefined && cell(c.id, sid) !== null) segs.push({ t: t, y: yy }); });
+          if (!segs.length) return;
+          var d = "", X = function (s) { return g.x[g.fr[s.t]]; };
+          segs.forEach(function (s, i) {
+            var p = segs[i - 1], q = segs[i + 1], joinIn = p && p.t === s.t - 1, joinOut = q && q.t === s.t + 1;
+            if (!joinIn) d += "M" + (X(s) + (p ? 2 : 0)).toFixed(1) + " " + s.y.toFixed(1);
+            else { var bx = X(s); d += "C" + bx.toFixed(1) + " " + p.y.toFixed(1) + " " + bx.toFixed(1) + " " + s.y.toFixed(1) + " " + (bx + gap).toFixed(1) + " " + s.y.toFixed(1); }
+            d += "H" + (X(s) + W - (joinOut ? gap : 2)).toFixed(1);
+          });
+          var l = segs[segs.length - 1], col = esc(c.color), name = esc(c.name), mk = "", lab = "";
+          // end mark: where the line leaves the story before the last scene
+          if (c.end === "exit" || c.end === "death") {
+            var ex = X(l) + W - 2, ey = l.y;
+            mk = {
+              dot: '<circle cx="' + ex + '" cy="' + ey + '" r="6.5" fill="' + col + '"/>',
+              ring: '<circle cx="' + ex + '" cy="' + ey + '" r="6" fill="#fff" stroke="' + col + '" stroke-width="3"/>',
+              bar: '<path d="M' + ex + " " + (ey - 10) + "V" + (ey + 10) + '" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/>',
+              cross: '<path d="M' + (ex - 6) + " " + (ey - 6) + "L" + (ex + 6) + " " + (ey + 6) + "M" + (ex + 6) + " " + (ey - 6) + "L" + (ex - 6) + " " + (ey + 6) + '" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round"/>',
+              none: ""
+            }[view.end || "dot"];
+          }
+          // name labels
+          var left = function (s) { return '<text x="' + (X(s) - 8) + '" y="' + (s.y + 6) + '" text-anchor="end" font-size="17" font-weight="500" fill="var(--ink)">' + name + "</text>"; };
+          var mode = view.label || "left";
+          if (mode !== "legend") lab += left(segs[0]); // names along the way: hover (title + fade) instead
+          if (mode === "both") lab += '<text x="' + (X(l) + W + (mk ? 12 : 6)) + '" y="' + (l.y + 6) + '" font-size="17" font-weight="500" fill="var(--ink)">' + name + "</text>";
+          out.push('<g class="ln" data-cid="' + c.id + '"><path d="' + d + '" stroke="' + col + '" stroke-width="5" fill="none" stroke-linecap="round"/>' + mk + lab + "<title>" + name + (c.end === "death" ? "（死）" : c.end === "exit" ? "（終了）" : "") + (c.memo ? "\n" + esc(c.memo) : "") + "\nクリックで線の色を変える</title></g>");
+        });
+        // time axis with arrow; ticks at frame boundaries; scene name, then the other axis' value
+        var ay = g.height - 70, x0 = g.gutter, x1 = g.gutter + n * W;
+        out.push('<path d="M' + x0 + " " + ay + "H" + (x1 + 8) + '" stroke="var(--sub)" stroke-width="3"/><path d="M' + (x1 + 4) + " " + (ay - 8) + "L" + (x1 + 20) + " " + ay + "L" + (x1 + 4) + " " + (ay + 8) + 'Z" fill="var(--sub)"/>');
+        g.fr.forEach(function (sid, t) {
+          var X = g.x[sid], sc = sceneOf[sid], other = view.axis === "story" ? "登場 " + (sc.i + 1) : "時刻 " + sc.s.time;
+          if (t > 0) out.push('<path d="M' + X + " " + (ay - 6) + "V" + (ay + 6) + '" stroke="var(--sub)" stroke-width="2"/>');
+          out.push('<text x="' + (X + W / 2) + '" y="' + (ay + 24) + '" text-anchor="middle" font-size="15" fill="var(--ink)">' + esc(sc.s.label || "場面" + (sc.i + 1)) + (sc.s.memo ? " ✎<title>" + esc(sc.s.memo) + "</title>" : "") + "</text>");
+          out.push('<text x="' + (X + W / 2) + '" y="' + (ay + 44) + '" text-anchor="middle" font-size="13" fill="var(--sub)">' + esc(other) + "</text>");
+        });
+        out.push('<text x="' + (x1 + 22) + '" y="' + (ay - 12) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">' + (view.axis === "story" ? "話の中の時刻" : "登場順") + "</text>");
+        var legend = (view.label === "legend") ? '<p class="legend">' + state.chars.map(function (c) { return '<span><i style="background:' + esc(c.color) + '"></i>' + esc(c.name) + "</span>"; }).join("") + "</p>" : "";
+        byId("fig").innerHTML = legend + '<svg width="' + g.width + '" height="' + Math.ceil(g.height) + '" role="img" aria-label="' + esc(state.title) + 'のStoryline">' + out.join("") + "</svg>";
+      }
+      // one edge of a band: flat over each frame, S-curve between frames
+      function edge(segs, key, A, B, gap) {
+        var d = "";
+        segs.forEach(function (s, i) {
+          var p = segs[i - 1];
+          if (!p) d += "M" + A(s).toFixed(1) + " " + s[key].toFixed(1);
+          else { var bx = A(s), dir = Math.sign(A(s) - B(p)) || 1; d += "L" + (bx - dir * gap).toFixed(1) + " " + p[key].toFixed(1) + "C" + bx.toFixed(1) + " " + p[key].toFixed(1) + " " + bx.toFixed(1) + " " + s[key].toFixed(1) + " " + (bx + dir * gap).toFixed(1) + " " + s[key].toFixed(1); }
+          d += "L" + B(s).toFixed(1) + " " + s[key].toFixed(1);
+        });
+        return d;
       }
 
+      function show(lay) {
+        var to = geometry(lay), from = current && current.geom, view = lay.view;
+        cancelAnimationFrame(anim);
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // a new scene order (axis switch) would drag lines backwards through each other: no morph then
+        var sameOrder = from && from.fr.join() === to.fr.join();
+        if (!from || reduce || !sameOrder) render(to, view);
+        else {
+          var t0 = performance.now();
+          (function step(now) {
+            var u = Math.min(1, (now - t0) / 650); u = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+            render(mix(from, to, u), view);
+            if (u < 1) anim = requestAnimationFrame(step);
+          })(t0);
+        }
+        current = { lay: lay, geom: to };
+        byId("cap").textContent = "図　" + (state.title || "Storyline") + "（粒度：" + levelName(view.level) + "／横軸：" + (view.axis === "story" ? "話の中の時刻" : "登場順") + "／線の交差 " + lay.crossings + " 回）";
+      }
+
+      function relayout(alpha) {
+        if (!defaults) return; // the engine is still loading; its .then draws
+        var msg = byId("msg");
+        msg.hidden = true; msg.className = "";
+        try {
+          var lay = layout(state.view, current && current.lay, alpha);
+          if (!lay) { byId("fig").innerHTML = ""; current = null; msg.hidden = false; msg.textContent = "人物の行で場所を選ぶと、ここに線が描かれる。"; return; }
+          show(lay);
+        } catch (err) {
+          console.error(err);
+          msg.hidden = false; msg.className = "err"; msg.textContent = "描画できなかった：" + err.message;
+        }
+      }
+
+      // ---- editor ----
       function el(tag, props, kids) {
         var e = document.createElement(tag);
-        Object.keys(props || {}).forEach(function (k) { if (k === "on") Object.keys(props.on).forEach(function (ev) { e.addEventListener(ev, props.on[ev]); }); else e[k] = props[k]; });
+        Object.keys(props || {}).forEach(function (k) {
+          if (k === "on") Object.keys(props.on).forEach(function (ev) { e.addEventListener(ev, props.on[ev]); });
+          else if (k.indexOf("aria-") === 0) e.setAttribute(k, props[k]); else e[k] = props[k];
+        });
         (kids || []).forEach(function (k) { e.append(k); });
         return e;
       }
+      function placeOptions(sel, withNone, skip) {
+        sel.append(el("option", { value: "", textContent: withNone }));
+        treeOrder().forEach(function (o) { if (!skip || !skip(o.p)) sel.append(el("option", { value: o.p.id, textContent: "　".repeat(o.d) + o.p.name })); });
+      }
+
+      function renderViews() {
+        var seg = byId("levelSeg"), L = maxDepth();
+        if (state.view.level > L) state.view.level = L;
+        seg.querySelectorAll("button").forEach(function (b) { b.remove(); });
+        for (var i = 0; i <= L; i++) (function (i) {
+          seg.append(el("button", { textContent: levelName(i), "aria-pressed": String(state.view.level === i), on: { click: function () { setView({ level: i }); } } }));
+        })(i);
+        byId("axisSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.axis === state.view.axis)); });
+        byId("labelSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === (state.view.label || "left"))); });
+        byId("endSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === (state.view.end || "dot"))); });
+      }
+      function setView(v) {
+        Object.assign(state.view, v); save(); renderViews(); renderTree();
+        clearTimeout(timer); relayout(ANCHOR.viewAlpha);
+      }
 
       function renderEditor() {
-        var ul = $("placeList");
-        ul.innerHTML = "";
-        state.places.forEach(function (name, i) {
-          ul.append(el("li", {}, [
-            el("span", { className: "swatch", style: "background:" + placeColor(i) + ";opacity:.45" }),
-            el("input", { type: "text", value: name, id: "place-" + i, "aria-label": "場所" + (i + 1), on: { input: function (e) { state.places[i] = e.target.value; changed(false); } } }),
-            el("button", { className: "x", textContent: "×", title: "この場所を削除", on: { click: function () { removePlace(i); } } })
-          ]));
-        });
+        byId("title").value = state.title || "";
+        renderTree();
+        renderGrid();
+        if (focusPlace !== null) {
+          var inp = document.querySelector('[data-pid="' + focusPlace + '"]');
+          if (inp) { inp.focus(); inp.select(); }
+          focusPlace = null;
+        }
+      }
 
-        var grid = $("grid");
-        grid.innerHTML = "";
-        var head = el("tr", {}, [el("th", { textContent: "人物" })]);
-        for (var t = 0; t < state.T; t++) head.append(el("th", { textContent: "時刻" + t }));
+      // ---- location tree editor: drag to re-parent / reorder, drop a place on a table cell ----
+      var drag = null, focusPlace = null;
+      function clearDrop() {
+        document.querySelectorAll(".drop-in,.drop-before,.drop-after,.drop-root,.drop-cell").forEach(function (n) { n.classList.remove("drop-in", "drop-before", "drop-after", "drop-root", "drop-cell"); });
+      }
+      function zone(e, nb, p) {
+        if (!drag || (drag.kind === "place" && isUnder(p.id, drag.id))) return null; // not onto itself or its subtree
+        var r = nb.getBoundingClientRect(), f = (e.clientY - r.top) / r.height;
+        return f < 0.3 ? "before" : f > 0.7 ? "after" : "in";
+      }
+      function dropAt(z, target) {
+        var p = drag.kind === "new" ? { id: state.next++, name: "新しい場所", parent: null } : P(drag.id);
+        if (drag.kind === "new") focusPlace = p.id;
+        var arr = state.places.filter(function (q) { return q !== p; });
+        if (z === "in") { p.parent = target ? target.id : null; arr.push(p); }
+        else { p.parent = target.parent; arr.splice(arr.indexOf(target) + (z === "after" ? 1 : 0), 0, p); }
+        state.places = arr; drag = null; clearDrop(); changed(true);
+      }
+      function addPlace(parent, after) {
+        var p = { id: state.next++, name: "新しい場所", parent: parent };
+        var i = after ? state.places.indexOf(after) + 1 : state.places.length;
+        state.places.splice(i, 0, p); focusPlace = p.id; changed(true);
+      }
+      function nodeBox(p, d) {
+        var nb = el("div", { className: "nb" + (d === state.view.level ? " on" : "") });
+        var grip = el("span", { className: "grip", textContent: "⠿", draggable: true, title: "ドラッグして付け替え・並べ替え" });
+        grip.addEventListener("dragstart", function (e) {
+          drag = { kind: "place", id: p.id };
+          e.dataTransfer.setData("text/plain", p.name); e.dataTransfer.effectAllowed = "copyMove";
+          e.dataTransfer.setDragImage(nb, 12, nb.offsetHeight / 2);
+          setTimeout(function () { nb.classList.add("dragging"); }, 0);
+        });
+        grip.addEventListener("dragend", function () { drag = null; nb.classList.remove("dragging"); clearDrop(); });
+        var name = el("input", { type: "text", value: p.name, "aria-label": "場所の名前", on: {
+          input: function (e) { p.name = e.target.value; changed(false, true); },
+          change: function () { renderGrid(); },
+          keydown: function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addPlace(p.parent, p); } }
+        } });
+        name.dataset.pid = p.id;
+        nb.append(grip, name,
+          el("button", { className: "x", textContent: "＋", title: "子の場所を追加", "aria-label": p.name + "に子の場所を追加", on: { click: function () { addPlace(p.id); } } }),
+          el("button", { className: "x", textContent: "×", title: "この場所を削除（子は親に付け替え、ここにいた人物は親の場所へ）", "aria-label": p.name + "を削除", on: { click: function () { removePlace(p); } } }));
+        nb.addEventListener("dragover", function (e) { var z = zone(e, nb, p); if (!z) return; e.preventDefault(); e.stopPropagation(); clearDrop(); nb.classList.add("drop-" + z); });
+        nb.addEventListener("dragleave", function () { nb.classList.remove("drop-in", "drop-before", "drop-after"); });
+        nb.addEventListener("drop", function (e) { var z = zone(e, nb, p); if (!z) return; e.preventDefault(); e.stopPropagation(); dropAt(z, p); });
+        return nb;
+      }
+      function renderTree() {
+        var box = byId("ltree"), D = maxDepth();
+        box.innerHTML = "";
+        var head = el("div", { className: "lhead", style: "grid-template-columns:repeat(" + (D + 1) + ",var(--col))" });
+        for (var i = 0; i <= D; i++) (function (i) {
+          head.append(el("input", { type: "text", value: levelName(i), className: i === state.view.level ? "on" : "", title: "粒度の名前", "aria-label": "階層" + (i + 1) + "（粒度）の名前",
+            on: { input: function (e) { state.levels[i] = e.target.value; renderViews(); changed(false, true); } } }));
+        })(i);
+        var root = el("div", { className: "lroot" });
+        (function kids(parent, into, d) {
+          state.places.filter(function (p) { return p.parent === parent; }).forEach(function (p) {
+            var tn = el("div", { className: "tn" }, [nodeBox(p, d)]), tk = el("div", { className: "tk" });
+            kids(p.id, tk, d + 1);
+            if (tk.children.length) tn.append(tk);
+            into.append(tn);
+          });
+        })(null, root, 0);
+        // empty space of the tree = top level
+        root.addEventListener("dragover", function (e) { if (!drag) return; e.preventDefault(); clearDrop(); root.classList.add("drop-root"); });
+        root.addEventListener("dragleave", function (e) { if (e.target === root) root.classList.remove("drop-root"); });
+        root.addEventListener("drop", function (e) { if (!drag) return; e.preventDefault(); dropAt("in", null); });
+        box.append(head, root);
+      }
+
+      function renderGrid() {
+        var grid = byId("grid"); grid.innerHTML = "";
+        var head = el("tr", {}, [el("th", { textContent: "人物" }), el("th"), el("th", { textContent: "終わり方" }), el("th", { textContent: "メモ" })]);
+        state.scenes.forEach(function (s, i) {
+          head.append(el("th", {}, [el("div", { className: "colhead" }, [
+            el("div", {}, [el("span", { textContent: "登場 " + (i + 1) }),
+            el("button", { className: "x", textContent: "←", title: "1つ前へ", on: { click: function () { moveScene(i, -1); } } }),
+            el("button", { className: "x", textContent: "→", title: "1つ後へ", on: { click: function () { moveScene(i, 1); } } }),
+            el("button", { className: "x", textContent: "×", title: "この場面を削除", on: { click: function () { state.scenes.splice(i, 1); changed(true); } } })]),
+            el("input", { type: "text", value: s.label, "aria-label": "場面" + (i + 1) + "の名前", on: { input: function (e) { s.label = e.target.value; changed(false, true); } } }),
+            el("label", {}, ["時刻 ", el("input", { type: "text", className: "t", inputMode: "decimal", value: s.time, "aria-label": "場面" + (i + 1) + "の話の中の時刻", on: { input: function (e) { s.time = e.target.value; changed(false); } } })]),
+            el("input", { type: "text", className: "memo", placeholder: "メモ", value: s.memo || "", "aria-label": "場面" + (i + 1) + "のメモ", on: { input: function (e) { s.memo = e.target.value; changed(false, true); } } })
+          ])]));
+        });
         head.append(el("th"));
         grid.append(el("thead", {}, [head]));
         var body = el("tbody");
-        state.chars.forEach(function (name, c) {
-          var tr = el("tr", {}, [el("td", {}, [el("input", { type: "text", value: name, id: "char-" + c, "aria-label": "人物" + (c + 1), on: { input: function (e) { state.chars[c] = e.target.value; changed(false); } } })])]);
-          for (var t = 0; t < state.T; t++) (function (t) {
-            var sel = el("select", { id: "cell-" + c + "-" + t, "aria-label": (name || "人物" + (c + 1)) + " 時刻" + t });
-            sel.append(el("option", { value: -1, textContent: "—" }));
-            state.places.forEach(function (p, i) { sel.append(el("option", { value: i, textContent: p || "場所" + (i + 1) })); });
-            sel.value = state.grid[c][t];
-            sel.className = state.grid[c][t] < 0 ? "absent" : "";
-            sel.addEventListener("change", function () { state.grid[c][t] = +sel.value; sel.className = +sel.value < 0 ? "absent" : ""; changed(false); });
+        state.chars.forEach(function (c, ci) {
+          var tr = el("tr", {}, [
+            el("td", {}, [el("input", { type: "text", value: c.name, "aria-label": "人物" + (ci + 1) + "の名前", on: { input: function (e) { c.name = e.target.value; changed(false, true); } } })]),
+            el("td", {}, [colorInput(c)]),
+            el("td", {}, [endSelect(c)]),
+            el("td", {}, [el("input", { type: "text", className: "memo", placeholder: "メモ", value: c.memo || "", "aria-label": c.name + "のメモ", on: { input: function (e) { c.memo = e.target.value; changed(false, true); } } })])
+          ]);
+          state.scenes.forEach(function (s) {
+            var sel = el("select", { "aria-label": c.name + "：" + s.label });
+            placeOptions(sel, "—");
+            var v = cell(c.id, s.id);
+            sel.value = v === null ? "" : v; sel.className = v === null ? "absent" : "";
+            sel.onchange = function () {
+              state.cells[c.id] = state.cells[c.id] || {};
+              if (sel.value === "") delete state.cells[c.id][s.id]; else state.cells[c.id][s.id] = +sel.value;
+              sel.className = sel.value === "" ? "absent" : ""; changed(false);
+            };
+            sel.addEventListener("dragover", function (e) { if (!drag || drag.kind !== "place") return; e.preventDefault(); clearDrop(); sel.classList.add("drop-cell"); });
+            sel.addEventListener("dragleave", function () { sel.classList.remove("drop-cell"); });
+            sel.addEventListener("drop", function (e) {
+              if (!drag || drag.kind !== "place") return;
+              e.preventDefault(); clearDrop();
+              state.cells[c.id] = state.cells[c.id] || {};
+              state.cells[c.id][s.id] = drag.id; sel.value = drag.id; sel.className = ""; drag = null; changed(false);
+            });
             tr.append(el("td", {}, [sel]));
-          })(t);
-          tr.append(el("td", {}, [el("button", { className: "x", textContent: "×", title: "この人物を削除", on: { click: function () { state.chars.splice(c, 1); state.grid.splice(c, 1); changed(true); } } })]));
+          });
+          tr.append(el("td", {}, [el("button", { className: "x", textContent: "×", title: "この人物を削除", on: { click: function () { state.chars.splice(ci, 1); delete state.cells[c.id]; changed(true); } } })]));
           body.append(tr);
         });
         grid.append(body);
       }
 
-      function removePlace(i) {
-        state.places.splice(i, 1);
-        state.grid.forEach(function (row) { row.forEach(function (p, t) { row[t] = p === i ? -1 : p > i ? p - 1 : p; }); });
+      function colorInput(c) {
+        var inp = el("input", { type: "color", value: c.color, title: "線の色（図の線をクリックしても選べる）", "aria-label": c.name + "の線の色", on: { input: function (e) { c.color = e.target.value; changed(false, true); } } });
+        inp.setAttribute("list", "palette"); inp.dataset.cid = c.id;
+        return inp;
+      }
+      // 終点の印は作り手が「終了」「死」を選んだ人物だけ（最後に登場する場面の終わりに付く）
+      function endSelect(c) {
+        var sel = el("select", { className: "endsel" + (c.end ? "" : " absent"), "aria-label": c.name + "の終わり方", title: "最後に登場する場面の終わりに印を付ける" }, [
+          el("option", { value: "", textContent: "続く（印なし）" }), el("option", { value: "exit", textContent: "終了" }), el("option", { value: "death", textContent: "死" })]);
+        sel.value = c.end || "";
+        sel.onchange = function () { c.end = sel.value; sel.className = "endsel" + (c.end ? "" : " absent"); changed(false, true); };
+        return sel;
+      }
+
+      function moveScene(i, d) {
+        var j = i + d; if (j < 0 || j >= state.scenes.length) return;
+        var t = state.scenes[i]; state.scenes[i] = state.scenes[j]; state.scenes[j] = t; changed(true);
+      }
+      function removePlace(p) {
+        state.places.forEach(function (q) { if (q.parent === p.id) q.parent = p.parent; });
+        Object.keys(state.cells).forEach(function (c) { Object.keys(state.cells[c]).forEach(function (s) {
+          if (state.cells[c][s] === p.id) { if (p.parent === null) delete state.cells[c][s]; else state.cells[c][s] = p.parent; }
+        }); });
+        state.places = state.places.filter(function (q) { return q !== p; });
         changed(true);
       }
 
-      // rebuild: 表の形が変わったとき（行・列・場所の追加削除）だけ作り直す。文字入力中はフォーカスを保つ。
-      function changed(rebuild) {
+      // rebuild: the table's shape changed. textOnly: names/colours, so redraw without a new layout.
+      function changed(rebuild, textOnly) {
         save();
-        if (rebuild) renderEditor();
-        else document.querySelectorAll("#grid select").forEach(function (sel) {
-          state.places.forEach(function (p, i) { sel.options[i + 1].textContent = p || "場所" + (i + 1); });
-        });
+        if (rebuild) { renderEditor(); renderViews(); }
+        if (textOnly && current) { clearTimeout(timer); timer = setTimeout(function () { render(current.geom, current.lay.view); show(current.lay); }, 150); return; }
         clearTimeout(timer);
-        $("status").textContent = "描画中…";
-        timer = setTimeout(draw, 350);
-      }
-
-      function draw() {
-        var ds = toDataset(state), canvases = $("canvases");
-        canvases.innerHTML = "";
-        $("error").hidden = true;
-        $("empty").hidden = ds.sessions.length > 0;
-        $("status").textContent = "";
-        if (!ds.sessions.length) return;
-        try {
-          var opts = jQuery.extend(true, {}, defaults);
-          opts.characters.toKeep = null;
-          opts.svg.width = Math.max(canvases.clientWidth, opts.svg.leftGutter + state.T * 130);
-          var annotated = annotateDataset(clone(ds), opts);
-          var svg = d3.select(canvases).append("div").attr("class", "panel").attr("id", "panel-0")
-            .append("svg").attr("width", opts.svg.width).attr("height", opts.svg.height);
-          drawStoryFlow(annotated, opts, svg, "p0-");
-        } catch (err) {
-          console.error(err);
-          canvases.innerHTML = "";
-          $("error").hidden = false;
-          $("error").textContent = "描画できなかった：" + err.message;
-        }
+        timer = setTimeout(function () { relayout(ANCHOR.editAlpha); }, 400);
       }
 
       function exportJSON() {
-        var blob = new Blob([JSON.stringify(toDataset(state), null, 2)], { type: "application/json" });
-        var a = el("a", { href: URL.createObjectURL(blob), download: "storyline_dataset.json" });
+        var ds = build({ level: maxDepth(), axis: "narr" }).ds;
+        ds.maker = state;
+        var a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(ds, null, 2)], { type: "application/json" })), download: (state.title || "storyline") + ".json" });
         document.body.append(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      }
+      // A storyline_b4 dataset without the maker field: flat places, one scene per time unit.
+      function fromDataset(ds) {
+        if (ds && ds.maker && ds.maker.scenes && ds.maker.places) return ds.maker;
+        if (!ds || !Array.isArray(ds.characters) || !Array.isArray(ds.locations) || !Array.isArray(ds.sessions)) throw new Error("characters / locations / sessions が見つからない");
+        var t0 = Math.min.apply(null, ds.sessions.map(function (s) { return s.start; }));
+        var t1 = Math.min(t0 + 200, Math.max.apply(null, ds.sessions.map(function (s) { return s.end; })));
+        var st = { title: "読み込んだデータ", levels: [], view: { level: 0, axis: "narr" }, places: ds.locations.map(function (l) { return { id: +l.id, name: String(l.name), parent: null }; }),
+          scenes: [], chars: ds.characters.map(function (c, i) { return { id: +c.id, name: String(c.name), color: PALETTE[i % PALETTE.length] }; }), cells: {}, next: 1e6 };
+        for (var t = t0; t < t1; t++) st.scenes.push({ id: t, label: "場面" + (t - t0 + 1), time: String(t - t0 + 1) });
+        ds.sessions.forEach(function (s) { (s.members || []).forEach(function (m) {
+          st.cells[m] = st.cells[m] || {};
+          for (var t = Math.max(s.start, t0); t < Math.min(s.end, t1); t++) st.cells[m][t] = +s.location;
+        }); });
+        return st;
       }
 
       async function loadEngine() {
         var html = await (await fetch("index_region_alpha_demo.html")).text();
         var doc = new DOMParser().parseFromString(html, "text/html");
-        var mine = $("makerStyle");
-        doc.querySelectorAll("head style").forEach(function (st) { document.head.insertBefore(st.cloneNode(true), mine); });
         var engine = Array.from(doc.querySelectorAll("script:not([src])")).sort(function (a, b) { return b.textContent.length - a.textContent.length; })[0];
         document.body.append(el("script", { textContent: engine.textContent }));
         await new Promise(function (r) { ensureOSQPReady(r); });
       }
 
-      $("addPlace").onclick = function () { state.places.push("場所" + (state.places.length + 1)); changed(true); };
-      $("addChar").onclick = function () { state.chars.push("人物" + (state.chars.length + 1)); state.grid.push(new Array(state.T).fill(-1)); changed(true); };
-      $("addTime").onclick = function () { state.T++; state.grid.forEach(function (r) { r.push(r[r.length - 1] ?? -1); }); changed(true); };
-      $("delTime").onclick = function () { if (state.T <= 1) return; state.T--; state.grid.forEach(function (r) { r.pop(); }); changed(true); };
-      $("sampleBtn").onclick = function () { state = clone(SAMPLE); changed(true); };
-      $("clearBtn").onclick = function () { state = { chars: ["人物1"], places: ["場所1"], T: 4, grid: [[-1, -1, -1, -1]] }; changed(true); };
-      $("exportBtn").onclick = exportJSON;
-      $("importFile").onchange = function (e) {
-        var f = e.target.files[0];
-        if (!f) return;
-        f.text().then(function (txt) { state = fromDataset(JSON.parse(txt)); changed(true); })
-          .catch(function (err) { $("error").hidden = false; $("error").textContent = "読み込めなかった：" + err.message; })
+      byId("axisSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setView({ axis: b.dataset.axis }); }; });
+      byId("title").oninput = function (e) { state.title = e.target.value; changed(false, true); };
+      // label / end mark only restyle the drawing: same layout, no relayout
+      [["labelSeg", "label"], ["endSeg", "end"]].forEach(function (k) {
+        byId(k[0]).querySelectorAll("button").forEach(function (b) { b.onclick = function () {
+          state.view[k[1]] = b.dataset.v; save(); renderViews();
+          if (current) { current.lay.view[k[1]] = b.dataset.v; render(current.geom, current.lay.view); }
+        }; });
+      });
+      PALETTE.forEach(function (c) { byId("palette").append(el("option", { value: c })); });
+      byId("fig").addEventListener("click", function (e) {
+        var g = e.target.closest && e.target.closest(".ln");
+        var inp = g && document.querySelector('input[type=color][data-cid="' + g.dataset.cid + '"]');
+        if (inp) inp.click();
+      });
+      byId("addPlace").onclick = function () { addPlace(null); };
+      byId("newChip").addEventListener("dragstart", function (e) { drag = { kind: "new" }; e.dataTransfer.setData("text/plain", "新しい場所"); e.dataTransfer.effectAllowed = "copy"; });
+      byId("newChip").addEventListener("dragend", function () { drag = null; clearDrop(); });
+      byId("addChar").onclick = function () { var i = state.chars.length; state.chars.push({ id: state.next++, name: "人物" + (i + 1), color: PALETTE[i % PALETTE.length] }); changed(true); };
+      byId("addScene").onclick = function () {
+        var last = state.scenes[state.scenes.length - 1], s = { id: state.next++, label: "場面" + (state.scenes.length + 1), time: String((last ? parseFloat(last.time) || 0 : 0) + 1) };
+        state.scenes.push(s);
+        if (last) state.chars.forEach(function (c) { var v = cell(c.id, last.id); if (v !== null) state.cells[c.id][s.id] = v; });
+        changed(true);
+      };
+      byId("deleteBtn").onclick = deleteProject;
+      byId("exportBtn").onclick = exportJSON;
+      byId("importFile").onchange = function (e) {
+        var f = e.target.files[0]; if (!f) return;
+        f.text().then(function (txt) { var st = fromDataset(JSON.parse(txt)); if (!st.title) st.title = f.name.replace(/\.json$/i, ""); createProject(st); })
+          .catch(function (err) { byId("msg").hidden = false; byId("msg").className = "err"; byId("msg").textContent = "読み込めなかった：" + err.message; })
           .finally(function () { e.target.value = ""; });
       };
 
-      state = load();
-      renderEditor();
-      $("status").textContent = "レイアウトエンジンを読み込み中…";
-      loadEngine().then(function () { defaults = jQuery.extend(true, {}, options); draw(); })
-        .catch(function (err) { $("status").textContent = ""; $("error").hidden = false; $("error").textContent = "エンジンを読み込めなかった：" + err.message; });
+      // Ask the browser not to evict this site's storage under pressure (it may say no; saving still works).
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { });
+      var index = readJSON(KEY + ".index");
+      projects = index && Array.isArray(index.list) ? index.list.filter(function (p) { return readJSON(PK(p.id)); }) : [];
+      if (projects.length) {
+        pid = projects.some(function (p) { return p.id === index.last; }) ? index.last : projects[0].id;
+        state = readJSON(PK(pid)); renderProjects();
+      } else createProject(clone(SAMPLE));
+      renderEditor(); renderViews();
+      byId("msg").hidden = false; byId("msg").textContent = "レイアウトエンジンを読み込み中…";
+      loadEngine().then(function () { defaults = jQuery.extend(true, {}, options); relayout(0); })
+        .catch(function (err) { byId("msg").hidden = false; byId("msg").className = "err"; byId("msg").textContent = "エンジンを読み込めなかった：" + err.message; });
     }
   </script>
 </body>
