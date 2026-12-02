@@ -1,0 +1,2422 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "川端康成",
+   "birth": "1899年6月14日",
+   "death": "1972年4月16日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "自宅医院",
+    "start": "1899年（明治32年）6月14日",
+    "end": "1901年（明治34年）1月",
+    "place": "大阪府大阪市北区此花町1丁目79番屋敷",
+    "modernNote": "現・大阪市北区天神橋1丁目16-12",
+    "source": "S1",
+    "quote": "大阪府大阪市北区此花町1丁目79番屋敷…に…長男として誕生"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "黒田家",
+    "start": "1901年（明治34年）1月",
+    "end": "1902年（明治35年）1月",
+    "place": "西成郡豊里村大字三番745番地",
+    "modernNote": "現・大阪市東淀川区豊里6丁目2-25",
+    "source": "S1",
+    "quote": "子供たちは実家へ預け…ゲンの実家・黒田家は…三番745番地"
+   },
+   {
+    "category": "residence",
+    "subtype": "養家",
+    "name": "宿久庄の川端家",
+    "start": "1902年（明治35年）1月",
+    "end": "1914年（大正3年）8月",
+    "place": "大阪府三島郡豊川村大字宿久庄小字東村11番屋敷",
+    "modernNote": "現・茨木市宿久庄1丁目11-25",
+    "source": "S1",
+    "quote": "祖父・三八郎と祖母・カネに連れられて…宿久庄小字東村11番屋敷に移った"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "三島郡豊川尋常高等小学校",
+    "start": "1906年（明治39年）4月",
+    "end": "1912年（明治45年・大正元年）3月",
+    "place": "三島郡豊川",
+    "modernNote": "現・茨木市立豊川小学校",
+    "source": "S1",
+    "quote": "1906年（明治39年）4月、三島郡豊川尋常高等小学校…に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "大阪府立茨木中学校",
+    "start": "1912年（明治45年・大正元年）4月",
+    "end": "1917年（大正6年）3月",
+    "place": "茨木",
+    "modernNote": "現・大阪府立茨木高等学校",
+    "source": "S1",
+    "quote": "4月に大阪府立茨木中学校…に首席で入学"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "黒田家",
+    "start": "1914年（大正3年）8月",
+    "end": "1915年（大正4年）3月",
+    "place": "豊里村の母の実家",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月に康成は、母の実家・黒田家の伯父・秀太郎に引き取られ"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "茨木中学校寄宿舎",
+    "start": "1915年（大正4年）3月",
+    "end": "1917年（大正6年）3月",
+    "place": "茨木中学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1915年（大正4年）3月から、中学校の寄宿舎に入り"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "田中岩太郎・ソノ宅",
+    "start": "1917年（大正6年）3月21日",
+    "end": "1917年（大正6年）9月",
+    "place": "浅草区浅草森田町11番地",
+    "modernNote": "現・台東区浅草蔵前",
+    "source": "S1",
+    "quote": "3月21日に上京して…浅草森田町11番地…の家に居候"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "日土講習会",
+    "start": "1917年（大正6年）3月21日頃",
+    "end": "1917年（大正6年）9月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "日土講習会や駿河台の明大に併設された予備校に通い始めた"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "明大に併設された予備校",
+    "start": "1917年（大正6年）3月21日頃",
+    "end": "1917年（大正6年）9月",
+    "place": "駿河台",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "駿河台の明大に併設された予備校に通い始めた"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "第一高等学校寮",
+    "start": "1917年（大正6年）9月",
+    "end": "1920年（大正9年）7月",
+    "place": "第一高等学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月に第一高等学校…に入学した…一高時代は3年間寮生活"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "第一高等学校文科第一部乙類（英文科）",
+    "start": "1917年（大正6年）9月",
+    "end": "1920年（大正9年）7月",
+    "place": "第一高等学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月に第一高等学校の文科第一部乙類（英文科）に入学"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "伊豆一人旅",
+    "start": "1918年（大正7年）10月30日",
+    "end": "1918年（大正7年）11月7日",
+    "place": "修善寺から下田街道を湯ヶ島へ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月30日から11月7日まで…修善寺から下田街道を湯ヶ島へ旅した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "賀茂丸",
+    "start": "1918年（大正7年）11月頃",
+    "end": "1918年（大正7年）11月頃",
+    "place": "下田港からの帰京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "下田港からの帰京の賀茂丸では、受験生・後藤孟と乗り合わせた"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京帝国大学文学部英文学科",
+    "start": "1920年（大正9年）9月",
+    "end": "1922年（大正11年）6月",
+    "place": "東京帝国大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月に東京帝国大学文学部英文学科に入学"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "鈴木彦次郎の部屋",
+    "start": "1920年（大正9年）7月頃",
+    "end": "1920年（大正9年）11月",
+    "place": "東京府豊多摩郡大久保町東大久保181",
+    "modernNote": "現・新宿区新宿7丁目13",
+    "source": "S1",
+    "quote": "中西方に下宿している鈴木彦次郎の部屋に同居した"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "高橋竹次郎方",
+    "start": "1920年（大正9年）11月",
+    "end": "1921年（大正10年）5月",
+    "place": "東京市浅草区浅草小島町13",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月から…浅草小島町13の高橋竹次郎方…の二階に下宿"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "坂光子方",
+    "start": "1921年（大正10年）5月",
+    "end": "1921年（大正10年）頃",
+    "place": "浅草小島町72",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月に浅草小島町72の坂光子方に下宿先を転居した"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "戸沢常松方",
+    "start": "1921年（大正10年）頃",
+    "end": "1922年（大正11年）頃",
+    "place": "本郷区根津西須賀町13",
+    "modernNote": "現・文京区向丘2丁目",
+    "source": "S1",
+    "quote": "根津西須賀町13…の戸沢常松方…に数か月ごとに転々"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "佐々木方",
+    "start": "1922年（大正11年）頃",
+    "end": "1922年（大正11年）頃",
+    "place": "駒込林町227",
+    "modernNote": "現・千駄木5-32",
+    "source": "S1",
+    "quote": "駒込林町227…の佐々木方…に数か月ごとに転々"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "永宮志計里方",
+    "start": "1922年（大正11年）頃",
+    "end": "1923年（大正12年）頃",
+    "place": "駒込林町11",
+    "modernNote": "現・千駄木5-2-3",
+    "source": "S1",
+    "quote": "同町11…の永宮志計里方…に数か月ごとに転々"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "牧瀬方",
+    "start": "1923年（大正12年）頃",
+    "end": "1924年（大正13年）頃",
+    "place": "本郷区駒込千駄木町38",
+    "modernNote": "現・文京区千駄木1-22",
+    "source": "S1",
+    "quote": "千駄木町38…の牧瀬方などに数か月ごとに転々"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京帝国大学文学部国文学科",
+    "start": "1922年（大正11年）6月",
+    "end": "1924年（大正13年）3月",
+    "place": "東京帝国大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月に英文学科から国文学科へ移籍した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "西方寺訪問・婚約旅行",
+    "start": "1921年（大正10年）9月16日",
+    "end": "1921年（大正10年）9月頃",
+    "place": "岐阜県稲葉郡加納町6番地",
+    "modernNote": "現・岐阜市加納",
+    "source": "S1",
+    "quote": "9月16日に…岐阜県を訪ねた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "長良川湖畔の宿",
+    "start": "1921年（大正10年）10月8日",
+    "end": "1921年（大正10年）10月9日",
+    "place": "長良川湖畔",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月8日に…西方寺を訪問して長良川湖畔の宿で…結婚の約束"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "伊藤忠吉訪問",
+    "start": "1921年（大正10年）10月末",
+    "end": "1921年（大正10年）10月末",
+    "place": "岩手県岩谷堂字上堰",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月末に…岩手県岩谷堂字上堰で…父親・忠吉と…面会"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "湯治",
+    "name": "湯ヶ島湯本館",
+    "start": "1922年（大正11年）夏",
+    "end": "1922年（大正11年）夏",
+    "place": "田方郡上狩野村湯ヶ島1656番地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "この年の夏には…湯ヶ島湯本館で…『湯ヶ島での思ひ出』を…執筆"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "豊秀館",
+    "start": "1924年（大正13年）頃",
+    "end": "1925年（大正14年）頃",
+    "place": "本郷区林町190",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "川端は当時、本郷区林町190の豊秀館に下宿していた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "湯ヶ島本館",
+    "start": "1925年（大正14年）",
+    "end": "1925年（大正14年）",
+    "place": "伊豆の湯ヶ島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "この年の大半は湯ヶ島本館に滞在した"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "大橋鎮方",
+    "start": "1925年（大正14年）頃",
+    "end": "1926年（大正15年・昭和元年）4月",
+    "place": "麻布区宮村町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "川端は麻布区宮村町の大橋鎮方に下宿しつつも"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "菅忠雄宅",
+    "start": "1926年（大正15年・昭和元年）4月",
+    "end": "1927年（昭和2年）4月9日",
+    "place": "新宿区市ヶ谷左内町26",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月から菅忠雄宅へ移住した川端は…実質的な結婚生活に入った"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "逗子合宿",
+    "start": "1926年（大正15年・昭和元年）夏",
+    "end": "1926年（大正15年・昭和元年）9月頃",
+    "place": "逗子町324",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "夏に…逗子町324の菊池精米所の裏に家を借りて合宿"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "湯治",
+    "name": "湯ヶ島湯本館",
+    "start": "1926年（大正15年・昭和元年）9月頃",
+    "end": "1927年（昭和2年）4月5日",
+    "place": "湯ヶ島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月頃からは再び、湯ヶ島湯本館で生活した"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "吉田守一の借家",
+    "start": "1927年（昭和2年）4月9日",
+    "end": "1927年（昭和2年）12月",
+    "place": "東京府豊多摩郡杉並町馬橋226",
+    "modernNote": "現・杉並区高円寺南3丁目17",
+    "source": "S1",
+    "quote": "杉並町馬橋226…の借家…に4月9日から移住"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "鳥尾子爵別荘",
+    "start": "1927年（昭和2年）12月",
+    "end": "1928年（昭和3年）5月",
+    "place": "熱海小沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "12月から…熱海小沢の鳥尾子爵…の別荘を借りて移り住んだ"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "子母澤の家",
+    "start": "1928年（昭和3年）5月",
+    "end": "1928年（昭和3年）5月頃",
+    "place": "荏原郡入新井町大字新井宿字子母澤",
+    "modernNote": "現・大田区西馬込3丁目",
+    "source": "S1",
+    "quote": "5月から…入新井町大字新井宿字子母澤…に移った"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "臼田坂近辺の家",
+    "start": "1928年（昭和3年）5月頃",
+    "end": "1929年（昭和4年）9月17日",
+    "place": "荏原郡馬込町小宿389の臼田坂近辺",
+    "modernNote": "現・南馬込3丁目33",
+    "source": "S1",
+    "quote": "その後すぐ同郡馬込町小宿389の臼田坂近辺…に居住"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "上野桜木町44番地の家",
+    "start": "1929年（昭和4年）9月17日",
+    "end": "1930年（昭和5年）2月頃",
+    "place": "下谷区上野桜木町44番地",
+    "modernNote": "現・台東区上野桜木2丁目20",
+    "source": "S1",
+    "quote": "9月17日には…上野桜木町44番地…に転居"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "カジノ・フォーリー文芸部",
+    "start": "1929年（昭和4年）頃",
+    "end": "1930年（昭和5年）頃",
+    "place": "浅草",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第2次カジノ・フォーリー…の文芸部員となり"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "上野桜木町49番地の家",
+    "start": "1930年（昭和5年）2月頃",
+    "end": "1931年（昭和6年）4月",
+    "place": "上野桜木町49番地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2月頃には…上野桜木町49番地へ転居した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "文化学院文学部",
+    "start": "1930年（昭和5年）",
+    "end": null,
+    "place": "文化学院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "川端も講師として週一回出講し"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "日大",
+    "start": "1930年（昭和5年）",
+    "end": null,
+    "place": "日大",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "日大の講師もした"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "上野桜木町36番地の家",
+    "start": "1931年（昭和6年）4月",
+    "end": "1934年（昭和9年）6月頃",
+    "place": "下谷区上野桜木町36番地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月から…同じ上野桜木町36番地の少し広い家に転居"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "夏の滞在",
+    "start": "1933年（昭和8年）夏",
+    "end": "1933年（昭和8年）夏",
+    "place": "房州の上総興津",
+    "modernNote": "現・千葉県勝浦市",
+    "source": "S1",
+    "quote": "この夏は房州の上総興津…で過ごした"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "越後湯沢旅行",
+    "start": "1934年（昭和9年）6月",
+    "end": "1934年（昭和9年）6月頃",
+    "place": "新潟県の越後湯沢（南魚沼郡湯沢町）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月には初めて新潟県の越後湯沢…に旅した"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "谷中坂町の家",
+    "start": "1934年（昭和9年）6月頃",
+    "end": "1935年（昭和10年）12月5日",
+    "place": "下谷区谷中坂町79番地",
+    "modernNote": "現・台東区谷中",
+    "source": "S1",
+    "quote": "最初の越後行きから帰京後、下谷区谷中坂町79番地…に転居"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "慶応病院",
+    "start": "1935年（昭和10年）6月",
+    "end": "1935年（昭和10年）8月",
+    "place": "慶応病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月から8月には…体調を崩し慶応病院に入院"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "浄明寺宅間ヶ谷の家",
+    "start": "1935年（昭和10年）12月5日",
+    "end": "1937年（昭和12年）5月",
+    "place": "神奈川県鎌倉郡鎌倉町浄明寺宅間ヶ谷",
+    "modernNote": "現・鎌倉市浄明寺2丁目8-15、17、18のいずれか",
+    "source": "S1",
+    "quote": "12月5日には…鎌倉町浄明寺宅間ヶ谷…に転居"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "横光利一見送り",
+    "start": "1936年（昭和11年）2月20日",
+    "end": "1936年（昭和11年）2月20日",
+    "place": "神戸港",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2月20日に…船で渡欧し、川端はそれを神戸港で見送った"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "越後湯沢旅行",
+    "start": "1936年（昭和11年）5月",
+    "end": "1936年（昭和11年）5月頃",
+    "place": "越後湯沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月には越後湯沢に5度目の旅をし"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "藤屋旅館",
+    "start": "1936年（昭和11年）8月",
+    "end": "1936年（昭和11年）8月頃",
+    "place": "長野県北佐久郡軽井沢町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "初めて長野県北佐久郡軽井沢町を訪れ、藤屋旅館に滞在"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "蒲原有明の家",
+    "start": "1937年（昭和12年）5月",
+    "end": "1946年（昭和21年）10月",
+    "place": "鎌倉市二階堂325",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1937年…5月に鎌倉市二階堂325に転居した"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "軽井沢別荘",
+    "start": "1937年（昭和12年）6月頃",
+    "end": "1944年（昭和19年）頃",
+    "place": "旧軽井沢1307番地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "賞金で川端は旧軽井沢1307番地の別荘を購入した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "軽井沢別荘",
+    "start": "1937年（昭和12年）11月",
+    "end": "1937年（昭和12年）12月頃",
+    "place": "旧軽井沢1307番地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月からは別荘に滞在し、戸隠などに行き"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "全生園",
+    "start": "1937年（昭和12年）12月5日",
+    "end": "1937年（昭和12年）12月5日",
+    "place": "東京府北多摩郡東村山村",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京府北多摩郡東村山村にある…『全生園』に赴き"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "熱海聚楽ホテル",
+    "start": "1940年（昭和15年）1月",
+    "end": "1940年（昭和15年）1月頃",
+    "place": "熱海",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "『紅葉祭』…のために熱海聚楽ホテル滞在"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "慶応病院",
+    "start": "1940年（昭和15年）2月",
+    "end": "1940年（昭和15年）2月",
+    "place": "慶応病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2月に眼が見えにくくなり、慶応病院に4日間入院"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "東海道旅行",
+    "start": "1940年（昭和15年）",
+    "end": "1940年（昭和15年）",
+    "place": "三島、興津、静岡市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "三島、興津、静岡市と東海道へも旅した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "第一次満洲旅行",
+    "start": "1941年（昭和16年）4月",
+    "end": "1941年（昭和16年）頃",
+    "place": "吉林、奉天、新京、ハルピン、承徳、北京、天津、大連",
+    "modernNote": "新京（現・長春）",
+    "source": "S1",
+    "quote": "4月には…満洲国に赴いた。吉林、奉天など満洲各地を廻り"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "第二次満洲・中国旅行",
+    "start": "1941年（昭和16年）9月",
+    "end": "1941年（昭和16年）11月末",
+    "place": "奉天、撫順、黒河、ハイラル、北京、大連",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月にも…満洲に再び渡航…急遽11月末に日本に帰国"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "農家訪問",
+    "start": "1942年（昭和17年）10月",
+    "end": "1942年（昭和17年）10月頃",
+    "place": "長野県下伊那郡松尾村",
+    "modernNote": "現・飯田市",
+    "source": "S1",
+    "quote": "10月に…長野県下伊那郡松尾村…の農家を訪問"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "養女引取り",
+    "start": "1943年（昭和18年）3月12日",
+    "end": "1943年（昭和18年）3月頃",
+    "place": "故郷",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "麻紗子…を引き取りに、夫婦で3月12日に故郷に赴いた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "鹿屋航空基地",
+    "start": "1945年（昭和20年）4月",
+    "end": "1945年（昭和20年）5月末",
+    "place": "鹿児島県鹿屋航空基地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "海軍報道班員…となり…鹿屋航空基地に赴き、1か月滞在"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "鎌倉文庫",
+    "start": "1945年（昭和20年）5月1日",
+    "end": "1950年（昭和25年）",
+    "place": "八幡通り",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "貸本屋『鎌倉文庫』を八幡通りに開店した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "鎌倉文庫事務所",
+    "start": "1945年（昭和20年）9月",
+    "end": "1950年（昭和25年）",
+    "place": "東京丸ビル、のちに日本橋白木屋二階",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京丸ビル、のちに日本橋白木屋二階を事務所とした"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "鎌倉市長谷の自宅",
+    "start": "1946年（昭和21年）10月",
+    "end": "1972年（昭和47年）4月16日",
+    "place": "鎌倉市長谷264番地",
+    "modernNote": "現・長谷1丁目12-5",
+    "source": "S1",
+    "quote": "10月に鎌倉市長谷264番地…に転居し、ここが終生の住い"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "原爆被災地視察",
+    "start": "1949年（昭和24年）11月",
+    "end": "1949年（昭和24年）11月頃",
+    "place": "広島市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月には広島市に招かれ…原爆被災地を視察"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "広島・長崎慰問",
+    "start": "1950年（昭和25年）4月",
+    "end": "1950年（昭和25年）4月頃",
+    "place": "広島・長崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月には…原爆被災地の広島・長崎を慰問して廻り"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "九重高原旅行",
+    "start": "1952年（昭和27年）10月",
+    "end": "1952年（昭和27年）10月頃",
+    "place": "竹田町（現・竹田市）九重高原",
+    "modernNote": "現・竹田市",
+    "source": "S1",
+    "quote": "10月に…竹田町…九重高原を…旅した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "湯治",
+    "name": "法華院温泉",
+    "start": "1952年（昭和27年）10月",
+    "end": "1952年（昭和27年）10月頃",
+    "place": "法華院温泉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "法華院温泉に同宿していた作家志望の熊本の学生から"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "欧州歴訪",
+    "start": "1957年（昭和32年）3月22日",
+    "end": "1957年（昭和32年）5月",
+    "place": "ロンドン、フランスをはじめ、ヨーロッパ各国",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月22日に…羽田から渡欧した…5月に帰国"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "沖縄視察",
+    "start": "1958年（昭和33年）6月",
+    "end": "1958年（昭和33年）6月頃",
+    "place": "沖縄",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月には視察のため沖縄に赴いた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "東大病院",
+    "start": "1958年（昭和33年）11月",
+    "end": "1959年（昭和34年）4月",
+    "place": "東大病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月から胆石…のため東大病院に入院…翌1959年…4月に…退院"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "第30回国際ペンクラブ大会",
+    "start": "1959年（昭和34年）7月",
+    "end": "1959年（昭和34年）7月頃",
+    "place": "西ドイツのフランクフルト市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "7月に、同市で開催の第30回国際ペンクラブ大会に出席"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "アメリカ・ブラジル旅行",
+    "start": "1960年（昭和35年）5月",
+    "end": "1960年（昭和35年）8月",
+    "place": "アメリカ、ブラジルのサンパウロ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月に…渡米し、7月には…サンパウロ…に出席。8月に帰国"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "武市龍雄方",
+    "start": "1961年（昭和36年）",
+    "end": "1962年（昭和37年）頃",
+    "place": "左京区下鴨泉川町25番地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "左京区下鴨泉川町25番地に家…を借りて滞在"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "東大冲中内科",
+    "start": "1962年（昭和37年）2月",
+    "end": "1962年（昭和37年）2月頃",
+    "place": "東大冲中内科",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "睡眠薬の禁断症状により、2月に東大冲中内科に入院"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "伊豆の踊子映画ロケ見学",
+    "start": "1963年（昭和38年）5月1日",
+    "end": "1963年（昭和38年）5月1日頃",
+    "place": "伊豆",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月1日には…映画ロケ見学のため伊豆に出かけた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "第32回国際ペンクラブ大会",
+    "start": "1964年（昭和39年）6月",
+    "end": "1964年（昭和39年）8月",
+    "place": "ノルウェーのオスロ、ヨーロッパ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月には…オスロでの…大会に…出席し…8月に帰国"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "東大病院中尾内科",
+    "start": "1966年（昭和41年）1月",
+    "end": "1966年（昭和41年）3月",
+    "place": "東大病院中尾内科",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1月から3月まで肝臓炎のため、東大病院中尾内科に入院"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "札幌旅行",
+    "start": "1967年（昭和42年）12月",
+    "end": "1967年（昭和42年）12月11日頃",
+    "place": "北海道札幌",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "12月には…北海道札幌に旅行…再び札幌へ飛び"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "ノーベル賞授賞式旅行",
+    "start": "1968年（昭和43年）12月3日",
+    "end": "1968年（昭和43年）12月頃",
+    "place": "ストックホルム、パリ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "12月3日に羽田を発ち…10日…ストックホルム…帰途に寄ったパリ"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "ハワイ大学",
+    "start": "1969年（昭和44年）3月",
+    "end": "1969年（昭和44年）6月",
+    "place": "ハワイ大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月から6月にかけて…ハワイ大学に赴き"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "サンフランシスコ日本週間",
+    "start": "1969年（昭和44年）9月",
+    "end": "1969年（昭和44年）9月頃",
+    "place": "サンフランシスコ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月は…サンフランシスコ日本週間に…出席"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "穂高町訪問",
+    "start": "1970年（昭和45年）5月13日",
+    "end": "1970年（昭和45年）5月頃",
+    "place": "長野県南安曇郡穂高町",
+    "modernNote": "現・安曇野市",
+    "source": "S1",
+    "quote": "13日に長野県南安曇郡穂高町…を訪れ"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "第三回アジア作家会議",
+    "start": "1970年（昭和45年）6月15日",
+    "end": "1970年（昭和45年）6月19日頃",
+    "place": "中華民国の台北",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月15日から5日間の日程で中華民国を訪問。台北で…出席"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "第38回国際ペンクラブ大会",
+    "start": "1970年（昭和45年）6月頃",
+    "end": "1970年（昭和45年）7月2日頃",
+    "place": "京城（韓国のソウル）",
+    "modernNote": "韓国のソウル。この時は「京城」大会と呼称",
+    "source": "S1",
+    "quote": "京城…での第38回国際ペンクラブ大会に…出席"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "万葉の碑揮毫訪問",
+    "start": "1972年（昭和47年）1月21日",
+    "end": "1972年（昭和47年）1月21日",
+    "place": "奈良県桜井市、三輪山の麓の檜原神社の井寺池",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1月21日には…奈良県桜井市を…訪問し…檜原神社の井寺池に赴き"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "盲腸炎入院",
+    "start": "1972年（昭和47年）3月7日",
+    "end": "1972年（昭和47年）3月15日",
+    "place": null,
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月7日に急性盲腸炎のために入院手術し、15日に退院"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "逗子マリーナ本館417号室",
+    "start": "1972年（昭和47年）1月7日",
+    "end": "1972年（昭和47年）4月16日",
+    "place": "神奈川県逗子市の逗子マリーナ本館",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同年1月7日に仕事場用に購入していた…逗子マリーナ本館の部屋"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "逗子マリーナ本館417号室",
+    "start": "1972年（昭和47年）4月16日午後3時過ぎ",
+    "end": "1972年（昭和47年）4月16日午後6時頃",
+    "place": "神奈川県逗子市の逗子マリーナ本館",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "午後3時過ぎに到着…死亡推定時刻は午後6時頃"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "ちよ",
+    "date": "1919年（大正8年）6月",
+    "description": "一高文芸部の機関誌『校友会雑誌』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "招魂祭一景",
+    "date": "1921年（大正10年）4月",
+    "description": "第6次『新思潮』第2号に発表。"
+   },
+   {
+    "type": "work",
+    "title": "十六歳の日記",
+    "date": "1925年（大正14年）8月と9月",
+    "description": "「十七歳の日記」として『文藝春秋』に発表、のち改題。"
+   },
+   {
+    "type": "work",
+    "title": "伊豆の踊子",
+    "date": "1926年（大正15年・昭和元年）1月と2月",
+    "description": "『文藝時代』に「伊豆の踊子」「続伊豆の踊子」を分載。"
+   },
+   {
+    "type": "work",
+    "title": "感情装飾",
+    "date": "1926年（大正15年・昭和元年）6月",
+    "description": "金星堂より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "浅草紅団",
+    "date": "1929年（昭和4年）12月",
+    "description": "『東京朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "水晶幻想",
+    "date": "1931年（昭和6年）1月と7月",
+    "description": "『改造』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "抒情歌",
+    "date": "1932年（昭和7年）2月",
+    "description": "『中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "禽獣",
+    "date": "1933年（昭和8年）7月",
+    "description": "『改造』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "雪国",
+    "date": "1935年（昭和10年）1月",
+    "description": "「夕景色の鏡」「白い朝の鏡」から断続的掲載開始。"
+   },
+   {
+    "type": "work",
+    "title": "雪国",
+    "date": "1937年（昭和12年）6月",
+    "description": "書き下ろし部を加え創元社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "雪国",
+    "date": "1947年（昭和22年）10月",
+    "description": "「続雪国」を発表し完結。"
+   },
+   {
+    "type": "work",
+    "title": "名人",
+    "date": "1942年（昭和17年）8月",
+    "description": "季刊雑誌『八雲』に発表開始。"
+   },
+   {
+    "type": "work",
+    "title": "生命の樹",
+    "date": "1946年（昭和21年）7月",
+    "description": "『婦人文庫』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "千羽鶴",
+    "date": "1949年（昭和24年）5月",
+    "description": "各章の断続的発表を開始。"
+   },
+   {
+    "type": "work",
+    "title": "山の音",
+    "date": "1949年（昭和24年）9月",
+    "description": "各章の断続的発表を開始。"
+   },
+   {
+    "type": "work",
+    "title": "千羽鶴",
+    "date": "1952年（昭和27年）2月",
+    "description": "筑摩書房より単行本刊行。"
+   },
+   {
+    "type": "work",
+    "title": "山の音",
+    "date": "1954年（昭和29年）4月",
+    "description": "筑摩書房より単行本刊行。"
+   },
+   {
+    "type": "work",
+    "title": "みづうみ",
+    "date": "1954年（昭和29年）1月",
+    "description": "『新潮』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "眠れる美女",
+    "date": "1960年（昭和35年）1月",
+    "description": "『新潮』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "古都",
+    "date": "1961年（昭和36年）10月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "片腕",
+    "date": "1963年（昭和38年）8月",
+    "description": "『新潮』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "たんぽぽ",
+    "date": "1964年（昭和39年）6月",
+    "description": "『新潮』に断続的連載開始、未完。"
+   },
+   {
+    "type": "work",
+    "title": "隅田川",
+    "date": "1971年（昭和46年）11月",
+    "description": "『新潮』に発表した最後の小説。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 大阪府 大阪市 北区 此花町一丁目79番屋敷",
+    "modernAddress": "大阪府大阪市北区天神橋1丁目16-12",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市北区",
+     "天神橋一丁目",
+     "川端家自宅医院跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 大阪府 西成郡 豊里村 大字三番745番地",
+    "modernAddress": "大阪府大阪市東淀川区豊里6丁目2-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市東淀川区",
+     "豊里六丁目",
+     "黒田家跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 大阪府 三島郡 豊川村 大字宿久庄 小字東村11番屋敷",
+    "modernAddress": "大阪府茨木市宿久庄1丁目11-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "茨木市",
+     "宿久庄一丁目",
+     "宿久庄の川端家跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 大阪府 三島郡 豊川村 大字清水 三島郡豊川尋常高等小学校",
+    "modernAddress": "大阪府茨木市豊川4丁目4-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "茨木市",
+     "豊川四丁目",
+     "茨木市立豊川小学校"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 大阪府 三島郡 茨木町 大阪府立茨木中学校",
+    "modernAddress": "大阪府茨木市新庄町12-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "茨木市",
+     "新庄町",
+     "大阪府立茨木高等学校"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 大阪府 西成郡 豊里村 大字三番745番地",
+    "modernAddress": "大阪府大阪市東淀川区豊里6丁目2-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市東淀川区",
+     "豊里六丁目",
+     "黒田家跡"
+    ],
+    "confidence": 0.91
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 大阪府 三島郡 茨木町 大阪府立茨木中学校寄宿舎",
+    "modernAddress": "大阪府茨木市新庄町12-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "茨木市",
+     "新庄町",
+     "大阪府立茨木高等学校"
+    ],
+    "confidence": 0.86
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 東京市 浅草区 浅草森田町11番地",
+    "modernAddress": "東京都台東区蔵前4丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "蔵前四丁目",
+     "田中岩太郎・ソノ宅跡"
+    ],
+    "confidence": 0.68
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 東京市 日土講習会",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "日土講習会"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 東京市 神田区 駿河台 明治大学併設予備校",
+    "modernAddress": "東京都千代田区神田駿河台1丁目1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田駿河台一丁目",
+     "明治大学駿河台キャンパス"
+    ],
+    "confidence": 0.81
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 向ヶ丘弥生町 第一高等学校寄宿寮",
+    "modernAddress": "東京都文京区弥生2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "弥生二丁目",
+     "第一高等学校跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 向ヶ丘弥生町 第一高等学校",
+    "modernAddress": "東京都文京区弥生2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "弥生二丁目",
+     "第一高等学校跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 下狩野村 修善寺温泉・上狩野村 湯ヶ島",
+    "modernAddress": "静岡県伊豆市湯ケ島",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "伊豆市",
+     "湯ケ島",
+     "伊豆一人旅"
+    ],
+    "confidence": 0.79
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 静岡県 賀茂郡 下田町 下田港 賀茂丸船上",
+    "modernAddress": "静岡県下田市外ケ岡1-1",
+    "modernPath": [],
+    "confidence": 0.93
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 東京府 豊多摩郡 大久保町 大字東大久保181番地",
+    "modernAddress": "東京都新宿区新宿7丁目13",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "新宿七丁目",
+     "鈴木彦次郎の部屋跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 本富士町 東京帝国大学文学部",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 東京府 東京市 浅草区 浅草小島町13番地",
+    "modernAddress": "東京都台東区小島1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "小島一丁目",
+     "高橋竹次郎方跡"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 根津西須賀町13番地",
+    "modernAddress": "東京都文京区向丘2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "向丘二丁目",
+     "戸沢常松方跡"
+    ],
+    "confidence": 0.76
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 東京府 東京市 浅草区 浅草小島町72番地",
+    "modernAddress": "東京都台東区小島1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "小島一丁目",
+     "坂光子方跡"
+    ],
+    "confidence": 0.57
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 岐阜県 稲葉郡 加納町 6番地 西方寺",
+    "modernAddress": "岐阜県岐阜市加納新本町1丁目2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岐阜県",
+     "岐阜市",
+     "加納新本町一丁目",
+     "西方寺"
+    ],
+    "confidence": 0.66
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 岐阜県 稲葉郡 長良村 長良川畔",
+    "modernAddress": "岐阜県岐阜市長良",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岐阜県",
+     "岐阜市",
+     "長良",
+     "長良川畔の宿"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 岩手県 江刺郡 岩谷堂町 字上堰",
+    "modernAddress": "岩手県奥州市江刺岩谷堂上堰",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "奥州市",
+     "江刺岩谷堂上堰",
+     "伊藤忠吉宅跡"
+    ],
+    "confidence": 0.83
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込林町227番地",
+    "modernAddress": "東京都文京区千駄木5丁目32",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木五丁目",
+     "佐々木方跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込林町11番地",
+    "modernAddress": "東京都文京区千駄木5丁目2-3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木五丁目",
+     "永宮志計里方跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 本富士町 東京帝国大学文学部",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 25,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 上狩野村 大字湯ヶ島1656番地 湯本館",
+    "modernAddress": "静岡県伊豆市湯ケ島1656-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "伊豆市",
+     "湯ケ島",
+     "湯本館"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込千駄木町38番地",
+    "modernAddress": "東京都文京区千駄木1丁目22",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木一丁目",
+     "牧瀬方跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 27,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込林町190番地 豊秀館",
+    "modernAddress": "東京都文京区千駄木5丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木五丁目",
+     "豊秀館跡"
+    ],
+    "confidence": 0.61
+   },
+   {
+    "i": 28,
+    "historicalAddress": "大日本帝国 東京府 東京市 麻布区 宮村町",
+    "modernAddress": "東京都港区元麻布2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "元麻布二丁目",
+     "大橋鎮方跡"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 上狩野村 大字湯ヶ島1656番地 湯本館",
+    "modernAddress": "静岡県伊豆市湯ケ島1656-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "伊豆市",
+     "湯ケ島",
+     "湯本館"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 東京府 東京市 牛込区 市谷左内町26番地",
+    "modernAddress": "東京都新宿区市谷左内町26",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "市谷左内町",
+     "菅忠雄宅跡"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 神奈川県 三浦郡 逗子町 324番地",
+    "modernAddress": "神奈川県逗子市逗子",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "逗子市",
+     "逗子",
+     "逗子合宿所跡"
+    ],
+    "confidence": 0.48
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 上狩野村 大字湯ヶ島1656番地 湯本館",
+    "modernAddress": "静岡県伊豆市湯ケ島1656-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "伊豆市",
+     "湯ケ島",
+     "湯本館"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 33,
+    "historicalAddress": "大日本帝国 東京府 豊多摩郡 杉並町 大字馬橋226番地",
+    "modernAddress": "東京都杉並区高円寺南3丁目17",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "杉並区",
+     "高円寺南三丁目",
+     "吉田守一の借家跡"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 34,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 熱海町 小沢 鳥尾子爵別荘",
+    "modernAddress": "静岡県熱海市西山町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "西山町",
+     "鳥尾子爵別荘跡"
+    ],
+    "confidence": 0.49
+   },
+   {
+    "i": 35,
+    "historicalAddress": "大日本帝国 東京府 荏原郡 入新井町 大字新井宿 字子母澤",
+    "modernAddress": "東京都大田区西馬込3丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "大田区",
+     "西馬込三丁目",
+     "子母澤の家跡"
+    ],
+    "confidence": 0.91
+   },
+   {
+    "i": 36,
+    "historicalAddress": "大日本帝国 東京府 荏原郡 馬込町 大字馬込 字小宿389番地",
+    "modernAddress": "東京都大田区南馬込3丁目33",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "大田区",
+     "南馬込三丁目",
+     "臼田坂近辺の家跡"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 37,
+    "historicalAddress": "大日本帝国 東京府 東京市 浅草区 浅草公園六区 カジノ・フォーリー",
+    "modernAddress": "東京都台東区浅草2丁目6",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "浅草二丁目",
+     "カジノ・フォーリー跡"
+    ],
+    "confidence": 0.73
+   },
+   {
+    "i": 38,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野桜木町44番地",
+    "modernAddress": "東京都台東区上野桜木2丁目20",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "上野桜木二丁目",
+     "川端康成旧居跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 39,
+    "historicalAddress": "大日本帝国 東京府 東京市 神田区 駿河台 文化学院",
+    "modernAddress": "東京都千代田区神田駿河台2丁目5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田駿河台二丁目",
+     "文化学院跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 40,
+    "historicalAddress": "大日本帝国 東京府 東京市 神田区 三崎町 日本大学",
+    "modernAddress": "東京都千代田区神田三崎町2丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田三崎町二丁目",
+     "日本大学"
+    ],
+    "confidence": 0.76
+   },
+   {
+    "i": 41,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野桜木町49番地",
+    "modernAddress": "東京都台東区上野桜木2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "上野桜木二丁目",
+     "川端康成旧居跡"
+    ],
+    "confidence": 0.67
+   },
+   {
+    "i": 42,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野桜木町36番地",
+    "modernAddress": "東京都台東区上野桜木1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "上野桜木一丁目",
+     "川端康成旧居跡"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 43,
+    "historicalAddress": "大日本帝国 千葉県 夷隅郡 興津町 上総興津",
+    "modernAddress": "千葉県勝浦市興津",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "千葉県",
+     "勝浦市",
+     "興津",
+     "夏の滞在地"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 44,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 谷中坂町79番地",
+    "modernAddress": "東京都台東区谷中1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "谷中一丁目",
+     "川端康成旧居跡"
+    ],
+    "confidence": 0.66
+   },
+   {
+    "i": 45,
+    "historicalAddress": "大日本帝国 新潟県 南魚沼郡 湯沢村",
+    "modernAddress": "新潟県南魚沼郡湯沢町湯沢",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "新潟県",
+     "湯沢町",
+     "湯沢",
+     "越後湯沢滞在地"
+    ],
+    "confidence": 0.89
+   },
+   {
+    "i": 46,
+    "historicalAddress": "大日本帝国 東京府 東京市 四谷区 信濃町35番地 慶應義塾大学病院",
+    "modernAddress": "東京都新宿区信濃町35",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "信濃町",
+     "慶應義塾大学病院"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 47,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉郡 鎌倉町 大字浄明寺 字宅間ヶ谷",
+    "modernAddress": "神奈川県鎌倉市浄明寺2丁目8-15",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "浄明寺二丁目",
+     "川端康成旧居跡"
+    ],
+    "confidence": 0.74
+   },
+   {
+    "i": 48,
+    "historicalAddress": "大日本帝国 兵庫県 神戸市 神戸区 神戸港",
+    "modernAddress": "兵庫県神戸市中央区新港町4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市中央区",
+     "新港町",
+     "神戸港"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 49,
+    "historicalAddress": "大日本帝国 新潟県 南魚沼郡 湯沢村",
+    "modernAddress": "新潟県南魚沼郡湯沢町湯沢",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "新潟県",
+     "湯沢町",
+     "湯沢",
+     "越後湯沢滞在地"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 50,
+    "historicalAddress": "大日本帝国 長野県 北佐久郡 軽井沢町 藤屋旅館",
+    "modernAddress": "長野県北佐久郡軽井沢町軽井沢",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "軽井沢町",
+     "軽井沢",
+     "藤屋旅館跡"
+    ],
+    "confidence": 0.57
+   },
+   {
+    "i": 51,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉市 二階堂325番地",
+    "modernAddress": "神奈川県鎌倉市二階堂325",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "二階堂",
+     "蒲原有明旧居跡"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 52,
+    "historicalAddress": "大日本帝国 長野県 北佐久郡 軽井沢町 大字軽井沢1307番地",
+    "modernAddress": "長野県北佐久郡軽井沢町軽井沢1307",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "軽井沢町",
+     "旧軽井沢",
+     "川端康成別荘跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 53,
+    "historicalAddress": "大日本帝国 東京府 北多摩郡 東村山村 全生病院",
+    "modernAddress": "東京都東村山市青葉町4丁目1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "東村山市",
+     "青葉町四丁目",
+     "国立療養所多磨全生園"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 54,
+    "historicalAddress": "大日本帝国 静岡県 熱海市 熱海 聚楽ホテル",
+    "modernAddress": "静岡県熱海市田原本町2-19",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "田原本町",
+     "熱海聚楽ホテル"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 55,
+    "historicalAddress": "大日本帝国 静岡県 三島市・庵原郡興津町・静岡市",
+    "modernAddress": "静岡県静岡市葵区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "静岡市葵区",
+     "追手町",
+     "東海道旅行"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 56,
+    "historicalAddress": "大日本帝国 東京府 東京市 四谷区 信濃町35番地 慶應義塾大学病院",
+    "modernAddress": "東京都新宿区信濃町35",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "信濃町",
+     "慶應義塾大学病院"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 57,
+    "historicalAddress": "満洲国 吉林省 吉林市・奉天省 奉天市・新京特別市・濱江省 哈爾濱市・中華民国 河北省 承徳・北平市・天津市・関東州 大連市",
+    "modernAddress": "中国吉林省長春市",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "吉林省",
+     "長春市",
+     "南関区",
+     "第一次満洲旅行"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 58,
+    "historicalAddress": "満洲国 奉天省 奉天市・撫順市・黒河省 黒河街・興安北省 海拉爾市・中華民国 北京特別市・関東州 大連市",
+    "modernAddress": "中国遼寧省瀋陽市",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "遼寧省",
+     "瀋陽市",
+     "瀋河区",
+     "第二次満洲・中国旅行"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 59,
+    "historicalAddress": "大日本帝国 長野県 下伊那郡 松尾村",
+    "modernAddress": "長野県飯田市松尾",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "飯田市",
+     "松尾",
+     "訪問農家"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 60,
+    "historicalAddress": "大日本帝国 大阪府 三島郡 豊川村 大字宿久庄",
+    "modernAddress": "大阪府茨木市宿久庄1丁目11-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "茨木市",
+     "宿久庄一丁目",
+     "川端康成旧居跡"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 61,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉市 二階堂325番地",
+    "modernAddress": "神奈川県鎌倉市二階堂325",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "二階堂",
+     "蒲原有明旧居跡"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 62,
+    "historicalAddress": "大日本帝国 鹿児島県 鹿屋市 大日本帝国海軍鹿屋航空基地",
+    "modernAddress": "鹿児島県鹿屋市西原3丁目11-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "鹿児島県",
+     "鹿屋市",
+     "西原三丁目",
+     "海上自衛隊鹿屋航空基地"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 63,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉市 雪ノ下 八幡通り 鎌倉文庫",
+    "modernAddress": "神奈川県鎌倉市雪ノ下1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "雪ノ下一丁目",
+     "鎌倉文庫跡"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 64,
+    "historicalAddress": "大日本帝国 東京都 麹町区 丸ノ内二丁目 丸ノ内ビルヂング 鎌倉文庫事務所",
+    "modernAddress": "東京都千代田区丸の内2丁目4-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "丸の内二丁目",
+     "丸の内ビルディング"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 65,
+    "historicalAddress": "日本国 神奈川県 鎌倉市 長谷264番地",
+    "modernAddress": "神奈川県鎌倉市長谷1丁目12-5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "長谷一丁目",
+     "川端康成旧邸"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 66,
+    "historicalAddress": "日本国 広島県 広島市",
+    "modernAddress": "広島県広島市中区中島町1-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "広島県",
+     "広島市中区",
+     "中島町",
+     "広島平和記念公園"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 67,
+    "historicalAddress": "日本国 広島県 広島市・長崎県 長崎市",
+    "modernAddress": "広島県広島市中区中島町1-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "広島県",
+     "広島市中区",
+     "中島町",
+     "広島平和記念公園"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 68,
+    "historicalAddress": "日本国 大分県 直入郡 竹田町 九重高原",
+    "modernAddress": "大分県竹田市久住町大字久住",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "竹田市",
+     "久住町久住",
+     "九重高原"
+    ],
+    "confidence": 0.76
+   },
+   {
+    "i": 69,
+    "historicalAddress": "日本国 大分県 玖珠郡 飯田村 法華院温泉",
+    "modernAddress": "大分県竹田市久住町大字有氏1778-9",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "竹田市",
+     "久住町有氏",
+     "法華院温泉山荘"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 70,
+    "historicalAddress": "イギリス ロンドン・フランス共和国ほかヨーロッパ各国",
+    "modernAddress": "London, United Kingdom",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン",
+     "ロンドン中心部",
+     "欧州歴訪"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 71,
+    "historicalAddress": "アメリカ合衆国統治下 琉球列島 沖縄",
+    "modernAddress": "沖縄県那覇市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "沖縄県",
+     "那覇市",
+     "泉崎一丁目",
+     "沖縄視察"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 72,
+    "historicalAddress": "日本国 東京都 文京区 本富士町 東京大学医学部附属病院",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学医学部附属病院"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 73,
+    "historicalAddress": "ドイツ連邦共和国 ヘッセン州 フランクフルト・アム・マイン",
+    "modernAddress": "Frankfurt am Main, Hessen, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ヘッセン州",
+     "フランクフルト・アム・マイン",
+     "インネンシュタット",
+     "第30回国際ペンクラブ大会会場"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 74,
+    "historicalAddress": "アメリカ合衆国・ブラジル合衆国 サンパウロ州 サンパウロ市",
+    "modernAddress": "São Paulo, State of São Paulo, Brazil",
+    "modernPath": [
+     "南アメリカ",
+     "ブラジル",
+     "サンパウロ州",
+     "サンパウロ市",
+     "セー",
+     "アメリカ・ブラジル旅行"
+    ],
+    "confidence": 0.52
+   },
+   {
+    "i": 75,
+    "historicalAddress": "日本国 京都府 京都市 左京区 下鴨泉川町25番地",
+    "modernAddress": "京都府京都市左京区下鴨泉川町25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市左京区",
+     "下鴨泉川町",
+     "武市龍雄方"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 76,
+    "historicalAddress": "日本国 神奈川県 鎌倉市 長谷264番地",
+    "modernAddress": "神奈川県鎌倉市長谷1丁目12-5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "長谷一丁目",
+     "川端康成旧邸"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 77,
+    "historicalAddress": "日本国 東京都 文京区 本富士町 東京大学医学部附属病院 冲中内科",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学医学部附属病院"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 78,
+    "historicalAddress": "日本国 静岡県 伊豆地方",
+    "modernAddress": "静岡県伊豆市湯ケ島",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "伊豆市",
+     "湯ケ島",
+     "伊豆の踊子映画ロケ地"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 79,
+    "historicalAddress": "ノルウェー王国 オスロ市",
+    "modernAddress": "Oslo, Norway",
+    "modernPath": [
+     "ヨーロッパ",
+     "ノルウェー",
+     "オスロ県",
+     "オスロ市",
+     "セントルム",
+     "第32回国際ペンクラブ大会会場"
+    ],
+    "confidence": 0.73
+   },
+   {
+    "i": 80,
+    "historicalAddress": "日本国 東京都 文京区 本郷七丁目 東京大学医学部附属病院 中尾内科",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学医学部附属病院"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 81,
+    "historicalAddress": "日本国 北海道 札幌市",
+    "modernAddress": "北海道札幌市中央区北1条西2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "北海道",
+     "札幌市中央区",
+     "北一条西二丁目",
+     "札幌旅行"
+    ],
+    "confidence": 0.54
+   },
+   {
+    "i": 82,
+    "historicalAddress": "スウェーデン王国 ストックホルム市・フランス共和国 パリ市",
+    "modernAddress": "Stockholm Concert Hall, Hötorget 8, Stockholm, Sweden",
+    "modernPath": [
+     "ヨーロッパ",
+     "スウェーデン",
+     "ストックホルム県",
+     "ストックホルム市",
+     "ノルマルム",
+     "ストックホルム・コンサートホール"
+    ],
+    "confidence": 0.79
+   },
+   {
+    "i": 83,
+    "historicalAddress": "アメリカ合衆国 ハワイ州 ホノルル市 ハワイ大学マノア校",
+    "modernAddress": "2500 Campus Road, Honolulu, HI 96822, USA",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "ハワイ州",
+     "ホノルル市郡",
+     "マノア",
+     "ハワイ大学マノア校"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 84,
+    "historicalAddress": "アメリカ合衆国 カリフォルニア州 サンフランシスコ市",
+    "modernAddress": "San Francisco, California, USA",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "カリフォルニア州",
+     "サンフランシスコ市郡",
+     "サンフランシスコ",
+     "日本週間会場"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 85,
+    "historicalAddress": "日本国 長野県 南安曇郡 穂高町",
+    "modernAddress": "長野県安曇野市穂高",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "安曇野市",
+     "穂高",
+     "穂高町訪問地"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 86,
+    "historicalAddress": "大韓民国 ソウル特別市",
+    "modernAddress": "Seoul, Republic of Korea",
+    "modernPath": [
+     "アジア",
+     "韓国",
+     "ソウル特別市",
+     "ソウル特別市",
+     "中区",
+     "第38回国際ペンクラブ大会会場"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 87,
+    "historicalAddress": "中華民国 台湾省 台北市",
+    "modernAddress": "Taipei, Taiwan",
+    "modernPath": [
+     "アジア",
+     "台湾",
+     "台北市",
+     "台北市",
+     "中正区",
+     "第三回アジア作家会議会場"
+    ],
+    "confidence": 0.76
+   },
+   {
+    "i": 88,
+    "historicalAddress": "日本国 神奈川県 鎌倉市 小坪 逗子マリーナ本館417号室",
+    "modernAddress": "神奈川県逗子市小坪5丁目23-9",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "逗子市",
+     "小坪五丁目",
+     "逗子マリーナ本館417号室"
+    ],
+    "confidence": 0.93
+   },
+   {
+    "i": 89,
+    "historicalAddress": "日本国 奈良県 桜井市 三輪 檜原神社 井寺池",
+    "modernAddress": "奈良県桜井市三輪1422",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "桜井市",
+     "三輪",
+     "檜原神社"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 90,
+    "historicalAddress": "",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.0
+   }
+  ]
+ }
+}

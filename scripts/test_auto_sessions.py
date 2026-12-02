@@ -23,7 +23,7 @@ shiba = attach_place(data, ["東京都", "港区", "芝大門", "梅泉堂"], "�
 assert attach_place(data, ["東京都", "港区", "芝大門", "梅泉堂"]) == shiba
 leaf = next(loc for loc in data["locations"] if loc["id"] == shiba)
 assert leaf["formattedLink"] == "江戸芝中門前町 = 東京都港区芝大門"
-assert leaf["modernPath"] == ["アジア", "日本", "関東地方", "東京都", "港区", "芝大門", "梅泉堂"]
+assert leaf["modernPath"] == ["アジア", "日本", "東京都", "港区", "芝大門", "梅泉堂"]
 assert len(data["locations"]) == len(base["locations"]) + 1
 # Existing ward, new town; "東京" is normalized to the prefecture.
 yokodera = attach_place(data, ["東京", "新宿区", "横寺町"], "牛込区横寺町")
@@ -37,15 +37,15 @@ assert names(data)[attach_place(data, ["栃木県", None, "null", "塩原"])] ==
 assert "None" not in str(names(data).values())
 # Continent-first paths, and the short forms older prompts or pasted JSON use.
 cp = lambda path: auto_sessions.canonical_path(data, path)
-assert cp(["東京", "港区"]) == ["アジア", "日本", "関東地方", "東京都", "港区"]
-assert cp(["日本", "栃木県", "那須塩原市"]) == ["アジア", "日本", "関東地方", "栃木県", "那須塩原市"]
-assert cp(["北海道", "札幌市"]) == ["アジア", "日本", "北海道地方", "北海道", "札幌市"]
+assert cp(["東京", "港区"]) == ["アジア", "日本", "東京都", "港区"]
+assert cp(["日本", "栃木県", "那須塩原市"]) == ["アジア", "日本", "栃木県", "那須塩原市"]
+assert cp(["北海道", "札幌市"]) == ["アジア", "日本", "北海道", "札幌市"]
 assert cp(["イギリス", "ロンドン"]) == ["ヨーロッパ", "イギリス", "イングランド", "ロンドン"]  # state bridged
 # 7 slots: a skipped tier is filled from the place's known branch; a facility never lands in 市区町村.
-tokyo_univ = ["アジア", "日本", "関東地方", "東京都", "文京区", "本郷", "東京大学"]
+tokyo_univ = ["アジア", "日本", "東京都", "文京区", "本郷", "東京大学"]
 assert cp(["東京都", "東京大学"]) == tokyo_univ and cp(["日本", "東京大学"]) == tokyo_univ
-assert cp(["島根県", "松江市"]) == ["アジア", "日本", "中国地方", "島根県", "松江市"]
-assert cp(["大阪府", "大阪市", "中央区", "北浜", "適塾"]) == ["アジア", "日本", "近畿地方", "大阪府", "大阪市中央区", "北浜", "適塾"]
+assert cp(["島根県", "松江市"]) == ["アジア", "日本", "島根県", "松江市"]
+assert cp(["大阪府", "大阪市", "中央区", "北浜", "適塾"]) == ["アジア", "日本", "大阪府", "大阪市中央区", "北浜", "適塾"]
 for bad in (["東京都", "未知の私塾"], ["日本", "未知の私塾"]):
     try:
         cp(bad)
@@ -62,7 +62,7 @@ else:
 # Overseas study, 6 levels deep: reuses ドイツ > バイエルン州 > ミュンヘン and links the old name country-first.
 munich = attach_place(data, ["ヨーロッパ", "ドイツ", "バイエルン州", "ミュンヘン", "シュヴァービング", "ミュンヘン大学 衛生学研究所"], "ミュンヘン大学衛生学研究所")
 paths = migrate_continents.tree_paths(data)
-assert paths[munich] == ["ヨーロッパ", "ドイツ", "バイエルン州", "ミュンヘン", "シュヴァービング", "シュヴァービング（町字不明）", "ミュンヘン大学 衛生学研究所"]
+assert paths[munich] == ["ヨーロッパ", "ドイツ", "バイエルン州", "ミュンヘン", "シュヴァービング", "ミュンヘン大学 衛生学研究所"]  # district fills slot 4: no bridge
 assert next(l for l in data["locations"] if l["id"] == munich)["formattedLink"] == "ミュンヘン大学衛生学研究所 = ドイツ・バイエルン州・ミュンヘン・シュヴァービング・ミュンヘン大学 衛生学研究所"
 # A name already used elsewhere is disambiguated, not duplicated.
 kyoto = attach_place(data, ["大阪府", "大阪市", "京都"])
@@ -94,7 +94,7 @@ reply = {
     ],
 }
 calls = []
-auto_sessions.call_codex_cli = lambda prompt: (calls.append(prompt), copy.deepcopy(reply))[1]
+auto_sessions.call_codex_cli = lambda prompt, *_: (calls.append(prompt), copy.deepcopy(reply))[1]
 auto_sessions.fetch_article = lambda url: ("尾崎紅葉", "https://ja.wikipedia.org/wiki/尾崎紅葉", ["江戸芝中門前町（現・東京都港区芝大門）に生まれる"])
 data = copy.deepcopy(base)
 koyo = next(p for p in data["characters"] if p["name"] == "尾崎紅葉")
@@ -127,15 +127,15 @@ bad = copy.deepcopy(data); bad["events"][-1]["id"] = bad["events"][-2]["id"]
 assert any("ID" in e for e in validate(bad))
 
 # Fallback chain: Codex CLI fails (quota) -> Claude Code CLI answers.
-def quota(prompt):
+def quota(prompt, *_):
     raise ValueError("codex: You exceeded your current quota")
 auto_sessions.call_codex_cli = quota
-auto_sessions.call_claude_cli = lambda prompt: copy.deepcopy(reply)
+auto_sessions.call_claude_cli = lambda prompt, *_: copy.deepcopy(reply)
 events = list(auto_sessions.run("尾崎紅葉", copy.deepcopy(base)))
 assert events[3]["detail"].startswith("Claude Code CLI:") and "result" in events[-1]
 
 # Both fail -> a hand-off carrying the full prompt (system + article), no error.
-def no_cli(prompt):
+def no_cli(prompt, *_):
     raise ValueError("claude コマンドが見つかりません。")
 auto_sessions.call_claude_cli = no_cli
 events = list(auto_sessions.run("尾崎紅葉", copy.deepcopy(base)))
@@ -157,9 +157,9 @@ else:
 
 # AUTO_SESSIONS_LLM=claude skips Codex entirely; Gemini is never called.
 os.environ["AUTO_SESSIONS_LLM"] = "claude"
-auto_sessions.call_codex_cli = lambda prompt: (_ for _ in ()).throw(AssertionError("Codex must not be called"))
+auto_sessions.call_codex_cli = lambda prompt, *_: (_ for _ in ()).throw(AssertionError("Codex must not be called"))
 article_import.call_gemini_json = lambda system, prompt: (_ for _ in ()).throw(AssertionError("Gemini must not be called"))
-auto_sessions.call_claude_cli = lambda prompt: copy.deepcopy(reply)
+auto_sessions.call_claude_cli = lambda prompt, *_: copy.deepcopy(reply)
 assert auto_sessions.extract("p")[1] == "Claude Code CLI"
 del os.environ["AUTO_SESSIONS_LLM"]
 

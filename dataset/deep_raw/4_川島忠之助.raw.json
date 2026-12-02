@@ -1,0 +1,392 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "川島忠之助",
+   "birth": "1853年6月9日（嘉永6年5月3日）",
+   "death": "1938年（昭和13年）7月14日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1853年（嘉永6年）5月3日",
+    "end": null,
+    "place": "江戸本所外手町",
+    "modernNote": "現・東京都墨田区",
+    "source": "S1",
+    "quote": "外手町の御料所の手代、川島奥六知脩の末子として生まれる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "6歳の頃",
+    "end": null,
+    "place": "飛騨高山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父の赴任に伴い、6歳の頃に飛騨高山に移り住む"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "横須賀製鉄所",
+    "start": "1868年（明治元年）末",
+    "end": "1870年（明治3年）",
+    "place": "横須賀",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横須賀製鉄所に製図工見習工として就職してフランス語を修める"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "横須賀製鉄所",
+    "start": "1868年（明治元年）末",
+    "end": "1870年（明治3年）",
+    "place": "横須賀",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横須賀製鉄所に製図工見習工として就職してフランス語を修める"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "横須賀製鉄所",
+    "start": "1868年（明治元年）末",
+    "end": "1870年（明治3年）",
+    "place": "横須賀",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横須賀製鉄所に製図工見習工として就職してフランス語を修める"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "B・アレクサンドル邸",
+    "start": "1870年（明治3年）",
+    "end": null,
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜のフランス人歯科医B・アレクサンドルの家に住み込んで働きながら"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "B・アレクサンドル邸",
+    "start": "1870年（明治3年）",
+    "end": null,
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜のフランス人歯科医B・アレクサンドルの家に住み込んで働きながら"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "横須賀製鉄所",
+    "start": "1873年頃",
+    "end": "1873年（明治6年）2月ないし3月",
+    "place": "横須賀",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "再び横須賀製鉄所に入所し、フランス語・造船学・機械学を学ぶ。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "横須賀製鉄所",
+    "start": "1873年頃",
+    "end": "1873年（明治6年）2月ないし3月",
+    "place": "横須賀",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "再び横須賀製鉄所に入所し、フランス語・造船学・機械学を学ぶ。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "横須賀製鉄所",
+    "start": "1873年頃",
+    "end": "1873年（明治6年）2月ないし3月",
+    "place": "横須賀",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "再び横須賀製鉄所に入所し、フランス語・造船学・機械学を学ぶ。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "富岡製糸場",
+    "start": "1873年（明治6年）2月ないし3月",
+    "end": "1873年（明治6年）秋の初め",
+    "place": "富岡製糸場",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "富岡製糸場に通訳の任務を帯びて赴任するが、同年秋の初めに退職している。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "富岡製糸場",
+    "start": "1873年（明治6年）2月ないし3月",
+    "end": "1873年（明治6年）秋の初め",
+    "place": "富岡製糸場",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "富岡製糸場に通訳の任務を帯びて赴任するが、同年秋の初めに退職している。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1873年（明治6年）秋頃",
+    "end": null,
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜の蘭八番館の番頭となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "蘭八番館",
+    "start": "1874年",
+    "end": null,
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜の蘭八番館の番頭となる。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路",
+    "name": null,
+    "start": "1876年",
+    "end": "1877年",
+    "place": "欧米",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1876年から1877年にかけて欧米渡航を経験"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1881年頃",
+    "end": "1895年（明治28年）",
+    "place": "リヨン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜正金銀行リヨン出張所に赴任、1895年（明治28年）までの14年間、在仏生活を送る。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "横浜正金銀行リヨン出張所",
+    "start": "1881年頃",
+    "end": "1895年（明治28年）",
+    "place": "リヨン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜正金銀行リヨン出張所に赴任、1895年（明治28年）までの14年間、在仏生活を送る。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "横浜正金銀行東京支店",
+    "start": "1895年（明治28年）",
+    "end": "1912年（明治45年）",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "フランスから帰国したのち、1912年（明治45年）まで...銀行員生活を送る。"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "自宅",
+    "start": "1895年（明治28年）",
+    "end": "1938年（昭和13年）7月14日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1938年（昭和13年）7月14日、自宅で没した。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "八十日間世界一周",
+    "date": "1878年",
+    "description": "和訳して刊行。日本で初めてフランス文学を原典から翻訳した。"
+   },
+   {
+    "type": "work",
+    "title": "虚無党退治奇談",
+    "date": "1882年（明治5年）",
+    "description": "ポール・ヴェルニエの作品を公刊。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本 武蔵国 江戸 本所外手町",
+    "modernAddress": "東京都墨田区本所",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "墨田区",
+     "本所",
+     "川島忠之助生家跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 神奈川県 三浦郡 横須賀村",
+    "modernAddress": "神奈川県横須賀市汐入町1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横須賀市",
+     "汐入町",
+     "ヴェルニー公園(横須賀製鉄所跡)"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 神奈川県 横浜 横浜居留地",
+    "modernAddress": "神奈川県横浜市中区山下町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "山下町",
+     "B・アレクサンドル邸跡"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 神奈川県 三浦郡 横須賀村",
+    "modernAddress": "神奈川県横須賀市汐入町1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横須賀市",
+     "汐入町",
+     "ヴェルニー公園(横須賀製鉄所跡)"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 群馬県 甘楽郡 富岡町",
+    "modernAddress": "群馬県富岡市富岡1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "富岡市",
+     "富岡",
+     "富岡製糸場"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 神奈川県 横浜",
+    "modernAddress": "神奈川県横浜市中区海岸通1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "海岸通",
+     "象の鼻パーク(横浜港旧桟橋)"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 神奈川県 横浜 横浜居留地八番",
+    "modernAddress": "神奈川県横浜市中区山下町8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "山下町",
+     "横浜居留地八番(蘭八番館跡)"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 7,
+    "historicalAddress": "欧米",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.8
+   },
+   {
+    "i": 8,
+    "historicalAddress": "フランス共和国 ローヌ県 リヨン",
+    "modernAddress": "Lyon, France",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス",
+     "オーヴェルニュ・ローヌ=アルプ地域圏",
+     "リヨン"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 9,
+    "historicalAddress": "フランス共和国 ローヌ県 リヨン",
+    "modernAddress": "Lyon, France",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス",
+     "オーヴェルニュ・ローヌ=アルプ地域圏",
+     "リヨン"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.15
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 東京市 日本橋区 本石町",
+    "modernAddress": "東京都中央区日本橋本石町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "日本橋本石町",
+     "横浜正金銀行東京支店跡"
+    ],
+    "confidence": 0.25
+   }
+  ]
+ }
+}

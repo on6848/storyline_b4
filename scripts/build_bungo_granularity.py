@@ -1,23 +1,31 @@
 import json
+import re
 from copy import deepcopy
 from pathlib import Path
+
+from auto_sessions import PREF_REGION, REGIONS
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "dataset" / "bungo_relationships.json"
 
-# One view per level of the tree 大州 > 国 > 地方・州 > 都道府県・主要都市 > 市区町村 > 町名 > 施設 (> 詳細):
-# a view shows each place as its ancestor at that depth; the facility view shows the leaves themselves.
+# One view per slot of the tree 大州 > 国 > 都道府県・州 > 市区町村 > 町字 > 施設 > 部局, plus 地方
+# (derived from the prefecture): a view shows each place as its ancestor at that slot.
 LEVELS = [
     ("continent", "大州", "bungo_continent.json", "storyline_continent.html"),
     ("country", "国", "bungo_country.json", "storyline_country.html"),
     ("region", "地方・州", "bungo_region.json", "storyline_region.html"),
     ("prefecture", "都道府県・主要都市", "bungo_prefecture.json", "storyline_prefecture.html"),
     ("city", "市区町村", "bungo_city.json", "storyline_city.html"),
-    ("facility", "施設・詳細", "bungo_facility.json", "storyline_facility.html"),
+    ("district", "町丁・地区", "bungo_district.json", "storyline_district.html"),
+    ("facility", "施設・拠点", "bungo_facility.json", "storyline_facility.html"),
+    ("subfacility", "詳細部局", "bungo_subfacility.json", "storyline_subfacility.html"),
 ]
-# Slots of the 7-slot place path (auto_sessions.SLOTS): 施設 is slot 6, or the place itself when shallower.
-LEVEL_DEPTH = {"continent": 0, "country": 1, "region": 2, "prefecture": 3, "city": 4, "facility": 6}
+# Slot of each view in the place path (auto_sessions.SLOTS); "region" has none (see level_location).
+LEVEL_DEPTH = {"continent": 0, "country": 1, "prefecture": 2, "city": 3, "district": 4, "facility": 5, "subfacility": 6}
+# A unique name's suffix that is only there to tell same-named places apart: 町田（鹿足郡津和野町） under
+# 鹿足郡津和野町, or the 文京区（町字不明） placeholder. Views show the plain name.
+NAME_SUFFIX = re.compile(r"^(.+)（(.+)）$")
 
 def walk_tree(node, parent=None, depth=0, meta=None):
     if meta is None:
@@ -43,8 +51,14 @@ def path_to_root(loc_id, meta):
 
 
 def level_location(loc_id, level, names, meta):
-    """The place's ancestor (or itself) at the view's depth; a place shallower than that stands for itself."""
+    """The place's ancestor (or itself) at the view's depth; a place shallower than that stands for itself.
+    地方 is not a tree slot: a Japanese prefecture maps to its 地方 place (add_region_places), abroad the state stands."""
     path = path_to_root(loc_id, meta)
+    if level == "region":
+        prefecture = names.get(path[2]) if len(path) > 2 else None
+        if prefecture in PREF_REGION:
+            return next(i for i, name in names.items() if name == PREF_REGION[prefecture])
+        level = "prefecture"
     depth = LEVEL_DEPTH[level]
     return path[depth] if len(path) > depth else path[-1]
 
@@ -184,7 +198,8 @@ def explicit_location_by_member_and_time(base, level, names, meta, labels, time_
             # The main (solid) line follows the residence; with no category, the shortest stay wins as before.
             priority = (0 if session.get("category") == "residence" else 1, duration, -session["id"])
             for member in session["members"]:
-                by_member.setdefault(member, {}).setdefault(t_idx, []).append({"loc": loc, "group": group, "priority": priority})
+                by_member.setdefault(member, {}).setdefault(t_idx, []).append(
+                    {"loc": loc, "group": group, "priority": priority, "residence": session.get("category") in (None, "residence")})
     for member in by_member.values():
         for entries in member.values():
             entries.sort(key=lambda entry: entry["priority"])
@@ -206,7 +221,7 @@ def infer_member_location_at_time(t, explicit_by_time):
     return None
 
 
-def branch_characters(base, explicit, time_values, names):
+def branch_characters(base, explicit, time_values, names, meta):
     """Ubiquitous actors (Di Giacomo et al., GD 2020): while a member is in several
     places at once, every location other than the main line's becomes a sub-actor
     (dashed branch) that is a member of real sessions at that location, so the
@@ -233,12 +248,41 @@ def branch_characters(base, explicit, time_values, names):
         if start >= end:
             continue
         characters.append({
-            "id": next_id, "name": f"{by_id[member]['name']}（{names.get(loc, '')}）", "branchOf": member,
+            "id": next_id, "name": f"{by_id[member]['name']}（{display_name(loc, names, meta) if loc in names else ''}）", "branchOf": member,
             "birthYear": time_values[start], "deathYear": time_values[end],
             "branchLocation": loc, "branchGroup": group, "startIndex": start, "endIndex": end,
         })
         next_id += 1
     return characters
+
+
+def non_residence_spans(base, explicit, branches, time_values):
+    """{line id: [[start year, end year], ...]} where a drawn line stands for a stay that is not a residence
+    (school, work, travel, hospital): the views draw those stretches dashed and thin, homes solid and thick.
+    A session without a category counts as a residence (older data)."""
+    def spans(ts, dashed):
+        out, run = [], None
+        for t in ts:
+            if dashed(t) and run is None:
+                run = t
+            elif not dashed(t) and run is not None:
+                out.append([time_values[run], time_values[t]])
+                run = None
+        if run is not None:
+            out.append([time_values[run], time_values[min(ts[-1] + 1, len(time_values) - 1)]])
+        return out
+
+    result = {}
+    for character in base["characters"]:
+        by_time = explicit.get(character["id"], {})
+        ts = [t for t, year in enumerate(time_values) if character["birthYear"] <= year < character["deathYear"]]
+        main = lambda t: (infer_member_location_at_time(t, by_time) or {"residence": True})["residence"] is False
+        result[character["id"]] = spans(ts, main) if ts else []
+    for branch in branches:
+        by_time = explicit.get(branch["branchOf"], {})
+        home = lambda t: any(e["loc"] == branch["branchLocation"] and e["residence"] for e in by_time.get(t, []))
+        result[branch["id"]] = spans(list(range(branch["startIndex"], branch["endIndex"])), lambda t: not home(t))
+    return {cid: runs for cid, runs in result.items() if runs}
 
 
 def merge_sessions(base, level, names, meta):
@@ -257,7 +301,7 @@ def merge_sessions(base, level, names, meta):
     start = min(i for i, year in enumerate(time_values) if any(character["birthYear"] <= year < character["deathYear"] for character in base["characters"]))
     end = max(i for i, year in enumerate(time_values) if any(character["birthYear"] <= year < character["deathYear"] for character in base["characters"])) + 1
     explicit = explicit_location_by_member_and_time(base, level, names, meta, labels, time_values)
-    branches = branch_characters(base, explicit, time_values, names)
+    branches = branch_characters(base, explicit, time_values, names, meta)
     life_windows = {
         character["id"]: (
             character["birthYear"],
@@ -346,6 +390,18 @@ def merge_sessions(base, level, names, meta):
 PAGE_OPTIONS = {
     "storyline_city.html": {"consistencyWeight": 0.3, "width": 7500, "alignmentHard": "false", "lambdaWhite": 1, "dout": 60},
     "storyline_prefecture.html": {"alignmentHard": "false", "lambdaWhite": 1, "dout": 60},
+    # Same compaction for 地方: brief visits to a region whose slot sat far above the
+    # bundle drew 300-500px spikes; the whitespace term pulls those slots down
+    # (humps over 120px 75 -> 30, crossings unchanged, layout 6.2s -> 2.2s).
+    "storyline_region.html": {"alignmentHard": "false", "lambdaWhite": 1, "dout": 60},
+    # 300+ branch lines: with whitespace this weak the optimum is nearly flat and
+    # OSQP ran out its 6000 iterations (10-25s). A firmer whitespace term and a
+    # 0.01px tolerance converge in ~1s with the same humps/crossings.
+    "storyline_district.html": {"lambdaWhite": 0.2, "epsAbs": "1e-2", "epsRel": "1e-2"},
+    "storyline_facility.html": {"lambdaWhite": 0.2, "epsAbs": "1e-2", "epsRel": "1e-2"},
+    "storyline_subfacility.html": {"lambdaWhite": 0.2, "epsAbs": "1e-2", "epsRel": "1e-2"},
+    # hard alignment leaves OSQP at max iterations here (27s to converge with 40000)
+    "storyline_continent.html": {"alignmentHard": "false"},
 }
 OPTION_DEFAULTS = {
     "consistencyWeight": ("consistencyWeight: 0.0,   //", 'id="consistencyWeight" min="0" max="1" step="0.05" value="0"'),
@@ -353,6 +409,8 @@ OPTION_DEFAULTS = {
     "dout": ("        dout: 76,", None),
     "lambdaWhite": ("        lambdaWhite: 0.02,", None),
     "alignmentHard": ("        alignmentHard: true,", None),
+    "epsAbs": ("        epsAbs: 1e-3,", None),
+    "epsRel": ("        epsRel: 1e-3,", None),
 }
 
 
@@ -372,15 +430,59 @@ def write_html(filename, data_file, title):
     (ROOT / filename).write_text(src, encoding="utf-8")
 
 
+def add_region_places(base, names):
+    """The 地方 view's places (関東地方 ...), which are not in the tree: give each a location id."""
+    for region in REGIONS:
+        if region not in names.values():
+            loc_id = max(names) + 1
+            names[loc_id] = region
+            base["locations_by_id"][loc_id] = {"id": loc_id, "name": region}
+
+
+def display_name(loc_id, names, meta):
+    """The plain name of a place: 町田（鹿足郡津和野町） -> 町田, 文京区（町字不明） -> 文京区. A place shallower
+    than the view (a stay known only down to 金沢市 in the facility view) also shows just its name."""
+    match = NAME_SUFFIX.match(names[loc_id])
+    if match and (match.group(2) == "町字不明" or match.group(2) in {names.get(i) for i in path_to_root(loc_id, meta)}):
+        return match.group(1)
+    return names[loc_id]
+
+
+def clean_labels(locations, names, meta):
+    for loc in locations:
+        if loc["sourceId"] in names:
+            loc["name"] = display_name(loc["sourceId"], names, meta)
+
+
+def write_views_meta():
+    """The constants the browser-side view builder (lib/storyline_derive.js, used by
+    storyline_drilldown.html) needs, so it never keeps its own copy of them."""
+    meta = {
+        "levels": [{"key": level, "label": label} for level, label, _, _ in LEVELS],
+        "levelDepth": LEVEL_DEPTH,
+        "regions": REGIONS,
+        "prefRegion": PREF_REGION,
+        "parentLevel": PARENT_LEVEL,
+        "pageOptions": {level: PAGE_OPTIONS.get(html_file, {}) for level, _, _, html_file in LEVELS},
+    }
+    (ROOT / "dataset" / "bungo_views.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
+    write_views_meta()
     base = json.loads(BASE.read_text(encoding="utf-8"))
     names = {loc["id"]: loc["name"] for loc in base["locations"]}
     base["locations_by_id"] = {loc["id"]: loc for loc in base["locations"]}
     meta = walk_tree(base["locationTree"])
+    add_region_places(base, names)
 
     for level, label, data_file, html_file in LEVELS:
         sessions, time_values, branches = merge_sessions(base, level, names, meta)
+        labels = [int(label) for label in base["timeLabels"]]
+        explicit = explicit_location_by_member_and_time(base, level, names, meta, labels, time_values)
+        dashed = non_residence_spans(base, explicit, branches, time_values)
         locations, sessions = reindex_locations(base, sessions)
+        clean_labels(locations, names, meta)
         out = deepcopy(base)
         out.pop("locations_by_id", None)
         out["title"] = f"日本近現代文学史: {label}粒度"
@@ -391,6 +493,9 @@ def main():
         out["characters"] = base["characters"] + [
             {k: v for k, v in branch.items() if k in {"id", "name", "branchOf", "birthYear", "deathYear"}} for branch in branches
         ]
+        for character in out["characters"]:
+            if character["id"] in dashed:
+                character["nonResidence"] = dashed[character["id"]]
         out["timeValues"] = time_values
         out["locationTree"] = build_grouped_tree(locations, sessions, level, names, meta)
         (ROOT / "dataset" / data_file).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

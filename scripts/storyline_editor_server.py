@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 import auto_sessions
+import deep_ingest
 from migrate_continents import CONTINENTS, migrate
 from article_import import import_article
 from build_bungo_granularity import BASE, ROOT, main as rebuild
@@ -203,14 +204,14 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
-    def stream_autogen(self, query, data, person_id=None):
+    def stream_autogen(self, events):
         # One NDJSON line per pipeline step; HTTP/1.0 closes the connection to end the stream.
         self.send_response(200)
         self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         try:
-            for event in auto_sessions.run(query, data, person_id):
+            for event in events:
                 self.wfile.write((json.dumps(event, ensure_ascii=False) + "\n").encode("utf-8"))
                 self.wfile.flush()
         except Exception as error:
@@ -235,7 +236,13 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/autogen":
                 if not isinstance(data.get("query"), str) or not isinstance(data.get("data"), dict):
                     raise ValueError("人物名と編集中のデータを指定してください。")
-                self.stream_autogen(data["query"], data["data"], person_id_of(data))
+                sources = data.get("sources") or []
+                if not isinstance(sources, list) or not all(isinstance(s, str) and s.startswith("https://") for s in sources):
+                    raise ValueError("追加資料は https:// のURLを1行に1件で指定してください。")
+                # 高精度: several sources, verbatim extraction, 旧暦 conversion, place resolution and geocoding (deep_ingest).
+                run = deep_ingest.run(data["query"], data["data"], person_id_of(data), sources) if data.get("deep") \
+                    else auto_sessions.run(data["query"], data["data"], person_id_of(data))
+                self.stream_autogen(run)
                 return
             if self.path == "/api/autogen/import":
                 # JSON produced by hand (Claude Code) for a hand-off: apply it like an LLM reply.

@@ -1,0 +1,677 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "末広鉄腸",
+   "birth": "1849年3月15日（嘉永2年2月21日）",
+   "death": "1896年（明治29年）2月5日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1849年3月15日（嘉永2年2月21日）",
+    "end": "1870年（明治3年）",
+    "place": "笹町",
+    "modernNote": "愛媛県宇和島市笹町",
+    "source": "S1",
+    "quote": "城下の笹町（現、愛媛県宇和島市笹町）に生まれた。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "明倫館",
+    "start": "1861年",
+    "end": "1869年（明治2年）",
+    "place": "明倫館",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌年、藩校の『明倫館』に入って朱子学を修め"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "明倫館",
+    "start": "1869年（明治2年）",
+    "end": "1870年（明治3年）",
+    "place": "明倫館",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1869年（明治2年）、母校の教授になった。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1870年（明治3年）",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1870年（明治3年）、上京したものの師を得ず"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1870年（明治3年）",
+    "end": "1872年（明治5年）",
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "京都の春日潜庵に陽明学を学んだ。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "春日潜庵塾",
+    "start": "1870年（明治3年）",
+    "end": "1872年（明治5年）",
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "京都の春日潜庵に陽明学を学んだ。"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "1872年（明治5年）",
+    "end": "1874年（明治7年）",
+    "place": "神山県",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "帰郷して神山県に勤め"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": null,
+    "start": "1872年（明治5年）",
+    "end": "1874年（明治7年）",
+    "place": "神山県",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "帰郷して神山県に勤め"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1874年（明治7年）",
+    "end": "1889年頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1874年（明治7年）、大蔵省に転じた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "大蔵省",
+    "start": "1874年（明治7年）",
+    "end": "1875年（明治8年）4月",
+    "place": "大蔵省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1874年（明治7年）、大蔵省に転じた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "東京曙新聞",
+    "start": "1875年（明治8年）4月",
+    "end": "1875年（明治8年）10月",
+    "place": "東京曙新聞",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京曙新聞の編集長になった。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "朝野新聞",
+    "start": "1875年（明治8年）10月",
+    "end": "1889年2月",
+    "place": "朝野新聞",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "朝野新聞の編集長となり"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1876年（明治9年）2月",
+    "end": null,
+    "place": "獄中",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "鉄腸は8ヶ月と150円の罰を受け、収監された。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "明治義塾（三菱商業学校）",
+    "start": "1877年頃",
+    "end": "1879年（明治12年）",
+    "place": "明治義塾（三菱商業学校）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治義塾（三菱商業学校）に学び"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": null,
+    "start": "1888年（明治21年）4月13日",
+    "end": "1888年（明治21年）4月28日",
+    "place": "サンフランシスコ行きの船中",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月13日から米欧に旅行した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1888年（明治21年）4月28日",
+    "end": null,
+    "place": "サンフランシスコ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月28日のサンフランシスコ到着後も行動を共にし"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1888年（明治21年）5月16日",
+    "end": null,
+    "place": "リバプール",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月16日にリサールと共にイギリスのリバプールに到着した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1888年（明治21年）5月頃",
+    "end": null,
+    "place": "ロンドン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ロンドンにて別れている。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1889年頃",
+    "end": "1890年（明治23年）6月",
+    "place": "大阪",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大阪の大同倶楽部系の『関西日報』紙の主幹となり"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "東京公論",
+    "start": "1889年春",
+    "end": null,
+    "place": "東京公論",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同年の春に創刊された『東京公論』紙の主筆になり"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "関西日報",
+    "start": "1889年頃",
+    "end": "1890年（明治23年）6月",
+    "place": "大阪",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大阪の大同倶楽部系の『関西日報』紙の主幹となり"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": null,
+    "start": "1890年（明治23年）6月",
+    "end": "1896年（明治29年）2月5日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京に戻って『大同新聞』を主宰し"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "大同新聞",
+    "start": "1890年（明治23年）6月",
+    "end": "1890年（明治23年）11月",
+    "place": "大同新聞",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京に戻って『大同新聞』を主宰し"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "国会",
+    "start": "1890年（明治23年）11月",
+    "end": null,
+    "place": "国会",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "次に村山竜平と11月、『国会』紙を創刊し"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1890年（明治23年）7月",
+    "end": null,
+    "place": "愛媛県",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "衆議院議員選挙に愛媛県から立候補し、当選した。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1892年（明治25年）",
+    "end": null,
+    "place": "清国",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "清国・朝鮮・沿海州を視察した。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1892年（明治25年）",
+    "end": null,
+    "place": "朝鮮",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "清国・朝鮮・沿海州を視察した。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1892年（明治25年）",
+    "end": null,
+    "place": "沿海州",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "清国・朝鮮・沿海州を視察した。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "末広重恭転獄新話",
+    "date": "1877年頃",
+    "description": "釈放後、朝野新聞に掲載。"
+   },
+   {
+    "type": "work",
+    "title": "雪中梅",
+    "date": "1886年（明治19年）",
+    "description": "政治小説として出版。"
+   },
+   {
+    "type": "work",
+    "title": "南洋之大波瀾",
+    "date": "1891年",
+    "description": "ホセ・リサールをモデルにした政治小説。"
+   },
+   {
+    "type": "work",
+    "title": "記憶のまゝ",
+    "date": "1894年（明治27年）",
+    "description": "のちに『新聞経歴談』となる連載。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 伊予国 宇和郡 宇和島 笹町",
+    "modernAddress": "愛媛県宇和島市笹町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "宇和島市",
+     "笹町",
+     "末広鉄腸生誕地"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 伊予国 宇和郡 宇和島藩 明倫館",
+    "modernAddress": "愛媛県宇和島市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "宇和島市",
+     "明倫館(藩校)跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 伊予国 宇和郡 宇和島藩 明倫館",
+    "modernAddress": "愛媛県宇和島市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "宇和島市",
+     "明倫館(藩校)跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 京都府",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 京都府 春日潜庵塾",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市",
+     "春日潜庵塾跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 神山県 宇和島",
+    "modernAddress": "愛媛県宇和島市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "宇和島市"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 大蔵省",
+    "modernAddress": "東京都千代田区大手町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "大手町",
+     "大蔵省(旧庁舎)跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 東京曙新聞社",
+    "modernAddress": "東京都中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "東京曙新聞社跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 朝野新聞社",
+    "modernAddress": "東京都中央区銀座",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "銀座",
+     "朝野新聞社跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 市谷監獄",
+    "modernAddress": "東京都新宿区市谷本村町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "市谷本村町",
+     "市谷監獄跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 東京府 明治義塾(三菱商業学校)",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "明治義塾跡"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 13,
+    "historicalAddress": "公海 太平洋上(渡米船中)",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.9
+   },
+   {
+    "i": 14,
+    "historicalAddress": "アメリカ合衆国 カリフォルニア州 サンフランシスコ",
+    "modernAddress": "San Francisco, California, USA",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "カリフォルニア州",
+     "サンフランシスコ"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 15,
+    "historicalAddress": "英国 ロンドン",
+    "modernAddress": "London, UK",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 16,
+    "historicalAddress": "英国 リバプール",
+    "modernAddress": "Liverpool, UK",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "リバプール"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 大阪府",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 大阪府 大阪市 東区 関西日報社",
+    "modernAddress": "大阪府大阪市中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市中央区",
+     "関西日報社跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 東京府 東京公論社",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "東京公論社跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 東京府 大同新聞社",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "大同新聞社跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 愛媛県 宇和島",
+    "modernAddress": "愛媛県宇和島市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "宇和島市"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 東京府 麹町区 内幸町 帝国議会仮議事堂",
+    "modernAddress": "東京都千代田区内幸町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "内幸町",
+     "帝国議会仮議事堂跡"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大清帝国",
+    "modernAddress": "China",
+    "modernPath": [
+     "アジア",
+     "中国"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 25,
+    "historicalAddress": "朝鮮国 漢城府",
+    "modernAddress": "Seoul, South Korea",
+    "modernPath": [
+     "アジア",
+     "大韓民国",
+     "ソウル特別市"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 26,
+    "historicalAddress": "ロシア帝国 沿海州 浦塩斯徳",
+    "modernAddress": "Vladivostok, Primorsky Krai, Russia",
+    "modernPath": [
+     "アジア",
+     "ロシア",
+     "プリモルスキー地方",
+     "ウラジオストク"
+    ],
+    "confidence": 0.45
+   }
+  ]
+ }
+}

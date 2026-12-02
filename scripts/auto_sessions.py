@@ -30,8 +30,9 @@ REGIONS = {
 }
 PREF_REGION = {pref: region for region, prefs in REGIONS.items() for pref in prefs}
 # The 7 slots of a domestic modernPath; the granularity views read slot 3 (都道府県), 4 (市区町村) and 6 (施設).
-SLOTS = ["大州", "国", "地方・州", "都道府県", "市区町村", "町名", "施設"]
-SLOT_KEYS = ["continent", "country", "region", "prefecture", "municipality", "district", "facility"]
+# 地方 (関東地方) is not a slot: the 地方 view derives it from the prefecture (PREF_REGION).
+SLOTS = ["大州", "国", "都道府県", "市区町村", "町字", "施設", "部局"]
+SLOT_KEYS = ["continent", "country", "prefecture", "municipality", "district", "facility", "subfacility"]
 MUNICIPALITY = re.compile(r"(?:区|市|町|村|郡|地域)$")
 # ponytail: suffix heuristic (修善寺 is a town); a gazetteer lookup if it misfires more.
 FACILITY = re.compile(r"(?:大学|学校|学院|学問所|製鉄所|研究所|塾|社|堂|館|病院|(?<!修善)寺|教会|院|省|銀行|会|新聞|師団|場|楼)$")
@@ -82,23 +83,22 @@ def build_prompt(paragraphs, name):
         "元号は西暦に変換し、\"YYYY\"・\"YYYY-MM\"・\"YYYY-MM-DD\" のいずれかで書く。"
         "startDate は null にせず、本文に日付が無ければ前後の出来事から推定し \"estimated\": true を付ける。endDate が不明なら null。\n"
         "3. 場所: modernPath は現在の地理階層を大きい順に並べた最大7要素の配列: "
-        "[0 大州, 1 国, 2 地方・州, 3 都道府県, 4 市区町村, 5 町名・地名, 6 施設名(任意)]。"
-        "4番目(市区町村)は必ず 区・市・町・村・郡 で終わる自治体名にし、施設名を絶対に入れない。"
+        "[0 大州, 1 国, 2 都道府県・州, 3 市区町村, 4 町丁・地区, 5 施設, 6 部局(任意: 医学部・予科・編集部など)]。"
+        "地方（関東地方など）は入れない。スロット3(市区町村)は必ず 区・市・町・村・郡 で終わる自治体名にし、施設名を絶対に入れない。"
         "政令指定都市の区は「大阪市中央区」「静岡市葵区」のように市名と区名を1要素にまとめる。"
         "施設しか分からない場合も、その施設の（当時の）所在地の市区町村と町名を必ず一般知識で補う"
-        "（例: 東京大学 → [\"アジア\", \"日本\", \"関東地方\", \"東京都\", \"文京区\", \"本郷\", \"東京大学\"]）。"
-        "市までしか分からない場合は市区町村で止め、施設や町名を創作しない（例: [\"アジア\", \"日本\", \"中国地方\", \"島根県\", \"松江市\"]）。"
+        "（例: 東京大学 → [\"アジア\", \"日本\", \"東京都\", \"文京区\", \"本郷\", \"東京大学\"]）。"
+        "市までしか分からない場合は市区町村で止め、施設や町名を創作しない（例: [\"アジア\", \"日本\", \"島根県\", \"松江市\"]）。"
         "大州は アジア・ヨーロッパ・北アメリカ・南アメリカ・アフリカ・オセアニア のいずれか、国は 日本・中国・イギリス・ドイツ・フランス・アメリカ などの通称。"
-        "日本の地方は 北海道地方・東北地方・関東地方・中部地方・近畿地方・中国地方・四国地方・九州地方 のいずれか。"
-        "例: [\"アジア\", \"日本\", \"関東地方\", \"東京都\", \"港区\", \"芝大門\", \"梅泉堂\"]、"
-        "[\"アジア\", \"日本\", \"関東地方\", \"栃木県\", \"那須塩原市\", \"塩原\", \"清琴楼\"]、"
+        "例: [\"アジア\", \"日本\", \"東京都\", \"港区\", \"芝大門\", \"梅泉堂\"]、"
+        "[\"アジア\", \"日本\", \"栃木県\", \"那須塩原市\", \"塩原\", \"清琴楼\"]、"
         "[\"ヨーロッパ\", \"ドイツ\", \"バイエルン州\", \"ミュンヘン\", \"シュヴァービング\", \"ミュンヘン大学 衛生学研究所\"]。"
-        "必ず大州・国から始め、分かる限り地方・州と都道府県・主要都市を省略しない。要素は文字列のみで null は入れず、分からない下位の階層だけ省略する。"
+        "必ず大州・国から始め、分かる限り都道府県・州と市区町村を省略しない。要素は文字列のみで null は入れず、分からない下位の階層だけ省略する。"
         "residence と travel_retreat の場所は本文の記述だけから決める。"
         "education と employment の学校・会社・新聞社・出版社・結社などは、本文に所在地が無くても当時の所在地を一般知識で補い、"
         "市区町村と町名まで入れて組織名で終える。都道府県や市区町村だけで止めない"
-        "（例: [\"アジア\", \"日本\", \"関東地方\", \"東京都\", \"中央区\", \"銀座\", \"読売新聞社\"]、"
-        "[\"アジア\", \"日本\", \"関東地方\", \"東京都\", \"千代田区\", \"神田美土代町\", \"二六新報社\"]）。"
+        "（例: [\"アジア\", \"日本\", \"東京都\", \"中央区\", \"銀座\", \"読売新聞社\"]、"
+        "[\"アジア\", \"日本\", \"東京都\", \"千代田区\", \"神田美土代町\", \"二六新報社\"]）。"
         "本文に「（現・東京都港区芝大門）」「（現在の新宿区横寺町）」のような現在地の注記があれば最優先で使う。"
         "historicalName は本文での当時の表記（現在と同じなら null）。\n"
         "4. events: 主要な作品の発表・連載開始・刊行などの時点の出来事。"
@@ -109,7 +109,7 @@ def build_prompt(paragraphs, name):
         "5. description には根拠となった本文の短い引用を含める。\n\n"
         '出力形式: {"entity": {"name": "尾崎紅葉", "birth": "1868-01-10", "death": "1903-10-30"}, '
         '"sessions": [{"category": "residence", "name": "出生", "startDate": "1868-01-10", "endDate": "1872", '
-        '"modernPath": ["アジア", "日本", "関東地方", "東京都", "港区", "芝大門"], "historicalName": "江戸芝中門前町", "description": "本文の短い引用"}], '
+        '"modernPath": ["アジア", "日本", "東京都", "港区", "芝大門"], "historicalName": "江戸芝中門前町", "description": "本文の短い引用"}], '
         '"events": [{"id": "event_work_konjiki_yasha", "type": "work", "title": "金色夜叉", "date": "1897-01", '
         '"description": "小説。読売新聞にて連載開始。"}]}\n\n'
         "本文:\n" + "\n".join(paragraphs[:article_import.LLM_MAX_PARAGRAPHS])
@@ -119,7 +119,7 @@ def build_prompt(paragraphs, name):
 CODEX_MODEL = "gpt-5.6-sol"  # one a ChatGPT-account login can use (the user config's default may not be)
 
 
-def call_codex_cli(prompt):
+def call_codex_cli(prompt, system=SYSTEM):
     """Run the prompt through the local Codex CLI non-interactively (read-only sandbox, no saved session);
     the final message is captured from -o. AUTO_SESSIONS_CODEX_MODEL overrides the model."""
     exe = shutil.which("codex")
@@ -129,19 +129,19 @@ def call_codex_cli(prompt):
         out = os.path.join(tmp, "last_message.txt")
         command = [exe, "exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only", "--color", "never", "-o", out]
         command += ["--model", os.environ.get("AUTO_SESSIONS_CODEX_MODEL") or CODEX_MODEL]
-        result = subprocess.run(command + ["-"], input=SYSTEM + "\n\n" + prompt, capture_output=True, text=True, timeout=900, cwd=tmp)
+        result = subprocess.run(command + ["-"], input=system + "\n\n" + prompt, capture_output=True, text=True, timeout=900, cwd=tmp)
         if result.returncode != 0 or not os.path.exists(out):
             raise ValueError((result.stderr or result.stdout).strip()[-300:] or f"exit {result.returncode}")
         with open(out, encoding="utf-8") as reply:
             return parse_json_text(reply.read())
 
 
-def call_claude_cli(prompt):
+def call_claude_cli(prompt, system=SYSTEM):
     """Run the prompt through the local Claude Code CLI (no tools, answer only)."""
     exe = shutil.which("claude")
     if not exe:
         raise ValueError("claude コマンドが見つかりません。")
-    command = [exe, "-p", "--output-format", "text", "--tools", "", "--no-session-persistence", "--system-prompt", SYSTEM]
+    command = [exe, "-p", "--output-format", "text", "--tools", "", "--no-session-persistence", "--system-prompt", system]
     if os.environ.get("AUTO_SESSIONS_CLAUDE_MODEL"):
         command += ["--model", os.environ["AUTO_SESSIONS_CLAUDE_MODEL"]]
     # Run outside the project so the CLI does not pick up this repo's context.
@@ -151,13 +151,13 @@ def call_claude_cli(prompt):
     return parse_json_text(result.stdout)
 
 
-def extract(prompt):
+def extract(prompt, system=SYSTEM):
     """Run the prompt on the first LLM that works: Codex CLI, then Claude Code CLI. AUTO_SESSIONS_LLM=codex|claude limits the choice.
 
     Returns (result, provider name); raises HandOff with every failure reason when none works.
     """
     mode = os.environ.get("AUTO_SESSIONS_LLM", "auto")
-    providers = [("Codex CLI", lambda: call_codex_cli(prompt)), ("Claude Code CLI", lambda: call_claude_cli(prompt))]
+    providers = [("Codex CLI", lambda: call_codex_cli(prompt, system)), ("Claude Code CLI", lambda: call_claude_cli(prompt, system))]
     reasons = []
     for name, call in providers:
         if mode != "auto" and not name.lower().startswith(mode):
@@ -186,25 +186,23 @@ def strip_note(name):
 def merge_city_ward(path):
     """大阪市 > 中央区（大阪市） > 北浜 -> 大阪市中央区 > 北浜: a designated city's ward is one 市区町村 (like 静岡市葵区),
     and a ward glued to its town (左京区吉田本町) is split off into the 町名 slot."""
-    if path[:2] == ["アジア", "日本"] and len(path) > 5 and path[4].endswith("市"):
-        ward = WARD.match(path[5])
+    if path[:2] == ["アジア", "日本"] and len(path) > 4 and path[3].endswith("市"):
+        ward = WARD.match(path[4])
         if ward:
-            return path[:4] + [path[4] + ward.group(1)] + ([ward.group(2)] if ward.group(2) else []) + path[6:]
+            return path[:3] + [path[3] + ward.group(1)] + ([ward.group(2)] if ward.group(2) else []) + path[5:]
     return path
 
 
 def slot_problems(path):
-    """Slot violations of a canonical domestic path: no 地方 in slot 2 / 都道府県 in slot 3, a non-municipality (e.g. a facility)
-    in slot 4, more than 7 levels. Foreign paths follow each country's own divisions and are not checked."""
+    """Slot violations of a canonical domestic path: no 都道府県 in slot 2, a non-municipality (e.g. a facility)
+    in slot 3, more than 7 levels. Foreign paths follow each country's own divisions and are not checked."""
     if path[:2] != ["アジア", "日本"]:
         return []
     problems = []
-    if len(path) > 2 and path[2] not in REGIONS:
-        problems.append(f"地方の位置に「{path[2]}」")
-    if len(path) > 3 and path[3] not in PREF_REGION:
-        problems.append(f"都道府県の位置に「{path[3]}」")
-    if len(path) > 4 and not MUNICIPALITY.search(strip_note(path[4])):
-        problems.append(f"市区町村の位置に「{path[4]}」")
+    if len(path) > 2 and path[2] not in PREF_REGION:
+        problems.append(f"都道府県の位置に「{path[2]}」")
+    if len(path) > 3 and not MUNICIPALITY.search(strip_note(path[3])):
+        problems.append(f"市区町村の位置に「{path[3]}」")
     if len(path) > len(SLOTS):
         problems.append(f"{len(SLOTS)}階層を超えています")
     return problems
@@ -212,22 +210,22 @@ def slot_problems(path):
 
 def missing_town(path):
     """A facility filed straight under its 市区町村 (the 町名 slot skipped)."""
-    return len(path) == 6 and bool(FACILITY.search(strip_note(path[5])))
+    return len(path) == 5 and bool(FACILITY.search(strip_note(path[4])))
 
 
 def bridge_district(data, path):
-    """Keep a facility at slot 6 when its 町字 is skipped: take the facility's known branch in the same
-    市区町村, else bridge slot 5 with 港区（町字不明） (港区 > 大阪慶應義塾 -> 港区 > 港区（町字不明） > 大阪慶應義塾)."""
+    """Keep a facility at slot 5 when its 町字 is skipped: take the facility's known branch in the same
+    市区町村, else bridge slot 4 with 港区（町字不明） (港区 > 大阪慶應義塾 -> 港区 > 港区（町字不明） > 大阪慶應義塾)."""
     if not missing_town(path):
         return path
-    leaf = strip_note(path[5])
-    known = next((p for p in tree_paths(data).values() if len(p) == 7 and p[:5] == path[:5] and strip_note(p[6]) == leaf), None)
-    return known or path[:5] + [strip_note(path[4]) + NO_DISTRICT] + path[5:]
+    leaf = strip_note(path[4])
+    known = next((p for p in tree_paths(data).values() if len(p) == 6 and p[:4] == path[:4] and strip_note(p[5]) == leaf), None)
+    return known or path[:4] + [strip_note(path[3]) + NO_DISTRICT] + path[4:]
 
 
 def slot_keys(path):
     """A canonical path as the 7 named slots (absent or bridged slots are None):
-    アジア > 日本 > 中部地方 > 石川県 > 金沢市 -> {..., "municipality": "金沢市", "district": None, "facility": None}."""
+    アジア > 日本 > 石川県 > 金沢市 -> {..., "municipality": "金沢市", "district": None, "facility": None}."""
     keys = dict.fromkeys(SLOT_KEYS)
     keys.update((key, name) for key, name in zip(SLOT_KEYS, path) if not name.endswith(NO_DISTRICT))
     return keys
@@ -236,16 +234,16 @@ def slot_keys(path):
 def known_path(data, path):
     """Gap-filling from the tree: the clean branch of an existing place with the path's leaf name,
     preferring one in the same prefecture (東京都 > 東京大学 -> 東京都 > 文京区 > 本郷 > 東京大学)."""
-    leaf, pref = strip_note(path[-1]), path[3] if len(path) > 3 else None
+    leaf, pref = strip_note(path[-1]), path[2] if len(path) > 2 else None
     hits = [p for p in tree_paths(data).values() if strip_note(p[-1]) == leaf and not slot_problems(p)]
-    return next((p for p in hits if len(p) > 3 and p[3] == pref), hits[0] if hits else None)
+    return next((p for p in hits if len(p) > 2 and p[2] == pref), hits[0] if hits else None)
 
 
 def canonical_path(data, modern_path):
-    """Normalize a modernPath to the 7 slots 大州 > 国 > 地方・州 > 都道府県 > 市区町村 > 町名 > 施設.
+    """Normalize a modernPath to the 7 slots 大州 > 国 > 都道府県・州 > 市区町村 > 町字 > 施設 > 部局.
 
     Accepts the shorter forms older prompts or pasted JSON may use: a domestic path may start at the
-    prefecture (アジア > 日本 > 地方 are filled in), a foreign one at the country (its continent is looked up)."""
+    prefecture (アジア > 日本 are filled in, a 地方 is dropped), a foreign one at the country (its continent is looked up)."""
     path = [t.strip()[:40] for t in modern_path if isinstance(t, str) and t.strip() and t.strip().lower() not in {"null", "none"}]
     continent = path.pop(0) if path and path[0] in CONTINENTS else None
     if path and path[0] == "日本":
@@ -255,11 +253,11 @@ def canonical_path(data, modern_path):
         domestic = bool(path) and (path[0] in REGIONS or path[0] in PREF_REGION
                                    or any(path[0] + suffix in PREF_REGION for suffix in ("都", "府", "県")))
     if domestic:
-        region = path.pop(0) if path and path[0] in REGIONS else None
+        if path and path[0] in REGIONS:
+            path.pop(0)
         if path and path[0] not in PREF_REGION:  # 東京 -> 東京都
             path[0] = next((path[0] + suffix for suffix in ("都", "府", "県") if path[0] + suffix in PREF_REGION), path[0])
-        region = region or (PREF_REGION.get(path[0]) if path else None)
-        path = merge_city_ward(["アジア", "日本"] + ([region] if region else []) + path)
+        path = merge_city_ward(["アジア", "日本"] + path)
         if slot_problems(path):  # a skipped tier: take the place's known branch, else refuse to file it wrongly
             path = known_path(data, path) or path
             if slot_problems(path):
@@ -324,6 +322,24 @@ def attach_place(data, modern_path, historical_name=None):
     return cur["id"]
 
 
+PRECISION = {0: "year", 1: "month", 2: "day"}
+
+
+def session_metadata(item, source):
+    """What startYear/endYear cannot say: the dates as given (ISO at their precision), whether they are estimates,
+    and where they came from. Deep extraction (deep_ingest) adds verbatim text, bounds, addresses and coordinates in item["meta"]."""
+    meta = {}
+    for edge in ("start", "end"):
+        value = str(item.get(edge + "Date") or "").strip()
+        if parse_date(value) is not None:
+            meta[edge + "Date"], meta[edge + "Precision"] = value, PRECISION[value.count("-")]
+    meta["estimated"] = bool(item.get("estimated"))
+    quote = str(item.get("description") or "").strip()
+    meta["sources"] = [{"url": source, **({"quote": quote[:200]} if quote else {})}] if source else []
+    meta.update(item.get("meta") or {})
+    return meta
+
+
 def build_sessions(data, person_id, items, source):
     """Replace the person's sessions with one session per extracted period (categories may overlap)."""
     person = next(p for p in data["characters"] if p["id"] == person_id)
@@ -354,7 +370,8 @@ def build_sessions(data, person_id, items, source):
             continue
         note = "\n".join(filter(None, [f"[{CATEGORIES[item['category']]}] {item.get('name', '')}", item.get("description"), source]))
         new.append({"id": next_id, "location": loc_id, "members": [person_id], "start": 0, "end": 1,
-                    "startYear": round(start, 5), "endYear": round(end, 5), "category": item["category"], "dateNote": note})
+                    "startYear": round(start, 5), "endYear": round(end, 5), "category": item["category"], "dateNote": note,
+                    **session_metadata(item, source)})
         next_id += 1
     if not new:
         raise ValueError("セッションを生成できませんでした。")

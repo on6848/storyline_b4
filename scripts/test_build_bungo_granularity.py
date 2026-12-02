@@ -29,8 +29,8 @@ def make_base(categories=None):
         "locationTree": {
             "id": "root",
             "children": [
-                {"id": 8, "children": [{"id": 0, "children": [{"id": 6, "children": [{"id": 7, "children": [{"id": 5, "children": [
-                    {"id": 2, "children": []}, {"id": 3, "children": []}, {"id": 4, "children": []}]}]}]}]}]},
+                {"id": 8, "children": [{"id": 0, "children": [{"id": 7, "children": [{"id": 5, "children": [
+                    {"id": 2, "children": []}, {"id": 3, "children": []}, {"id": 4, "children": []}]}]}]}]},
                 {"id": 1, "children": []},
             ],
         },
@@ -73,9 +73,35 @@ sessions, _, _ = builder.merge_sessions(base, "facility", names, builder.walk_tr
 locations, _ = builder.reindex_locations(base, sessions)
 assert {loc["sourceId"] for loc in locations} == {2, 3, 4}
 
-# Each view takes the ancestor at its depth of アジア > 日本 > 関東地方 > 東京都 > 港区 > ...
-meta = builder.walk_tree(make_base()["locationTree"])
-assert [builder.level_location(3, level, None, meta) for level in ("continent", "country", "region", "prefecture", "city", "facility")] == [8, 0, 6, 7, 5, 3]
-assert builder.level_location(1, "prefecture", None, meta) == 1  # a place shallower than the view stands for itself
+# Each view takes the ancestor at its slot of アジア > 日本 > 東京都 > 港区 > 大学; 地方 (6, not in the tree)
+# is derived from the prefecture.
+base = make_base()
+meta, names = builder.walk_tree(base["locationTree"]), {loc["id"]: loc["name"] for loc in base["locations"]}
+assert [builder.level_location(3, level, names, meta) for level in ("continent", "country", "region", "prefecture", "city", "district", "facility", "subfacility")] == [8, 0, 6, 7, 5, 3, 3, 3]
+assert builder.level_location(1, "prefecture", names, meta) == 1  # a place shallower than the view stands for itself
+# ... and shows just its plain name in deeper views (港区 in the facility view): no brackets, no 滞在.
+places = [{"id": 0, "sourceId": 5, "name": "港区"}, {"id": 1, "sourceId": 3, "name": "大学"}]
+builder.clean_labels(places, names, meta)
+assert [p["name"] for p in places] == ["港区", "大学"]
+# A disambiguation suffix naming an ancestor, or the 町字不明 placeholder, is dropped; other parentheses stay.
+assert builder.display_name(3, {**names, 3: "大学（港区）"}, meta) == "大学"
+assert builder.display_name(5, {**names, 5: "港区（町字不明）"}, meta) == "港区"
+assert builder.display_name(3, {**names, 3: "大学（本館）"}, meta) == "大学（本館）"
+
+# Line style follows the category: the home line stays solid, school and travel branches are dashed over their
+# whole span; a main line resting on a non-residence stay is dashed there; uncategorized sessions count as homes.
+def dashed_spans(categories):
+    base = make_base(categories)
+    meta, names = builder.walk_tree(base["locationTree"]), {loc["id"]: loc["name"] for loc in base["locations"]}
+    base["locations_by_id"] = {loc["id"]: loc for loc in base["locations"]}
+    _, time_values, branches = builder.merge_sessions(base, "facility", names, meta)
+    explicit = builder.explicit_location_by_member_and_time(base, "facility", names, meta, [1900, 1910], time_values)
+    spans = builder.non_residence_spans(base, explicit, branches, time_values)
+    return {next((b["name"] for b in branches if b["id"] == cid), cid): runs for cid, runs in spans.items()}
+
+
+assert dashed_spans(["residence", "education", "travel_retreat"]) == {"テスト太郎（大学）": [[1903, 1905]], "テスト太郎（温泉）": [[1904, 1904.5]]}
+assert dashed_spans(None) == {}
+assert dashed_spans(["employment", "residence", None])[0] == [[1900, 1903], [1905, 1910]]  # 大学 is home 1903-05
 
 print("build_bungo_granularity branches: ok")

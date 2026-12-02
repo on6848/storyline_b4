@@ -1,0 +1,362 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "江戸川乱歩",
+   "birth": "1894年10月21日",
+   "death": "1965年7月28日（70歳没）"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "生家",
+    "start": "1894年（明治27年）",
+    "end": "2歳の頃",
+    "place": "三重県名賀郡名張町",
+    "modernNote": "現・名張市",
+    "source": "S1",
+    "quote": "三重県名賀郡名張町（現・名張市）で…長男として生まれる"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "2歳の頃",
+    "end": "翌年",
+    "place": "三重県鈴鹿郡亀山町",
+    "modernNote": "現・亀山市",
+    "source": "S1",
+    "quote": "2歳の頃、父の転勤に伴い三重県鈴鹿郡亀山町（現・亀山市）に移り"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "翌年",
+    "end": "1924年（大正13年）9月",
+    "place": "愛知県名古屋市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌年には愛知県名古屋市に移る"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "守口町外島694番地の家",
+    "start": "1924年（大正13年）9月",
+    "end": "1926年（大正15年）1月",
+    "place": "守口町外島694番地",
+    "modernNote": "大阪府守口市八島町",
+    "source": "S1",
+    "quote": "1924年（大正13年）9月から…1926年（大正15年）1月まで"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1926年（大正15年）1月",
+    "end": "1934年頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京へ転居する1926年（大正15年）1月まで"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "旧江戸川乱歩邸",
+    "start": "1934年頃",
+    "end": "1965年（昭和40年）7月28日",
+    "place": "東京都豊島区西池袋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "現在の東京都豊島区西池袋にある家を気に入り、没時まで31年住み続け"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "旧制愛知県立第五中学校",
+    "start": "1907年頃",
+    "end": "1912年頃",
+    "place": "愛知県",
+    "modernNote": "現・愛知県立瑞陵高等学校",
+    "source": "S1",
+    "quote": "旧制愛知県立第五中学校（現・愛知県立瑞陵高等学校）を卒業し"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "早稲田大学政治経済学科",
+    "start": "1912年頃",
+    "end": "1916年頃",
+    "place": "早稲田大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "早稲田大学政治経済学科に進学"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "鳥羽造船所電機部",
+    "start": "1917年（大正6年）11月",
+    "end": "1919年3月頃",
+    "place": "三重県鳥羽",
+    "modernNote": "現・シンフォニアテクノロジー",
+    "source": "S1",
+    "quote": "三重県鳥羽の鳥羽造船所電機部…に就職"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "三人書房",
+    "start": "1919年（大正8年）頃",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京で三人書房を営んでいた時代"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "食糧営団福島支部",
+    "start": "太平洋戦争中",
+    "end": "戦後頃",
+    "place": "福島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "食糧営団の福島支部長に就任し"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "岩井三郎探偵事務所",
+    "start": "1919年",
+    "end": "1919年",
+    "place": "岩井三郎探偵事務所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1919年、岩井三郎探偵事務所…を何の紹介もなく訪ねて"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1927年（昭和2年）頃",
+    "end": null,
+    "place": "各地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "休筆宣言をし、各地を放浪したという"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "二銭銅貨",
+    "date": "1923年4月",
+    "description": "『新青年』に掲載され、作家デビューした。"
+   },
+   {
+    "type": "work",
+    "title": "D坂の殺人事件",
+    "date": "1925年1月",
+    "description": "『新青年』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "心理試験",
+    "date": "1925年2月",
+    "description": "『新青年』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "人間椅子",
+    "date": "1925年10月",
+    "description": "『苦楽』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "パノラマ島奇談",
+    "date": "1926年10月 - 1927年4月",
+    "description": "『新青年』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "陰獣",
+    "date": "1928年8月 - 10月",
+    "description": "『新青年』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "孤島の鬼",
+    "date": "1929年1月 - 1930年2月",
+    "description": "『朝日』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "蜘蛛男",
+    "date": "1929年8月 - 1930年6月",
+    "description": "『講談倶楽部』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "黒蜥蜴",
+    "date": "1934年1月 - 11月",
+    "description": "『日の出』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "怪人二十面相",
+    "date": "1936年12月",
+    "description": "大日本雄辯會講談社から刊行。"
+   },
+   {
+    "type": "work",
+    "title": "幻影城",
+    "date": "1951年",
+    "description": "岩谷書店から評論集として上梓。"
+   },
+   {
+    "type": "work",
+    "title": "探偵小説四十年",
+    "date": "1961年",
+    "description": "桃源社から刊行された自伝的回想録。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 三重県 名張郡 名張町",
+    "modernAddress": "三重県名張市本町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "三重県",
+     "名張市",
+     "本町",
+     "江戸川乱歩生誕地碑"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 愛知県 愛知郡 御器所村 愛知県立第五中学校",
+    "modernAddress": "愛知県名古屋市瑞穂区瑞穂町字山の畑1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛知県",
+     "名古屋市瑞穂区",
+     "瑞穂町字山の畑",
+     "名古屋市立大学滝子キャンパス"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 東京府 豊多摩郡 戸塚村 大字下戸塚 早稲田大学",
+    "modernAddress": "東京都新宿区戸塚町1-104",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "戸塚町一丁目",
+     "早稲田大学早稲田キャンパス"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 三重県 志摩郡 鳥羽町 株式会社鳥羽造船所電機部",
+    "modernAddress": "三重県鳥羽市鳥羽1-19-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "三重県",
+     "鳥羽市",
+     "鳥羽一丁目",
+     "シンフォニアテクノロジー鳥羽工場"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込林町6番地 三人書房",
+    "modernAddress": "東京都文京区千駄木5丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木五丁目",
+     "三人書房跡"
+    ],
+    "confidence": 0.86
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 東京府 東京市 京橋区 五郎兵衛町22番地 岩井三郎探偵事務所",
+    "modernAddress": "東京都中央区八重洲2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "八重洲二丁目",
+     "岩井三郎探偵事務所跡"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 大阪府 北河内郡 守口町 大字外島694番地",
+    "modernAddress": "大阪府守口市八島町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "守口市",
+     "八島町",
+     "守口町外島694番地の家跡"
+    ],
+    "confidence": 0.93
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 各地",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.1
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 東京市 豊島区 池袋三丁目1626番地",
+    "modernAddress": "東京都豊島区西池袋3-34-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "豊島区",
+     "西池袋三丁目",
+     "旧江戸川乱歩邸"
+    ],
+    "confidence": 0.91
+   }
+  ]
+ }
+}

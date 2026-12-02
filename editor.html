@@ -120,6 +120,10 @@
     #autoSteps li.warn::before { content: "!"; color: #b07a12; }
     #autoSteps li.error { color: #a3262c; } #autoSteps li.error::before { content: "×"; color: #a3262c; }
     #autoSteps small { display: block; font-weight: 400; color: #5e7380; margin-top: 2px; }
+    .checkField { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 12px; font-size: 14px; color: #485b66; }
+    .checkField input { margin-top: 3px; }
+    .checkField small { display: block; color: #6c7d87; }
+    #autoSources { min-height: 56px; }
     .autoProgress { display: flex; align-items: center; gap: 10px; margin: 2px 0 6px; }
     .autoProgress[hidden] { display: none; }
     .autoProgressTrack { flex: 1; height: 8px; border-radius: 4px; background: #e3ebee; overflow: hidden; }
@@ -161,7 +165,7 @@
       </div>
     </section>
     <section class="preview" aria-label="図のプレビュー">
-      <div class="previewBar"><span>プレビュー</span><select id="granularity" aria-label="粒度"><option value="continent">大州</option><option value="country">国</option><option value="region" selected>地方・州</option><option value="prefecture">都道府県・主要都市</option><option value="city">市区町村</option><option value="facility">施設・詳細</option></select><button id="showPreview" title="図を表示・更新">図を表示</button><button id="openPreview" title="図を別タブで開く" style="margin-left:0">別タブで開く</button></div>
+      <div class="previewBar"><span>プレビュー</span><select id="granularity" aria-label="粒度"><option value="continent">大州</option><option value="country">国</option><option value="region" selected>地方・州</option><option value="prefecture">都道府県・主要都市</option><option value="city">市区町村</option><option value="district">町丁・地区</option><option value="facility">施設・拠点</option><option value="subfacility">詳細部局</option></select><button id="showPreview" title="図を表示・更新">図を表示</button><button id="openPreview" title="図を別タブで開く" style="margin-left:0">別タブで開く</button><button id="openDrilldown" title="粒度を場所ごとに詳細化・集約できる図を別タブで開く" style="margin-left:0">ドリルダウン</button></div>
       <iframe id="preview" title="Storyline プレビュー" src="about:blank"></iframe>
     </section>
   </main>
@@ -170,6 +174,8 @@
       <h2 id="autoTitle">Wikipediaからセッションを自動生成</h2>
       <p class="hint" id="autoMode"></p>
       <label class="field">人物名またはWikipediaのURL<input id="autoQuery" value="尾崎紅葉" placeholder="尾崎紅葉 / https://ja.wikipedia.org/wiki/..." required></label>
+      <label class="checkField"><input type="checkbox" id="autoDeep" checked><span><b>高精度モード</b><small>記事全体・旧居などの関連記事・追加資料から、日付と地名を原文のまま抽出し、旧暦を新暦に変換、当時の地名・現在の住所・座標を比定します（AIを2回呼ぶため数分かかります）。</small></span></label>
+      <label class="field" id="autoSourcesField">追加資料のURL（任意・1行に1件。年譜・記念館のページなど）<textarea id="autoSources" placeholder="https://..."></textarea></label>
       <div class="autoProgress" id="autoProgress" hidden>
         <div class="autoProgressTrack" role="progressbar" aria-label="生成の進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="autoProgressBar"><div class="autoProgressFill" id="autoProgressFill"></div></div>
         <output id="autoPercent" aria-hidden="true">0%</output>
@@ -177,6 +183,7 @@
       <ol id="autoSteps">
         <li data-step="fetch">Wikipedia記事を取得<small></small></li>
         <li data-step="extract">AIで期間・日付・場所・作品を抽出<small></small></li>
+        <li data-step="resolve">当時の地名・現在の住所・座標を比定<small></small></li>
         <li data-step="tree">場所ツリー・セッション・作品を構築<small></small></li>
         <li data-step="storyline">図を更新<small></small></li>
       </ol>
@@ -519,7 +526,7 @@
         html += field('場所名','name',item.name) + selectField('親の場所','parent',parents,found.parent?.id ?? 'root');
         if (item.formattedLink) html += `<p class="hint">旧地名: ${escapeHtml(item.formattedLink)}</p>`;
         if (found.parent?.id === 'root') html = html.replace('data-field="parent"','data-field="parent" disabled');  // continents stay at the top
-        html += '<p class="hint">大州→国→地方・州→都道府県・主要都市→市区町村→町名→施設（→詳細）の順に配置します。最上位には大州（アジア・ヨーロッパ・北アメリカ・南アメリカ・アフリカ・オセアニア）だけを置けます。</p>';
+        html += '<p class="hint">大州→国→都道府県・州→市区町村→町丁・地区→施設→部局（任意）の順に配置します。地方（関東地方など）は置かず、地方の図は都道府県から自動で作ります。最上位には大州（アジア・ヨーロッパ・北アメリカ・南アメリカ・アフリカ・オセアニア）だけを置けます。</p>';
       } else if (state.tab === 'sessions') {
         html += selectField('場所','location',treeRows().map(x => [x.id,`${'　'.repeat(x.depth)}${locationName(x.id)}`]),item.location);
         html += '<div class="two">' + dateField('開始日','startYear',yearOf(item,'start')) + dateField('終了日','endYear',yearOf(item,'end')) + '</div>';
@@ -658,7 +665,7 @@
       updateAutoMode();
       $('autoDialog').showModal();
     }
-    const AUTO_PROGRESS = { fetch: { active: 2, done: 20 }, extract: { active: 20, done: 75 }, tree: { active: 78, done: 90 }, storyline: { active: 92, done: 100 } };
+    const AUTO_PROGRESS = { fetch: { active: 2, done: 15 }, extract: { active: 15, done: 60 }, resolve: { active: 60, done: 82 }, tree: { active: 84, done: 92 }, storyline: { active: 93, done: 100 } };
     let autoTimer = null;
     function setAutoProgress(percent, tone = '') {
       const value = Math.round(percent);
@@ -672,37 +679,39 @@
     function autoMark(step, cls, detail = '') {
       const li = $('autoSteps').querySelector(`[data-step="${step}"]`);
       li.className = cls; li.querySelector('small').textContent = detail;
-      if (step === 'extract') stopAutoTimer();
+      if (step === 'extract' || step === 'resolve') stopAutoTimer();
       if (!cls) return;
       if (cls === 'error' || cls === 'warn') { setAutoProgress(parseFloat($('autoPercent').textContent) || 0, cls); return; }
       setAutoProgress(AUTO_PROGRESS[step][cls]);
-      if (step === 'extract' && cls === 'active') {
-        // The LLM call is one opaque 1-3 minute request: show elapsed time and creep toward 70% (never reaching it).
+      if ((step === 'extract' || step === 'resolve') && cls === 'active') {
+        // Each LLM call is one opaque 1-3 minute request: show elapsed time and creep toward the step's end (never reaching it).
         const started = Date.now();
         autoTimer = setInterval(() => {
           const seconds = Math.round((Date.now() - started) / 1000);
           li.querySelector('small').textContent = `抽出中... (${seconds}秒経過)`;
-          setAutoProgress(20 + 50 * (1 - Math.exp(-seconds / 60)));
+          const {active, done} = AUTO_PROGRESS[step];
+          setAutoProgress(active + (done - active - 3) * (1 - Math.exp(-seconds / 60)));
         }, 1000);
         li.dataset.started = started;
       }
-      if (step === 'extract' && cls === 'done' && li.dataset.started) {
+      if ((step === 'extract' || step === 'resolve') && cls === 'done' && li.dataset.started) {
         li.querySelector('small').textContent = `${detail}（${Math.round((Date.now() - li.dataset.started) / 1000)}秒）`;
         delete li.dataset.started;
       }
     }
     function resetAutoProgress() {
-      ['fetch','extract','tree','storyline'].forEach(step => autoMark(step, ''));
+      ['fetch','extract','resolve','tree','storyline'].forEach(step => autoMark(step, ''));
+      $('autoSteps').querySelector('[data-step="resolve"]').hidden = $('autoSourcesField').hidden = !$('autoDeep').checked;
       setAutoProgress(0);
       $('autoProgress').hidden = true; $('autoDone').hidden = true;
     }
     async function autoGenerate() {
       resetAutoProgress();
       $('autoHandoff').hidden = true; state.autoHandoff = null;
-      $('autoRun').disabled = $('autoQuery').disabled = true;
+      $('autoRun').disabled = $('autoQuery').disabled = $('autoDeep').disabled = true;
       let active = 'fetch';
       try {
-        const response = await fetch('/api/autogen',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('autoQuery').value,personId:autoTarget()?.id ?? null,data:state.data})});
+        const response = await fetch('/api/autogen',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('autoQuery').value,personId:autoTarget()?.id ?? null,deep:$('autoDeep').checked,sources:$('autoSources').value.split('\n').map(s => s.trim()).filter(Boolean),data:state.data})});
         if (!response.ok) { const result = await response.json(); throw new Error((result.errors || [result.error]).join(' / ')); }
         const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
         let buffer = '', result = null;
@@ -727,7 +736,7 @@
         active = 'storyline';
         await finishAutoGenerate(result);
       } catch(error) { autoMark(active, 'error', error.message); status(error.message, true); }
-      finally { $('autoRun').disabled = $('autoQuery').disabled = false; }
+      finally { $('autoRun').disabled = $('autoQuery').disabled = $('autoDeep').disabled = false; }
     }
     async function finishAutoGenerate(result) {
       autoMark('storyline', 'active');
@@ -769,6 +778,7 @@
     function refreshPreview() { $('preview').src = `${previewUrl()}?t=${Date.now()}`; }
     $('autoOpen').onclick = () => openAutoDialog();
     $('autoQuery').oninput = updateAutoMode;
+    $('autoDeep').onchange = resetAutoProgress;
     $('autoDialog').addEventListener('close', stopAutoTimer);
     $('autoCopy').onclick = copyHandoffPrompt;
     $('autoImport').onclick = importHandoffJson;
@@ -777,6 +787,8 @@
     $('granularity').onchange = () => { if ($('preview').src !== 'about:blank') refreshPreview(); };
     $('showPreview').onclick = refreshPreview;
     $('openPreview').onclick = () => window.open(previewUrl(), '_blank', 'noopener');
+    // Opens at the granularity picked for the preview.
+    $('openDrilldown').onclick = () => window.open(`storyline_drilldown.html#level=${$('granularity').value}`, '_blank', 'noopener');
     window.addEventListener('beforeunload', event => { if (state.dirty) { event.preventDefault(); event.returnValue = ''; } });
     load();
   </script>

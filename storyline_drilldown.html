@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本近現代文学史: ドリルダウン</title>
+  <link rel="stylesheet" type="text/css" href="lib/jquery-ui-themes-1.11.4/themes/flick/jquery-ui.min.css" />
+  <script type="text/javascript" src="lib/d3.v3.js"></script>
+  <script type="text/javascript" src="lib/jquery-ui-1.11.4/external/jquery/jquery.js"></script>
+  <script type="text/javascript" src="lib/jquery-ui-1.11.4/jquery-ui.min.js"></script>
+  <script type="text/javascript" src="lib/osqp/osqp.js"></script>
+  <script type="text/javascript" src="lib/storyline_focus.js"></script>
+  <script type="text/javascript" src="lib/storyline_derive.js"></script>
+  <script type="text/javascript" src="lib/storyline_layers.js"></script>
+  <!-- The layout engine and its styles are loaded from index_region_alpha_demo.html at
+       start-up (one copy of the engine; see loadEngine below). -->
+  <style id="drillStyle">
+    #drillBar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 13px;
+    }
+
+    #drillBar h1 {
+      font-size: 15px;
+      margin: 0 6px 0 0;
+    }
+
+    #levels button {
+      font: inherit;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 14px;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+
+    #levels button.active {
+      background: #1f2937;
+      border-color: #1f2937;
+      color: #fff;
+    }
+
+    #crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 12px;
+      padding: 2px 4px 2px 10px;
+    }
+
+    .crumb.collapse {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .crumb button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      padding: 0 4px;
+    }
+
+    #hint {
+      color: #6b7280;
+    }
+    #trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      font-weight: 700;
+    }
+    #trail button {
+      border: 0;
+      background: transparent;
+      font: inherit;
+      color: #2563eb;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    #trail button:hover { text-decoration: underline; }
+    #trail .sep { color: #9ca3af; padding: 0 3px; }
+    #layerToggles label { margin-right: 8px; cursor: pointer; white-space: nowrap; }
+    #ctxLegend { display: flex; flex-wrap: wrap; gap: 4px 10px; width: 100%; color: #374151; font-size: 12px; }
+    .ctxChip i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 4px; vertical-align: middle; opacity: 0.7; }
+
+    #status {
+      margin-left: auto;
+      color: #b45309;
+      font-weight: 700;
+      min-height: 1em;
+    }
+
+    .locationPath,
+    .locationLabel {
+      cursor: zoom-in;
+    }
+
+    /* While lines morph to the new view, everything drawn at its final place fades in. */
+    #canvases.morphing .locationPath,
+    #canvases.morphing .locationLabel,
+    #canvases.morphing .nameChip,
+    #canvases.morphing .workEvent,
+    #canvases.morphing .workEventLabel,
+    #canvases.morphing .workEventLeader,
+    #canvases.morphing .branchConnector,
+    #canvases.morphing .lifeMarker,
+    #canvases.morphing .nameBadge,
+    #canvases.morphing .ctxLayer {
+      animation: drillFade 0.7s ease-in both;
+    }
+
+    @keyframes drillFade {
+      from { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="drillBar">
+    <h1>日本近現代文学史 ドリルダウン</h1>
+    <div id="levels"></div>
+    <div id="trail"></div>
+    <div id="crumbs"></div>
+    <span id="hint">場所（帯・ラベル）をクリックで詳細化・右クリックで集約・Esc で一つ戻す</span>
+    <span id="layerToggles">
+      <label><input type="checkbox" data-layer="eras" checked>時代</label>
+      <label><input type="checkbox" data-layer="movements" checked>文学運動</label>
+      <label><input type="checkbox" data-layer="events" checked>同人誌・サロン</label>
+      <label><input type="checkbox" data-layer="interactions" checked>交流・論争</label>
+    </span>
+    <span id="categoryLegend" aria-label="線の凡例" style="display:inline-flex;gap:12px;align-items:center;font-size:12px;color:#374151;">
+      <span><svg width="34" height="10" aria-hidden="true" style="vertical-align:middle;margin-right:4px"><line x1="2" y1="5" x2="32" y2="5" stroke="#374151" stroke-width="5" stroke-linecap="round" /></svg>居住地（実線・太）</span>
+      <span><svg width="34" height="10" aria-hidden="true" style="vertical-align:middle;margin-right:4px"><line x1="2" y1="5" x2="32" y2="5" stroke="#374151" stroke-width="2.5" stroke-dasharray="4,4" stroke-linecap="round" /></svg>通学・勤務・滞在・入院など（破線）</span>
+    </span>
+    <span id="status"></span>
+    <div id="ctxLegend"></div>
+  </div>
+  <div id="canvases"></div>
+
+  <script>
+    window.STORYLINE_EMBED = true; // the engine's own auto-render stays off
+    var MORPH_MS = 400;
+
+    function setStatus(text) { document.getElementById("status").textContent = text || ""; }
+    function nextPaint() { return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 0); }); }); }
+
+    // The engine is the template's main inline script (and its styles): one
+    // copy for the static pages and this one. It defines annotateDataset,
+    // drawStoryFlow, options, ... as globals.
+    async function loadEngine() {
+      var html = await (await fetch("index_region_alpha_demo.html")).text();
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var mine = document.getElementById("drillStyle");
+      doc.querySelectorAll("head style").forEach(function (st) { document.head.insertBefore(st.cloneNode(true), mine); });
+      var scripts = Array.from(doc.querySelectorAll("script:not([src])"));
+      var engine = scripts.sort(function (a, b) { return b.textContent.length - a.textContent.length; })[0];
+      var el = document.createElement("script");
+      el.textContent = engine.textContent;
+      document.body.appendChild(el);
+      await new Promise(function (r) { ensureOSQPReady(r); });
+    }
+
+    var ctx, views, defaults, context, cache = new Map(), current = null;
+    var layersOn = { eras: true, movements: true, events: true, interactions: true };
+    var state = { level: "prefecture", ops: [] }; // ops: [{ type: "expand"|"collapse", id, name }]
+
+    // Per-level option overrides, the same the static pages get (PAGE_OPTIONS in the builder).
+    var OPTION_PATH = { consistencyWeight: "algorithm", width: "svg", alignmentHard: "algorithm", lambdaWhite: "algorithm", dout: "algorithm" };
+    function setOptions(level) {
+      window.options = jQuery.extend(true, {}, defaults);
+      var over = views.pageOptions[level] || {};
+      Object.keys(over).forEach(function (k) {
+        var v = over[k] === "false" ? false : over[k] === "true" ? true : over[k];
+        options[OPTION_PATH[k]][k] = v;
+      });
+    }
+
+    function viewOf(st) {
+      var expand = [], collapse = [];
+      st.ops.forEach(function (op) {
+        if (op.type === "expand") {
+          if (collapse.indexOf(op.id) >= 0) collapse.splice(collapse.indexOf(op.id), 1);
+          else if (expand.indexOf(op.id) < 0) expand.push(op.id);
+        } else {
+          if (expand.indexOf(op.id) >= 0) expand.splice(expand.indexOf(op.id), 1);
+          else if (collapse.indexOf(op.id) < 0) collapse.push(op.id);
+        }
+      });
+      return { level: st.level, expand: expand, collapse: collapse };
+    }
+    function viewKey(v) { return v.level + "|" + v.expand.slice().sort().join(",") + "|" + v.collapse.slice().sort().join(","); }
+    function levelLabel(level) { return (views.levels.filter(function (l) { return l.key === level; })[0] || {}).label || level; }
+
+    // ---- placement consistency across views ----
+    // Every navigation is laid out anchored to the view on screen: each
+    // frame's order and y there (mapped to the new view's ids) become the
+    // engine's options.algorithm.anchor. Lines above the changed subtree are
+    // held hard (muOutside), lines in it and below it loosely (muInside,
+    // muBelow), so a drilled place grows downward and only what is below it
+    // makes room (the picture does not slide); the places
+    // of a newly expanded subtree stay one contiguous run (groupOf).
+    // ANCHOR.on = false lays every view out on its own (the static pages' way).
+    // A level switch (every line changes place) anchors with levelAlpha: the
+    // new groups need room to cut crossings (prefecture -> city: +30% at 0.6).
+    var ANCHOR = { on: true, alpha: 0.6, levelAlpha: 0.3, muOutside: 4, muBelow: 0.2, muInside: 0.2, muLevel: 4 };
+    // Ids whose expand/collapse state differs between two views of one level.
+    function changedIds(a, b) {
+      var out = [];
+      ["expand", "collapse"].forEach(function (k) {
+        a[k].concat(b[k]).forEach(function (id) {
+          if ((a[k].indexOf(id) < 0) !== (b[k].indexOf(id) < 0) && out.indexOf(id) < 0) out.push(id);
+        });
+      });
+      return out;
+    }
+    // The changed id at or above a place (source id), or undefined.
+    function changedAncestor(sourceId, ids) {
+      for (var id = sourceId; id !== null && id !== undefined; id = StorylineDerive.parentOf(ctx, id)) {
+        if (ids.indexOf(id) >= 0) return id;
+      }
+    }
+    // Per frame t (from start): character id -> source id of its place.
+    function placesByFrame(ds, start, end) {
+      var out = [], src = {};
+      for (var t = start; t < end; t++) out.push({});
+      ds.locations.forEach(function (l) { src[l.id] = l.sourceId; });
+      ds.sessions.forEach(function (s) {
+        for (var t = Math.max(s.start, start); t < Math.min(s.end, end); t++) {
+          s.members.forEach(function (c) { out[t - start][c] = src[s.location]; });
+        }
+      });
+      return out;
+    }
+    // prev: { entry, view } on screen; ds: the new view's derived dataset.
+    // Returns { anchor, inside[t]: line keys in the changed subtree }.
+    function buildAnchor(prev, view, ds) {
+      var pa = prev.entry.annotated;
+      var start = Math.min.apply(null, ds.sessions.map(function (s) { return s.start; }));
+      var end = Math.max.apply(null, ds.sessions.map(function (s) { return s.end; }));
+      var all = prev.view.level !== view.level, ids = all ? [] : changedIds(prev.view, view);
+      var newOfKey = {}, keyOfNew = {}, prevKeys = {}, fresh = {};
+      ds.characters.forEach(function (c) { var k = lineKey(c, ds.branchKeys); newOfKey[k] = c.id; keyOfNew[c.id] = k; });
+      var prevKey = {};
+      pa.characters.forEach(function (c) { prevKey[c.id] = lineKey(c, prev.entry.branchKeys); prevKeys[prevKey[c.id]] = true; });
+      // A branch with no line before is anchored right after its owner.
+      ds.characters.forEach(function (c) {
+        if (c.branchOf !== undefined && c.branchOf !== null && !prevKeys[keyOfNew[c.id]]) (fresh[c.branchOf] = fresh[c.branchOf] || []).push(c.id);
+      });
+      var newPlaces = placesByFrame(ds, start, end), prevPlaces = placesByFrame(pa, pa.d3.timeStart, pa.d3.timeEnd);
+      var order = [], y = [], mu = [], inside = [];
+      for (var t = 0; t < end - start; t++) {
+        var pt = t + start - pa.d3.timeStart, pm = pa.d3.time[pt], ins = {};
+        order.push(null); y.push(null); mu.push(null); inside.push(ins);
+        if (!pm || !pm.sortedCharacters || !pm.d3 || !pm.d3.y) continue;
+        var o = [], ys = {}, ms = {};
+        pm.sortedCharacters.forEach(function (pc) {
+          var c = newOfKey[prevKey[pc]];
+          if (c === undefined) return;
+          o.push(c);
+          (fresh[c] || []).forEach(function (b) { o.push(b); });
+          ys[c] = pm.d3.y[pc];
+          if (all || changedAncestor(prevPlaces[pt][pc], ids) !== undefined) ins[keyOfNew[c]] = true;
+        });
+        Object.keys(newPlaces[t]).forEach(function (c) {
+          if (all || changedAncestor(newPlaces[t][c], ids) !== undefined) ins[keyOfNew[c]] = true;
+        });
+        var top = Infinity, byY = Object.keys(ys).sort(function (a, b) { return ys[a] - ys[b]; });
+        Object.keys(ys).forEach(function (c) { if (ins[keyOfNew[c]]) top = Math.min(top, ys[c]); });
+        byY.forEach(function (c, i) {
+          // a level switch changes every place: the pull fades from the top
+          // line down, so the view grows downward here too
+          var r = byY.length > 1 ? i / (byY.length - 1) : 0;
+          ms[c] = all ? ANCHOR.muLevel * (1 - r) * (1 - r) + ANCHOR.muBelow
+            : ins[keyOfNew[c]] ? ANCHOR.muInside : ys[c] > top ? ANCHOR.muBelow : ANCHOR.muOutside;
+        });
+        order[t] = o; y[t] = ys; mu[t] = ms;
+      }
+      // Places under a newly expanded id: one contiguous group per expanded id.
+      var groupOf = {}, expanded = ids.filter(function (id) { return view.expand.indexOf(id) >= 0; });
+      ds.locations.forEach(function (l) {
+        var g = expanded.length ? changedAncestor(l.sourceId, expanded) : undefined;
+        if (g !== undefined) groupOf[l.id] = "e" + g;
+      });
+      return { anchor: { order: order, y: y, mu: mu, groupOf: groupOf }, inside: inside };
+    }
+    // Derive the view's dataset and lay it out (sweeps + QP), cached per view
+    // (and per anchoring view: a view reached from elsewhere is laid out
+    // against what was on screen there).
+    async function compute(view, prev) {
+      var changed = prev && viewKey(prev.view) !== viewKey(view), anchored = ANCHOR.on && changed;
+      var key = viewKey(view) + (anchored ? "<" + viewKey(prev.view) : "");
+      if (cache.has(key)) return cache.get(key);
+      setStatus("レイアウト計算中…");
+      await nextPaint();
+      var t0 = performance.now();
+      var ds = StorylineDerive.derive(ctx, view);
+      setOptions(view.level);
+      var local = jQuery.extend(true, {}, ds);
+      var localOptions = jQuery.extend(true, {}, options);
+      localOptions.characters.toKeep = null;
+      var info = changed ? buildAnchor(prev, view, ds) : null;
+      if (anchored) {
+        localOptions.algorithm.anchor = info.anchor;
+        var alpha = prev.view.level !== view.level ? ANCHOR.levelAlpha : ANCHOR.alpha;
+        localOptions.algorithm.consistencyWeight = Math.max(localOptions.algorithm.consistencyWeight, alpha);
+      }
+      var entry = { annotated: annotateDataset(local, localOptions), options: localOptions, branchKeys: ds.branchKeys, ms: performance.now() - t0, inside: info && info.inside, anchored: !!anchored };
+      delete localOptions.algorithm.anchor; // only the layout needs it
+      cache.set(key, entry);
+      setStatus("");
+      return entry;
+    }
+
+    // ---- morph: every line slides from its previous shape to the new one ----
+    function lineKey(d, branchKeys) {
+      return d.branchOf !== undefined && d.branchOf !== null ? "b" + branchKeys[d.id] : "p" + d.id;
+    }
+    function captureLines() {
+      if (!current) return null;
+      var lines = {};
+      d3.select("#canvases").selectAll("path.line").each(function (d) {
+        var s = d && d.d3 && d.d3.points && d.d3.points._samples;
+        if (s) lines[lineKey(d, current.entry.branchKeys)] = { i0: s.i0, y: s.y.slice(), owner: d.branchOf };
+      });
+      var colors = {};
+      d3.select("#canvases").selectAll("path.line").each(function (d) { if (d && d.d3) colors[lineKey(d, current.entry.branchKeys)] = d.d3.color; });
+      return { lines: lines, width: current.entry.options.svg.width, colors: colors };
+    }
+    function morph(prev, entry) {
+      if (!prev) return;
+      var lg = options.svg.leftGutter, step = storylineStep, newW = entry.options.svg.width, drawn = {};
+      var canvases = document.getElementById("canvases");
+      canvases.classList.add("morphing");
+      setTimeout(function () { canvases.classList.remove("morphing"); }, MORPH_MS + 100);
+      d3.select("#canvases").selectAll("path.line").each(function (d) {
+        var s = d.d3.points && d.d3.points._samples;
+        if (!s) return;
+        var isBranch = d.branchOf !== undefined && d.branchOf !== null;
+        // A new branch grows out of its owner's previous line.
+        var old = prev.lines[lineKey(d, entry.branchKeys)] || (isBranch ? prev.lines["p" + d.branchOf] : null);
+        var sel = d3.select(this);
+        if (!old) {
+          sel.style("opacity", 0).transition().duration(MORPH_MS).style("opacity", 1)
+            .each("end", function () { this.style.removeProperty("opacity"); });
+          return;
+        }
+        var finalD = this.getAttribute("d"), xs = [], ys = [], oys = [];
+        for (var j = 0; j < s.y.length; j += (j + 4 < s.y.length ? 4 : Math.max(1, s.y.length - 1 - j))) {
+          var x = (s.i0 + j) * step, ox = lg + (x - lg) * (prev.width - lg) / (newW - lg);
+          var k = Math.max(0, Math.min(old.y.length - 1, Math.round(ox / step - old.i0)));
+          xs.push(x); ys.push(s.y[j]); oys.push(old.y[k]);
+          if (j === s.y.length - 1) break;
+        }
+        sel.transition().duration(MORPH_MS).ease("cubic-in-out").attrTween("d", function () {
+          return function (t) {
+            if (t >= 1) return finalD;
+            return "M" + xs.map(function (x, i) { return x + "," + (oys[i] + (ys[i] - oys[i]) * t).toFixed(1); }).join("L");
+          };
+        });
+        drawn[lineKey(d, entry.branchKeys)] = s;
+      });
+      // A branch that is gone shrinks into its owner's new line and fades out.
+      var svg = d3.select("#canvases svg");
+      Object.keys(prev.lines).forEach(function (key) {
+        var old = prev.lines[key], owner = old.owner !== undefined && old.owner !== null ? drawn["p" + old.owner] : null;
+        if (drawn[key] || !owner) return;
+        var xs = [], oys = [], ys = [];
+        for (var j = 0; j < old.y.length; j += 4) {
+          var ox = (old.i0 + j) * step, x = lg + (ox - lg) * (newW - lg) / (prev.width - lg);
+          var y = owner.y[Math.round(x / step) - owner.i0];
+          if (y === undefined) continue;
+          xs.push(x); oys.push(old.y[j]); ys.push(y);
+        }
+        if (xs.length < 2) return;
+        var color = (prev.colors && prev.colors[key]) || "#94a3b8";
+        svg.append("path").attr("class", "morphGhost").attr("fill", "none").attr("stroke", color).attr("stroke-width", 3)
+          .attr("stroke-dasharray", "6 4")
+          .transition().duration(MORPH_MS).ease("cubic-in-out").attrTween("d", function () {
+            return function (t) { return "M" + xs.map(function (x, i) { return x + "," + (oys[i] + (ys[i] - oys[i]) * t).toFixed(1); }).join("L"); };
+          }).style("opacity", 0).remove();
+      });
+    }
+
+    // Top of the drawn QP range (what drawStoryFlow maps to the top padding).
+    function qpOrigin(entry) {
+      var min = Infinity;
+      entry.annotated.d3.time.forEach(function (m) {
+        (m.sortedCharacters || []).forEach(function (c) { if (m.d3 && m.d3.y && isFinite(m.d3.y[c])) min = Math.min(min, m.d3.y[c]); });
+      });
+      return typeof entry.options.svg.qpOrigin === "number" ? Math.min(min, entry.options.svg.qpOrigin) : min;
+    }
+    // The scale drawStoryFlow used: qpScale (or 1), shrunk to fit the canvas.
+    function qpScaleOf(entry, origin) {
+      var max = -Infinity, svgOpt = entry.options.svg;
+      entry.annotated.d3.time.forEach(function (m) {
+        (m.sortedCharacters || []).forEach(function (c) { if (m.d3 && m.d3.y && isFinite(m.d3.y[c])) max = Math.max(max, m.d3.y[c]); });
+      });
+      var avail = svgOpt.height - 10 - svgOpt.topPadding, span = Math.max(1e-9, max - origin);
+      var scale = typeof svgOpt.qpScale === "number" ? svgOpt.qpScale : 1;
+      return span * scale > avail ? avail / span : scale;
+    }
+    async function render() {
+      var view = viewOf(state);
+      writeHash();
+      drawBar(view);
+      var entry = await compute(view, current);
+      var prev = captureLines();
+      var oldRoot = document.querySelector("#canvases .focusRoot");
+      var pins = oldRoot && oldRoot.__storylineFocus ? oldRoot.__storylineFocus.pins() : [];
+      var scrollRatio = current ? window.scrollX / current.entry.options.svg.width : 0;
+
+      setOptions(view.level);
+      var canvases = d3.select("#canvases");
+      canvases.html("");
+      var panel = canvases.append("div").attr("class", "panel").attr("id", "panel-0");
+      panel.append("h3").text(levelLabel(view.level) + "粒度" + (state.ops.length ? "（" + state.ops.map(function (op) { return (op.type === "expand" ? "▸" : "▴") + op.name; }).join(" ") + "）" : ""));
+      var svg = panel.append("svg").attr("height", entry.options.svg.height).attr("width", entry.options.svg.width);
+      // An anchored layout is in the previous view's QP frame: draw it from
+      // the same origin and at the same scale (a tall view squeezed into the
+      // height cap would otherwise rescale every line on the next step).
+      if (entry.anchored && current && current.origin !== undefined) {
+        entry.options.svg.qpOrigin = current.origin;
+        entry.options.svg.qpScale = current.scale;
+      } else {
+        delete entry.options.svg.qpOrigin;
+        delete entry.options.svg.qpScale;
+      }
+      drawStoryFlow(entry.annotated, entry.options, svg, "p0-");
+      current = { entry: entry, view: view, origin: qpOrigin(entry) };
+      current.scale = qpScaleOf(entry, current.origin);
+
+      var root = panel.node();
+      if (root.__storylineFocus) pins.forEach(function (id) { root.__storylineFocus.toggle(id); });
+      if (scrollRatio) window.scrollTo(scrollRatio * entry.options.svg.width, window.scrollY);
+      drawLayers();
+      morph(prev, entry);
+      console.log("[drill]", viewKey(view), "layout", Math.round(entry.ms), "ms (cached after first)");
+    }
+
+    // ---- interaction ----
+    function placeAt(el) {
+      var hit = el.closest(".locationPath, .locationLabel");
+      if (!hit || !current) return null;
+      var d = hit.__data__ || {};
+      var vid = d.location ? d.location.id : d.locationId;
+      var loc = current.entry.annotated.locations.filter(function (l) { return l.id === vid; })[0];
+      return loc && loc.sourceId !== undefined ? loc : null;
+    }
+    function flash(text) { setStatus(text); setTimeout(function () { setStatus(""); }, 1800); }
+    function push(op) { state.ops.push(op); render(); }
+
+    function drill(loc) {
+      if (!StorylineDerive.canExpand(ctx, loc.sourceId)) return flash(loc.name + " より細かい場所はありません");
+      push({ type: "expand", id: loc.sourceId, name: loc.name });
+    }
+    function rollUp(loc) {
+      var parent = StorylineDerive.parentOf(ctx, loc.sourceId);
+      if (parent === null) return flash(loc.name + " はこれ以上集約できません");
+      push({ type: "collapse", id: parent, name: StorylineDerive.displayName(ctx, parent) });
+    }
+
+    // ---- context layers (dataset/bungo_context.json) ----
+    // Year <-> x as drawStoryFlow maps time (its horizontalScale).
+    function timeScale(entry) {
+      var ds = entry.annotated, vals = (ds.timeValues || []).concat((ds.timeLabels || []).map(Number));
+      return d3.scale.linear().domain(d3.extent(vals)).range([entry.options.svg.leftGutter || 0, entry.options.svg.width]);
+    }
+    function drawLayers() {
+      if (!current || !context) return;
+      var e = current.entry, scale = timeScale(e), svgOpt = e.options.svg;
+      StorylineLayers.draw(d3.select("#canvases svg"), {
+        context: context, xOfYear: scale, yearOfX: scale.invert, step: storylineStep,
+        top: svgOpt.topPadding, bottom: svgOpt.height - 16, on: layersOn
+      });
+    }
+    // The place last expanded or collapsed, as a path (アジア > 日本 > 関東地方 > 東京都);
+    // a click on an ancestor rolls the view up to it.
+    function drawTrail() {
+      var trail = document.getElementById("trail");
+      trail.innerHTML = "";
+      var last = state.ops[state.ops.length - 1];
+      if (!last) return;
+      var path = StorylineDerive.viewPath(ctx, last.id);
+      path.slice(0, path.indexOf(last.id) + 1).forEach(function (id, i, list) {
+        if (i) trail.appendChild(Object.assign(document.createElement("span"), { className: "sep", textContent: "›" }));
+        var name = StorylineDerive.displayName(ctx, id);
+        if (i === list.length - 1) { trail.appendChild(document.createTextNode(name)); return; }
+        var b = document.createElement("button");
+        b.textContent = name;
+        b.title = name + " に集約";
+        b.onclick = function () { push({ type: "collapse", id: id, name: name }); };
+        trail.appendChild(b);
+      });
+    }
+    function drawBar(view) {
+      drawTrail();
+      var levels = d3.select("#levels").selectAll("button").data(views.levels, function (d) { return d.key; });
+      levels.enter().append("button").text(function (d) { return d.label; })
+        .on("click", function (d) { state = { level: d.key, ops: [] }; render(); });
+      levels.classed("active", function (d) { return d.key === state.level && !state.ops.length; });
+      var crumbs = d3.select("#crumbs").selectAll(".crumb").data(state.ops, function (d, i) { return d.type + d.id + ":" + i; });
+      var enter = crumbs.enter().append("span");
+      enter.append("span").attr("class", "crumbText");
+      enter.append("button").attr("title", "この操作を取り消す").text("×");
+      crumbs.attr("class", function (d) { return "crumb " + d.type; });
+      crumbs.select(".crumbText").text(function (d) { return (d.type === "expand" ? "▸ " : "▴ ") + d.name; });
+      crumbs.select("button").on("click", function (d, i) { state.ops.splice(i, 1); render(); });
+      crumbs.exit().remove();
+    }
+
+    function writeHash() {
+      var ops = state.ops.map(function (op) { return (op.type === "expand" ? "e" : "c") + op.id; }).join(",");
+      history.replaceState(null, "", "#level=" + state.level + (ops ? "&ops=" + ops : ""));
+    }
+    function readHash() {
+      var params = new URLSearchParams(location.hash.slice(1));
+      var level = params.get("level");
+      if (level && views.levels.some(function (l) { return l.key === level; })) state.level = level;
+      state.ops = (params.get("ops") || "").split(",").filter(Boolean).map(function (code) {
+        var id = +code.slice(1);
+        return { type: code[0] === "e" ? "expand" : "collapse", id: id, name: ctx.names[id] !== undefined ? StorylineDerive.displayName(ctx, id) : String(id) };
+      }).filter(function (op) { return ctx.names[op.id] !== undefined; });
+    }
+
+    (async function main() {
+      setStatus("読み込み中…");
+      var data = await Promise.all(["dataset/bungo_relationships.json", "dataset/bungo_views.json", "dataset/bungo_context.json"].map(function (f) {
+        return fetch(f).then(function (r) { return r.json(); });
+      }));
+      views = data[1];
+      context = data[2];
+      StorylineLayers.legend(document.getElementById("ctxLegend"), context);
+      document.querySelectorAll("#layerToggles input").forEach(function (box) {
+        box.addEventListener("change", function () { layersOn[box.dataset.layer] = box.checked; drawLayers(); });
+      });
+      ctx = StorylineDerive.prepare(data[0], views);
+      await loadEngine();
+      defaults = jQuery.extend(true, {}, options);
+      readHash();
+
+      var canvases = document.getElementById("canvases");
+      canvases.addEventListener("click", function (e) {
+        var loc = placeAt(e.target);
+        if (loc) drill(loc);
+      });
+      canvases.addEventListener("contextmenu", function (e) {
+        var loc = placeAt(e.target);
+        if (!loc) return;
+        e.preventDefault();
+        rollUp(loc);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && state.ops.length) { state.ops.pop(); render(); }
+      });
+      await render();
+    })().catch(function (err) { console.error(err); setStatus("エラー: " + err.message); });
+  </script>
+</body>
+
+</html>

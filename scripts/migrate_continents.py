@@ -141,11 +141,11 @@ NO_DISTRICT = "（町字不明）"
 
 
 def formatted_link(historical_name, path):
-    """江戸芝中門前町 = 東京都港区芝大門: the modern side runs from 都道府県・主要都市 to 町名 (levels 4-6);
+    """江戸芝中門前町 = 東京都港区芝大門: the modern side runs from 都道府県 to 町字 (slots 2-4);
     abroad it starts at the country (ドイツ・バイエルン州・ミュンヘン・シュヴァービング). Bridge nodes are left out."""
     path = [name for name in path if not name.endswith(NO_DISTRICT)]
     if len(path) > 1 and path[1] == "日本":
-        return f"{historical_name} = {''.join(path[3:6])}"
+        return f"{historical_name} = {''.join(path[2:5])}"
     return f"{historical_name} = {'・'.join(path[1:6])}"
 
 

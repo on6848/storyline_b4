@@ -96,6 +96,7 @@ def main():
     names = {loc["id"]: loc["name"] for loc in base["locations"]}
     base["locations_by_id"] = {loc["id"]: loc for loc in base["locations"]}
     meta = builder.walk_tree(base["locationTree"])
+    builder.add_region_places(base, names)
 
     failed = False
     for level, label, data_file, _html_file in builder.LEVELS:

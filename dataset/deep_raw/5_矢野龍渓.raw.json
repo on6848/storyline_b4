@@ -1,0 +1,824 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "矢野龍渓（矢野文雄）",
+   "birth": "1851年1月2日（嘉永3年12月1日）",
+   "death": "1931年6月18日（昭和6年）"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1851年1月2日（嘉永3年12月1日）",
+    "end": null,
+    "place": "豊後国佐伯",
+    "modernNote": "現・大分県佐伯市",
+    "source": "S1",
+    "quote": "豊後国（現在の大分県佐伯市）に、佐伯藩（毛利家）の藩士・矢野光儀の長男として生まれる"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "藩校・四教堂",
+    "start": "1860年頃",
+    "end": null,
+    "place": "佐伯",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "少年時に藩校・四教堂に学び、攘夷論が起こった時には自らすすんで鉄砲所へ入り鉄砲術の免許皆伝を受ける"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1868年（慶応4年）",
+    "end": null,
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1868年（慶応4年）の鳥羽・伏見の戦いの際は藩主に従って京都に上り…禁裏御門の警護に当たり"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "1868年頃",
+    "end": null,
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治維新後に光儀が江戸葛飾県大参事に挙げられたため、一家は上京し"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": null,
+    "start": "1868年頃",
+    "end": null,
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "田口江村について古学派の漢学を学ぶ"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "慶応義塾",
+    "start": "1871年（明治4年）",
+    "end": "1873年（明治6年）",
+    "place": "慶応義塾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1871年（明治4年）に慶応義塾へ入塾し、英米の憲法史を研究、1873年（明治6年）に卒業し講師となる"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "慶応義塾",
+    "start": "1873年（明治6年）",
+    "end": null,
+    "place": "慶応義塾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1873年（明治6年）に卒業し講師となる"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "大阪慶応義塾",
+    "start": "1876年（明治9年）",
+    "end": null,
+    "place": "大阪慶応義塾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1876年（明治9年）に慶応義塾の大阪分校の校長"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "徳島慶応義塾",
+    "start": "1877年（明治10年）",
+    "end": null,
+    "place": "徳島慶応義塾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1877年（明治10年）には徳島分校の校長に選抜され"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "太政官統計院",
+    "start": "1879年（明治12年）",
+    "end": null,
+    "place": "太政官統計院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "官吏として政府に送り込まれ、統計院の太政官から内務権大書記官を経て大蔵省に入省"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "内務省",
+    "start": "1879年（明治12年）",
+    "end": null,
+    "place": "内務省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "内務権大書記官を経て大蔵省に入省"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "大蔵省",
+    "start": "1879年（明治12年）",
+    "end": null,
+    "place": "大蔵省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大蔵省に入省。大蔵書記官、ついで会計検査局員として勤め"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "郵便報知新聞社",
+    "start": "1881年（明治14年）1月",
+    "end": "1888年（明治21年）",
+    "place": "郵便報知新聞社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同年1月に『郵便報知新聞社』社長に就任"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1882年（明治15年）",
+    "end": null,
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "矢野は1882年（明治15年）に京都において…演説している"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": null,
+    "start": "1885年",
+    "end": "1886年（明治19年）",
+    "place": "香港",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌年から新聞事業視察のためにヨーロッパに外遊し、香港を経由して"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1885年",
+    "end": "1886年（明治19年）",
+    "place": "フランス",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "フランス、イギリス、イタリア、ドイツ、アメリカなどを1886年（明治19年）にかけて歴訪"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1885年",
+    "end": "1886年（明治19年）",
+    "place": "イギリス",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "フランス、イギリス、イタリア、ドイツ、アメリカなどを1886年（明治19年）にかけて歴訪"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1885年",
+    "end": "1886年（明治19年）",
+    "place": "イタリア",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "フランス、イギリス、イタリア、ドイツ、アメリカなどを1886年（明治19年）にかけて歴訪"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1885年",
+    "end": "1886年（明治19年）",
+    "place": "ドイツ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "フランス、イギリス、イタリア、ドイツ、アメリカなどを1886年（明治19年）にかけて歴訪"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1885年",
+    "end": "1886年（明治19年）",
+    "place": "アメリカ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "フランス、イギリス、イタリア、ドイツ、アメリカなどを1886年（明治19年）にかけて歴訪"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "新聞用達会社",
+    "start": "1889年（明治22年）",
+    "end": null,
+    "place": "新聞用達会社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "新聞用達会社（後の帝国通信社）設立し"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "宮内省御用掛",
+    "start": "1890年（明治23年）",
+    "end": null,
+    "place": "宮内省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1890年（明治23年）に宮内省御用掛となり"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "皇族令取調委員",
+    "start": "1891年",
+    "end": null,
+    "place": "宮内省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌年には皇族令取調委員"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "帝室礼式取調委員",
+    "start": "1892年（明治25年）",
+    "end": null,
+    "place": "宮内省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1892年（明治25年）に帝室礼式取調委員"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "式部官",
+    "start": "1893年",
+    "end": null,
+    "place": "宮内省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "その翌年には式部官となる"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "清国駐箚特命全権公使",
+    "start": "1897年（明治30年）",
+    "end": "1899年",
+    "place": "北京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "清国特命全権公使に就き、2年間北京に滞在し"
+   },
+   {
+    "category": "employment",
+    "subtype": "嘱託",
+    "name": "近時画報社",
+    "start": "1903年（明治35年）",
+    "end": null,
+    "place": "近時画報社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1903年（明治35年）に敬業社から改名した「近時画報社」の顧問となり"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "大阪毎日新聞社",
+    "start": "1906年（明治39年）",
+    "end": null,
+    "place": "大阪毎日新聞社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1906年（明治39年）には本山彦一の引きで、『大阪毎日新聞』に入社"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "自宅",
+    "start": null,
+    "end": "1931年（昭和6年）6月18日",
+    "place": "豊多摩郡千駄ヶ谷町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1931年（昭和6年）に豊多摩郡千駄ヶ谷町の自宅で尿閉症のため死去"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "西洋偉人言行録（上・下）",
+    "date": "1874年",
+    "description": "甘泉堂より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "英米礼記",
+    "date": "1878年",
+    "description": "丸善より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "人権新説駁論",
+    "date": "1882年",
+    "description": "報知社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "経国美談（前篇）",
+    "date": "1883年（明治16年）",
+    "description": "報知社より発表。"
+   },
+   {
+    "type": "work",
+    "title": "訳書読法",
+    "date": "1883年",
+    "description": "報知社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "経国美談（後篇）",
+    "date": "1884年（明治17年）2月",
+    "description": "報知社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "演説文章組立法",
+    "date": "1884年",
+    "description": "丸善より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "日本文体文字新論",
+    "date": "1886年",
+    "description": "報知社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "報知叢談志別商人物語",
+    "date": "1888年",
+    "description": "成文堂より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "周遊雑記",
+    "date": "1888年",
+    "description": "報知社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "報知異聞浮城物語",
+    "date": "1890年",
+    "description": "報知社より刊行（連載は1890年1月16日-3月19日）。"
+   },
+   {
+    "type": "work",
+    "title": "西遊漫記想起録随筆雑纂",
+    "date": "1891年",
+    "description": "長島書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "板垣君遭難実記",
+    "date": "1891年",
+    "description": "矢野竜渓著として刊行。"
+   },
+   {
+    "type": "work",
+    "title": "金満家",
+    "date": "1892年",
+    "description": "日吉堂より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "西洋君主言行記略",
+    "date": "1895年",
+    "description": "未刊、東宮嘉仁親王に奏上。"
+   },
+   {
+    "type": "work",
+    "title": "新社会",
+    "date": "1902年",
+    "description": "大日本図書株式会社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "社会講演",
+    "date": "1902年",
+    "description": "秀英社より刊行（安部磯雄共著）。"
+   },
+   {
+    "type": "work",
+    "title": "通俗新社会",
+    "date": "1903年",
+    "description": "大日本図書株式会社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "世界に於ける日本の将来",
+    "date": "1905年",
+    "description": "近事画報社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "出鱈目の記",
+    "date": "1905年",
+    "description": "近事画報社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "閑話集",
+    "date": "1906年",
+    "description": "独歩社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "不必要",
+    "date": "1907年",
+    "description": "春陽堂より刊行（毎日電報に連載）。"
+   },
+   {
+    "type": "work",
+    "title": "竜渓随筆",
+    "date": "1911年",
+    "description": "東亜書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "安田善次郎伝",
+    "date": "1924年",
+    "description": "安田保善社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "竜渓閑話",
+    "date": "1924年",
+    "description": "大阪毎日新聞社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "ハンニバル",
+    "date": "1939年",
+    "description": "博正社より刊行（没後刊行）。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本 豊後国 海部郡 佐伯",
+    "modernAddress": "大分県佐伯市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "佐伯市"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 1,
+    "historicalAddress": "日本 豊後国 海部郡 佐伯",
+    "modernAddress": "大分県佐伯市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "佐伯市"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 2,
+    "historicalAddress": "日本 武蔵国 江戸",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 3,
+    "historicalAddress": "日本 山城国 京都",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 武蔵国 荏原郡 芝新銭座町",
+    "modernAddress": "東京都港区浜松町2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "浜松町",
+     "慶應義塾(新銭座)"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 武蔵国 荏原郡 三田",
+    "modernAddress": "東京都港区三田2-15-45",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "三田",
+     "慶應義塾大学"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 大阪府 大阪",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 徳島県 徳島",
+    "modernAddress": "徳島県徳島市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "徳島県",
+     "徳島市"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 麹町区 皇城内",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "太政官統計院(旧皇城内)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 麹町区 大手町",
+    "modernAddress": "東京都千代田区大手町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "大手町",
+     "内務省(旧)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 麹町区 霞ヶ関",
+    "modernAddress": "東京都千代田区霞が関3-1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "霞が関",
+     "財務省(旧大蔵省)"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 京橋区 銀座",
+    "modernAddress": "東京都中央区銀座",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "銀座",
+     "郵便報知新聞社(跡)"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 京都府 京都",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 13,
+    "historicalAddress": "英国 香港",
+    "modernAddress": "香港",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "香港"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 14,
+    "historicalAddress": "フランス共和国",
+    "modernAddress": "フランス",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 15,
+    "historicalAddress": "グレートブリテン及びアイルランド連合王国",
+    "modernAddress": "イギリス",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 16,
+    "historicalAddress": "イタリア王国",
+    "modernAddress": "イタリア",
+    "modernPath": [
+     "ヨーロッパ",
+     "イタリア"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 17,
+    "historicalAddress": "ドイツ帝国",
+    "modernAddress": "ドイツ",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 18,
+    "historicalAddress": "アメリカ合衆国",
+    "modernAddress": "アメリカ合衆国",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 東京府 東京市麹町区 皇居内",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "宮内省(旧)"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 東京府 東京市麹町区 皇居内",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "宮内省(旧)"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 東京府 東京市麹町区 皇居内",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "宮内省(旧)"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 東京府 東京市麹町区 皇居内",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "宮内省(旧)"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大清帝国 京師 東交民巷",
+    "modernAddress": "北京市东城区东交民巷",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "北京市",
+     "東城区",
+     "東交民巷",
+     "日本公使館(旧址)"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 25,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 大阪府 大阪市",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市"
+    ],
+    "confidence": 0.3
+   }
+  ]
+ }
+}

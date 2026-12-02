@@ -1,0 +1,627 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "中村正直",
+   "birth": "1832年6月24日（天保3年5月26日）",
+   "death": "1891年6月7日（明治24年）"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1832年6月24日（天保3年5月26日）",
+    "end": "1848年（嘉永元年）",
+    "place": "武蔵国江戸麻布丹波谷",
+    "modernNote": "（現・東京都港区）",
+    "source": "S1",
+    "quote": "江戸・麻布の幕府同心の中村武兵衛の長男として生まれる。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "井部香山の塾",
+    "start": "1846年（弘化3年）",
+    "end": "1847年頃",
+    "place": "築地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "築地の井部香山の塾で漢学を学ぶ。"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "寄宿寮",
+    "start": "1848年（嘉永元年）",
+    "end": "1856年（安政3年）",
+    "place": "昌平坂学問所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "昌平坂学問所の寄宿寮に入る。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "昌平坂学問所",
+    "start": "1848年（嘉永元年）",
+    "end": "1855年（安政2年5月）",
+    "place": "昌平坂学問所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "佐藤一斎に儒学を、箕作奎吾に英語を習った。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "昌平坂学問所教授",
+    "start": "1855年（安政2年5月）",
+    "end": "1856年（安政3年）",
+    "place": "昌平坂学問所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1855年（安政2年5月）に教授"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "甲府徽典館学頭",
+    "start": "1856年（安政3年）",
+    "end": "1862年（文久2年）",
+    "place": "甲府徽典館",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1856年（安政3年）に甲府徽典館の学頭となる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "甲府徽典館",
+    "start": "1856年（安政3年）",
+    "end": "1862年（文久2年）",
+    "place": "甲府徽典館",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1856年（安政3年）に甲府徽典館の学頭となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "幕府御用儒者",
+    "start": "1862年（文久2年）",
+    "end": "1866年（慶応2年）10月26日",
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1862年（文久2年）に幕府の御用儒者となる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1862年（文久2年）",
+    "end": "1866年（慶応2年）10月26日",
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1862年（文久2年）に幕府の御用儒者となる。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": null,
+    "start": "1866年（慶応2年）10月26日",
+    "end": null,
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月26日 横浜を出発し"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "イギリス留学生監督",
+    "start": "1867年（慶応3年）1月1日（元旦）",
+    "end": "1868年（慶応4年）6月",
+    "place": "ロンドン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌年の元旦にロンドン到着。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1867年（慶応3年）1月1日（元旦）",
+    "end": "1868年（慶応4年）6月",
+    "place": "ロンドン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌年の元旦にロンドン到着。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "臨済寺",
+    "start": "1868年（慶応4年）8月",
+    "end": "1868年頃",
+    "place": "静岡市大岩町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "静岡市大岩町の臨済寺に家を借りる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "無所争斎",
+    "start": "1868年頃",
+    "end": "1872年（明治5年）6月",
+    "place": "静岡市大岩町",
+    "modernNote": "現在の静岡県静岡市葵区大岩本町の富春院裏手",
+    "source": "S1",
+    "quote": "半洋式の家「無所争斎」を建ててそちらに移る。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "静岡学問所教授",
+    "start": "1868年（明治元年）9月",
+    "end": "1872年（明治5年）6月",
+    "place": "静岡学問所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "静岡学問所の教授となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "大蔵省翻訳局長",
+    "start": "1872年（明治5年）6月",
+    "end": "1873年（明治6年）3月",
+    "place": "大蔵省",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大蔵省翻訳局長に任じられ"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京大学教授",
+    "start": "1872年頃",
+    "end": null,
+    "place": "東京大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "後に帝国学士会員、東京大学教授となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "同人社",
+    "start": "1873年（明治6年）3月",
+    "end": null,
+    "place": "小石川",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "小石川の私邸に同人社を開設、この私塾で英学を教えた。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1873年（明治6年）3月",
+    "end": null,
+    "place": "小石川",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "小石川の私邸に同人社を開設、この私塾で英学を教えた。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "横浜ユニオン・チャーチ",
+    "start": "1874年（明治7年）1月4日",
+    "end": null,
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜ユニオン・チャーチでジョージ・コクラン宣教師の説教を聞く。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "元老院議官",
+    "start": "1886年2月26日",
+    "end": "1890年10月20日",
+    "place": "元老院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "元老院議官 在任期間 1886年2月26日 - 1890年10月20日"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京市会議員",
+    "start": "1889年6月",
+    "end": "1891年6月7日",
+    "place": "小石川区",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京市会議員 選挙区 小石川区 在任期間 1889年6月 - 1891年6月7日"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "小石川区会議員",
+    "start": "1889年12月18日",
+    "end": "1891年6月7日",
+    "place": "小石川区",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "小石川区会議員 在任期間 1889年12月18日 - 1891年6月7日"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "貴族院議員（勅選）",
+    "start": "1890年9月29日",
+    "end": "1891年6月7日",
+    "place": "貴族院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "貴族院勅選議員に任じられ、死去するまで在任した。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "西国立志編",
+    "date": "1870年（明治3年）11月9日",
+    "description": "サミュエル・スマイルズ『Self Help』の邦訳を出版。"
+   },
+   {
+    "type": "work",
+    "title": "自由之理",
+    "date": "明治5年1月",
+    "description": "ジョン・スチュアート・ミル『On Liberty』の邦訳を刊行。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "江戸幕府 武蔵国 江戸 麻布丹波谷",
+    "modernAddress": "東京都港区六本木3丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "六本木",
+     "丹波谷坂"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 1,
+    "historicalAddress": "江戸幕府 武蔵国 江戸 築地",
+    "modernAddress": "東京都中央区築地",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "築地",
+     "井部香山塾跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 2,
+    "historicalAddress": "江戸幕府 武蔵国 江戸 湯島昌平坂",
+    "modernAddress": "東京都文京区湯島1-4-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "湯島",
+     "湯島聖堂(昌平坂学問所跡)"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 3,
+    "historicalAddress": "江戸幕府 武蔵国 江戸 湯島昌平坂",
+    "modernAddress": "東京都文京区湯島1-4-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "湯島",
+     "湯島聖堂(昌平坂学問所跡)"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 4,
+    "historicalAddress": "江戸幕府 武蔵国 江戸 湯島昌平坂",
+    "modernAddress": "東京都文京区湯島1-4-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "湯島",
+     "湯島聖堂(昌平坂学問所跡)"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 5,
+    "historicalAddress": "江戸幕府 甲斐国 甲府",
+    "modernAddress": "山梨県甲府市丸の内1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "山梨県",
+     "甲府市",
+     "丸の内",
+     "甲府城跡(舞鶴城公園)・徽典館跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 6,
+    "historicalAddress": "江戸幕府 甲斐国 甲府",
+    "modernAddress": "山梨県甲府市丸の内1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "山梨県",
+     "甲府市",
+     "丸の内",
+     "甲府城跡(舞鶴城公園)・徽典館跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 7,
+    "historicalAddress": "江戸幕府 武蔵国 江戸",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "皇居(江戸城跡)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 8,
+    "historicalAddress": "江戸幕府 武蔵国 江戸",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "皇居(江戸城跡)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 9,
+    "historicalAddress": "江戸幕府 武蔵国 久良岐郡 横浜",
+    "modernAddress": "神奈川県横浜市中区海岸通1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "海岸通",
+     "象の鼻パーク(横浜港発祥地)"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 10,
+    "historicalAddress": "英国 ロンドン",
+    "modernAddress": "Charing Cross, London, UK",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン",
+     "ウェストミンスター",
+     "チャリング・クロス"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 11,
+    "historicalAddress": "英国 ロンドン",
+    "modernAddress": "Charing Cross, London, UK",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン",
+     "ウェストミンスター",
+     "チャリング・クロス"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 静岡藩 駿河国 有渡郡 大岩本村",
+    "modernAddress": "静岡県静岡市葵区大岩本町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "静岡市葵区",
+     "大岩本町",
+     "富春院"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 静岡藩 駿河国 有渡郡 大岩村",
+    "modernAddress": "静岡県静岡市葵区大岩町1-3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "静岡市葵区",
+     "大岩町",
+     "臨済寺"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 静岡藩 駿河国 有渡郡 静岡",
+    "modernAddress": "静岡県静岡市葵区追手町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "静岡市葵区",
+     "追手町",
+     "駿府城公園(静岡学問所跡推定地)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 東京府 神田一ツ橋(大学南校)",
+    "modernAddress": "東京都千代田区神田錦町3-28",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田錦町",
+     "学士会館(東京大学発祥の地)"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 東京府 大手町",
+    "modernAddress": "東京都千代田区大手町1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "大手町",
+     "大蔵省跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 東京府 小石川同心町",
+    "modernAddress": "東京都文京区小石川2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "小石川",
+     "同人社発祥地"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 東京府 小石川同心町",
+    "modernAddress": "東京都文京区小石川2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "小石川",
+     "同人社発祥地"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 神奈川県 横浜 山手",
+    "modernAddress": "神奈川県横浜市中区山手町226",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "山手町",
+     "横浜ユニオン・チャーチ"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 東京府 麹町区",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 東京府 東京市 小石川区",
+    "modernAddress": "東京都文京区小石川",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "小石川",
+     "小石川区役所跡"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 東京府 東京市 小石川区",
+    "modernAddress": "東京都文京区小石川",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "小石川",
+     "小石川区役所跡"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 内幸町",
+    "modernAddress": "東京都千代田区内幸町1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "内幸町",
+     "帝国議会仮議事堂跡(NTT日比谷ビル)"
+    ],
+    "confidence": 0.45
+   }
+  ]
+ }
+}

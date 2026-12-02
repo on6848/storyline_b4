@@ -1,6 +1,6 @@
 """Audit the saved place tree against the 7-slot hierarchy and fix the misfilings that are known.
 
-    0 大州 > 1 国 > 2 地方・州 > 3 都道府県 > 4 市区町村 > 5 町名 > 6 施設
+    0 大州 > 1 国 > 2 都道府県・州 > 3 市区町村 > 4 町字 > 5 施設 > 6 部局
 
     python3 scripts/validate_and_fix_places.py           # audit report only
     python3 scripts/validate_and_fix_places.py --apply   # fix, then save through the versioned save check
@@ -11,7 +11,8 @@ Fixes (node ids are kept, so sessions and works stay attached):
   - REHOME: facilities known to sit in a 町名 that was skipped;
   - a misfiled leaf whose name already exists on a clean branch -> merged into it (東京都 > 東京大学 ->
     東京都 > 文京区 > 本郷 > 東京大学), its sessions/works moved over;
-  - a facility straight under its 市区町村 -> bridged to slot 6 under 港区（町字不明）.
+  - a facility straight under its 市区町村 -> bridged to slot 5 under 港区（町字不明）;
+  - the 地方 tier is dropped (the 地方 view derives it), typos and composite names are split into slots.
 Everything else that breaks the slots is listed for review: an unknown location is not made up.
 """
 
@@ -23,40 +24,50 @@ import auto_sessions as slots
 from migrate_continents import migrate, refresh_paths, tree_paths
 from storyline_editor_server import BASE, StaleData, data_version, save_dataset
 
+TYPOS = {"横浜正金額行": "横浜正金銀行", "甲府徴典館": "甲府徽典館", "静止学問所": "静岡学問所"}
 # Facilities filed straight under their 市区町村: name -> branch from the prefecture down (verified addresses).
 REHOME = {
     "御成門小学校": ["東京都", "港区", "芝公園"],      # 港区芝公園3丁目
     "日比谷高等学校": ["東京都", "千代田区", "永田町"],  # 千代田区永田町2丁目
-    "慶應義塾・三田": ["東京都", "港区", "三田"],        # 港区三田2丁目
     "富岡製糸場": ["群馬県", "富岡市", "富岡"],          # 富岡市富岡1
     "光永寺": ["長崎県", "長崎市", "桶屋町"],            # 長崎市桶屋町
 }
 # Places resolved by hand from their sessions: name -> full 7-slot path (an existing path = merged into it).
 RESOLVE = {
     # 森鷗外's study: the university's main site (Augustusplatz) is in Leipzig-Mitte.
-    "ライプツィヒ大学": ["ヨーロッパ", "ドイツ", "ザクセン州", "ライプツィヒ", "ミッテ区", "ミッテ区（町字不明）", "ライプツィヒ大学"],
+    "ライプツィヒ大学": ["ヨーロッパ", "ドイツ", "ザクセン州", "ライプツィヒ", "ミッテ区", "ライプツィヒ大学"],
     # 矢野龍渓 as minister to Qing (1897-99): the Japanese legation in Beijing's Legation Quarter.
-    "清国公使館": ["アジア", "中国", "北京市", "北京", "東城区", "東交民巷", "清国公使館"],
+    "清国公使館": ["アジア", "中国", "北京市", "東城区", "東交民巷", "清国公使館"],
+    "北京": ["アジア", "中国", "北京市"],  # 北京市 is already the city (slot 2 like 東京都): fold the duplicate tier
     # 樋口一葉 1877-81, while the family lived in 本郷: the ward is known, the 町字 is not.
-    "私立吉川学校": ["アジア", "日本", "関東地方", "東京都", "文京区", "文京区（町字不明）", "私立吉川学校"],
+    "私立吉川学校": ["アジア", "日本", "東京都", "文京区", "文京区（町字不明）", "私立吉川学校"],
     # 中江兆民・末広鉄腸・矢野龍渓's politics and papers: the government quarter, no single 町字.
-    "政府・新聞社周辺": ["アジア", "日本", "関東地方", "東京都", "千代田区", "千代田区（町字不明）", "政府・新聞社周辺"],
+    "政府・新聞社周辺": ["アジア", "日本", "東京都", "千代田区", "千代田区（町字不明）", "政府・新聞社周辺"],
     # 幸田露伴's 1887 journey home (突貫紀行): a route, filed at its endpoint.
-    "北海道から東京都": ["アジア", "日本", "関東地方", "東京都"],
+    "北海道から東京都": ["アジア", "日本", "東京都"],
+    # Composite names split into their slots (慶應義塾 alone is the 浜松町 campus, so the 三田 one keeps its suffix).
+    "慶應義塾・三田": ["アジア", "日本", "東京都", "港区", "三田", "慶應義塾（三田）"],
+    "東京女子専門学校（千代田区）": ["アジア", "日本", "東京都", "千代田区", "千代田区（町字不明）", "東京女子専門学校"],
+    "横浜居留地・横浜正金銀行": ["アジア", "日本", "神奈川県", "横浜市", "横浜居留地", "横浜正金銀行"],
 }
 VAGUE = ("から",)  # 北海道から東京都: a route, not a place
 
 
 def fixed_path(path):
     """Where a node with this tree path belongs (a pure function of the path, so a subtree moves as one)."""
+    path = [TYPOS.get(name, name) for name in path]
+    if path[:2] == ["アジア", "日本"] and len(path) > 2 and path[2] in slots.REGIONS:
+        path = path[:2] + path[3:]  # 地方 is not a slot: the 地方 view derives it from the prefecture
     path = slots.merge_city_ward(path)
     for i, name in enumerate(path):
         if name in RESOLVE:
-            return RESOLVE[name] + path[i + 1:]
+            path = RESOLVE[name] + path[i + 1:]
+            break
         if slots.strip_note(name) in REHOME:
-            branch = REHOME[slots.strip_note(name)]
-            return ["アジア", "日本", slots.PREF_REGION[branch[0]]] + branch + path[i:]
-    return path
+            path = ["アジア", "日本"] + REHOME[slots.strip_note(name)] + path[i:]
+            break
+    # A 町字 bridge only belongs at slot 4 (abroad, the city's district already fills it).
+    return [name for i, name in enumerate(path) if not name.endswith(slots.NO_DISTRICT) or i == 4]
 
 
 def issues(path, leaf):

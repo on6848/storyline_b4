@@ -1,0 +1,987 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "中江兆民",
+   "birth": "1847年12月8日（弘化4年11月1日）",
+   "death": "1901年（明治34年）12月13日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1847年12月8日（弘化4年11月1日）",
+    "end": "慶応元年9月",
+    "place": "高知城下の山田町",
+    "modernNote": "高知市はりまや町三丁目",
+    "source": "S1",
+    "quote": "高知城下の山田町（現・高知市はりまや町三丁目）に生まれる"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "文武館",
+    "start": "文久2年（1862年）",
+    "end": "慶応元年9月",
+    "place": "高知",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "藩校の文武館開校と同時に入門し、細川潤次郎、萩原三圭らの門下で学ぶ"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "慶応元年9月",
+    "end": "慶応3年5-6月",
+    "place": "長崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "藩が派遣する留学生として長崎へ赴く"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "幕府語学所",
+    "start": "慶応元年9月",
+    "end": "慶応3年5-6月",
+    "place": "長崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "語学所学頭平井義十郎（平井希昌）からフランス語を学ぶ"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "慶応3年5-6月",
+    "end": "慶応3年末",
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "慶応3年5-6月に江戸に移り、村上英俊の達理堂で学ぶ"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "達理堂",
+    "start": "慶応3年5-6月",
+    "end": null,
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "村上英俊の達理堂で学ぶが破門され"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "横浜天主堂",
+    "start": "慶応3年頃",
+    "end": null,
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜天主堂の僧にも学んだという"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "慶応3年末",
+    "end": "明治元年頃",
+    "place": "上方",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "兵庫が開港されると上方へ赴き、フランス外交団の通訳を務める"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "フランス外交団通訳",
+    "start": "慶応3年末",
+    "end": "明治元年頃",
+    "place": "上方",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "上方へ赴き、フランス外交団の通訳を務める"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "明治元年頃",
+    "end": "明治4年11月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "兆民は通訳を辞職して東京へ戻り学問を続ける"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "日新社塾頭",
+    "start": "明治元年頃",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "福地源一郎の日新社の塾頭となりフランス語を教えたといわれる"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "箕作麟祥家塾",
+    "start": "明治元年頃",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "箕作麟祥の家塾にも入門"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "大学南校",
+    "start": "明治3年",
+    "end": "明治4年",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治3年には大学南校大得行生となっている"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "岩倉使節団司法省九等出仕",
+    "start": "明治4年",
+    "end": "明治7年6月",
+    "place": "横浜→アメリカ→フランス",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "司法省9等出仕として採用され、同年11月には横浜から出発し"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "明治4年11月",
+    "end": "明治7年6月",
+    "place": "パリ、リヨン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "フランスではパリ、リヨンに滞在し、西園寺公望とも知り合う"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "明治7年6月",
+    "end": "明治20年",
+    "place": "東京麹町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "帰国後は東京麹町に住み、8月には家塾の仏蘭西学舎を開いた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "仏学塾（仏蘭西学舎）",
+    "start": "明治7年8月",
+    "end": "明治21年",
+    "place": "東京麹町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "家塾の仏蘭西学舎（のちに仏学塾）を開いた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "東京外国語学校校長",
+    "start": "明治8年",
+    "end": "明治8年",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治8年には東京外国語学校の校長となるが…直後に辞職"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "元老院権少書記官",
+    "start": "明治8年",
+    "end": "明治10年",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "元老院副議長の後藤象二郎より同院権少書記官に任命され"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "済美黌",
+    "start": "明治10年頃",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "私塾・済美黌で高谷龍洲に師事して漢学修行を続けている"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路",
+    "name": null,
+    "start": "明治10年",
+    "end": null,
+    "place": "熊本",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "宮崎八郎の薩摩軍参加を止めるために兆民が熊本へ赴いたという伝承もある"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "東洋自由新聞主筆",
+    "start": "明治14年3月",
+    "end": "明治14年",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "西園寺らと創刊した『東洋自由新聞』の主筆を務めるが、すぐに廃刊"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "自由新聞社説掛",
+    "start": "明治15年",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "党発行の新聞である『自由新聞』社説掛となる"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "日本出版会社",
+    "start": "明治16年",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治16年には日本出版会社を設立"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路",
+    "name": null,
+    "start": "明治20年",
+    "end": null,
+    "place": "長野",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治20年には長野で演説"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "明治20年",
+    "end": "明治24年7月",
+    "place": "大阪",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "保安条例で東京を追われる…明治21年に大阪で創刊した『東雲新聞』の主筆"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "東雲新聞主筆",
+    "start": "明治21年",
+    "end": null,
+    "place": "大阪",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治21年に大阪で創刊した『東雲新聞』の主筆も務める"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "明治24年7月",
+    "end": "明治25年",
+    "place": "小樽",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治24年7月には北海道の小樽へ移り、実業家として活動を行う"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "北門新報主筆",
+    "start": "明治24年4月",
+    "end": "明治25年",
+    "place": "小樽",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "小樽初の新聞である『北門新報』を創刊して主筆を務める"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路",
+    "name": null,
+    "start": "明治24年12月27日",
+    "end": null,
+    "place": "東京、長野県",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "12月27日に東京へ向かうと…長野県まで赴いている"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "明治25年",
+    "end": "明治26年",
+    "place": "高知",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "『北門新報』を退社すると高知へ赴く"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "高知屋",
+    "start": "明治26年",
+    "end": null,
+    "place": "札幌",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治26年に兆民は札幌で「高知屋」を開業する"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "高知屋",
+    "start": "明治26年",
+    "end": null,
+    "place": "札幌",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "札幌で「高知屋」を開業する"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "北海道山林組",
+    "start": "明治26年頃",
+    "end": null,
+    "place": "札幌",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "材木業を営む「北海道山林組」を設立する"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路",
+    "name": null,
+    "start": "明治31年",
+    "end": null,
+    "place": "群馬",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治31年には群馬の遊廓再設置運動など…手がけようとする"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院・静養",
+    "name": null,
+    "start": "明治34年",
+    "end": "明治34年9月",
+    "place": "大阪",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大阪で病床に臥せ…5月に切開手術のあと、9月に帰京"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "中江兆民自邸",
+    "start": "明治34年9月",
+    "end": "1901年（明治34年）12月13日",
+    "place": "東京・小石川区武島町",
+    "modernNote": "現・文京区水道",
+    "source": "S1",
+    "quote": "東京・小石川区武島町（現・文京区水道）の自邸で死去"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "民約訳解",
+    "date": "1882年",
+    "description": "仏学塾よりルソー『社会契約論』の漢文訳を刊行"
+   },
+   {
+    "type": "work",
+    "title": "非開花論",
+    "date": "1883年",
+    "description": "日本出版会社より刊行、ルソー『学問芸術論』"
+   },
+   {
+    "type": "work",
+    "title": "維氏美学",
+    "date": "1883-1884年",
+    "description": "文部省より刊行"
+   },
+   {
+    "type": "work",
+    "title": "理学鉤玄",
+    "date": "1886年",
+    "description": "集成社より刊行"
+   },
+   {
+    "type": "work",
+    "title": "革命前法朗西二世紀事",
+    "date": "1886年",
+    "description": "集成社より刊行"
+   },
+   {
+    "type": "work",
+    "title": "理学沿革史",
+    "date": "1886年",
+    "description": "文部省より刊行"
+   },
+   {
+    "type": "work",
+    "title": "三酔人経綸問答",
+    "date": "1887年",
+    "description": "集成社より刊行"
+   },
+   {
+    "type": "work",
+    "title": "平民のめさまし",
+    "date": "1887年",
+    "description": "文昌堂より刊行"
+   },
+   {
+    "type": "work",
+    "title": "道徳学大原論",
+    "date": "1894年",
+    "description": "一二三館より刊行、ショーペンハウアーの重訳"
+   },
+   {
+    "type": "work",
+    "title": "一年有半",
+    "date": "1901年",
+    "description": "博文館より刊行"
+   },
+   {
+    "type": "work",
+    "title": "続一年有半",
+    "date": "1901年",
+    "description": "博文館より刊行"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 土佐国 土佐郡 高知城下 山田町",
+    "modernAddress": "高知県高知市はりまや町3丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "高知県",
+     "高知市",
+     "はりまや町三丁目",
+     "中江兆民誕生地"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 土佐国 土佐郡 高知城下",
+    "modernAddress": "高知県高知市丸ノ内",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "高知県",
+     "高知市",
+     "丸ノ内",
+     "文武館跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 肥前国 彼杵郡 長崎 江戸町",
+    "modernAddress": "長崎県長崎市江戸町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長崎県",
+     "長崎市",
+     "江戸町",
+     "長崎(滞在)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 肥前国 彼杵郡 長崎 新大工町",
+    "modernAddress": "長崎県長崎市新大工町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長崎県",
+     "長崎市",
+     "新大工町",
+     "済美館(幕府語学所)跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 武蔵国 江戸",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "中心部",
+     "江戸(到着)"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 武蔵国 江戸 湯島",
+    "modernAddress": "東京都文京区湯島",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "湯島",
+     "達理堂跡"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 武蔵国 久良岐郡 横浜 山下町",
+    "modernAddress": "神奈川県横浜市中区山下町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "山下町",
+     "横浜天主堂跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 摂津国 大坂 川口",
+    "modernAddress": "大阪府大阪市西区川口",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市西区",
+     "川口",
+     "上方(大坂)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 摂津国 大坂 川口",
+    "modernAddress": "大阪府大阪市西区川口",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市西区",
+     "川口",
+     "フランス公使館(大坂川口居留地)"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 武蔵国 江戸",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "中心部",
+     "江戸"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 武蔵国 江戸 神田",
+    "modernAddress": "東京都千代田区神田",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田",
+     "日新社跡"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 武蔵国 江戸 木挽町",
+    "modernAddress": "東京都中央区銀座",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "銀座",
+     "箕作麟祥家塾跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 東京府 神田 一ツ橋",
+    "modernAddress": "東京都千代田区一ツ橋2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "大学南校跡(学士会館)"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 神奈川県 横浜",
+    "modernAddress": "神奈川県横浜市中区(横浜港)",
+    "modernPath": [],
+    "confidence": 0.3
+   },
+   {
+    "i": 14,
+    "historicalAddress": "フランス共和国 ローヌ県 リヨン",
+    "modernAddress": "Lyon, France",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス",
+     "オーヴェルニュ=ローヌ=アルプ地域圏",
+     "リヨン",
+     "中心部",
+     "中江兆民の下宿先(推定)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 東京府 麹町",
+    "modernAddress": "東京都千代田区麹町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "麹町",
+     "中江兆民宅跡"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 東京府 麹町 富士見町",
+    "modernAddress": "東京都千代田区富士見",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "富士見",
+     "仏学塾跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 東京府 神田 小川町",
+    "modernAddress": "東京都千代田区神田小川町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田小川町",
+     "東京外国語学校跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 東京府 麹町 大手町",
+    "modernAddress": "東京都千代田区大手町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "大手町",
+     "元老院跡"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 東京府 麹町 富士見町",
+    "modernAddress": "東京都千代田区富士見",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "富士見",
+     "済美黌跡"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 熊本県 熊本",
+    "modernAddress": "熊本県熊本市中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "中心部",
+     "熊本(滞在)"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 東京府 京橋区",
+    "modernAddress": "東京都中央区京橋",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "京橋",
+     "東洋自由新聞社跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 東京府 京橋区 銀座",
+    "modernAddress": "東京都中央区銀座",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "銀座",
+     "自由新聞社跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 東京府 日本橋区",
+    "modernAddress": "東京都中央区日本橋",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "日本橋",
+     "日本出版会社跡"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大日本帝国 大阪府 大阪",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市",
+     "中心部",
+     "大阪(滞在)"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 25,
+    "historicalAddress": "大日本帝国 長野県 長野",
+    "modernAddress": "長野県長野市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "長野市",
+     "中心部",
+     "長野(滞在)"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 大阪府 大阪",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市",
+     "中心部",
+     "東雲新聞社跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 27,
+    "historicalAddress": "大日本帝国 北海道 後志国 高島郡 小樽",
+    "modernAddress": "北海道小樽市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "北海道",
+     "小樽市",
+     "中心部",
+     "北門新報社跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 28,
+    "historicalAddress": "大日本帝国 北海道 後志国 高島郡 小樽",
+    "modernAddress": "北海道小樽市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "北海道",
+     "小樽市",
+     "中心部",
+     "小樽(滞在)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "中心部",
+     "東京(滞在)"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 高知県 高知市",
+    "modernAddress": "高知県高知市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "高知県",
+     "高知市",
+     "中心部",
+     "高知(滞在)"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 北海道 石狩国 札幌郡 札幌",
+    "modernAddress": "北海道札幌市中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "北海道",
+     "札幌市中央区",
+     "中心部",
+     "高知屋(旅館)跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 北海道 石狩国 札幌郡 札幌",
+    "modernAddress": "北海道札幌市中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "北海道",
+     "札幌市中央区",
+     "中心部",
+     "北海道山林組跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 33,
+    "historicalAddress": "大日本帝国 群馬県",
+    "modernAddress": "群馬県",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "",
+     "",
+     "群馬(滞在)"
+    ],
+    "confidence": 0.15
+   },
+   {
+    "i": 34,
+    "historicalAddress": "大日本帝国 大阪府 大阪市",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市",
+     "中心部",
+     "大阪(滞在)"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 35,
+    "historicalAddress": "大日本帝国 東京府 東京市 小石川区 武島町",
+    "modernAddress": "東京都文京区水道",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "水道",
+     "中江兆民自邸跡"
+    ],
+    "confidence": 0.7
+   }
+  ]
+ }
+}
