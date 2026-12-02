@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storyline可視化メーカー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <script src="lib/d3.v3.js"></script>
+  <script src="lib/jquery-ui-1.11.4/external/jquery/jquery.js"></script>
+  <script src="lib/osqp/osqp.js"></script>
+  <script src="lib/storyline_focus.js"></script>
+  <!-- The layout engine (and its styles) is index_region_alpha_demo.html's main script, loaded at start-up. -->
+  <style id="makerStyle">
+    /* 卒研発表スライド（deck.css）の配色と見出しに合わせる */
+    :root { --bg: #FAFAF7; --ink: #1F2328; --navy: #1F4E79; --accent: #C8641E; --sub: #5A6068; --rule: #8A929C; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; overflow-x: clip; }
+    .band { padding: clamp(24px, 4vw, 48px) max(5vw, 16px); }
+    header .rule { width: 120px; height: 6px; background: var(--navy); margin-bottom: 20px; }
+    h1 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.25; margin: 0 0 12px; }
+    .lead { font-size: 18px; margin: 0; max-width: 60em; }
+    .lead b { color: var(--navy); }
+    h2 { font-size: 26px; line-height: 1.3; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+    .note { color: var(--sub); font-size: 14px; margin: 6px 0 0; }
+    #canvases { padding: 0; overflow-x: auto; }
+    #canvases .panel { border: 0; box-shadow: none; background: transparent; padding: 0; margin: 0; }
+    #empty, #error { font-size: 18px; color: var(--sub); padding: 40px 0; }
+    #error { color: #B3261E; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    @media (min-width: 1000px) { .cols { grid-template-columns: 260px minmax(0, 1fr); } }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; }
+    th, td { padding: 4px 6px; text-align: left; white-space: nowrap; }
+    thead th { font-size: 14px; color: var(--sub); font-weight: 700; border-bottom: 1px solid var(--rule); }
+    input[type=text], select { font: inherit; font-size: 16px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink); }
+    input[type=text] { width: 9em; }
+    select { width: 7.5em; }
+    select.absent { color: var(--rule); }
+    button, .btn { font: inherit; font-size: 15px; padding: 6px 14px; border: 1px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); cursor: pointer; min-height: 36px; }
+    button:hover, .btn:hover { background: #EAF0F6; }
+    button.primary { background: var(--navy); color: #fff; }
+    button.x { border: 0; color: var(--sub); padding: 4px 8px; font-size: 18px; line-height: 1; }
+    button.x:hover { color: #B3261E; background: transparent; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+    .places li { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .places ul { list-style: none; padding: 0; margin: 0; }
+    .swatch { width: 14px; height: 14px; border-radius: 2px; flex: none; }
+    footer { display: flex; justify-content: space-between; gap: 16px; color: #6A7079; font-size: 14px; padding-top: 0; }
+    #status { color: var(--accent); font-size: 14px; }
+  </style>
+</head>
+
+<body>
+  <header class="band">
+    <div class="rule"></div>
+    <h1>Storyline可視化メーカー</h1>
+    <p class="lead">人物ごとに<b>「どの時刻にどの場所にいたか」</b>を表に入れると、同じ場所に集まった人物の線が束になり、交差と揺れを抑えたStoryline可視化が描ける。</p>
+  </header>
+
+  <section class="band" style="padding-top:0">
+    <h2>可視化 <span id="status"></span></h2>
+    <div id="canvases"></div>
+    <div id="empty" hidden>人物の行で場所を選ぶと、ここに線が描かれる。</div>
+    <div id="error" hidden></div>
+    <p class="note">線にカーソルを合わせると、その人物が強調される。</p>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <h2>データセットをつくる</h2>
+    <div class="cols">
+      <div class="places">
+        <h3 style="font-size:18px;color:var(--navy);margin:0 0 8px">場所</h3>
+        <ul id="placeList"></ul>
+        <button id="addPlace">＋ 場所を追加</button>
+      </div>
+      <div>
+        <h3 style="font-size:18px;color:var(--navy);margin:0 0 8px">人物 × 時刻（マスで居場所を選ぶ。「—」は登場しない）</h3>
+        <div class="scroll"><table id="grid"></table></div>
+        <div class="bar">
+          <button id="addChar">＋ 人物を追加</button>
+          <button id="addTime">＋ 時刻を追加</button>
+          <button id="delTime">− 最後の時刻を削除</button>
+        </div>
+      </div>
+    </div>
+    <div class="bar" style="margin-top:28px">
+      <button class="primary" id="exportBtn">JSONを書き出す</button>
+      <label class="btn">JSONを読み込む<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <button id="sampleBtn">サンプルに戻す</button>
+      <button id="clearBtn">空にする</button>
+    </div>
+    <p class="note">書き出したJSONは storyline_b4 の既存データセットと同じ形式（characters / locations / sessions / locationTree）。入力内容はこのブラウザに自動保存される。</p>
+  </section>
+
+  <footer class="band">
+    <span>粒度を切り替えても線の配置を保つStoryline可視化（StoryFlowを基にした学部研究のレイアウト手法）</span>
+    <a href="https://on6848.github.io/storyline_b4/index_region_alpha_demo.html" style="color:var(--navy)">研究デモ</a>
+  </footer>
+
+  <script>
+    window.STORYLINE_EMBED = true; // the engine's own auto-render stays off
+    {
+      var KEY = "storylineMaker.v1";
+      var SAMPLE = {
+        chars: ["佐藤", "鈴木", "高橋", "田中", "伊藤", "渡辺"],
+        places: ["教室", "部室", "図書館", "体育館"],
+        T: 8,
+        // grid[人物][時刻] = 場所の番号（-1 は不在）
+        grid: [
+          [0, 0, 1, 1, 1, 3, 3, 0],
+          [0, 0, 1, 1, 2, 3, 3, 0],
+          [0, 2, 2, 1, 2, 2, 3, 0],
+          [-1, 2, 2, 2, 2, 3, 3, 0],
+          [1, 1, 1, 0, 0, 0, 3, -1],
+          [1, 1, 0, 0, 0, 0, 3, -1]
+        ]
+      };
+      var state, defaults, timer;
+      var $ = function (id) { return document.getElementById(id); };
+      var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+      var placeColor = d3.scale.category10();
+
+      function load() {
+        try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.grid) return s; } catch (e) { }
+        return clone(SAMPLE);
+      }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { } }
+
+      // 表 → engine dataset. 同じ時刻・同じ場所の人物が1セッション。顔ぶれが変わらない間は1つにまとめる。
+      function toDataset(st) {
+        var sessions = [], open = {}, usedC = {}, usedL = {};
+        for (var t = 0; t < st.T; t++) {
+          var groups = {};
+          st.grid.forEach(function (row, c) {
+            var p = row[t];
+            if (p == null || p < 0 || p >= st.places.length) return;
+            (groups[p] = groups[p] || []).push(c);
+          });
+          var next = {};
+          Object.keys(groups).forEach(function (p) {
+            var k = p + "|" + groups[p].join(",");
+            var s = open[k];
+            if (s) s.end = t + 1;
+            else { s = { id: sessions.length, location: +p, members: groups[p], start: t, end: t + 1 }; sessions.push(s); }
+            next[k] = s;
+            usedL[p] = true;
+            groups[p].forEach(function (c) { usedC[c] = true; });
+          });
+          open = next;
+        }
+        var locations = st.places.map(function (n, i) { return { id: i, name: n || "場所" + (i + 1) }; }).filter(function (l) { return usedL[l.id]; });
+        return {
+          characters: st.chars.map(function (n, i) { return { id: i, name: n || "人物" + (i + 1) }; }).filter(function (c) { return usedC[c.id]; }),
+          locations: locations,
+          sessions: sessions,
+          locationTree: { id: "root", name: "Root", children: locations.map(function (l) { return { id: l.id, name: l.name, children: [] }; }) }
+        };
+      }
+
+      // engine dataset → 表（読み込み用）。1人が同時刻に2か所にいる場合は後のセッションを採る。
+      function fromDataset(ds) {
+        if (!ds || !Array.isArray(ds.characters) || !Array.isArray(ds.locations) || !Array.isArray(ds.sessions)) throw new Error("characters / locations / sessions が見つからない");
+        var ci = {}, li = {}, t0 = Infinity, t1 = -Infinity;
+        ds.characters.forEach(function (c, i) { ci[c.id] = i; });
+        ds.locations.forEach(function (l, i) { li[l.id] = i; });
+        ds.sessions.forEach(function (s) { t0 = Math.min(t0, s.start); t1 = Math.max(t1, s.end); });
+        var T = isFinite(t0) ? Math.min(200, t1 - t0) : 4;
+        var grid = ds.characters.map(function () { var r = []; for (var t = 0; t < T; t++) r.push(-1); return r; });
+        ds.sessions.forEach(function (s) {
+          (s.members || []).forEach(function (m) {
+            if (ci[m] === undefined || li[s.location] === undefined) return;
+            for (var t = s.start; t < s.end && t - t0 < T; t++) grid[ci[m]][t - t0] = li[s.location];
+          });
+        });
+        return { chars: ds.characters.map(function (c) { return String(c.name); }), places: ds.locations.map(function (l) { return String(l.name); }), T: T, grid: grid };
+      }
+
+      function el(tag, props, kids) {
+        var e = document.createElement(tag);
+        Object.keys(props || {}).forEach(function (k) { if (k === "on") Object.keys(props.on).forEach(function (ev) { e.addEventListener(ev, props.on[ev]); }); else e[k] = props[k]; });
+        (kids || []).forEach(function (k) { e.append(k); });
+        return e;
+      }
+
+      function renderEditor() {
+        var ul = $("placeList");
+        ul.innerHTML = "";
+        state.places.forEach(function (name, i) {
+          ul.append(el("li", {}, [
+            el("span", { className: "swatch", style: "background:" + placeColor(i) + ";opacity:.45" }),
+            el("input", { type: "text", value: name, id: "place-" + i, "aria-label": "場所" + (i + 1), on: { input: function (e) { state.places[i] = e.target.value; changed(false); } } }),
+            el("button", { className: "x", textContent: "×", title: "この場所を削除", on: { click: function () { removePlace(i); } } })
+          ]));
+        });
+
+        var grid = $("grid");
+        grid.innerHTML = "";
+        var head = el("tr", {}, [el("th", { textContent: "人物" })]);
+        for (var t = 0; t < state.T; t++) head.append(el("th", { textContent: "時刻" + t }));
+        head.append(el("th"));
+        grid.append(el("thead", {}, [head]));
+        var body = el("tbody");
+        state.chars.forEach(function (name, c) {
+          var tr = el("tr", {}, [el("td", {}, [el("input", { type: "text", value: name, id: "char-" + c, "aria-label": "人物" + (c + 1), on: { input: function (e) { state.chars[c] = e.target.value; changed(false); } } })])]);
+          for (var t = 0; t < state.T; t++) (function (t) {
+            var sel = el("select", { id: "cell-" + c + "-" + t, "aria-label": (name || "人物" + (c + 1)) + " 時刻" + t });
+            sel.append(el("option", { value: -1, textContent: "—" }));
+            state.places.forEach(function (p, i) { sel.append(el("option", { value: i, textContent: p || "場所" + (i + 1) })); });
+            sel.value = state.grid[c][t];
+            sel.className = state.grid[c][t] < 0 ? "absent" : "";
+            sel.addEventListener("change", function () { state.grid[c][t] = +sel.value; sel.className = +sel.value < 0 ? "absent" : ""; changed(false); });
+            tr.append(el("td", {}, [sel]));
+          })(t);
+          tr.append(el("td", {}, [el("button", { className: "x", textContent: "×", title: "この人物を削除", on: { click: function () { state.chars.splice(c, 1); state.grid.splice(c, 1); changed(true); } } })]));
+          body.append(tr);
+        });
+        grid.append(body);
+      }
+
+      function removePlace(i) {
+        state.places.splice(i, 1);
+        state.grid.forEach(function (row) { row.forEach(function (p, t) { row[t] = p === i ? -1 : p > i ? p - 1 : p; }); });
+        changed(true);
+      }
+
+      // rebuild: 表の形が変わったとき（行・列・場所の追加削除）だけ作り直す。文字入力中はフォーカスを保つ。
+      function changed(rebuild) {
+        save();
+        if (rebuild) renderEditor();
+        else document.querySelectorAll("#grid select").forEach(function (sel) {
+          state.places.forEach(function (p, i) { sel.options[i + 1].textContent = p || "場所" + (i + 1); });
+        });
+        clearTimeout(timer);
+        $("status").textContent = "描画中…";
+        timer = setTimeout(draw, 350);
+      }
+
+      function draw() {
+        var ds = toDataset(state), canvases = $("canvases");
+        canvases.innerHTML = "";
+        $("error").hidden = true;
+        $("empty").hidden = ds.sessions.length > 0;
+        $("status").textContent = "";
+        if (!ds.sessions.length) return;
+        try {
+          var opts = jQuery.extend(true, {}, defaults);
+          opts.characters.toKeep = null;
+          opts.svg.width = Math.max(canvases.clientWidth, opts.svg.leftGutter + state.T * 130);
+          var annotated = annotateDataset(clone(ds), opts);
+          var svg = d3.select(canvases).append("div").attr("class", "panel").attr("id", "panel-0")
+            .append("svg").attr("width", opts.svg.width).attr("height", opts.svg.height);
+          drawStoryFlow(annotated, opts, svg, "p0-");
+        } catch (err) {
+          console.error(err);
+          canvases.innerHTML = "";
+          $("error").hidden = false;
+          $("error").textContent = "描画できなかった：" + err.message;
+        }
+      }
+
+      function exportJSON() {
+        var blob = new Blob([JSON.stringify(toDataset(state), null, 2)], { type: "application/json" });
+        var a = el("a", { href: URL.createObjectURL(blob), download: "storyline_dataset.json" });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      }
+
+      async function loadEngine() {
+        var html = await (await fetch("index_region_alpha_demo.html")).text();
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var mine = $("makerStyle");
+        doc.querySelectorAll("head style").forEach(function (st) { document.head.insertBefore(st.cloneNode(true), mine); });
+        var engine = Array.from(doc.querySelectorAll("script:not([src])")).sort(function (a, b) { return b.textContent.length - a.textContent.length; })[0];
+        document.body.append(el("script", { textContent: engine.textContent }));
+        await new Promise(function (r) { ensureOSQPReady(r); });
+      }
+
+      $("addPlace").onclick = function () { state.places.push("場所" + (state.places.length + 1)); changed(true); };
+      $("addChar").onclick = function () { state.chars.push("人物" + (state.chars.length + 1)); state.grid.push(new Array(state.T).fill(-1)); changed(true); };
+      $("addTime").onclick = function () { state.T++; state.grid.forEach(function (r) { r.push(r[r.length - 1] ?? -1); }); changed(true); };
+      $("delTime").onclick = function () { if (state.T <= 1) return; state.T--; state.grid.forEach(function (r) { r.pop(); }); changed(true); };
+      $("sampleBtn").onclick = function () { state = clone(SAMPLE); changed(true); };
+      $("clearBtn").onclick = function () { state = { chars: ["人物1"], places: ["場所1"], T: 4, grid: [[-1, -1, -1, -1]] }; changed(true); };
+      $("exportBtn").onclick = exportJSON;
+      $("importFile").onchange = function (e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        f.text().then(function (txt) { state = fromDataset(JSON.parse(txt)); changed(true); })
+          .catch(function (err) { $("error").hidden = false; $("error").textContent = "読み込めなかった：" + err.message; })
+          .finally(function () { e.target.value = ""; });
+      };
+
+      state = load();
+      renderEditor();
+      $("status").textContent = "レイアウトエンジンを読み込み中…";
+      loadEngine().then(function () { defaults = jQuery.extend(true, {}, options); draw(); })
+        .catch(function (err) { $("status").textContent = ""; $("error").hidden = false; $("error").textContent = "エンジンを読み込めなかった：" + err.message; });
+    }
+  </script>
+</body>
+
+</html>
