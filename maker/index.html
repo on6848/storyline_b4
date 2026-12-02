@@ -433,7 +433,7 @@
             m.sortedCharacters.forEach(function (c) { y[inv[c]] = m.d3.y[c]; });
             byScene[s.id] = { order: m.sortedCharacters.map(function (c) { return inv[c]; }), y: y };
           });
-          var lay = { view: clone(view), fr: b.fr.map(function (s) { return s.id; }), groups: b.groups, byScene: byScene };
+          var lay = { view: clone(view), fr: b.fr.map(function (s) { return s.id; }), groups: b.groups, byScene: byScene, method: "卒研エンジン" };
           lay.crossings = crossingsOf(lay); lay.wiggle = wiggleOf(lay);
           return lay;
         }
@@ -453,19 +453,22 @@
         cands.push(run(null));
         // seed the sweeps with what is on screen, so a view switch starts from the current picture
         var seed = prev ? b.fr.map(function (sc) { var q = prev.byScene[sc.id]; return q ? q.order : []; }) : null;
-        var sw = sweepOrders(b.groups, seed);
+        var sw = sweepOrders(b.groups, seed, "mean"), swMed = sweepOrders(b.groups, seed, "median");
         var swDense = sw.slice(t0, t1).map(function (o) { return o.filter(function (c) { return b.charIdx.has(c); }).map(function (c) { return b.charIdx.get(c); }); });
         cands.push(run(null, swDense));
         // the sweep orders as the anchor order, followed as closely as the engine allows (weight 1)
         cands.push(run({ order: swDense, groupOf: {} }, null, 1));
         // same orders with the engine's own order search off: it only places the lines (QP)
         // the sweep orders kept as they are; only the heights are solved here (placeLines)
-        var own = { view: clone(view), fr: b.fr.map(function (sc) { return sc.id; }), groups: b.groups, byScene: placeLines(b.fr, b.groups, sw) };
-        own.crossings = crossingsOf(own); own.wiggle = wiggleOf(own);
-        cands.push(own);
+        // our orders kept as they are, heights solved here (placeLines): barycenter, median, and each + sifting
+        var ownLay = function (orders, method) {
+          var l = { view: clone(view), fr: b.fr.map(function (sc) { return sc.id; }), groups: b.groups, byScene: placeLines(b.fr, b.groups, orders), method: method };
+          l.crossings = crossingsOf(l); l.wiggle = wiggleOf(l); return l;
+        };
+        cands.push(ownLay(sw, "重心法"), ownLay(swMed, "中央値法"), ownLay(sift(b.groups, sw), "重心法＋sifting"), ownLay(sift(b.groups, swMed), "中央値法＋sifting"));
         var best = cands[0];
         cands.forEach(function (c) { if (c.crossings < best.crossings || (c.crossings === best.crossings && c.wiggle < best.wiggle - 1e-6)) best = c; });
-        console.log("[maker] crossings per candidate:", cands.map(function (c) { return c.crossings; }).join(" / "), "-> picked", best.crossings);
+        console.log("[maker] crossings per candidate:", cands.map(function (c) { return c.method + " " + c.crossings; }).join(" / "), "-> picked", best.method, best.crossings);
         return best;
       }
 
@@ -534,7 +537,7 @@
       }
 
       // Barycenter sweeps with each session (people at one place) kept together; best of 8 round trips.
-      function sweepOrders(groups, seed) {
+      function sweepOrders(groups, seed, how) {
         var T = groups.length, pres = groups.map(presentAt);
         var orders = groups.map(function (g) { return [].concat.apply([], Array.from(g.values())); });
         if (seed) for (var s0 = 0; s0 < T; s0++) if (seed[s0] && seed[s0].length) arrange(s0, seed[s0]);
@@ -545,13 +548,18 @@
           var key = function (c) { return pos[c] !== undefined ? pos[c] : cur[c] * ref.length / Math.max(1, orders[t].length); };
           var blocks = Array.from(groups[t]).map(function (e) {
             var mem = e[1].slice().sort(function (x, y) { return key(x) - key(y) || cur[x] - cur[y]; });
-            return { mem: mem, chain: isGap(e[0]) ? [e[0]] : keyChain(e[0]), sum: mem.reduce(function (s, c) { return s + key(c); }, 0) };
+            return { mem: mem, chain: isGap(e[0]) ? [e[0]] : keyChain(e[0]), keys: mem.map(key) };
           });
           // places under one parent stay together (as the engine's location tree does):
-          // compare two blocks at their first differing ancestor, by the mean key of everyone under it
+          // compare two blocks at their first differing ancestor, by the mean (or median) key of everyone under it
           var agg = {};
-          blocks.forEach(function (b) { b.chain.forEach(function (a) { agg[a] = agg[a] || { s: 0, n: 0 }; agg[a].s += b.sum; agg[a].n += b.mem.length; }); });
-          var mean = function (a) { return agg[a].s / agg[a].n; };
+          blocks.forEach(function (b) { b.chain.forEach(function (a) { agg[a] = (agg[a] || []).concat(b.keys); }); });
+          var memo = {};
+          var mean = function (a) {
+            if (memo[a] !== undefined) return memo[a];
+            var v = agg[a].slice().sort(function (p, q) { return p - q; }), n = v.length;
+            return (memo[a] = how === "median" ? (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2) : v.reduce(function (s, x) { return s + x; }, 0) / n);
+          };
           blocks.sort(function (x, y) {
             for (var i = 0; i < Math.min(x.chain.length, y.chain.length); i++) if (x.chain[i] !== y.chain[i]) return mean(x.chain[i]) - mean(y.chain[i]);
             return mean(x.chain[x.chain.length - 1]) - mean(y.chain[y.chain.length - 1]);
@@ -566,8 +574,60 @@
           var n = total();
           if (n < bestN) { bestN = n; best = orders.map(function (o) { return o.slice(); }); }
         }
-        console.log("[maker] sweep orders alone:", bestN, "crossings");
         return best;
+      }
+
+      // Sifting: in every scene, at every node of the place tree (and every session), move one child
+      // to its best slot among its siblings; keep a move only when crossings with the neighbouring
+      // scenes drop. Contiguity of sessions and places holds by construction. Rounds until no gain.
+      function sift(groups, start) {
+        var T = groups.length, pres = groups.map(presentAt), orders = start.map(function (o) { return o.slice(); });
+        var cost = function (t, o) {
+          return (t > 0 ? crossOrders(orders[t - 1], o, pres[t - 1], pres[t]) : 0) + (t + 1 < T ? crossOrders(o, orders[t + 1], pres[t], pres[t + 1]) : 0);
+        };
+        var flat = function (n) { return n.leaf !== undefined ? [n.leaf] : [].concat.apply([], n.kids.map(flat)); };
+        var budget = 400000; // ponytail: crossing re-counts cap, enough for hand-made data; raise for big imports
+        for (var round = 0; round < 20; round++) {
+          var improved = false;
+          for (var t = 0; t < T; t++) {
+            if (!orders[t].length) continue;
+            var pos = {}; orders[t].forEach(function (c, i) { pos[c] = i; });
+            var root = { key: "root", kids: [] };
+            groups[t].forEach(function (mem, k) {
+              var n = root;
+              (isGap(k) ? [k] : keyChain(k)).forEach(function (a) {
+                var nx = n.kids.find(function (x) { return x.key === a; });
+                if (!nx) { nx = { key: a, kids: [] }; n.kids.push(nx); }
+                n = nx;
+              });
+              mem.forEach(function (c) { n.kids.push({ leaf: c }); });
+            });
+            (function order(n) {
+              if (n.leaf !== undefined) return pos[n.leaf];
+              var first = {}; n.kids.forEach(function (k) { first[n.kids.indexOf(k)] = order(k); });
+              var withPos = n.kids.map(function (k, i) { return { k: k, p: first[i] }; }).sort(function (a, b) { return a.p - b.p; });
+              n.kids = withPos.map(function (x) { return x.k; });
+              return withPos.length ? withPos[0].p : Infinity;
+            })(root);
+            var cur = cost(t, orders[t]);
+            (function visit(n) {
+              if (n.leaf !== undefined) return;
+              var kids = n.kids;
+              for (var i = 0; i < kids.length && budget > 0; i++) {
+                for (var j = 0; j < kids.length; j++) {
+                  if (i === j) continue;
+                  var saved = kids.slice(), k = kids.splice(i, 1)[0]; kids.splice(j, 0, k);
+                  var o = flat(root), c = cost(t, o); budget--;
+                  if (c < cur) { cur = c; orders[t] = o; improved = true; break; }
+                  kids.length = 0; Array.prototype.push.apply(kids, saved);
+                }
+              }
+              kids.forEach(visit);
+            })(root);
+          }
+          if (!improved || budget <= 0) break;
+        }
+        return orders;
       }
 
       // ---- drawing (the slide's look) ----
@@ -785,7 +845,7 @@
           })(t0);
         }
         current = { lay: lay, geom: to };
-        byId("cap").textContent = "図　" + (state.title || "Storyline") + "（粒度：" + levelName(view.level) + "／横軸：" + (view.axis === "story" ? "話の中の時刻" : "登場順") + "／線の交差 " + lay.crossings + " 回）";
+        byId("cap").textContent = "図　" + (state.title || "Storyline") + "（粒度：" + levelName(view.level) + "／横軸：" + (view.axis === "story" ? "話の中の時刻" : "登場順") + "／線の交差 " + lay.crossings + " 回・" + (lay.method || "") + "）";
       }
 
       function relayout(alpha) {
