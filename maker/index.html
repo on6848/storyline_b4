@@ -165,7 +165,7 @@
         <h3 id="gridTitle">人物 × 場面（左から登場順。マスで居場所を選ぶ。「—」は登場しない）</h3>
         <div class="views" style="margin:4px 0 8px">
           <div class="seg" id="rowSort"><span>人物の並べ替え</span>
-            <button data-v="input">入力順</button><button data-v="name">名前</button><button data-v="first">初登場</button><button data-v="fig">図の上から</button><button data-v="end">終わり方</button><button data-v="rev" title="逆順">⇅ 逆順</button>
+            <button data-v="input">入力順</button><button data-v="name">名前</button><button data-v="first">初登場</button><button data-v="fig">図の上から</button><button data-v="end">終了・死</button><button data-v="rev" title="逆順">⇅ 逆順</button>
           </div>
           <div class="seg" id="colSort"><span>場面の並べ替え</span>
             <button data-v="narr">登場順</button><button data-v="story">話の中の時刻</button>
@@ -240,7 +240,19 @@
       var DASHES = ["", "8 6", "2 5", "12 5 3 5"];
       var STRENGTH = { 3: { w: 3, c: "#1F2328", name: "強" }, 2: { w: 2, c: "#4A515A", name: "中" }, 1: { w: 1.5, c: "#8A929C", name: "弱" } };
       var rel = function (id) { return (state.rels || []).find(function (r) { return r.id === id; }); };
-      function normalize(st) { st.rels = st.rels || []; st.rcells = st.rcells || {}; st.tab = st.tab || "place"; return st; }
+      function normalize(st) {
+        st.rels = st.rels || []; st.rcells = st.rcells || {}; st.tab = st.tab || "place"; st.marks = st.marks || {};
+        st.view = st.view || { level: 0, axis: "narr" }; st.view.main = st.view.main || "";
+        // the old per-character 終わり方 becomes an 終了・死 mark on the last scene the person appears in
+        (st.chars || []).forEach(function (c) {
+          if (!c.end) return;
+          var last = null; (st.scenes || []).forEach(function (sc) { if (st.cells[c.id] && st.cells[c.id][sc.id] !== undefined) last = sc.id; });
+          if (last !== null) { st.marks[c.id] = st.marks[c.id] || {}; st.marks[c.id][last] = "end"; }
+          delete c.end;
+        });
+        return st;
+      }
+      var markOf = function (c, s) { return ((state.marks || {})[c] || {})[s] || ""; };
       // per scene: character -> relation value (group id, or for pairs the smallest id of the linked set)
       function relValues(r, sid) {
         var out = new Map(), store = state.rcells[r.id] || {}, here = {};
@@ -290,7 +302,7 @@
         pid = id; openState(st);
       }
       function openState(st) {
-        state = st; current = null; confirmDelete = false;
+        state = normalize(st); current = null; confirmDelete = false;
         save(); renderEditor(); renderViews(); relayout(0);
       }
       var confirmDelete = false;
@@ -346,11 +358,14 @@
       function isGap(m) { return typeof m === "string" && m.charAt(0) === "?"; }
       function build(view) {
         var fr = framesOf(view.axis), L = view.level;
+        var mainRel = view.main ? rel(view.main) : null;
         var groups = fr.map(function (s) {
-          var g = new Map();
+          var g = new Map(), rv = mainRel ? relValues(mainRel, s.id) : null;
           state.chars.forEach(function (c) {
             var p = cell(c.id, s.id); if (p === null) return;
-            var m = atLevel(p, L); if (!g.has(m)) g.set(m, []); g.get(m).push(c.id);
+            var m = atLevel(p, L);
+            if (rv && rv.has(c.id)) m = m + "|" + rv.get(c.id); // same place and related: one session
+            if (!g.has(m)) g.set(m, []); g.get(m).push(c.id);
           });
           return g;
         });
@@ -375,13 +390,15 @@
         });
         function node(pid) {
           var kids = state.places.filter(function (p) { return p.parent === pid; }).map(function (p) { return node(p.id); }).filter(Boolean);
+          kids = kids.concat(Array.from(locIdx.keys()).filter(function (k) { return typeof k === "string" && !isGap(k) && placeOfKey(k) === pid; })
+            .map(function (k) { return { id: locIdx.get(k), name: P(pid).name, children: [] }; }));
           var used = locIdx.has(pid);
           if (!used && !kids.length) return null;
           return used ? { id: locIdx.get(pid), name: P(pid).name, children: kids } : { name: P(pid).name, children: kids };
         }
         var ds = {
           characters: Array.from(charIdx).map(function (e) { return { id: e[1], name: state.chars.find(function (c) { return c.id === e[0]; }).name }; }),
-          locations: Array.from(locIdx).map(function (e) { return { id: e[1], name: isGap(e[0]) ? "" : P(e[0]).name }; }),
+          locations: Array.from(locIdx).map(function (e) { return { id: e[1], name: isGap(e[0]) ? "" : P(placeOfKey(e[0])).name }; }),
           sessions: sessions,
           locationTree: { id: "root", name: "Root", children: state.places.filter(function (p) { return p.parent === null; }).map(function (p) { return node(p.id); }).filter(Boolean)
             .concat(Array.from(locIdx.keys()).filter(isGap).map(function (k) { return { id: locIdx.get(k), name: "", children: [] }; })) }
@@ -479,33 +496,35 @@
       // inside a session lines are din apart, sessions at least dout apart (isotonic regression, PAV).
       function placeLines(fr, groups, orders) {
         var DIN = defaults.algorithm.din || 34, DOUT = (defaults.algorithm.dout || 76) + 22, T = fr.length; // +22: room for the place label between bands
+        var samePlace = function (a, b) { return !isGap(a) && !isGap(b) && placeOfKey(a) === placeOfKey(b); };
         var blocks = groups.map(function (g, t) { // per frame: blocks in order, each = members in order
           var of = {}, list = [];
           g.forEach(function (m, place) { m.forEach(function (c) { of[c] = place; }); });
           orders[t].forEach(function (c) { var last = list[list.length - 1]; if (last && last.place === of[c]) last.mem.push(c); else list.push({ place: of[c], mem: [c] }); });
+          list.forEach(function (b, i) { var nx = list[i + 1]; b.after = !nx ? 0 : samePlace(b.place, nx.place) ? DIN * 1.6 : DOUT; });
           return list;
         });
-        var y = blocks.map(function (bl) { var r = {}, acc = 0; bl.forEach(function (b, i) { if (i) acc += DOUT; b.mem.forEach(function (c, k) { if (k) acc += DIN; r[c] = acc; }); }); return r; });
+        var y = blocks.map(function (bl) { var r = {}, acc = 0; bl.forEach(function (b, i) { b.mem.forEach(function (c, k) { if (k) acc += DIN; r[c] = acc; }); acc += b.after; }); return r; });
         for (var it = 0; it < 80; it++) {
           for (var t = 0; t < T; t++) {
             var bl = blocks[t]; if (!bl.length) continue;
             // desired top of each block = mean over members of (neighbour height - offset in block)
             var z = [], w = [], shift = 0;
-            bl.forEach(function (b, i) {
+            bl.forEach(function (b) {
               var sum = 0, n = 0;
               b.mem.forEach(function (c, k) {
                 [t - 1, t + 1].forEach(function (u) { if (u >= 0 && u < T && y[u][c] !== undefined) { sum += y[u][c] - k * DIN; n++; } });
               });
               var top = n ? sum / n : y[t][b.mem[0]];
               z.push(top - shift); w.push(b.mem.length);
-              shift += (b.mem.length - 1) * DIN + DOUT;
+              shift += (b.mem.length - 1) * DIN + b.after;
             });
             // PAV: make z non-decreasing (keeps the order and the gaps)
             var st = [];
             z.forEach(function (v, i) { st.push({ v: v, w: w[i], n: 1 }); while (st.length > 1 && st[st.length - 2].v > st[st.length - 1].v) { var a = st.pop(), p = st.pop(); st.push({ v: (a.v * a.w + p.v * p.w) / (a.w + p.w), w: a.w + p.w, n: a.n + p.n }); } });
             var fit = []; st.forEach(function (g) { for (var k = 0; k < g.n; k++) fit.push(g.v); });
             shift = 0;
-            bl.forEach(function (b, i) { var top = fit[i] + shift; b.mem.forEach(function (c, k) { y[t][c] = top + k * DIN; }); shift += (b.mem.length - 1) * DIN + DOUT; });
+            bl.forEach(function (b, i) { var top = fit[i] + shift; b.mem.forEach(function (c, k) { y[t][c] = top + k * DIN; }); shift += (b.mem.length - 1) * DIN + b.after; });
           }
         }
         var byScene = {};
@@ -525,7 +544,7 @@
           var key = function (c) { return pos[c] !== undefined ? pos[c] : cur[c] * ref.length / Math.max(1, orders[t].length); };
           var blocks = Array.from(groups[t]).map(function (e) {
             var mem = e[1].slice().sort(function (x, y) { return key(x) - key(y) || cur[x] - cur[y]; });
-            return { mem: mem, chain: isGap(e[0]) ? [e[0]] : chain(e[0]), sum: mem.reduce(function (s, c) { return s + key(c); }, 0) };
+            return { mem: mem, chain: isGap(e[0]) ? [e[0]] : keyChain(e[0]), sum: mem.reduce(function (s, c) { return s + key(c); }, 0) };
           });
           // places under one parent stay together (as the engine's location tree does):
           // compare two blocks at their first differing ancestor, by the mean key of everyone under it
@@ -585,8 +604,9 @@
         // bands: one per place over each run of frames where it holds people
         var runs = [];
         g.groups.forEach(function (gr, t) {
-          gr.forEach(function (mem, m) {
-            if (isGap(m)) return; // no band where nothing is known
+          var byPlace = new Map();
+          gr.forEach(function (mem, k) { if (isGap(k)) return; var pk = placeOfKey(k); byPlace.set(pk, (byPlace.get(pk) || []).concat(mem)); }); // no band where nothing is known
+          byPlace.forEach(function (mem, m) {
             var ys = mem.map(function (c) { return g.y[g.fr[t]][c]; }).filter(function (v) { return v !== undefined; });
             if (!ys.length) return;
             var seg = { t: t, top: Math.min.apply(null, ys) - pad, bot: Math.max.apply(null, ys) + pad };
@@ -621,24 +641,30 @@
           };
           var d = pathOf(segs), dash = all.length > segs.length ? pathOf(all) : "";
           var l = segs[segs.length - 1], col = esc(c.color), name = esc(c.name), mk = "", lab = "";
-          // end mark: where the line leaves the story before the last scene
-          if (c.end === "exit" || c.end === "death") {
-            var ex = X(l) + W - 2, ey = l.y;
-            mk = {
+          // marks the author put on a scene: 誕生・出現 at the start of that scene, 終了・死 at its end
+          var shape = function (ex, ey, kind) {
+            var st = view.end || "dot"; if (kind === "start" && st === "cross") st = "bar";
+            return {
               dot: '<circle cx="' + ex + '" cy="' + ey + '" r="6.5" fill="' + col + '"/>',
               ring: '<circle cx="' + ex + '" cy="' + ey + '" r="6" fill="#fff" stroke="' + col + '" stroke-width="3"/>',
               bar: '<path d="M' + ex + " " + (ey - 10) + "V" + (ey + 10) + '" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/>',
               cross: '<path d="M' + (ex - 6) + " " + (ey - 6) + "L" + (ex + 6) + " " + (ey + 6) + "M" + (ex + 6) + " " + (ey - 6) + "L" + (ex - 6) + " " + (ey + 6) + '" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round"/>',
               none: ""
-            }[view.end || "dot"];
-          }
+            }[st];
+          };
+          segs.forEach(function (s) {
+            var k = markOf(c.id, g.fr[s.t]);
+            if (k === "start") mk += shape(X(s) + 2, s.y, k);
+            if (k === "end") mk += shape(X(s) + W - 2, s.y, k);
+          });
           // name labels
           var left = function (s) { return '<text x="' + (X(s) - 8) + '" y="' + (s.y + 6) + '" text-anchor="end" font-size="17" font-weight="500" fill="var(--ink)">' + name + "</text>"; };
           var mode = view.label || "left";
           if (mode !== "legend") lab += left(segs[0]); // names along the way: hover (title + fade) instead
           if (mode === "both") lab += '<text x="' + (X(l) + W + (mk ? 12 : 6)) + '" y="' + (l.y + 6) + '" font-size="17" font-weight="500" fill="var(--ink)">' + name + "</text>";
-          out.push('<g class="ln" data-cid="' + c.id + '">' + (dash ? '<path d="' + dash + '" stroke="' + col + '" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>' : "") + '<path d="' + d + '" stroke="' + col + '" stroke-width="5" fill="none" stroke-linecap="round"/>' + mk + lab + "<title>" + name + (c.end === "death" ? "（死）" : c.end === "exit" ? "（終了）" : "") + (c.memo ? "\n" + esc(c.memo) : "") + "\nクリックで線の色を変える</title></g>");
+          out.push('<g class="ln" data-cid="' + c.id + '">' + (dash ? '<path d="' + dash + '" stroke="' + col + '" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>' : "") + '<path d="' + d + '" stroke="' + col + '" stroke-width="5" fill="none" stroke-linecap="round"/>' + mk + lab + "<title>" + name + (c.memo ? "\n" + esc(c.memo) : "") + "\nクリックで線の色を変える</title></g>");
         });
+        out.push(relMarks(g, view, W, gap));
         // time axis with arrow; ticks at frame boundaries; scene name, then the other axis' value
         var ay = g.height - 70, x0 = g.gutter, x1 = g.gutter + n * W;
         out.push('<path d="M' + x0 + " " + ay + "H" + (x1 + 8) + '" stroke="var(--sub)" stroke-width="3"/><path d="M' + (x1 + 4) + " " + (ay - 8) + "L" + (x1 + 20) + " " + ay + "L" + (x1 + 4) + " " + (ay + 8) + 'Z" fill="var(--sub)"/>');
@@ -653,6 +679,41 @@
         if (arcsOn()) out.push(arcStrip(g, view));
         var legend = (view.label === "legend") ? '<p class="legend">' + state.chars.map(function (c) { return '<span><i style="background:' + esc(c.color) + '"></i>' + esc(c.name) + "</span>"; }).join("") + "</p>" : "";
         byId("fig").innerHTML = legend + '<svg width="' + g.width + '" height="' + Math.ceil(g.height) + '" role="img" aria-label="' + esc(state.title) + 'のStoryline">' + out.join("") + "</svg>";
+      }
+      // Relations. The one chosen for "線を近づける関係" is already a session (adjacent lines): outline it.
+      // Others: a vertical connector in the middle of each scene joining the related people.
+      // kind -> dash pattern, strength -> width and darkness; hue stays for people.
+      function relMarks(g, view, W, gap) {
+        var out = [], rels = state.rels || [];
+        rels.forEach(function (r, ri) {
+          var sty = STRENGTH[r.strength] || STRENGTH[2], dash = DASHES[ri % DASHES.length], main = view.main === r.id;
+          var others = rels.filter(function (q) { return q.id !== view.main; }), oi = others.indexOf(r);
+          g.fr.forEach(function (sid) {
+            var by = new Map();
+            relValues(r, sid).forEach(function (v, c) {
+              var y = g.y[sid][c]; if (y === undefined) return;
+              var k = main ? atLevel(cell(c, sid), view.level) + "|" + v : v; // the chosen relation is outlined per session (place + value)
+              by.set(k, (by.get(k) || []).concat([y]));
+            });
+            by.forEach(function (ys) {
+              if (ys.length < 2) return;
+              var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), x0 = g.x[sid];
+              if (main) out.push('<rect x="' + (x0 + gap).toFixed(1) + '" y="' + (lo - 9).toFixed(1) + '" width="' + (W - 2 * gap).toFixed(1) + '" height="' + (hi - lo + 18).toFixed(1) + '" rx="9" fill="none" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>");
+              else {
+                var x = x0 + W / 2 + (oi - (others.length - 1) / 2) * 12;
+                out.push('<path d="M' + x.toFixed(1) + " " + lo.toFixed(1) + "V" + hi.toFixed(1) + '" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>");
+                ys.forEach(function (y) { out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (sty.w + 1.5) + '" fill="' + sty.c + '"/>'); });
+              }
+            });
+          });
+        });
+        var lg = byId("relLegend");
+        lg.innerHTML = rels.map(function (r, ri) {
+          var sty = STRENGTH[r.strength] || STRENGTH[2], dash = DASHES[ri % DASHES.length];
+          return '<span><svg width="40" height="12" aria-hidden="true"><path d="M2 6H38" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/></svg>" + esc(r.name) +
+            "（" + (r.scale === "group" ? "集団" : "2人") + "・" + (r.span === "event" ? "出来事" : "状態") + "・" + sty.name + "）" + (view.main === r.id ? "＝線の近さ" : "") + "</span>";
+        }).join("");
+        return out.join("");
       }
       // A scene that happens before a scene already told is a flashback (told out of story order).
       function flashbacks() {
@@ -749,6 +810,12 @@
         byId("axisSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.axis === state.view.axis)); });
         byId("labelSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === (state.view.label || "left"))); });
         byId("endSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === (state.view.end || "dot"))); });
+        var ms = byId("mainSel"); ms.innerHTML = "";
+        ms.append(el("option", { value: "", textContent: "場所だけ" }));
+        (state.rels || []).forEach(function (r) { ms.append(el("option", { value: r.id, textContent: "場所＋" + r.name })); });
+        if (state.view.main && !rel(state.view.main)) state.view.main = "";
+        ms.value = state.view.main || "";
+        ms.parentNode.hidden = !(state.rels || []).length;
       }
       function setView(v) {
         Object.assign(state.view, v); save(); renderViews(); renderTree();
@@ -848,7 +915,7 @@
           for (var t = 0; t < current.lay.fr.length; t++) { var q = current.lay.byScene[current.lay.fr[t]]; if (q && q.y[c.id] !== undefined && cell(c.id, current.lay.fr[t]) !== null) return q.y[c.id]; }
           return Infinity;
         };
-        var key = { name: function (c) { return c.name; }, first: first, fig: figY, end: function (c) { return ["", "exit", "death"].indexOf(c.end || ""); } }[so.rows];
+        var key = { name: function (c) { return c.name; }, first: first, fig: figY, end: function (c) { return Object.keys((state.marks || {})[c.id] || {}).some(function (s) { return state.marks[c.id][s] === "end"; }) ? 1 : 0; } }[so.rows];
         if (key) rows.sort(function (a, b) {
           var ka = key(a), kb = key(b);
           var r = typeof ka === "string" ? ka.localeCompare(kb, "ja") : ka - kb;
@@ -864,11 +931,27 @@
         byId("colSort").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === so.cols)); });
       }
 
+      function renderTabs() {
+        var tabs = byId("tabs"); tabs.innerHTML = "";
+        if (state.tab !== "place" && !rel(state.tab)) state.tab = "place";
+        [{ id: "place", name: "場所" }].concat(state.rels || []).forEach(function (r) {
+          tabs.append(el("button", { textContent: r.name || "無題の関係", "aria-pressed": String(state.tab === r.id), on: { click: function () { state.tab = r.id; save(); renderGrid(); } } }));
+        });
+        tabs.append(el("button", { textContent: "＋ 関係を追加", title: "同じ場所以外の「関係がある」（派閥・家族・手紙など）を足す", on: { click: function () {
+          var r = { id: "r" + state.next++, name: "関係" + ((state.rels || []).length + 1), scale: "group", span: "state", strength: 2, groups: [{ id: 0, name: "グループ1" }, { id: 1, name: "グループ2" }] };
+          state.rels.push(r); state.tab = r.id; changed(true);
+        } } }));
+      }
+
       function renderGrid() {
         renderSortButtons();
+        renderTabs();
         var grid = byId("grid"); grid.innerHTML = "";
+        if (state.tab !== "place") return renderRelGrid(rel(state.tab));
+        byId("relset").innerHTML = "";
+        byId("gridTitle").textContent = "人物 × 場面（左から登場順。マスで居場所を選ぶ。「—」は登場しない。▶●は場面の印）";
         var byStory = sortOf().cols === "story";
-        var head = el("tr", {}, [el("th", { textContent: "人物" }), el("th"), el("th", { textContent: "終わり方" }), el("th", { textContent: "メモ" })]);
+        var head = el("tr", {}, [el("th", { textContent: "人物" }), el("th"), el("th", { textContent: "メモ" })]);
         var cols = colOrder();
         cols.forEach(function (s) {
           var i = state.scenes.indexOf(s);
@@ -891,18 +974,35 @@
           var tr = el("tr", {}, [
             el("td", {}, [el("input", { type: "text", value: c.name, "aria-label": "人物" + (ci + 1) + "の名前", on: { input: function (e) { c.name = e.target.value; changed(false, true); } } })]),
             el("td", {}, [colorInput(c)]),
-            el("td", {}, [endSelect(c)]),
             el("td", {}, [el("input", { type: "text", className: "memo", placeholder: "メモ", value: c.memo || "", "aria-label": c.name + "のメモ", on: { input: function (e) { c.memo = e.target.value; changed(false, true); } } })])
           ]);
           cols.forEach(function (s) {
             var sel = el("select", { "aria-label": c.name + "：" + s.label });
             placeOptions(sel, "—");
+            sel.append(el("optgroup", { label: "この場面の印" }, [el("option", { value: "mk:start", textContent: "▶ 誕生・出現" }), el("option", { value: "mk:end", textContent: "● 終了・死" }), el("option", { value: "mk:", textContent: "印を外す" })]));
             var v = cell(c.id, s.id);
-            sel.value = v === null ? "" : v; sel.className = v === null ? "absent" : "";
+            var show = function () { // the chosen place, with the scene's mark in front
+              var v = cell(c.id, s.id), mk = markOf(c.id, s.id);
+              Array.from(sel.options).forEach(function (o) { if (o.value !== "" && o.value.indexOf("mk:") !== 0) o.textContent = o.dataset.name || (o.dataset.name = o.textContent); });
+              sel.value = v === null ? "" : v; sel.className = v === null ? "absent" : "";
+              var o = sel.selectedOptions[0];
+              if (o && mk && o.value !== "") o.textContent = (mk === "start" ? "▶ " : "● ") + o.dataset.name.trim();
+              sel.title = mk === "start" ? "この場面で誕生・出現" : mk === "end" ? "この場面で終了・死" : "";
+            };
+            show();
             sel.onchange = function () {
+              if (sel.value.indexOf("mk:") === 0) { // a mark keeps the place; it needs one
+                var kind = sel.value.slice(3);
+                if (cell(c.id, s.id) !== null) {
+                  state.marks[c.id] = state.marks[c.id] || {};
+                  if (kind) state.marks[c.id][s.id] = kind; else delete state.marks[c.id][s.id];
+                }
+                show(); changed(false, true); return;
+              }
               state.cells[c.id] = state.cells[c.id] || {};
-              if (sel.value === "") delete state.cells[c.id][s.id]; else state.cells[c.id][s.id] = +sel.value;
-              sel.className = sel.value === "" ? "absent" : ""; changed(false);
+              if (sel.value === "") { delete state.cells[c.id][s.id]; if (state.marks[c.id]) delete state.marks[c.id][s.id]; }
+              else state.cells[c.id][s.id] = +sel.value;
+              show(); changed(false);
             };
             sel.addEventListener("dragover", function (e) { if (!drag || drag.kind !== "place") return; e.preventDefault(); clearDrop(); sel.classList.add("drop-cell"); });
             sel.addEventListener("dragleave", function () { sel.classList.remove("drop-cell"); });
@@ -925,13 +1025,76 @@
         inp.setAttribute("list", "palette"); inp.dataset.cid = c.id;
         return inp;
       }
-      // 終点の印は作り手が「終了」「死」を選んだ人物だけ（最後に登場する場面の終わりに付く）
-      function endSelect(c) {
-        var sel = el("select", { className: "endsel" + (c.end ? "" : " absent"), "aria-label": c.name + "の終わり方", title: "最後に登場する場面の終わりに印を付ける" }, [
-          el("option", { value: "", textContent: "続く（印なし）" }), el("option", { value: "exit", textContent: "終了" }), el("option", { value: "death", textContent: "死" })]);
-        sel.value = c.end || "";
-        sel.onchange = function () { c.end = sel.value; sel.className = "endsel" + (c.end ? "" : " absent"); changed(false, true); };
-        return sel;
+
+      // ---- one relation: its settings and a person × scene table of values ----
+      var confirmRelDelete = false;
+      function renderRelGrid(r) {
+        var box = byId("relset"); box.innerHTML = "";
+        var pick = function (label, value, opts, on) {
+          var sel = el("select", { "aria-label": label }); opts.forEach(function (o) { sel.append(el("option", { value: o[0], textContent: o[1] })); });
+          sel.value = String(value); sel.onchange = function () { on(sel.value); }; return el("label", {}, [label + " ", sel]);
+        };
+        box.append(
+          el("label", {}, ["名前 ", el("input", { type: "text", value: r.name, "aria-label": "関係の名前", on: { input: function (e) { r.name = e.target.value; renderViews(); changed(false, true); }, change: function () { renderTabs(); } } })]),
+          pick("単位", r.scale, [["group", "集団（グループに入る）"], ["pair", "2人（相手を選ぶ）"]], function (v) { r.scale = v; state.rcells[r.id] = {}; changed(true); }),
+          pick("続き方", r.span, [["state", "状態（場面をまたいで続く）"], ["event", "出来事（その場面だけ）"]], function (v) { r.span = v; changed(true); }),
+          pick("強さ", r.strength, [[3, "強"], [2, "中"], [1, "弱"]], function (v) { r.strength = +v; changed(false, true); }),
+          el("button", { className: "danger", textContent: confirmRelDelete ? "もう一度押すと削除" : "この関係を削除", on: { click: function () {
+            if (!confirmRelDelete) { confirmRelDelete = true; renderGrid(); return; }
+            confirmRelDelete = false; state.rels = state.rels.filter(function (q) { return q !== r; }); delete state.rcells[r.id];
+            if (state.view.main === r.id) state.view.main = ""; state.tab = "place"; changed(true);
+          } } }));
+        if (r.scale === "group") {
+          var gl = el("span", { className: "relset" }, [el("b", { textContent: "グループ" })]);
+          r.groups.forEach(function (gp) {
+            gl.append(el("input", { type: "text", value: gp.name, style: "width:7em", "aria-label": "グループの名前", on: { input: function (e) { gp.name = e.target.value; changed(false, true); }, change: function () { renderGrid(); } } }),
+              el("button", { className: "x", textContent: "×", title: "このグループを削除", on: { click: function () {
+                r.groups = r.groups.filter(function (q) { return q !== gp; });
+                var st = state.rcells[r.id] || {}; Object.keys(st).forEach(function (c) { Object.keys(st[c]).forEach(function (sc) { if (st[c][sc] === gp.id) delete st[c][sc]; }); });
+                changed(true);
+              } } }));
+          });
+          gl.append(el("button", { textContent: "＋ グループ", on: { click: function () { var id = r.groups.reduce(function (m, q) { return Math.max(m, q.id + 1); }, 0); r.groups.push({ id: id, name: "グループ" + (id + 1) }); changed(true); } } }));
+          box.append(gl);
+        }
+        byId("gridTitle").textContent = "人物 × 場面：" + (r.name || "関係") + "（" + (r.scale === "group" ? "マスでグループを選ぶ" : "マスで相手を選ぶ。相手の側にも自動で入る") + "。その場面に登場しない人は選べない）";
+        var store = state.rcells[r.id] = state.rcells[r.id] || {};
+        var setVal = function (c, sid, v) { // v: group id / partner id / null
+          var old = (store[c] || {})[sid];
+          if (r.scale === "pair" && old !== undefined && store[old] && store[old][sid] === c) delete store[old][sid];
+          store[c] = store[c] || {};
+          if (v === null) delete store[c][sid]; else store[c][sid] = v;
+          if (r.scale === "pair" && v !== null) {
+            var prev = (store[v] || {})[sid]; if (prev !== undefined && store[prev] && store[prev][sid] === v) delete store[prev][sid];
+            store[v] = store[v] || {}; store[v][sid] = c;
+          }
+        };
+        var grid = byId("grid"), cols = colOrder();
+        var head = el("tr", {}, [el("th", { textContent: "人物" })].concat(r.span === "state" ? [el("th")] : []));
+        cols.forEach(function (sc) { head.append(el("th", { textContent: sc.label || "場面" })); });
+        grid.append(el("thead", {}, [head]));
+        var body = el("tbody");
+        rowOrder().forEach(function (c) {
+          var tr = el("tr", {}, [el("td", { textContent: c.name })]);
+          if (r.span === "state") tr.append(el("td", {}, [el("button", { className: "x", textContent: "→全場面", title: "最初に入れた値を、登場するすべての場面に入れる", on: { click: function () {
+            var first = cols.map(function (sc) { return (store[c.id] || {})[sc.id]; }).find(function (v) { return v !== undefined; });
+            if (first === undefined) return;
+            cols.forEach(function (sc) { if (cell(c.id, sc.id) !== null && (r.scale === "group" || cell(first, sc.id) !== null)) setVal(c.id, sc.id, first); });
+            changed(true);
+          } } })]));
+          cols.forEach(function (sc) {
+            var here = cell(c.id, sc.id) !== null, sel = el("select", { "aria-label": c.name + "：" + (sc.label || "") + "の" + r.name, disabled: !here });
+            sel.append(el("option", { value: "", textContent: "—" }));
+            if (r.scale === "group") r.groups.forEach(function (gp) { sel.append(el("option", { value: gp.id, textContent: gp.name })); });
+            else state.chars.forEach(function (o) { if (o !== c && cell(o.id, sc.id) !== null) sel.append(el("option", { value: o.id, textContent: o.name })); });
+            var v = (store[c.id] || {})[sc.id];
+            sel.value = v === undefined ? "" : v; sel.className = v === undefined ? "absent" : "";
+            sel.onchange = function () { setVal(c.id, sc.id, sel.value === "" ? null : +sel.value); changed(r.scale === "pair"); };
+            tr.append(el("td", {}, [sel]));
+          });
+          body.append(tr);
+        });
+        grid.append(body);
       }
 
       function moveScene(i, d) {
@@ -1005,6 +1168,7 @@
       });
       byId("rowSort").querySelectorAll("button").forEach(function (b) { b.onclick = function () { var so = sortOf(); if (b.dataset.v === "rev") so.rev = !so.rev; else so.rows = b.dataset.v; save(); renderGrid(); }; });
       byId("colSort").querySelectorAll("button").forEach(function (b) { b.onclick = function () { sortOf().cols = b.dataset.v; save(); renderGrid(); }; });
+      byId("mainSel").onchange = function () { setView({ main: byId("mainSel").value }); };
       byId("addPlace").onclick = function () { addPlace(null); };
       byId("newChip").addEventListener("dragstart", function (e) { drag = { kind: "new" }; e.dataTransfer.setData("text/plain", "新しい場所"); e.dataTransfer.effectAllowed = "copy"; });
       byId("newChip").addEventListener("dragend", function () { drag = null; clearDrop(); });
@@ -1013,6 +1177,7 @@
         var last = state.scenes[state.scenes.length - 1], s = { id: state.next++, label: "場面" + (state.scenes.length + 1), time: String((last ? parseFloat(last.time) || 0 : 0) + 1) };
         state.scenes.push(s);
         if (last) state.chars.forEach(function (c) { var v = cell(c.id, last.id); if (v !== null) state.cells[c.id][s.id] = v; });
+        if (last) (state.rels || []).forEach(function (r) { if (r.span !== "state") return; var st = state.rcells[r.id] || {}; Object.keys(st).forEach(function (c) { if (st[c][last.id] !== undefined) st[c][s.id] = st[c][last.id]; }); });
         changed(true);
       };
       byId("deleteBtn").onclick = deleteProject;
@@ -1030,7 +1195,7 @@
       projects = index && Array.isArray(index.list) ? index.list.filter(function (p) { return readJSON(PK(p.id)); }) : [];
       if (projects.length) {
         pid = projects.some(function (p) { return p.id === index.last; }) ? index.last : projects[0].id;
-        state = readJSON(PK(pid)); renderProjects();
+        state = normalize(readJSON(PK(pid))); renderProjects();
       } else createProject(clone(SAMPLE));
       renderEditor(); renderViews();
       byId("msg").hidden = false; byId("msg").textContent = "レイアウトエンジンを読み込み中…";
