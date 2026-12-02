@@ -130,6 +130,7 @@
         <button data-axis="narr">登場順</button><button data-axis="story">話の中の時刻</button>
       </div>
       <label><b>線を近づける関係</b> <select id="mainSel" style="width:auto" title="いちばん大事な関係に縦の距離（最も有効なチャネル）を割り当てる"></select></label>
+      <label><b>背景帯</b> <select id="bandSel" style="width:auto" title="背景帯を何でまとめるか（レイアウトは変わらない）"></select></label>
       <label><input type="checkbox" id="arcToggle" checked> もう一方の順を弧で重ねる</label>
       <div class="seg" id="labelSeg"><span>名前</span>
         <button data-v="left">左端</button><button data-v="both">両端</button><button data-v="legend">凡例</button>
@@ -601,24 +602,40 @@
       function render(g, view) {
         var W = g.W, gap = Math.min(16, W * 0.22), pad = 11, r = 8, n = g.fr.length, out = [];
         var sceneOf = {}; state.scenes.forEach(function (s, i) { sceneOf[s.id] = { s: s, i: i }; });
-        // bands: one per place over each run of frames where it holds people
-        var runs = [];
-        g.groups.forEach(function (gr, t) {
-          var byPlace = new Map();
-          gr.forEach(function (mem, k) { if (isGap(k)) return; var pk = placeOfKey(k); byPlace.set(pk, (byPlace.get(pk) || []).concat(mem)); }); // no band where nothing is known
-          byPlace.forEach(function (mem, m) {
-            var ys = mem.map(function (c) { return g.y[g.fr[t]][c]; }).filter(function (v) { return v !== undefined; });
-            if (!ys.length) return;
-            var seg = { t: t, top: Math.min.apply(null, ys) - pad, bot: Math.max.apply(null, ys) + pad };
-            var last = runs.find(function (R) { return R.m === m && R.segs[R.segs.length - 1].t === t - 1; });
-            if (last) last.segs.push(seg); else runs.push({ m: m, segs: [seg] });
+        // bands: what defines them is the author's choice (view.band): the place at this granularity,
+        // a relation, or nothing. A band covers only a run of adjacent lines, never someone outside it.
+        var runs = [], bandBy = view.band || "place", br = bandBy !== "place" && bandBy !== "none" ? rel(bandBy) : null;
+        if (bandBy !== "place" && bandBy !== "none" && !br) bandBy = "place";
+        var bandName = function (m) {
+          if (!br) return P(m) ? P(m).name : "";
+          if (br.scale === "group") { var gp = br.groups.find(function (q) { return q.id === m; }); return gp ? gp.name : ""; }
+          return br.name;
+        };
+        if (bandBy !== "none") g.groups.forEach(function (gr, t) {
+          var sid = g.fr[t], yy = g.y[sid], byKey = new Map(), lines = [];
+          gr.forEach(function (mem) { mem.forEach(function (c) { if (yy[c] !== undefined) lines.push(c); }); });
+          lines.sort(function (a, b) { return yy[a] - yy[b]; });
+          if (br) relValues(br, sid).forEach(function (v, c) { if (yy[c] !== undefined) byKey.set(v, (byKey.get(v) || []).concat([c])); });
+          else gr.forEach(function (mem, k) { if (isGap(k)) return; var pk = placeOfKey(k); byKey.set(pk, (byKey.get(pk) || []).concat(mem)); }); // no band where nothing is known
+          byKey.forEach(function (mem, m) {
+            if (br && mem.length < 2) return; // a relation band needs two people
+            var inside = new Set(mem), run = [];
+            var emit = function () {
+              if (!run.length) return;
+              var seg = { t: t, top: Math.min.apply(null, run) - pad, bot: Math.max.apply(null, run) + pad };
+              var last = runs.find(function (R) { return R.m === m && R.ext !== t && R.segs[R.segs.length - 1].t === t - 1; });
+              if (last) { last.segs.push(seg); last.ext = t; } else runs.push({ m: m, segs: [seg], ext: t });
+              run = [];
+            };
+            lines.forEach(function (c) { if (inside.has(c)) run.push(yy[c]); else emit(); });
+            emit();
           });
         });
         runs.forEach(function (R) {
           var X0 = function (s) { return g.x[g.fr[s.t]] + 3; }, X1 = function (s) { return g.x[g.fr[s.t]] + W - 3; };
           var d = edge(R.segs, "top", X0, X1, gap), back = edge(R.segs.slice().reverse(), "bot", X1, X0, gap);
           out.push('<path d="' + d + back.replace(/^M/, "L") + 'Z" fill="var(--band)" stroke="var(--band)" stroke-width="' + r + '" stroke-linejoin="round"/>');
-          out.push('<text x="' + (X0(R.segs[0]) + 2) + '" y="' + (R.segs[0].top - 10) + '" font-size="14" fill="var(--sub)">' + esc(P(R.m) ? P(R.m).name : "") + "</text>");
+          out.push('<text x="' + (X0(R.segs[0]) + 2) + '" y="' + (R.segs[0].top - 10) + '" font-size="14" fill="var(--sub)">' + esc(bandName(R.m)) + "</text>");
         });
         // lines
         state.chars.forEach(function (c) {
@@ -816,6 +833,12 @@
         if (state.view.main && !rel(state.view.main)) state.view.main = "";
         ms.value = state.view.main || "";
         ms.parentNode.hidden = !(state.rels || []).length;
+        var bs = byId("bandSel"); bs.innerHTML = "";
+        bs.append(el("option", { value: "place", textContent: "場所（" + levelName(state.view.level) + "）" }));
+        (state.rels || []).forEach(function (r) { bs.append(el("option", { value: r.id, textContent: r.name })); });
+        bs.append(el("option", { value: "none", textContent: "なし" }));
+        if (state.view.band && state.view.band !== "place" && state.view.band !== "none" && !rel(state.view.band)) state.view.band = "place";
+        bs.value = state.view.band || "place";
       }
       function setView(v) {
         Object.assign(state.view, v); save(); renderViews(); renderTree();
@@ -1169,6 +1192,10 @@
       byId("rowSort").querySelectorAll("button").forEach(function (b) { b.onclick = function () { var so = sortOf(); if (b.dataset.v === "rev") so.rev = !so.rev; else so.rows = b.dataset.v; save(); renderGrid(); }; });
       byId("colSort").querySelectorAll("button").forEach(function (b) { b.onclick = function () { sortOf().cols = b.dataset.v; save(); renderGrid(); }; });
       byId("mainSel").onchange = function () { setView({ main: byId("mainSel").value }); };
+      byId("bandSel").onchange = function () { // restyle only: same layout
+        state.view.band = byId("bandSel").value; save();
+        if (current) { current.lay.view.band = state.view.band; render(current.geom, current.lay.view); }
+      };
       byId("addPlace").onclick = function () { addPlace(null); };
       byId("newChip").addEventListener("dragstart", function (e) { drag = { kind: "new" }; e.dataTransfer.setData("text/plain", "新しい場所"); e.dataTransfer.effectAllowed = "copy"; });
       byId("newChip").addEventListener("dragend", function () { drag = null; clearDrop(); });
