@@ -268,6 +268,8 @@ def layout(ds, alpha=None, solve=True):
 LANE_GAP = [3.5 * D_IN, 3.0 * D_IN, 2.0 * D_IN]   # least gap between sibling lanes by depth (地方, 都道府県, 市区町村). On the page a
 # band reaches 11px past its lane and its outline 4px more (30px per gap), and d_in = 20px: 2 d_in leaves 10px between
 # two cities' bands, 3 d_in 30px between prefectures, 3.5 d_in 40px between regions
+D_SIB = 2 * D_IN   # least gap between lines in sibling places (same parent): the bands of two cities of one prefecture
+                   # sit closer than places in different prefectures (d_out); 2 d_in leaves 10px between the bands
 W_STAY, W_HEIGHT, W_LANE, W_MOVE = 1000.0, 30.0, 30.0, 1.0   # keep unmoved lines level, then keep the figure low and every lane
                                                           # as narrow as its lines allow, then shorten the moves
 
@@ -394,7 +396,10 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True):
                     le([(y(c, t), 1), (y(c, t + 1), -1), (d, -1)], 0); le([(y(c, t), -1), (y(c, t + 1), 1), (d, -1)], 0)
             for a, b in zip(o, o[1:]):
                 if ses[t][a] == ses[t][b]: eq.append([(y(b, t), 1), (y(a, t), -1)]); eq_b.append(D_IN)
-                else: le([(y(b, t), -1), (y(a, t), 1)], -D_OUT)
+                else:
+                    la, lb = loc[t][a], loc[t][b]
+                    sib = la != lb and path[la][:-1] == path[lb][:-1]
+                    le([(y(b, t), -1), (y(a, t), 1)], -(D_SIB if sib else D_OUT))
         out[name] = (t0, orders, x, trips)
     n = len(var)
     def mat(rows):
