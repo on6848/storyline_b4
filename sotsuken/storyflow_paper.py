@@ -265,11 +265,12 @@ def layout(ds, alpha=None, solve=True):
 
 
 # ---------- nested lanes: every location keeps one y interval, at every time and every granularity ----------
-LANE_GAP = [3.5 * D_IN, 3.0 * D_IN, 2.0 * D_IN]   # least gap between sibling lanes by depth (地方, 都道府県, 市区町村). On the page a
-# band reaches 11px past its lane and its outline 4px more (30px per gap), and d_in = 20px: 2 d_in leaves 10px between
-# two cities' bands, 3 d_in 30px between prefectures, 3.5 d_in 40px between regions
-D_SIB = 2 * D_IN   # least gap between lines in sibling places (same parent): the bands of two cities of one prefecture
-                   # sit closer than places in different prefectures (d_out); 2 d_in leaves 10px between the bands
+# Least gap between sibling lanes by depth (地方, 都道府県, 市区町村). On the page d_in (36 units) is 20px, and the band of
+# the proposed method reaches 6px past its lane plus 1px of outline (14px per gap); the gaps leave 10px between the
+# bands of two cities, 30px between prefectures and 40px between regions.
+_PX = 20 / 36
+LANE_GAP = [(14 + 40) / _PX, (14 + 30) / _PX, (14 + 10) / _PX]
+D_SIB = LANE_GAP[2]   # least gap between lines in sibling places (same parent); other places: the lane gap of their level
 W_STAY, W_HEIGHT, W_LANE, W_MOVE = 1000.0, 30.0, 30.0, 1.0   # keep unmoved lines level, then keep the figure low and every lane
                                                           # as narrow as its lines allow, then shorten the moves
 
@@ -501,8 +502,11 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True, exac
                 if ses[t][a] == ses[t][b]: eq.append([(y(b, t), 1), (y(a, t), -1)]); eq_b.append(D_IN)
                 else:
                     la, lb = loc[t][a], loc[t][b]
-                    sib = la != lb and path[la][:-1] == path[lb][:-1]
-                    le([(y(b, t), -1), (y(a, t), 1)], -(D_SIB if sib else D_OUT))
+                    if la == lb: gap = D_OUT          # two sessions in one place
+                    else:
+                        depth = next((i for i, (p1, p2) in enumerate(zip(path[la], path[lb])) if p1 != p2), len(path[la]) - 1)
+                        gap = D_SIB if path[la][:-1] == path[lb][:-1] else LANE_GAP[min(depth, len(LANE_GAP) - 1)]
+                    le([(y(b, t), -1), (y(a, t), 1)], -gap)
         out[name] = (t0, orders, x, trips)
     n = len(var)
     def mat(rows):
