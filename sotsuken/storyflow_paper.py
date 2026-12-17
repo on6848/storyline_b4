@@ -340,6 +340,88 @@ def lane_order_total(data, H, path, kids, only_depth=None):
     return best
 
 
+def exact_lane_order(data, path, kids, H0, free=None):
+    """The location order with the fewest crossings summed over the scales, exactly (one integer program).
+    Variables: z[p, q] = 1 if sibling place p is above q (transitive among siblings), and, per scale and frame,
+    x[a, b] = 1 if line a is above line b for two lines in the same place. Two lines in different places take the
+    order of the sibling places where their paths part. c >= |order at t - order at t+1| counts a crossing.
+    free: a function parent -> bool; the children of other parents keep the order H0 (e.g. geographic order).
+    Returns the location order (rank among siblings)."""
+    import numpy as np
+    from scipy import sparse
+    from scipy.optimize import milp, LinearConstraint, Bounds
+    free = free or (lambda parent: True)
+    used = {p for ds in data.values() for s in ds["sessions"] for p in path[s["location"]]}
+    par = {c: p for p, ch in kids.items() for c in ch}
+    var, rows, lo, hi, ncross = {}, [], [], [], [0]
+    def z(p, q):          # term: 1 if p above q (siblings)
+        if not free(par[p]): return int(H0[p] < H0[q])
+        if p > q: return ("neg", z(q, p))
+        return ("v", var.setdefault(("z", p, q), len(var)))
+    def lin(term):
+        if isinstance(term, int): return {}, term
+        if term[0] == "neg": d, c0 = lin(term[1]); return {k: -v for k, v in d.items()}, 1 - c0
+        return {term[1]: 1}, 0
+    for parent, ch in kids.items():   # transitivity among siblings
+        sib = sorted(c for c in ch if c in used)
+        if free(parent):
+            for a, b in itertools.combinations(sib, 2): z(a, b)      # every sibling pair has a variable
+            for a, b, c in itertools.combinations(sib, 3):
+                d = {}
+                for term, sgn in ((z(a, b), 1), (z(b, c), 1), (z(a, c), -1)):
+                    dd, c0 = lin(term)
+                    for k, v in dd.items(): d[k] = d.get(k, 0) + sgn * v
+                rows.append(d); lo.append(0); hi.append(1)
+    cost = {}
+    for name, ds in data.items():
+        t0, frames = frames_of(ds)
+        loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
+        def x(t, a, b):
+            la, lb = loc[t][a], loc[t][b]
+            if la != lb:
+                i = next(i for i, (p1, p2) in enumerate(zip(path[la], path[lb])) if p1 != p2)
+                return z(path[la][i], path[lb][i])
+            if a > b: return ("neg", x(t, b, a))
+            return ("v", var.setdefault((name, t, a, b), len(var)))
+        for t, f in enumerate(frames):    # transitivity inside a place
+            by = {}
+            for c in loc[t]: by.setdefault(loc[t][c], []).append(c)
+            for mem in by.values():
+                for a, b, c in itertools.combinations(sorted(mem), 3):
+                    d = {}
+                    for term, sgn in ((x(t, a, b), 1), (x(t, b, c), 1), (x(t, a, c), -1)):
+                        dd, c0 = lin(term)
+                        for k, v in dd.items(): d[k] = d.get(k, 0) + sgn * v
+                    rows.append(d); lo.append(0); hi.append(1)
+        for t in range(len(frames) - 1):
+            for a, b in itertools.combinations(sorted(set(loc[t]) & set(loc[t + 1])), 2):
+                (d0, c0), (d1, c1) = lin(x(t, a, b)), lin(x(t + 1, a, b))
+                if not d0 and not d1: ncross[0] += c0 != c1; continue     # fixed by the frozen orders
+                k = ("c", name, t, a, b); ci = var.setdefault(k, len(var)); cost[ci] = 1
+                for sgn in (1, -1):
+                    d = {i: sgn * v for i, v in d0.items()}
+                    for i, v in d1.items(): d[i] = d.get(i, 0) - sgn * v
+                    d[ci] = d.get(ci, 0) - 1
+                    rows.append(d); lo.append(-np.inf); hi.append(-sgn * (c0 - c1))
+    n = len(var)
+    A = sparse.lil_matrix((len(rows), n))
+    for i, d in enumerate(rows):
+        for k, v in d.items(): A[i, k] = v
+    cvec = np.zeros(n)
+    for k, w in cost.items(): cvec[k] = w
+    res = milp(cvec, constraints=LinearConstraint(A.tocsr(), lo, hi), integrality=np.ones(n), bounds=Bounds(0, 1))
+    assert res.status == 0, res.message
+    X = res.x
+    exact_lane_order.optimum = round(res.fun) + ncross[0]        # the proven minimum of the summed crossings
+    H = dict(H0)
+    for parent, ch in kids.items():
+        sib = [c for c in ch if c in used]
+        if not free(parent) or len(sib) < 2: continue
+        above = lambda p, q: (lambda d, c0: c0 + sum(v * round(X[i]) for i, v in d.items()))(*lin(z(p, q)))
+        for i, c in enumerate(sorted(sib, key=lambda c: -sum(above(c, o) for o in sib if o != c))): H[c] = i
+    return H
+
+
 def exact_orders(ds, frames, H, path, entry_rule=True):
     """The order of lines at every frame with the fewest crossings, given the location order H (places fixed).
     Integer program: x[t,a,b] = 1 if a is above b at frame t, for two lines in the same place at t (lines in different
@@ -444,8 +526,10 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True, exac
     fine = max(data.values(), key=lambda ds: len({s["location"] for s in ds["sessions"]}))
     kids, path = tree_index(fine["locationTree"])
     if order == "tree": H = {c: i for ch in kids.values() for i, c in enumerate(ch)}
-    elif order == "geo": H = lane_order_total(data, geo_order(fine, kids, path), path, kids, only_depth=3)   # cities only
-    else: H = lane_order_total(data, lane_order(data, order_locations(fine, frames_of(fine)[1])[0], path, kids), path, kids)
+    elif order == "geo":                       # regions and prefectures north to south; cities with the fewest crossings
+        H0 = geo_order(fine, kids, path)
+        H = exact_lane_order(data, path, kids, H0, free=lambda parent: len(path.get(parent, [])) == 2)
+    else: H = exact_lane_order(data, path, kids, order_locations(fine, frames_of(fine)[1])[0])
     used = {p for s in fine["sessions"] for p in path[s["location"]]}
     var = {}
     def v(key):
