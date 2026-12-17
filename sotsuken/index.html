@@ -91,7 +91,7 @@
         <button data-d="mixed">合成データ 1</button><button data-d="mixed2">合成データ 2</button><button data-d="thesis">3地方のデータ</button>
       </div>
       <div class="seg" id="verSeg"><span>手法</span>
-        <button data-v="proposed">提案手法</button><button data-v="proposed_x">提案手法（交差が減る順番）</button><button data-v="storyflow">StoryFlow</button><button data-v="swap">時刻ごとの場所の入れ替え</button>
+        <button data-v="proposed_x">提案手法（交差最小）</button><button data-v="proposed">提案手法（地理維持）</button><button data-v="storyflow">StoryFlow</button><button data-v="swap">時刻ごとの場所の入れ替え</button>
       </div>
       <div class="seg" id="viewSeg"><span>並べ方</span>
         <button data-m="scales">3つの粒度を横に</button><button data-m="ab">選んだ手法と StoryFlow を左右に</button>
@@ -104,8 +104,9 @@
       </div>
     </div>
     <div class="ends"><span><b>← 時刻ごとの場所の入れ替え</b>（α = 0：交差を減らす）</span><span>（α = 1：場所の順番を保つ）<b>StoryFlow →</b></span></div>
-    <p class="note"><b>提案手法</b>は、場所ごとに縦の区間を1つ決め、全時刻でその区間を使う。都道府県の区間は属する市区町村の区間をまとめた範囲で、地方の区間は属する都道府県の区間をまとめた範囲である。そのため、粒度を地方・都道府県・市区町村のどれにしても、同じ場所が同じ高さに来る。区間は、location tree に書かれた順番（図0の上から下）で上から並べる。区間の位置と、3つの粒度の線の高さは、1つの線形計画で同時に決める。優先する順番は、(1) 場所を移っていない線を動かさない、(2) 図の高さと、それぞれの場所の区間の幅を小さくする、(3) 場所を移る線の動きを短くする、である。そのため、1度に1人しか来ない場所の区間は幅0になる。区間が人数より広くなるのは、(1) のために、水平に保つ線の上下に空きが要るときだけである。制約は、線がその場所の区間の中にあること、同じセッションの線の間隔が din、別のセッションの線の間隔が dout 以上、隣り合う区間の背景帯どうしのあいだに空きがあることである（同じ親の市区町村どうしでも空ける）。線の並び順は StoryFlow と同じ重心法で決める。背景帯は、場所の区間の高さで描く。</p>
-    <p class="note"><b>提案手法（交差が減る順番）</b>は、区間を並べる順番だけが違う。同じ親の下の場所の並べ方をすべて試し、場所の順番だけで決まる交差が、3つの粒度の合計で最も少ない順番を使う。location tree の順番（例：北から南）は保たれない。</p>
+    <p class="note"><b>提案手法</b>は、場所ごとに縦の区間を1つ決め、全時刻でその区間を使う。都道府県の区間は属する市区町村の区間をまとめた範囲で、地方の区間は属する都道府県の区間をまとめた範囲である。そのため、粒度を地方・都道府県・市区町村のどれにしても、同じ場所が同じ高さに来る。区間の並べ方は2通りある（下の2つの段落）。区間の位置と、3つの粒度の線の高さは、1つの線形計画で同時に決める。優先する順番は、(1) 場所を移っていない線を動かさない、(2) 図の高さと、それぞれの場所の区間の幅を小さくする、(3) 場所を移る線の動きを短くする、である。そのため、1度に1人しか来ない場所の区間は幅0になる。区間が人数より広くなるのは、(1) のために、水平に保つ線の上下に空きが要るときだけである。制約は、線がその場所の区間の中にあること、同じセッションの線の間隔が din、別のセッションの線の間隔が dout 以上、隣り合う区間の背景帯どうしのあいだに空きがあることである（同じ親の市区町村どうしでも空ける）。線の並び順は StoryFlow と同じ重心法で決める。背景帯は、場所の区間の高さで描く。</p>
+    <p class="note"><b>提案手法（交差最小）</b>は、同じ親の下の場所の並べ方をすべて試し、場所の順番だけで決まる交差が、3つの粒度の合計で最も少ない順番で区間を並べる。location tree の順番（例：北から南）は保たれない。最小にするのは場所の順番で決まる交差で、場所の中の線の並び順は StoryFlow と同じ重心法で決めるため、図全体の交差数が理論上の最小とは限らない。</p>
+    <p class="note"><b>提案手法（地理維持）</b>は、location tree に書かれた順番（図0の上から下。例：北から南）で区間を並べる。図の上下の位置が地理の順番を表す代わりに、交差は増える。</p>
     <p class="note"><b>StoryFlow</b>は、Liu ほか（2013）の5章の手順と値に従うエンジン（storyflow_paper.py）で配置する。場所の順番は全時刻で1つに決める（同じ親の下で人数の多い場所から置き、残りは交差が最少の位置に入れる）。セッションと人物は重心法の往復（最大20往復）で並べる。線の高さは、セッションどうしの対応づけ（重み付き LCS）と2次計画（線の上下の移動の2乗和 + y の2乗和、din = 線幅の3倍、dout = 線幅の9倍以上）で決める。場所の高さを保つ項はないため、場所の背景帯の高さは時刻によって変わる。</p>
     <p class="note"><b>時刻ごとの場所の入れ替え</b>は、StoryFlow の場所の順番を、時刻ごとに選び直す。同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順、H は StoryFlow が決める場所の順番である。α = 1 では StoryFlow と同じ配置になり、α = 0 では隣の時刻との交差が最も少ない並べ方が選ばれる。α のスライダーは、この手法だけに効く。</p>
     <div id="msg">レイアウトを読み込み中…</div>
@@ -159,8 +160,8 @@
       var byId = function (id) { return document.getElementById(id); };
       var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
       var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-      var data = {}, L = null, last = null, DIN = 36, ver = "proposed";
-      var VER_NAME = { proposed: "提案手法", proposed_x: "提案手法・交差が減る順番", storyflow: "StoryFlow", swap: "時刻ごとの場所の入れ替え" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
+      var data = {}, L = null, last = null, DIN = 36, ver = "proposed_x";
+      var VER_NAME = { proposed: "提案手法・地理維持", proposed_x: "提案手法・交差最小", storyflow: "StoryFlow", swap: "時刻ごとの場所の入れ替え" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
 
       // per time, the normalised Kendall distance of the two orders
       function kendall(oa, ob) {
@@ -367,7 +368,7 @@
       function verLabel(alpha) { return VER_NAME[ver] + (ver !== "swap" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
       var VIEW = "scales"; // "scales": the three scales side by side; "ab": per scale, α = 0 on the left and α = 1 on the right
       function showAB(alpha) { // per scale: the chosen method on the left, StoryFlow (the baseline) on the right
-        var left = ver === "storyflow" ? "proposed" : ver; // with StoryFlow chosen there is nothing to compare, so show the proposed method
+        var left = ver === "storyflow" ? "proposed_x" : ver; // with StoryFlow chosen there is nothing to compare, so show the proposed method
         var A = runAll(alpha, left), B = runAll(1, "storyflow"), narrow = window.matchMedia("(max-width: 900px)").matches, cols = narrow ? 1 : 2;
         var la = VER_NAME[left] + (left === "swap" ? "（α = " + alpha.toFixed(2) + "）" : "");
         var width = Math.floor(((byId("figs").clientWidth || 900) - 20 * (cols - 1)) / cols), o = [];
