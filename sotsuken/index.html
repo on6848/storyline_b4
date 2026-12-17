@@ -85,7 +85,7 @@
     <p class="warn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 21h20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>卒研のエンジンのコードでは、重み（consistencyWeight）がスライドの式と逆向きで、大きいほど参照順序に従う。このページはエンジンを変えずに consistencyWeight = 1 − α として渡し、α の向きをスライドの式に合わせた。参照順序 R の作り方と、階層とのずれの測り方は、コードとスライドの式で異なったままである。</p>
     <div id="msg">卒研のエンジンで計算したレイアウトを読み込み中…</div>
     <div id="figs"></div>
-    <p class="note">線にカーソルを合わせると、その人物だけが残る。灰色の背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。3枚とも同じ人物を同じ色で描いている。</p>
+    <p class="note">線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり（北海道は青、関東は緑、関西は橙）、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -147,6 +147,7 @@
       function draw(r, width) {
         var ds = r.ds, a = r.data, t0 = a.timeStart, n = a.time.length;
         var locName = {}; ds.locations.forEach(function (l) { locName[l.id] = l.name; });
+        var bandColor = placeColors(ds.locationTree);
         var groups = [], k = DIN_PX / DIN, lo = Infinity, hi = -Infinity;
         for (var i = 0; i < n; i++) {
           var g = new Map(), t = t0 + i;
@@ -185,7 +186,7 @@
         runs.forEach(function (R) {
           var X0 = function (s) { return X(s.t) + 3; }, X1 = function (s) { return X(s.t) + W - 3; };
           var d = edge(R.segs, "top", X0, X1, gap), back = edge(R.segs.slice().reverse(), "bot", X1, X0, gap);
-          out.push('<path d="' + d + back.replace(/^M/, "L") + 'Z" fill="var(--band)" stroke="var(--band)" stroke-width="8" stroke-linejoin="round"/>');
+          out.push('<path d="' + d + back.replace(/^M/, "L") + 'Z" fill="' + (bandColor[R.m] || "var(--band)") + '" stroke="' + (bandColor[R.m] || "var(--band)") + '" stroke-width="8" stroke-linejoin="round"/>');
           names.push('<text x="' + (X0(R.segs[0]) + 2) + '" y="' + (R.segs[0].top - 4) + '" font-size="14" fill="var(--sub)">' + esc(locName[R.m]) + "</text>"); // drawn over the lines
         });
         ds.characters.forEach(function (c, ci) {
@@ -212,6 +213,24 @@
         }
         out.push('<text x="' + (x1 + 22) + '" y="' + (ay - 12) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">時間</text>');
         return '<svg width="' + (x1 + 30) + '" height="' + Math.ceil(H) + '" role="img" aria-label="' + esc(r.name) + 'の粒度のStoryline">' + out.join("") + "</svg>";
+      }
+      // Band colour per place: one hue per 地方 (top of the location tree), so a place keeps its family at
+      // every granularity; places under one 地方 differ by a small hue shift and lightness. Pale, so lines stay on top.
+      var HUES = [212, 145, 28, 280, 0];
+      function placeColors(tree) {
+        var col = {};
+        (tree.children || []).forEach(function (top, r) {
+          var byDepth = {};
+          (function walk(n, d) { (byDepth[d] = byDepth[d] || []).push(n.id); (n.children || []).forEach(function (c) { walk(c, d + 1); }); })(top, 0);
+          Object.keys(byDepth).forEach(function (d) {
+            var ids = byDepth[d], m = ids.length;
+            ids.forEach(function (id, i) {
+              var h = HUES[r % HUES.length] + (m > 1 ? (i - (m - 1) / 2) * 16 : 0), l = 88 - (i % 2) * 6;
+              col[id] = "hsl(" + h.toFixed(0) + " 48% " + l + "%)";
+            });
+          });
+        });
+        return col;
       }
       // one edge of a band: flat over each frame, S-curve between frames (from the maker)
       function edge(segs, key, A, B, gap) {
