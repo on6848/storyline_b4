@@ -1,7 +1,8 @@
-"""StoryFlow (Liu et al. 2013, TVCG 19(12)) rebuilt from section 5 of the paper, and the proposed extension.
+"""StoryFlow (Liu et al. 2013, TVCG 19(12)) rebuilt from section 5 of the paper, with two extensions:
+the per-frame location order (alpha) and the proposed nested lanes (layout_lanes).
 
     .venv/bin/python storyflow_paper.py            # self-check
-    from storyflow_paper import layout             # layout(dataset) = StoryFlow; layout(dataset, alpha) = proposed
+    from storyflow_paper import layout             # layout(dataset) = StoryFlow; layout(dataset, alpha) = per-frame location order
 
 Input: {characters, locations, sessions:[{location, members, start, end}], locationTree}.
 Output: {timeStart, crossings, wiggles, qp, time:[{order:[char ids top to bottom], y:{char: y}}]}.
@@ -16,7 +17,7 @@ StoryFlow, as the paper writes it (5.1-5.4):
   5.4  QP: min sum (y_ij - y_i,j+1)^2 + beta sum y_ij^2, beta = 1, with (5a)-(5d), d_in = 3 LineWidth, d_out = 9 LineWidth.
 What the paper leaves open is marked FILL.
 
-Proposed extension (alpha given): the order of sibling locations is chosen anew at every frame of every sweep.
+Per-frame location order (alpha given): the order of sibling locations is chosen anew at every frame of every sweep.
 A candidate order of the locations under one parent gets
     S = (1 - alpha) * K(candidate, R) + alpha * K(candidate, H)
   R: the order of the lines in the reference frame (the neighbouring time). K(candidate, R) is the share of pairs
@@ -100,7 +101,7 @@ def sort_keep_unweighted(items, weight):
 
 
 def choose_ranks(ds, f, H, path, kids, ref_rank, alpha, limit=7):
-    """Proposed: per parent, the order of the active sibling locations with the smallest S (see the top)."""
+    """Per-frame location order: per parent, the order of the active sibling locations with the smallest S (see the top)."""
     under = {}  # location node -> lines below it in this frame
     for si in f:
         for p in path[ds["sessions"][si]["location"]]:
@@ -252,7 +253,7 @@ def compact(ds, frames, orders):
 
 
 def layout(ds, alpha=None, solve=True):
-    """alpha None: StoryFlow as in the paper. alpha in [0, 1]: the proposed extension (alpha = 1 gives StoryFlow)."""
+    """alpha None: StoryFlow as in the paper. alpha in [0, 1]: the per-frame location order (alpha = 1 gives StoryFlow)."""
     t0, frames = frames_of(ds)
     H, path = order_locations(ds, frames)
     kids = tree_index(ds["locationTree"])[0]
@@ -264,81 +265,105 @@ def layout(ds, alpha=None, solve=True):
 
 
 # ---------- nested lanes: every location keeps one y interval, at every time and every granularity ----------
-LANE_GAP = [2.0 * D_OUT, 1.5 * D_OUT, D_OUT]   # gap between sibling lanes by depth (地方, 都道府県, 市区町村, ...)
+LANE_GAP = [2.5 * D_IN, 2.0 * D_IN, 1.5 * D_IN]   # least gap between sibling lanes by depth (地方, 都道府県, 市区町村): room for the bands
+W_STAY, W_HEIGHT, W_MOVE = 1000.0, 30.0, 1.0       # first keep unmoved lines level, then keep the figure low, then shorten the moves
 
 
-def compute_lanes(ds_fine):
-    """lanes[location id] = (top, bottom) for every node of the location tree, from the finest dataset.
-    A leaf is as tall as its largest crowd needs ((n - 1) d_in); a parent spans its children, in StoryFlow's
-    location order, with gaps. So a coarser place always has room for everyone in it, and a place has the same
-    interval whichever granularity is drawn. Leaves nobody visits get no lane."""
-    t0, frames = frames_of(ds_fine)
-    H, path = order_locations(ds_fine, frames)
-    kids = tree_index(ds_fine["locationTree"])[0]
-    crowd = {}
-    for f in frames:
-        for si in f:
-            s = ds_fine["sessions"][si]; crowd[s["location"]] = max(crowd.get(s["location"], 0), len(s["members"]))
-    lanes = {}
-    def place(node, top, depth):
-        ch = sorted(kids.get(node, []), key=lambda c: H[c])
-        if not ch:
-            if node not in crowd: return None
-            lanes[node] = (top, top + (crowd[node] - 1) * D_IN); return lanes[node][1]
-        y, used = top, False
-        for c in ch:
-            b = place(c, y, depth + 1)
-            if b is not None: y = b + LANE_GAP[min(depth, len(LANE_GAP) - 1)]; used = True
-        if not used: return None
-        bottom = y - LANE_GAP[min(depth, len(LANE_GAP) - 1)]
-        if node != ds_fine["locationTree"]["id"]: lanes[node] = (top, bottom)
-        return bottom
-    place(ds_fine["locationTree"]["id"], 0.0, 0)
-    return lanes, H, path
+def lane_order(data, H, path, kids):
+    """StoryFlow's location order, improved: per parent, try every order of its children (up to 7) and keep the
+    one with the fewest crossings that the lane order alone forces, summed over the scales; repeat until stable."""
+    trans = []
+    for ds in data.values():
+        t0, frames = frames_of(ds)
+        loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
+        for a, b in zip(loc, loc[1:]):
+            for x, y in itertools.combinations([c for c in a if c in b], 2):
+                if a[x] != a[y] and b[x] != b[y]: trans.append((path[a[x]], path[a[y]], path[b[x]], path[b[y]]))
+    def forced(H):
+        key = lambda p: [H[x] for x in p]
+        return sum((key(a) < key(b)) != (key(c) < key(d)) for a, b, c, d in trans)
+    best, cur, improved = dict(H), forced(H), True
+    while improved:
+        improved = False
+        for parent, ch in kids.items():
+            if not 2 <= len(ch) <= 7: continue
+            for perm in itertools.permutations(ch):
+                cand = dict(best); cand.update({c: i for i, c in enumerate(perm)}); v = forced(cand)
+                if v < cur: cur, best, improved = v, cand, True
+    return best
 
 
-STAY_WEIGHT = 20.0   # a line that stays in its place should not move: its movement costs this much more
-
-
-def layout_lanes(ds, ds_fine):
-    """Lines stay inside the lane of their location. Order: StoryFlow's (locations fixed, barycenter sweeps).
-    Heights: a linear program, min sum w |y_ij - y_i,j+1| with w = STAY_WEIGHT where the line stays in its
-    location and 1 where it moves, subject to d_in inside a session, >= d_out between sessions, and
-    lane top <= y <= lane bottom. The absolute value (not the square) keeps unmoved lines exactly level: a
-    square would shift every neighbour a little to shorten one line's jump."""
+def layout_lanes(data, order="tree"):
+    """Nested lanes for all scales at once. data: {scale name: dataset}, all with the same location tree.
+    order "tree": the lanes follow the order of the location tree as given (e.g. north to south), so the height
+    in the figure has a geographic meaning. order "crossings": the order with the fewest crossings (lane_order).
+    One linear program places the lanes (the same for every scale) and the lines of every scale:
+      a line lies inside the lane of its location; a child's lane lies inside its parent's; sibling lanes follow
+      the lane order with at least LANE_GAP between them; d_in inside a session, >= d_out between sessions.
+      min  W_STAY sum |dy| of lines that stay in their location + W_HEIGHT (height of the figure)
+           + W_MOVE sum |dy| of lines that move.
+    The absolute value (not the square) keeps unmoved lines exactly level."""
     import numpy as np
     from scipy import sparse
     from scipy.optimize import linprog
-    lanes, H, path = compute_lanes(ds_fine)
-    t0, frames = frames_of(ds)
-    kids = tree_index(ds["locationTree"])[0]
-    orders, x, trips = order_frames(ds, frames, H, path, kids, None)
-    loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
-    ses = [{c: si for si in f for c in ds["sessions"][si]["members"]} for f in frames]
-    ix = {(c, t): i for i, (c, t) in enumerate((c, t) for t, o in enumerate(orders) for c in o)}
-    segs = [(c, t) for t, o in enumerate(orders[:-1]) for c in o if (c, t + 1) in ix]
-    n, m = len(ix), len(segs)
-    cost = np.concatenate([np.zeros(n), [STAY_WEIGHT if loc[t][c] == loc[t + 1][c] else 1.0 for c, t in segs]])
-    ub, ub_b, eq, eq_b = [], [], [], []
-    def row(coef):
-        r = sparse.lil_matrix((1, n + m))
-        for k, v in coef: r[0, k] = v
-        return r
-    for k, (c, t) in enumerate(segs):                        # d_k >= |y(c,t) - y(c,t+1)|
-        i, j = ix[(c, t)], ix[(c, t + 1)]
-        ub += [row([(i, 1), (j, -1), (n + k, -1)]), row([(i, -1), (j, 1), (n + k, -1)])]; ub_b += [0, 0]
-    for t, o in enumerate(orders):
-        for a, b in zip(o, o[1:]):
-            if ses[t][a] == ses[t][b]: eq.append(row([(ix[(b, t)], 1), (ix[(a, t)], -1)])); eq_b.append(D_IN)
-            else: ub.append(row([(ix[(b, t)], -1), (ix[(a, t)], 1)])); ub_b.append(-D_OUT)
-    bounds = [lanes[loc[t][c]] for t, o in enumerate(orders) for c in o] + [(0, None)] * m
-    res = linprog(cost, A_ub=sparse.vstack(ub).tocsr(), b_ub=ub_b, A_eq=sparse.vstack(eq).tocsr() if eq else None, b_eq=eq_b if eq else None,
-                  bounds=bounds, method="highs")
-    y = res.x[:n]
-    ys = [{c: float(y[ix[(c, t)]]) for c in o} for t, o in enumerate(orders)]
-    wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3)
-    return {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": {"status": "solved" if res.status == 0 else res.message, "violation": 0.0},
-            "lanes": lanes, "locRank": H, "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
+    fine = max(data.values(), key=lambda ds: len({s["location"] for s in ds["sessions"]}))
+    kids, path = tree_index(fine["locationTree"])
+    if order == "tree": H = {c: i for ch in kids.values() for i, c in enumerate(ch)}
+    else: H = lane_order(data, order_locations(fine, frames_of(fine)[1])[0], path, kids)
+    used = {p for s in fine["sessions"] for p in path[s["location"]]}
+    var = {}
+    def v(key):
+        return var.setdefault(key, len(var))
+    for l in used: v(("T", l)); v(("B", l))
+    v("height")
+    cost, ub, ub_b, eq, eq_b = {}, [], [], [], []
+    le = lambda coef, b: (ub.append(coef), ub_b.append(b))            # sum coef <= b
+    for l in used:
+        le([(v(("T", l)), 1), (v(("B", l)), -1)], 0)
+        if len(path[l]) > 1:
+            par = path[l][-2]
+            le([(v(("T", par)), 1), (v(("T", l)), -1)], 0); le([(v(("B", l)), 1), (v(("B", par)), -1)], 0)
+        else:
+            le([(v(("B", l)), 1), (v("height"), -1)], 0); le([(v(("T", l)), -1)], 0)   # 0 <= top, bottom <= height
+    for parent, ch in kids.items():
+        sib = sorted((c for c in ch if c in used), key=lambda c: H[c])
+        for a, b in zip(sib, sib[1:]):
+            le([(v(("B", a)), 1), (v(("T", b)), -1)], -LANE_GAP[min(len(path[a]) - 1, len(LANE_GAP) - 1)])
+    cost[v("height")] = W_HEIGHT
+    out = {}
+    for name, ds in data.items():
+        t0, frames = frames_of(ds)
+        orders, x, trips = order_frames(ds, frames, H, path, kids, None)
+        loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
+        ses = [{c: si for si in f for c in ds["sessions"][si]["members"]} for f in frames]
+        y = lambda c, t: v((name, c, t))
+        for t, o in enumerate(orders):
+            for c in o:
+                le([(v(("T", loc[t][c])), 1), (y(c, t), -1)], 0); le([(y(c, t), 1), (v(("B", loc[t][c])), -1)], 0)
+                if t + 1 < len(orders) and c in loc[t + 1]:
+                    d = v((name, "d", c, t)); cost[d] = W_STAY if loc[t][c] == loc[t + 1][c] else W_MOVE
+                    le([(y(c, t), 1), (y(c, t + 1), -1), (d, -1)], 0); le([(y(c, t), -1), (y(c, t + 1), 1), (d, -1)], 0)
+            for a, b in zip(o, o[1:]):
+                if ses[t][a] == ses[t][b]: eq.append([(y(b, t), 1), (y(a, t), -1)]); eq_b.append(D_IN)
+                else: le([(y(b, t), -1), (y(a, t), 1)], -D_OUT)
+        out[name] = (t0, orders, x, trips)
+    n = len(var)
+    def mat(rows):
+        r, c, d = zip(*[(i, k, val) for i, coef in enumerate(rows) for k, val in coef])
+        return sparse.csr_matrix((d, (r, c)), shape=(len(rows), n))
+    cvec = np.zeros(n)
+    for k, w in cost.items(): cvec[k] = w
+    res = linprog(cvec, A_ub=mat(ub), b_ub=ub_b, A_eq=mat(eq) if eq else None, b_eq=eq_b if eq else None,
+                  bounds=[(None, None)] * n, method="highs")
+    assert res.status == 0, res.message
+    lanes = {l: (float(res.x[var[("T", l)]]), float(res.x[var[("B", l)]])) for l in used}
+    result = {}
+    for name, (t0, orders, x, trips) in out.items():
+        ys = [{c: float(res.x[var[(name, c, t)]]) for c in o} for t, o in enumerate(orders)]
+        wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3)
+        result[name] = {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": {"status": "solved", "violation": 0.0},
+                        "lanes": lanes, "locRank": H, "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
+    return result
 
 
 def demo():
@@ -364,7 +389,7 @@ def demo():
     r = layout(ds)
     assert r["qp"]["status"] == "solved"
     assert [m["order"] for m in layout(ds, alpha=1)["time"]] == [m["order"] for m in r["time"]]   # α = 1 is StoryFlow
-    # proposed: lines a | b swap locations between two frames. StoryFlow keeps the locations and crosses once;
+    # per-frame location order: lines a | b swap locations between two frames. StoryFlow keeps the locations and crosses once;
     # α = 0 swaps the locations instead.
     tree = {"id": "root", "children": [{"id": 0, "children": []}, {"id": 1, "children": []}]}
     ds = {"characters": [{"id": 0}, {"id": 1}], "locations": [{"id": 0}, {"id": 1}], "locationTree": tree,
@@ -372,7 +397,7 @@ def demo():
                        {"location": 1, "members": [0], "start": 1, "end": 2}, {"location": 0, "members": [1], "start": 1, "end": 2}]}
     assert layout(ds)["crossings"] == 1 and layout(ds, alpha=1)["crossings"] == 1 and layout(ds, alpha=0)["crossings"] == 0
     # nested lanes: the two lines swap places, so both must move; each stays inside its place's lane
-    r = layout_lanes(ds, ds); la = r["lanes"]
+    r = layout_lanes({"only": ds})["only"]; la = r["lanes"]
     assert r["qp"]["status"] == "solved" and r["wiggles"] == 2
     assert all(la[l][0] - 1e-6 <= m["y"][c] <= la[l][1] + 1e-6 for m, where in zip(r["time"], [{0: 0, 1: 1}, {0: 1, 1: 0}]) for c, l in where.items())
     print("ok")

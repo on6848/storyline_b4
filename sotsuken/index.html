@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>複数粒度のStoryline：StoryFlow と提案手法</title>
-  <meta name="claude:search" content="市区町村・都道府県・地方の3つの粒度のStorylineを、StoryFlow（Liu ほか 2013）と、場所の順番を時刻ごとに入れ替える提案手法で描くページ。重みαで、交差数と場所の順番の安定を調整する。">
+  <title>複数粒度のStoryline：場所の高さを保つ配置</title>
+  <meta name="claude:search" content="市区町村・都道府県・地方の3つの粒度のStorylineを、場所の高さを保つ提案手法と StoryFlow（Liu ほか 2013）で描いて見比べるページ。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <!-- Design: the Storyline可視化メーカー look. Layout: storyflow_paper.py (StoryFlow as in Liu et al. 2013, and the proposed extension), precomputed by build_paper.py. -->
@@ -36,7 +36,7 @@
     .alpha label { font-weight: 700; }
     .alpha input[type=range] { width: min(360px, 70vw); accent-color: var(--navy); height: 32px; }
     .alpha output { font-size: 20px; font-weight: 700; color: var(--navy); min-width: 3.2em; font-variant-numeric: tabular-nums; }
-    .ends { display: flex; justify-content: space-between; gap: 16px; width: min(560px, 90vw); font-size: 13px; color: var(--sub); margin-left: calc(2.2em + 12px); }
+    .ends { display: flex; justify-content: space-between; gap: 16px; width: min(680px, 92vw); font-size: 13px; color: var(--sub); margin-left: calc(2.2em + 12px); }
     #figs { display: grid; gap: 0 20px; align-items: start; margin: 0 calc(12px - max(5vw, 16px)); } /* side by side, nearly the full window width */
     .fig { margin-bottom: 28px; min-width: 0; }
     .fig .scroll { overflow-x: auto; }
@@ -69,8 +69,8 @@
 <body>
   <header class="band">
     <div class="rule"></div>
-    <h1>複数粒度のStoryline：StoryFlow と提案手法</h1>
-    <p class="lead">同じ移動のデータを、<b>市区町村・都道府県・地方</b>の3つの粒度のStorylineで描く。<b>StoryFlow</b>は場所の順番を全時刻で固定する。<b>提案手法</b>は場所の順番を時刻ごとに入れ替えて、線の交差を減らす。<b>重み α</b>で、交差の少なさと場所の順番の安定のどちらを優先するかを調整する。</p>
+    <h1>複数粒度のStoryline：場所の高さを保つ配置</h1>
+    <p class="lead">同じ移動のデータを、<b>市区町村・都道府県・地方</b>の3つの粒度のStorylineで描く。<b>提案手法</b>は、場所ごとに縦の区間を決め、時刻が進んでも粒度を変えても、同じ場所を同じ高さに描く。<b>StoryFlow</b>（Liu ほか 2013）は場所の順番だけを固定し、場所の高さは時刻によって変わる。</p>
     <p class="note"><b>合成データ 1</b>（既定）：5つの地方・8つの都道府県・13の市区町村を、10人が8時刻のあいだ移動するデータである（gen_dataset.py、seed 13）。各人は、地方の異なる2つの市区町村を行き来する。<b>合成データ 2</b>：4つの地方・8つの都道府県・16の市区町村を、10人が8時刻のあいだ移動するデータである（gen_dataset2.py、q = 0.5、seed 31）。同じ地方にいる人が、2つの都道府県に半々に分かれる。<b>3地方のデータ</b>：北海道・関東・関西の3つの地方を、10人が8時刻のあいだ移動するデータである。どのデータも、3つの粒度で同じ location tree（下の図0）を使う。</p>
   </header>
 
@@ -91,7 +91,7 @@
         <button data-d="mixed">合成データ 1</button><button data-d="mixed2">合成データ 2</button><button data-d="thesis">3地方のデータ</button>
       </div>
       <div class="seg" id="verSeg"><span>手法</span>
-        <button data-v="proposed">提案手法</button><button data-v="storyflow">StoryFlow</button><button data-v="lanes">入れ子の層（試作）</button>
+        <button data-v="proposed">提案手法</button><button data-v="proposed_x">提案手法（交差が減る順番）</button><button data-v="storyflow">StoryFlow</button><button data-v="swap">時刻ごとの場所の入れ替え</button>
       </div>
       <div class="seg" id="viewSeg"><span>並べ方</span>
         <button data-m="scales">3つの粒度を横に</button><button data-m="ab">選んだ手法と StoryFlow を左右に</button>
@@ -103,13 +103,14 @@
         <button data-a="0">0.0</button><button data-a="0.25">0.25</button><button data-a="0.5">0.5</button><button data-a="0.75">0.75</button><button data-a="1">1.0</button>
       </div>
     </div>
-    <div class="ends"><span><b>← 提案手法</b>（α = 0：交差を減らす）</span><span>（α = 1：場所の順番を保つ）<b>StoryFlow →</b></span></div>
-    <p class="note"><b>StoryFlow</b>は、Liu ほか（2013）の5章の手順と値に従うエンジン（storyflow_paper.py）で配置する。場所の順番は全時刻で1つに決める（同じ親の下で人数の多い場所から置き、残りは交差が最少の位置に入れる）。セッションと人物は重心法の往復（最大20往復）で並べる。線の高さは、セッションどうしの対応づけ（重み付き LCS）と2次計画（線の上下の移動の2乗和 + y の2乗和、din = 線幅の3倍、dout = 線幅の9倍以上）で決める。StoryFlow は α を使わない。</p>
-    <p class="note"><b>提案手法</b>は、StoryFlow の場所の順番の決め方だけを変える。各時刻で、同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順で、K(候補, R) は、候補が R と上下を逆にする線の組の割合（その候補が生む交差）である。H は StoryFlow が決める場所の順番（階層順序）で、K(候補, H) は候補と H の Kendall 距離である。α = 1 では場所の順番が H に固定され、StoryFlow と同じ配置になる。α = 0 では、隣の時刻との交差が最も少ない並べ方が選ばれる。セッションと人物の並べ方、線の高さの決め方は StoryFlow と同じである。</p>
-    <p class="note"><b>入れ子の層（試作）</b>は、場所ごとに縦の区間を1つ決め、全時刻でその区間を使う。市区町村の区間は、その場所にいちばん多く人がいた時刻の人数が入る高さにする。都道府県の区間は、属する市区町村の区間をまとめた範囲で、地方の区間は、属する都道府県の区間をまとめた範囲である。そのため、粒度を地方・都道府県・市区町村のどれにしても、同じ場所が同じ高さに来る。場所の順番と、線の並び順は StoryFlow と同じである。線の高さは、その場所の区間の中で、場所を移っていない線ができるだけ動かないように決める（線形計画）。背景帯は、場所の区間の高さで描く。α は使わない。</p>
+    <div class="ends"><span><b>← 時刻ごとの場所の入れ替え</b>（α = 0：交差を減らす）</span><span>（α = 1：場所の順番を保つ）<b>StoryFlow →</b></span></div>
+    <p class="note"><b>提案手法</b>は、場所ごとに縦の区間を1つ決め、全時刻でその区間を使う。都道府県の区間は属する市区町村の区間をまとめた範囲で、地方の区間は属する都道府県の区間をまとめた範囲である。そのため、粒度を地方・都道府県・市区町村のどれにしても、同じ場所が同じ高さに来る。区間は、location tree に書かれた順番（図0の上から下）で上から並べる。区間の位置と、3つの粒度の線の高さは、1つの線形計画で同時に決める。優先する順番は、(1) 場所を移っていない線を動かさない、(2) 図の高さを小さくする、(3) 場所を移る線の動きを短くする、である。制約は、線がその場所の区間の中にあること、同じセッションの線の間隔が din、別のセッションの線の間隔が dout 以上、隣り合う区間のあいだに背景帯の分の空きがあることである。線の並び順は StoryFlow と同じ重心法で決める。背景帯は、場所の区間の高さで描く。</p>
+    <p class="note"><b>提案手法（交差が減る順番）</b>は、区間を並べる順番だけが違う。同じ親の下の場所の並べ方をすべて試し、場所の順番だけで決まる交差が、3つの粒度の合計で最も少ない順番を使う。location tree の順番（例：北から南）は保たれない。</p>
+    <p class="note"><b>StoryFlow</b>は、Liu ほか（2013）の5章の手順と値に従うエンジン（storyflow_paper.py）で配置する。場所の順番は全時刻で1つに決める（同じ親の下で人数の多い場所から置き、残りは交差が最少の位置に入れる）。セッションと人物は重心法の往復（最大20往復）で並べる。線の高さは、セッションどうしの対応づけ（重み付き LCS）と2次計画（線の上下の移動の2乗和 + y の2乗和、din = 線幅の3倍、dout = 線幅の9倍以上）で決める。場所の高さを保つ項はないため、場所の背景帯の高さは時刻によって変わる。</p>
+    <p class="note"><b>時刻ごとの場所の入れ替え</b>は、StoryFlow の場所の順番を、時刻ごとに選び直す。同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順、H は StoryFlow が決める場所の順番である。α = 1 では StoryFlow と同じ配置になり、α = 0 では隣の時刻との交差が最も少ない並べ方が選ばれる。α のスライダーは、この手法だけに効く。</p>
     <div id="msg">レイアウトを読み込み中…</div>
     <div id="figs"></div>
-    <p class="note">並べ方を「選んだ手法と StoryFlow を左右に」にすると、粒度ごとに、左に「手法」で選んだ手法の図、右に StoryFlow の図が並ぶ。提案手法を選んでいるときは、左の図が α のスライダーに従う。3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
+    <p class="note">並べ方を「選んだ手法と StoryFlow を左右に」にすると、粒度ごとに、左に「手法」で選んだ手法の図、右に StoryFlow の図が並ぶ。時刻ごとの場所の入れ替えを選んでいるときは、左の図が α のスライダーに従う。3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -119,25 +120,25 @@
   </section>
 
   <section class="band" style="padding-top:0">
-    <h2>α を変えたときのトレードオフ</h2>
+    <h2>時刻ごとの場所の入れ替え：α を変えたときのトレードオフ</h2>
     <div class="cols">
       <div class="chart"><h3>市区町村 × 都道府県</h3><svg id="chart01" role="img" aria-label="市区町村と都道府県の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap01"></p></div>
       <div class="chart"><h3>都道府県 × 地方</h3><svg id="chart12" role="img" aria-label="都道府県と地方の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap12"></p></div>
     </div>
-    <p class="note">α を 0 から 1.0 まで 0.05 刻みで変え、2つの粒度をそれぞれ配置して比べる。交差数は2枚の合計を、全部の α の中の最大値で割った値である。配置変化率は、同じ時刻の2枚の並び順の Kendall 距離の平均である。紺の縦線が、いま上の図に使っている α。StoryFlow は α を使わないため、横一線になる。</p>
+    <p class="note">α を 0 から 1.0 まで 0.05 刻みで変え、2つの粒度をそれぞれ配置して比べる。交差数は2枚の合計を、全部の α の中の最大値で割った値である。配置変化率は、同じ時刻の2枚の並び順の Kendall 距離の平均である。紺の縦線が、α のスライダーの値である。このグラフは、上で選んだ手法にかかわらず、時刻ごとの場所の入れ替えの結果を示す。</p>
   </section>
 
   <section class="band" style="padding-top:0">
-    <h2>合成データでの検証</h2>
-    <h3>検証 1：提案手法は交差数を減らすか（合成データ 300 個）</h3>
-    <img src="figures/eval_many.png" alt="合成データ300個について、交差数の比を横軸、粒度間の並びの変化率を縦軸にした散布図。StoryFlow、提案手法 α = 0.25、提案手法 α = 0 の3つを色分けしている。" style="max-width:min(100%,900px);height:auto;display:block">
-    <p class="cap">図6　合成データ 300 個での StoryFlow と提案手法の比較</p>
-    <p class="note">人数（6・10・12人）、時刻の数（8・16）、都道府県の数（8・17）を変えた5つの条件で、合成データを300個作った（eval_many.py）。交差数は3つの粒度の合計で、StoryFlow を1とした比である。並びの変化率は、市区町村×都道府県と都道府県×地方の平均である。提案手法の α = 0 は、300個中298個で StoryFlow より交差数が少ない（比の平均 0.68）。その一方、33個では並びの変化率が0.2を超える。α = 0.25 は、交差数の比の平均が 0.72 で、変化率が0.2を超えるのは4個である。</p>
+    <h2>時刻ごとの場所の入れ替え：合成データでの検証</h2>
+    <h3>検証 1：時刻ごとの場所の入れ替えは交差数を減らすか（合成データ 300 個）</h3>
+    <img src="figures/eval_many.png" alt="合成データ300個について、交差数の比を横軸、粒度間の並びの変化率を縦軸にした散布図。StoryFlow、時刻ごとの場所の入れ替え α = 0.25、時刻ごとの場所の入れ替え α = 0 の3つを色分けしている。" style="max-width:min(100%,900px);height:auto;display:block">
+    <p class="cap">図6　合成データ 300 個での StoryFlow と時刻ごとの場所の入れ替えの比較</p>
+    <p class="note">人数（6・10・12人）、時刻の数（8・16）、都道府県の数（8・17）を変えた5つの条件で、合成データを300個作った（eval_many.py）。交差数は3つの粒度の合計で、StoryFlow を1とした比である。並びの変化率は、市区町村×都道府県と都道府県×地方の平均である。時刻ごとの場所の入れ替えの α = 0 は、300個中298個で StoryFlow より交差数が少ない（比の平均 0.68）。その一方、33個では並びの変化率が0.2を超える。α = 0.25 は、交差数の比の平均が 0.72 で、変化率が0.2を超えるのは4個である。</p>
     <h3>検証 2：どんなデータで粒度間の並びが変わるか（合成データ 2）</h3>
-    <img src="figures/eval_q.png" alt="同じ地方の中で2つ目の都道府県にいる人の割合 q を横軸、都道府県の図と地方の図の並びの変化率を縦軸にした折れ線グラフ。提案手法 α = 0 は q とともに 0 から 0.16 まで上がる。" style="max-width:min(100%,900px);height:auto;display:block">
+    <img src="figures/eval_q.png" alt="同じ地方の中で2つ目の都道府県にいる人の割合 q を横軸、都道府県の図と地方の図の並びの変化率を縦軸にした折れ線グラフ。時刻ごとの場所の入れ替え α = 0 は q とともに 0 から 0.16 まで上がる。" style="max-width:min(100%,900px);height:auto;display:block">
     <p class="cap">図7　同じ地方の中で都道府県が分かれる割合 q と、粒度間の並びの変化率</p>
     <p class="note">検証1で並びの変化率が0.2を超えたデータでは、2枚の図で上下が逆になる人物の組の74%が、別々の地方にいる組だった（0.2以下のデータでは29%）。つまり、2枚の図で地方の順番そのものが違っている。移動の多さ、1人だけの場所の割合、その時刻の地方の数は、変化率と相関しなかった（順位相関 −0.15〜+0.02）。相関したのは、「同じ地方の別々の都道府県にいた2人が、隣の時刻で別々の地方に分かれる」組の割合である（順位相関 +0.32）。</p>
-    <p class="note">原因は次のように考えられる。提案手法は、隣の時刻の線の並び順 R だけを見て、地方の順番を選ぶ。同じ地方にいる2人の上下は、都道府県の図では都道府県の順番で決まり、地方の図では重心法で決まるため、2枚の図で違うことがある。この2人が次の時刻に別々の地方へ移ると、2人の上下の違いが、2つの地方の順番の違いになる。その違いは、さらに次の時刻の順番にも引き継がれる。α が大きいと、地方の順番が階層順序 H に引き寄せられるため、この違いは広がらない。</p>
+    <p class="note">原因は次のように考えられる。時刻ごとの場所の入れ替えは、隣の時刻の線の並び順 R だけを見て、地方の順番を選ぶ。同じ地方にいる2人の上下は、都道府県の図では都道府県の順番で決まり、地方の図では重心法で決まるため、2枚の図で違うことがある。この2人が次の時刻に別々の地方へ移ると、2人の上下の違いが、2つの地方の順番の違いになる。その違いは、さらに次の時刻の順番にも引き継がれる。α が大きいと、地方の順番が階層順序 H に引き寄せられるため、この違いは広がらない。</p>
     <p class="note">この考えを確かめるために、同じ地方の中で2つ目の都道府県にいる人の割合 q を指定できるデータ（合成データ 2、gen_dataset2.py）を作り、q ごとに100個で測った。q = 0 では、同じ地方の人が全員同じ都道府県にいるので、都道府県の図と地方の図の並びは同じになる（変化率 0）。α = 0 の変化率の平均は、q = 0.1 で 0.09、q = 0.25 で 0.12、q = 0.5 で 0.16 と、q とともに上がる。α = 0.25 では、q = 0.5 でも 0.09 で、StoryFlow（0.07）に近い。上の図で「合成データ 2」を選ぶと、α = 0 で都道府県の図と地方の図の並びが大きく違い（変化率 0.79）、α = 0.25 でそろう（0.04）例を見られる。</p>
   </section>
 
@@ -159,7 +160,7 @@
       var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
       var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
       var data = {}, L = null, last = null, DIN = 36, ver = "proposed";
-      var VER_NAME = { proposed: "提案手法", storyflow: "StoryFlow", lanes: "入れ子の層" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
+      var VER_NAME = { proposed: "提案手法", proposed_x: "提案手法・交差が減る順番", storyflow: "StoryFlow", swap: "時刻ごとの場所の入れ替え" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
 
       // per time, the normalised Kendall distance of the two orders
       function kendall(oa, ob) {
@@ -363,12 +364,12 @@
         byId("tree").innerHTML = '<svg width="' + (X(depthMax) + BW + 8) + '" height="' + (TOP + ROW * leaves + 6) + '" role="img" aria-label="場所の階層のツリー図">' + o.join("") + "</svg>";
         byId("treeCap").textContent = "図0　このデータの location tree。箱の色は、Storyline の背景帯の色と同じ。粒度を地方・都道府県・市区町村のどれにしても、この木を使う。";
       }
-      function verLabel(alpha) { return VER_NAME[ver] + (ver !== "proposed" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
+      function verLabel(alpha) { return VER_NAME[ver] + (ver !== "swap" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
       var VIEW = "scales"; // "scales": the three scales side by side; "ab": per scale, α = 0 on the left and α = 1 on the right
       function showAB(alpha) { // per scale: the chosen method on the left, StoryFlow (the baseline) on the right
         var left = ver === "storyflow" ? "proposed" : ver; // with StoryFlow chosen there is nothing to compare, so show the proposed method
         var A = runAll(alpha, left), B = runAll(1, "storyflow"), narrow = window.matchMedia("(max-width: 900px)").matches, cols = narrow ? 1 : 2;
-        var la = VER_NAME[left] + (left === "proposed" ? "（α = " + alpha.toFixed(2) + "）" : "");
+        var la = VER_NAME[left] + (left === "swap" ? "（α = " + alpha.toFixed(2) + "）" : "");
         var width = Math.floor(((byId("figs").clientWidth || 900) - 20 * (cols - 1)) / cols), o = [];
         byId("figs").style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
         A.forEach(function (a, i) {
@@ -417,7 +418,7 @@
         [["01", "図4", "市区町村と都道府県"], ["12", "図5", "都道府県と地方"]].forEach(function (q, i) {
           var p = pairs[i], a = p[0], z = p[p.length - 1];
           lineChart(byId("chart" + q[0]), p);
-          byId("cap" + q[0]).textContent = q[1] + "　" + q[2] + "（" + VER_NAME[ver] + "）：α = 0 では交差数 " + a.c.toFixed(2) + "・配置変化率 " + a.k.toFixed(2) + "、α = 1 では交差数 " + z.c.toFixed(2) + "・配置変化率 " + z.k.toFixed(2) + "。";
+          byId("cap" + q[0]).textContent = q[1] + "　" + q[2] + "（" + VER_NAME.swap + "）：α = 0 では交差数 " + a.c.toFixed(2) + "・配置変化率 " + a.k.toFixed(2) + "、α = 1 では交差数 " + z.c.toFixed(2) + "・配置変化率 " + z.k.toFixed(2) + "。";
         });
       }
 
@@ -431,8 +432,8 @@
       function setVer(v) {
         ver = v;
         byId("verSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
-        pairs = L.versions[v].tradeoff.map(function (p) { return p.map(function (q) { return { a: q.alpha, c: q.c, k: q.k }; }); });
-        byId("alpha").disabled = v !== "proposed"; // StoryFlow has no α
+        pairs = L.versions.swap.tradeoff.map(function (p) { return p.map(function (q) { return { a: q.alpha, c: q.c, k: q.k }; }); });
+        byId("alpha").disabled = v !== "swap"; // only the per-frame location order has α // StoryFlow has no α
         setAlpha(last === null ? 0 : last); // open at α = 0: the fewest crossings
       }
       byId("verSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setVer(b.dataset.v); }; });
