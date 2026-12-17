@@ -91,7 +91,7 @@
         <button data-d="mixed">合成データ 1</button><button data-d="mixed2">合成データ 2</button><button data-d="thesis">3地方のデータ</button>
       </div>
       <div class="seg" id="verSeg"><span>手法</span>
-        <button data-v="proposed">提案手法</button><button data-v="storyflow">StoryFlow</button>
+        <button data-v="proposed">提案手法</button><button data-v="storyflow">StoryFlow</button><button data-v="lanes">入れ子の層（試作）</button>
       </div>
       <div class="seg" id="viewSeg"><span>並べ方</span>
         <button data-m="scales">3つの粒度を横に</button><button data-m="ab">α = 0 と α = 1 を左右に</button>
@@ -106,6 +106,7 @@
     <div class="ends"><span><b>← 提案手法</b>（α = 0：交差を減らす）</span><span>（α = 1：場所の順番を保つ）<b>StoryFlow →</b></span></div>
     <p class="note"><b>StoryFlow</b>は、Liu ほか（2013）の5章の手順と値に従うエンジン（storyflow_paper.py）で配置する。場所の順番は全時刻で1つに決める（同じ親の下で人数の多い場所から置き、残りは交差が最少の位置に入れる）。セッションと人物は重心法の往復（最大20往復）で並べる。線の高さは、セッションどうしの対応づけ（重み付き LCS）と2次計画（線の上下の移動の2乗和 + y の2乗和、din = 線幅の3倍、dout = 線幅の9倍以上）で決める。StoryFlow は α を使わない。</p>
     <p class="note"><b>提案手法</b>は、StoryFlow の場所の順番の決め方だけを変える。各時刻で、同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順で、K(候補, R) は、候補が R と上下を逆にする線の組の割合（その候補が生む交差）である。H は StoryFlow が決める場所の順番（階層順序）で、K(候補, H) は候補と H の Kendall 距離である。α = 1 では場所の順番が H に固定され、StoryFlow と同じ配置になる。α = 0 では、隣の時刻との交差が最も少ない並べ方が選ばれる。セッションと人物の並べ方、線の高さの決め方は StoryFlow と同じである。</p>
+    <p class="note"><b>入れ子の層（試作）</b>は、場所ごとに縦の区間を1つ決め、全時刻でその区間を使う。市区町村の区間は、その場所にいちばん多く人がいた時刻の人数が入る高さにする。都道府県の区間は、属する市区町村の区間をまとめた範囲で、地方の区間は、属する都道府県の区間をまとめた範囲である。そのため、粒度を地方・都道府県・市区町村のどれにしても、同じ場所が同じ高さに来る。場所の順番と、線の並び順は StoryFlow と同じである。線の高さは、その場所の区間の中で、場所を移っていない線ができるだけ動かないように決める（線形計画）。背景帯は、場所の区間の高さで描く。α は使わない。</p>
     <div id="msg">レイアウトを読み込み中…</div>
     <div id="figs"></div>
     <p class="note">並べ方を「α = 0 と α = 1 を左右に」にすると、粒度ごとに、左に提案手法の α = 0、右に α = 1（StoryFlow と同じ配置）の図が並ぶ。このとき、α のスライダーと手法の選択は図に効かない。3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
@@ -158,7 +159,7 @@
       var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
       var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
       var data = {}, L = null, last = null, DIN = 36, ver = "proposed";
-      var VER_NAME = { proposed: "提案手法", storyflow: "StoryFlow" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
+      var VER_NAME = { proposed: "提案手法", storyflow: "StoryFlow", lanes: "入れ子の層" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
 
       // per time, the normalised Kendall distance of the two orders
       function kendall(oa, ob) {
@@ -197,6 +198,7 @@
           groups[i].forEach(function (mem) { mem.forEach(function (c) { if (y[c] !== undefined) { lo = Math.min(lo, y[c]); hi = Math.max(hi, y[c]); } }); });
           return y;
         });
+        if (a.lanes) { lo = Infinity; hi = -Infinity; Object.keys(a.lanes).forEach(function (l) { lo = Math.min(lo, a.lanes[l][0]); hi = Math.max(hi, a.lanes[l][1]); }); } // the same origin at every scale
         var gutter = 60, W = Math.max(30, Math.floor((width - gutter - 34) / n)), top = 40;
         var X = function (i) { return gutter + i * W; }, gap = Math.min(16, W * 0.22), pad = 11, out = [], names = [];
         var Y = yRaw.map(function (y) { var o = {}; Object.keys(y).forEach(function (c) { o[c] = top + (y[c] - lo) * k; }); return o; });
@@ -212,6 +214,7 @@
             var emit = function () {
               if (!run.length) return;
               var seg = { t: i, top: Math.min.apply(null, run) - pad, bot: Math.max.apply(null, run) + pad };
+              if (a.lanes && a.lanes[m]) { seg.top = top + (a.lanes[m][0] - lo) * k - pad; seg.bot = top + (a.lanes[m][1] - lo) * k + pad; } // nested lanes: the band is the place's fixed interval
               var R = runs.find(function (R) { return R.m === m && R.ext !== i && R.segs[R.segs.length - 1].t === i - 1; });
               if (R) { R.segs.push(seg); R.ext = i; } else runs.push({ m: m, segs: [seg], ext: i });
               run = [];
@@ -360,7 +363,7 @@
         byId("tree").innerHTML = '<svg width="' + (X(depthMax) + BW + 8) + '" height="' + (TOP + ROW * leaves + 6) + '" role="img" aria-label="場所の階層のツリー図">' + o.join("") + "</svg>";
         byId("treeCap").textContent = "図0　このデータの location tree。箱の色は、Storyline の背景帯の色と同じ。粒度を地方・都道府県・市区町村のどれにしても、この木を使う。";
       }
-      function verLabel(alpha) { return VER_NAME[ver] + (ver === "storyflow" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
+      function verLabel(alpha) { return VER_NAME[ver] + (ver !== "proposed" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
       var VIEW = "scales"; // "scales": the three scales side by side; "ab": per scale, α = 0 on the left and α = 1 on the right
       function showAB() {
         var A = runAll(0, "proposed"), B = runAll(1, "proposed"), narrow = window.matchMedia("(max-width: 900px)").matches, cols = narrow ? 1 : 2;
@@ -427,7 +430,7 @@
         ver = v;
         byId("verSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
         pairs = L.versions[v].tradeoff.map(function (p) { return p.map(function (q) { return { a: q.alpha, c: q.c, k: q.k }; }); });
-        byId("alpha").disabled = v === "storyflow"; // StoryFlow has no α
+        byId("alpha").disabled = v !== "proposed"; // StoryFlow has no α
         setAlpha(last === null ? 0 : last); // open at α = 0: the fewest crossings
       }
       byId("verSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setVer(b.dataset.v); }; });
