@@ -1,26 +1,30 @@
-"""StoryFlow (Liu et al. 2013, TVCG 19(12)) rebuilt from section 5 of the paper, plus the 卒研 weight α.
+"""StoryFlow (Liu et al. 2013, TVCG 19(12)) rebuilt from section 5 of the paper, and the proposed extension.
 
     .venv/bin/python storyflow_paper.py            # self-check
-    from storyflow_paper import layout             # layout(dataset, alpha=1.0, base_orders=None)
+    from storyflow_paper import layout             # layout(dataset) = StoryFlow; layout(dataset, alpha) = proposed
 
-Input: the 卒研 dataset format {characters, locations, sessions:[{location, members, start, end}], locationTree}.
-Output: {timeStart, crossings, wiggles, qp, locOrder, time:[{order:[char ids top to bottom], y:{char: y}}]}.
+Input: {characters, locations, sessions:[{location, members, start, end}], locationTree}.
+Output: {timeStart, crossings, wiggles, qp, time:[{order:[char ids top to bottom], y:{char: y}}]}.
 
-What the paper fixes (5.1-5.4) is followed as written:
+StoryFlow, as the paper writes it (5.1-5.4):
   5.2  location nodes: greedy, under one parent the node with the most entities first, each next node at the
-       position with the fewest crossings against the placed ones, ties to the top. The order holds for all frames.
+       position with the fewest crossings against the placed ones, ties to the top. The order holds for all frames
+       (the authors' code does the same: LocationTreeReorder.cs, LocationTreeCalculator.cs).
   5.2  sessions and entities: barycenter sweeps forth and back, at most 20 round trips, until the crossing
        number is stable. Entity weight = its order in the reference frame, session weight = the mean.
-  5.3  session alignment: weighted LCS with sim = straight + α_align(1 − |i/m − j/n|), α_align = 0.1.
-  5.4  QP: min Σ(y_ij − y_i,j+1)² + β Σ y_ij², β = 1, with (5a)-(5d), d_in = 3 LineWidth, d_out = 9 LineWidth.
-What the paper leaves open is filled as in knowledge/notes/dec-storyflow-unspecified-fill.md and
-f-storyflow-paper-reimpl-runs.md (marked FILL below).
+  5.3  session alignment: weighted LCS with sim = straight + 0.1(1 - |i/m - j/n|).
+  5.4  QP: min sum (y_ij - y_i,j+1)^2 + beta sum y_ij^2, beta = 1, with (5a)-(5d), d_in = 3 LineWidth, d_out = 9 LineWidth.
+What the paper leaves open is marked FILL.
 
-The 卒研 weight (slide formula S = (1−α)·K(cand, R) + α·K(cand, H)): cw = 1 − α is the pull towards the
-hierarchy order H. At α = 1 (cw = 0) every step is the paper's. For cw > 0:
-  - location nodes: the insertion score is (1−cw)·crossings/maxCrossings + cw·Kendall(order, location tree order)
-  - entity weight: (1−cw)·order in the reference frame + cw·order in H (the frame's initial order, or base_orders)
-  - stop: when (1−cw)·crossings + cw·ΣKendall(order, H) is stable
+Proposed extension (alpha given): the order of sibling locations is chosen anew at every frame of every sweep.
+A candidate order of the locations under one parent gets
+    S = (1 - alpha) * K(candidate, R) + alpha * K(candidate, H)
+  R: the order of the lines in the reference frame (the neighbouring time). K(candidate, R) is the share of pairs
+     of lines, in different locations under this parent, that the candidate puts the other way round than R:
+     the crossings the candidate causes.
+  H: the hierarchy order, StoryFlow's one order of the locations. It does not depend on the granularity, so
+     following it keeps the figures of different granularities alike.
+alpha = 1 is StoryFlow; alpha = 0 follows the neighbouring time only.
 """
 import itertools
 
@@ -47,7 +51,7 @@ def tree_index(tree):
 
 
 # ---------- 5.2 part 1: location nodes ----------
-def order_locations(ds, frames, cw):
+def order_locations(ds, frames):
     """rank[loc id] = position among its siblings (0 = top), one order for all frames."""
     kids, path = tree_index(ds["locationTree"])
     where = []  # per frame: char -> path of its session's location
@@ -74,17 +78,13 @@ def order_locations(ds, frames, cw):
             return sum(1 for a0, a1, b0, b1 in trans
                        if a0 in pos and a1 in pos and b0 in pos and b1 in pos
                        and (pos[a0] - pos[b0]) * (pos[a1] - pos[b1]) < 0)
-        tree_pos = {c: i for i, c in enumerate(ch)}
-        def off_tree(order):
-            return sum(1 for x, y in itertools.combinations(order, 2) if tree_pos[x] > tree_pos[y])
-        max_x, max_k = max(1, len(trans)), max(1, len(ch) * (len(ch) - 1) // 2)
         placed = []
         for c in sorted(ch, key=lambda c: -size[c]):  # most entities first; FILL: ties keep the tree order
             best = None
             for p in range(len(placed) + 1):
                 cand = placed[:p] + [c] + placed[p:]
-                s = (1 - cw) * crossings(cand) / max_x + cw * off_tree(cand) / max_k
-                if best is None or s < best[0] - 1e-12: best = (s, cand)  # ties: the top position
+                x = crossings(cand)
+                if best is None or x < best[0]: best = (x, cand)  # ties: the top position
             placed = best[1]
         for i, c in enumerate(placed): rank[c] = i
     return rank, path
@@ -97,6 +97,35 @@ def sort_keep_unweighted(items, weight):
     out = list(items)
     for i, x in zip(slots, sorted((items[i] for i in slots), key=weight)): out[i] = x
     return out
+
+
+def choose_ranks(ds, f, H, path, kids, ref_rank, alpha, limit=7):
+    """Proposed: per parent, the order of the active sibling locations with the smallest S (see the top)."""
+    under = {}  # location node -> lines below it in this frame
+    for si in f:
+        for p in path[ds["sessions"][si]["location"]]:
+            under.setdefault(p, []).extend(ds["sessions"][si]["members"])
+    rank = dict(H)
+    for parent, ch in kids.items():
+        act = sorted((c for c in ch if c in under), key=lambda c: H[c])
+        if len(act) < 2: continue
+        pairs = [(a, b, sum(1 for x in under[a] for y in under[b] if x in ref_rank and y in ref_rank and ref_rank[x] < ref_rank[y]),
+                  sum(1 for x in under[a] for y in under[b] if x in ref_rank and y in ref_rank and ref_rank[x] > ref_rank[y]))
+                 for a, b in itertools.combinations(act, 2)]   # (a, b, lines of a above b in R, below b in R)
+        n_r = max(1, sum(u + d for _, _, u, d in pairs)); n_h = len(pairs)
+        def S(order):
+            pos = {c: i for i, c in enumerate(order)}
+            kr = sum(d if pos[a] < pos[b] else u for a, b, u, d in pairs)   # pairs put the other way round than R
+            kh = sum(1 for a, b, _, _ in pairs if pos[a] > pos[b])           # act is in H order
+            return (1 - alpha) * kr / n_r + alpha * kh / n_h
+        if len(act) <= limit:
+            best = min(itertools.permutations(act), key=S)   # ties: the first, the one closest to H
+        else:  # ponytail: greedy insertion above `limit` siblings; exhaustive search is 8! and up
+            best = []
+            for c in act:
+                best = min((best[:p] + [c] + best[p:] for p in range(len(best) + 1)), key=S)
+        for i, c in enumerate(best): rank[c] = i
+    return rank
 
 
 def frame_order(ds, f, loc_key, prev, weight_of):
@@ -125,39 +154,29 @@ def crossings_between(a, b):
     return sum(1 for i in range(len(com)) for j in range(i + 1, len(com)) if pb[com[i]] > pb[com[j]])
 
 
-def order_frames(ds, frames, rank, path, cw, base_orders):
-    loc_key = lambda loc: [rank[p] for p in path[loc]]
+def order_frames(ds, frames, H, path, kids, alpha):
+    key_of = lambda rank: (lambda loc: [rank[p] for p in path[loc]])
     char_ix = {c["id"]: i for i, c in enumerate(ds["characters"])}
     # FILL: the first ordering is the input order of the characters, within the hierarchy
     orders = []
     for f in frames:
         chars = sorted((c for si in f for c in ds["sessions"][si]["members"]), key=lambda c: char_ix[c])
-        orders.append(frame_order(ds, f, loc_key, chars, lambda c: char_ix[c]))
-    base = [list(b) if b else list(o) for o, b in zip(orders, base_orders or [None] * len(orders))]
-    base_rank = [{c: i + 1 for i, c in enumerate(b)} for b in base]
+        orders.append(frame_order(ds, f, key_of(H), chars, lambda c: char_ix[c]))
 
     def step(t, ref):
         rr = {c: i + 1 for i, c in enumerate(orders[ref])}
-        def w(c):
-            r, b = rr.get(c), base_rank[t].get(c)
-            if cw == 0 or b is None: return r
-            if r is None: return b
-            return (1 - cw) * r + cw * b
-        orders[t] = frame_order(ds, frames[t], loc_key, orders[t], w)
+        rank = H if alpha is None else choose_ranks(ds, frames[t], H, path, kids, rr, alpha)
+        orders[t] = frame_order(ds, frames[t], key_of(rank), orders[t], rr.get)
 
-    def score():
-        x = sum(crossings_between(a, b) for a, b in zip(orders, orders[1:]))
-        k = sum(crossings_between(b, o) for b, o in zip(base, orders))
-        return x, (1 - cw) * x + cw * k
-
+    crossings = lambda: sum(crossings_between(a, b) for a, b in zip(orders, orders[1:]))
     last, trips = None, 0
     for trips in range(1, MAX_ROUND_TRIPS + 1):
         for t in range(1, len(frames)): step(t, t - 1)
         for t in range(len(frames) - 2, -1, -1): step(t, t + 1)
-        s = score()[1]
-        if last is not None and s == last: break  # the crossing number is stable
-        last = s
-    return orders, score()[0], trips, base
+        x = crossings()
+        if x == last: break  # the crossing number is stable
+        last = x
+    return orders, crossings(), trips
 
 
 # ---------- 5.3 alignment ----------
@@ -224,7 +243,7 @@ def compact(ds, frames, orders):
     A = sparse.csc_matrix(np.array(rows)) if rows else sparse.csc_matrix((0, n))
     s = osqp.OSQP()
     s.setup(sparse.csc_matrix(np.triu(P)), np.zeros(n), A, np.array(lo), np.array(hi), verbose=False,
-            eps_abs=1e-8, eps_rel=1e-8, max_iter=200000, polishing=True)
+            eps_abs=1e-7, eps_rel=1e-7, max_iter=2000000, polishing=True, rho=1.0, sigma=1e-4, scaling=0)
     res = s.solve()
     y = res.x
     viol = float(max(0, (np.array(lo) - A @ y).max(), (A @ y - np.array(hi)).max())) if rows else 0.0
@@ -232,15 +251,16 @@ def compact(ds, frames, orders):
     return ys, {"status": res.info.status, "violation": viol, "aligned": aligned}
 
 
-def layout(ds, alpha=1.0, base_orders=None, solve=True):
-    cw = 1 - alpha
+def layout(ds, alpha=None, solve=True):
+    """alpha None: StoryFlow as in the paper. alpha in [0, 1]: the proposed extension (alpha = 1 gives StoryFlow)."""
     t0, frames = frames_of(ds)
-    rank, path = order_locations(ds, frames, cw)
-    orders, x, trips, base = order_frames(ds, frames, rank, path, cw, base_orders)
+    H, path = order_locations(ds, frames)
+    kids = tree_index(ds["locationTree"])[0]
+    orders, x, trips = order_frames(ds, frames, H, path, kids, alpha)
     ys, qp = compact(ds, frames, orders) if solve else ([None] * len(orders), None)
     wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3) if solve else None
-    return {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": qp, "locRank": rank,
-            "baseOrders": base, "time": [{"order": o, "y": y} for o, y in zip(orders, ys)]}
+    return {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": qp, "locRank": H,
+            "time": [{"order": o, "y": y} for o, y in zip(orders, ys)]}
 
 
 def demo():
@@ -265,7 +285,14 @@ def demo():
                        {"location": 0, "members": [0], "start": 1, "end": 2}, {"location": 2, "members": [1, 2, 3], "start": 1, "end": 2}]}
     r = layout(ds)
     assert r["qp"]["status"] == "solved"
-    assert layout(ds, alpha=0)["locRank"] == {0: 0, 1: 1, 2: 2}   # α = 0: the location tree order
+    assert [m["order"] for m in layout(ds, alpha=1)["time"]] == [m["order"] for m in r["time"]]   # α = 1 is StoryFlow
+    # proposed: lines a | b swap locations between two frames. StoryFlow keeps the locations and crosses once;
+    # α = 0 swaps the locations instead.
+    tree = {"id": "root", "children": [{"id": 0, "children": []}, {"id": 1, "children": []}]}
+    ds = {"characters": [{"id": 0}, {"id": 1}], "locations": [{"id": 0}, {"id": 1}], "locationTree": tree,
+          "sessions": [{"location": 0, "members": [0], "start": 0, "end": 1}, {"location": 1, "members": [1], "start": 0, "end": 1},
+                       {"location": 1, "members": [0], "start": 1, "end": 2}, {"location": 0, "members": [1], "start": 1, "end": 2}]}
+    assert layout(ds)["crossings"] == 1 and layout(ds, alpha=1)["crossings"] == 1 and layout(ds, alpha=0)["crossings"] == 0
     print("ok")
 
 

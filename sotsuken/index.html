@@ -4,12 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>卒業研究のStoryline（再現）</title>
-  <meta name="claude:search" content="学部研究のStoryline可視化を、研究で使ったレイアウトエンジンとデータで描いた結果を見るページ。重みαをスライダーで動かすと、市区町村・都道府県・地方の3つの粒度の図と、粒度間の並びの変化率・交差数が切り替わる。αとトレードオフの折れ線グラフも載せる。Storyline可視化メーカーと同じ白地と紺の見た目。">
+  <title>複数粒度のStoryline：StoryFlow と提案手法</title>
+  <meta name="claude:search" content="市区町村・都道府県・地方の3つの粒度のStorylineを、StoryFlow（Liu ほか 2013）と、場所の順番を時刻ごとに入れ替える提案手法で描くページ。重みαで、交差数と場所の順番の安定を調整する。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- Look: Storyline可視化メーカー (on6848.github.io/storyline_b4/maker/).
-       Layout: the thesis engine as published with the 卒研 demo (index_region_alpha_demo.html, gh-pages 2026-06-18), unchanged. -->
+  <!-- Design: the Storyline可視化メーカー look. Layout: storyflow_paper.py (StoryFlow as in Liu et al. 2013, and the proposed extension), precomputed by build_paper.py. -->
   <style>
     :root { --bg: #FFFFFF; --ink: #1F2328; --navy: #1F4E79; --accent: #C8641E; --sub: #4A515A; --rule: #8A929C; --band: #D5DAE0; }
     * { box-sizing: border-box; min-width: 0; }
@@ -68,40 +67,37 @@
 <body>
   <header class="band">
     <div class="rule"></div>
-    <h1>卒業研究のStoryline（再現）</h1>
-    <p class="lead">卒業論文で使ったレイアウトエンジンで描いた、<b>市区町村・都道府県・地方</b>の3つの粒度のStoryline（論文の図5.2〜5.4）と、α のトレードオフ（図6.1・6.2）を表示する。<b>重み α</b>を動かすと、3枚の図と、粒度を切り替えたときの線の並びの変化率が切り替わる。</p>
-    <p class="note"><b>粒度で並びが崩れる例</b>（既定）：5つの地方・8つの都道府県・13の市区町村を、10人が8時刻のあいだ移動する合成データである（gen_dataset.py が作る）。3つの粒度とも、日本・地方・都道府県・市区町村の4段の location tree を使う。各人は、地方の異なる2つの市区町村を行き来する。候補を300個作り、卒研のままの版の α = 1.0 の時刻1で、都道府県の図と地方の図の地方の順番の食い違いが最も大きいもの（seed 13）を選んだ。<b>卒論のデータ</b>は、論文の図と数値を再現するデータである。</p>
-    <p class="note">このデータで α = 1.0 のとき、時刻1で上下関係が都道府県の図と地方の図で同じ人物の組は、卒研のままの版で45組中15組、卒研を直した版で36組、論文どおりの版で42組である。α = 0.0 では、3つの版とも41組になる。</p>
+    <h1>複数粒度のStoryline：StoryFlow と提案手法</h1>
+    <p class="lead">同じ移動のデータを、<b>市区町村・都道府県・地方</b>の3つの粒度のStorylineで描く。<b>StoryFlow</b>は場所の順番を全時刻で固定する。<b>提案手法</b>は場所の順番を時刻ごとに入れ替えて、線の交差を減らす。<b>重み α</b>で、交差の少なさと場所の順番の安定のどちらを優先するかを調整する。</p>
+    <p class="note"><b>合成データ</b>（既定）：5つの地方・8つの都道府県・13の市区町村を、10人が8時刻のあいだ移動するデータである（gen_dataset.py が作る。seed 13）。各人は、地方の異なる2つの市区町村を行き来する。<b>3地方のデータ</b>は、北海道・関東・関西の3つの地方を10人が8時刻のあいだ移動するデータである。どちらも、3つの粒度で、日本・地方・都道府県・市区町村の4段の location tree を使う。</p>
   </header>
 
   <section class="band" style="padding-top:0">
     <div class="views">
       <div class="alpha">
         <label for="alpha">重み α</label>
-        <input type="range" id="alpha" min="0" max="1" step="0.05" value="1">
+        <input type="range" id="alpha" min="0" max="1" step="0.05" value="0">
         <output id="alphaVal" for="alpha">0.00</output>
       </div>
       <div class="seg" id="dataSeg"><span>データ</span>
-        <button data-d="mixed">粒度で並びが崩れる例</button><button data-d="thesis">卒論のデータ</button>
+        <button data-d="mixed">合成データ</button><button data-d="thesis">3地方のデータ</button>
       </div>
-      <div class="seg" id="verSeg"><span>版</span>
-        <button data-v="paper">論文どおり</button><button data-v="fixed">卒研を直した版</button><button data-v="thesis">卒研のまま</button>
+      <div class="seg" id="verSeg"><span>手法</span>
+        <button data-v="proposed">提案手法</button><button data-v="storyflow">StoryFlow</button>
       </div>
       <div class="seg" id="cmpSeg"><span>比較</span>
         <button data-c="">なし</button><button data-c="0,1">市区町村 × 都道府県</button><button data-c="1,2">都道府県 × 地方</button><button data-c="0,2">市区町村 × 地方</button>
       </div>
-      <div class="seg" id="presets"><span>論文の図5.3の値</span>
-        <button data-a="0">0.0</button><button data-a="0.3">0.3</button><button data-a="0.4">0.4</button><button data-a="0.5">0.5</button><button data-a="0.75">0.75</button><button data-a="1">1.0</button>
+      <div class="seg" id="presets"><span>α の値</span>
+        <button data-a="0">0.0</button><button data-a="0.25">0.25</button><button data-a="0.5">0.5</button><button data-a="0.75">0.75</button><button data-a="1">1.0</button>
       </div>
     </div>
-    <div class="ends"><span>← 参照順序 R を優先</span><span>階層順序 H を優先 →</span></div>
-    <p class="note">α は、各時刻で線の並び順の候補を選ぶ式 S(t) = (1 − α)·K(候補, R) + α·K(候補, H) の重みである（卒研発表スライドの式）。ここで K は2つの並び順の Kendall 距離、R は隣の粒度のレイアウトから得た参照順序、H は場所の階層（location tree）から得た階層順序である。S(t) が最小の候補を採用するため、α = 0 では隣の粒度の並びに最も近い候補が選ばれ、α = 1 では階層に最も沿った候補が選ばれる。</p>
-    <p class="warn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 21h20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>卒研のエンジンのコードでは、重み（consistencyWeight）がスライドの式と逆向きで、大きいほど参照順序に従う。このページはエンジンを変えずに consistencyWeight = 1 − α として渡し、α の向きをスライドの式に合わせた。参照順序 R の作り方と、階層とのずれの測り方は、コードとスライドの式で異なったままである。</p>
-    <p class="note"><b>論文どおり</b>の版（既定）は、StoryFlow（Liu ほか 2013）の5章の手順と値に従って作り直したエンジン（storyflow_paper.py）で配置する。場所の順番は全時刻で1つに決める（同じ親の下で人数の多い場所から置き、残りは交差が最少の位置に入れる）。セッションと人物は重心法の往復（最大20往復）で並べる。線の高さは、セッションどうしの対応づけ（重み付き LCS）と2次計画（線の上下の移動の2乗和 + y の2乗和、din = 線幅の3倍、dout = 線幅の9倍以上）で決める。この版では、全条件で2次計画が解ける。α は、場所の順番と人物の重みに、階層順序 H への寄せとして加えた（α = 1.0 が論文の手順そのまま）。</p>
-    <p class="note"><b>卒研を直した版</b>は、卒研のエンジンの不具合を2つ直した版である。(1) セッションを持たない段（都道府県の図の地方、市区町村の図の地方と都道府県）が並べ替えられず、場所の id 順に固定されていた点を直した。そのため、α が大きいときの並び順と交差数が卒研のままの版と変わる。(2) 線の高さを決める2次計画に解がなく、同じセッションの中で線が上下にずれていた点を、解ける対応づけだけを残して直した。<b>卒研のまま</b>の版は、卒研のエンジンが出した並び順と高さをそのまま描く。卒研のエンジンは、場所の順番を時刻ごとに選び直す点、対応づけの数え方、2次計画の目的関数と間隔の値が、StoryFlow の論文と異なる。</p>
-    <div id="msg">卒研のエンジンで計算したレイアウトを読み込み中…</div>
+    <div class="ends"><span>← 交差を減らす（R を優先）</span><span>場所の順番を保つ（H を優先） →</span></div>
+    <p class="note"><b>StoryFlow</b>は、Liu ほか（2013）の5章の手順と値に従うエンジン（storyflow_paper.py）で配置する。場所の順番は全時刻で1つに決める（同じ親の下で人数の多い場所から置き、残りは交差が最少の位置に入れる）。セッションと人物は重心法の往復（最大20往復）で並べる。線の高さは、セッションどうしの対応づけ（重み付き LCS）と2次計画（線の上下の移動の2乗和 + y の2乗和、din = 線幅の3倍、dout = 線幅の9倍以上）で決める。StoryFlow は α を使わない。</p>
+    <p class="note"><b>提案手法</b>は、StoryFlow の場所の順番の決め方だけを変える。各時刻で、同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順で、K(候補, R) は、候補が R と上下を逆にする線の組の割合（その候補が生む交差）である。H は StoryFlow が決める場所の順番（階層順序）で、K(候補, H) は候補と H の Kendall 距離である。α = 1 では場所の順番が H に固定され、StoryFlow と同じ配置になる。α = 0 では、隣の時刻との交差が最も少ない並べ方が選ばれる。セッションと人物の並べ方、線の高さの決め方は StoryFlow と同じである。</p>
+    <div id="msg">レイアウトを読み込み中…</div>
     <div id="figs"></div>
-    <p class="note">線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり（北海道は青、関東は緑、関西は橙）、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
+    <p class="note">線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -113,16 +109,15 @@
   <section class="band" style="padding-top:0">
     <h2>α を変えたときのトレードオフ</h2>
     <div class="cols">
-      <div class="chart"><h3>市区町村 × 都道府県（論文の図6.1）</h3><svg id="chart01" role="img" aria-label="市区町村と都道府県の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap01"></p></div>
-      <div class="chart"><h3>都道府県 × 地方（論文の図6.2）</h3><svg id="chart12" role="img" aria-label="都道府県と地方の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap12"></p></div>
+      <div class="chart"><h3>市区町村 × 都道府県</h3><svg id="chart01" role="img" aria-label="市区町村と都道府県の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap01"></p></div>
+      <div class="chart"><h3>都道府県 × 地方</h3><svg id="chart12" role="img" aria-label="都道府県と地方の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap12"></p></div>
     </div>
-    <p class="note">卒研のデモの「Plot Tradeoff」と同じ計算（横軸の α はスライドの式の α）。α を 0 から 1.0 まで 0.2 刻みで変え、細かいほうの粒度を consistencyWeight = 0（スライドの α = 1）で配置したときの初期の並び順（baseOrder）を2つの粒度の両方に与えて描き直す。交差数は2枚の合計を6つの α の中の最大値で割った値、配置変化率は同じ時刻の2枚の並び順の Kendall 距離の平均。紺の縦線が、いま上の図に使っている α。</p>
-    <p class="note">※ 卒業論文の6.3・6.4節の値は、横軸を 1 − α に読み替えると、卒研のままの版のグラフと一致する。例えば都道府県 × 地方では、論文の α = 0.0（交差数 約0.40・配置一貫性指標 約0.50）がこのグラフの α = 1.0（0.39・0.50）に、論文の α = 0.4（約0.78・約0.08）がこのグラフの α = 0.6（0.79・0.08）に当たる。論文の6章は、コードの consistencyWeight を α として図示したと考えられる。</p>
+    <p class="note">α を 0 から 1.0 まで 0.05 刻みで変え、2つの粒度をそれぞれ配置して比べる。交差数は2枚の合計を、全部の α の中の最大値で割った値である。配置変化率は、同じ時刻の2枚の並び順の Kendall 距離の平均である。紺の縦線が、いま上の図に使っている α。StoryFlow は α を使わないため、横一線になる。</p>
   </section>
 
   <footer class="band">
-    <span>複数粒度の空間スケールを持つStoryline可視化のためのレイアウト一貫性向上手法（学部研究）</span>
-    <span><a href="https://on6848.github.io/storyline_b4/index_region_alpha_demo.html">元の研究デモ</a>　<a href="https://on6848.github.io/storyline_b4/maker/">Storyline可視化メーカー</a></span>
+    <span>複数粒度の空間スケールを持つStoryline可視化のレイアウト</span>
+    <span><a href="https://on6848.github.io/storyline_b4/maker/">Storyline可視化メーカー</a></span>
   </footer>
 
   <script>
@@ -137,10 +132,10 @@
       var byId = function (id) { return document.getElementById(id); };
       var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
       var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-      var data = {}, L = null, last = null, DIN = 36, ver = "paper";
-      var VER_NAME = { paper: "論文どおり", fixed: "卒研を直した版", thesis: "卒研のまま" }; // DIN: the engine's din (QP units between lines of a session)
+      var data = {}, L = null, last = null, DIN = 36, ver = "proposed";
+      var VER_NAME = { proposed: "提案手法", storyflow: "StoryFlow" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
 
-      // Same as the engine's computeCrossScaleComparisons: per time, normalised Kendall distance of the two orders
+      // per time, the normalised Kendall distance of the two orders
       function kendall(oa, ob) {
         var rb = {}; ob.forEach(function (c, i) { rb[c] = i; });
         var com = oa.filter(function (c) { return rb[c] !== undefined; }), n = com.length, d = 0;
@@ -314,13 +309,14 @@
         return '<div class="cmphead"><b>' + esc(r) + 'の図（' + esc(other) + 'の図と比較）</b><span class="badge">' + esc(c.b) + 'の順番が違う時刻 ' + c.bad + ' / ' + c.n + '</span>' +
           '<span class="key"><svg width="26" height="16" aria-hidden="true"><rect x="2" y="2" width="22" height="12" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>' + esc(other) + 'の図と上からの順番が違う' + esc(c.b) + '。数字は上から何番目か（この図 → ' + esc(other) + 'の図）</span></div>';
       }
+      function verLabel(alpha) { return VER_NAME[ver] + (ver === "storyflow" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
       function showFigs(alpha) {
         var res = runAll(alpha), m = metrics(res), width = byId("figs").clientWidth || 900, c = annotate(res);
         byId("figs").innerHTML = res.map(function (r, i) {
           if (c && CMP.indexOf(i) < 0) return "";
-          return '<div class="fig">' + (c ? cmpHead(c, r.name) : "") + '<h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + VER_NAME[ver] + "、α = " + alpha.toFixed(2) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
+          return '<div class="fig">' + (c ? cmpHead(c, r.name) : "") + '<h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + verLabel(alpha) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
         }).join("");
-        byId("cmp").innerHTML = "<caption>表1　隣り合う粒度の図どうしの比較（" + VER_NAME[ver] + "、α = " + alpha.toFixed(2) + "）</caption><thead><tr><th>比べた2枚</th><th>並びの変化率</th><th>2枚の交差数の合計</th><th>比べた時刻の数</th></tr></thead><tbody>" +
+        byId("cmp").innerHTML = "<caption>表1　隣り合う粒度の図どうしの比較（" + verLabel(alpha) + "）</caption><thead><tr><th>比べた2枚</th><th>並びの変化率</th><th>2枚の交差数の合計</th><th>比べた時刻の数</th></tr></thead><tbody>" +
           m.rows.map(function (r) { return "<tr><td>" + esc(r.aName) + " × " + esc(r.bName) + '</td><td class="n">' + (r.kendallAvg === null ? "—" : r.kendallAvg.toFixed(3)) + '</td><td class="n">' + r.crossingsTotal + '</td><td class="n">' + r.overlap + "</td></tr>"; }).join("") + "</tbody>";
         last = alpha; drawCharts();
       }
@@ -347,9 +343,9 @@
       function drawCharts() {
         if (!pairs) return;
         [["01", "図4", "市区町村と都道府県"], ["12", "図5", "都道府県と地方"]].forEach(function (q, i) {
-          var p = pairs[i], a = p[0], m = p.reduce(function (b, x) { return x.k < b.k ? x : b; }, p[0]);
+          var p = pairs[i], a = p[0], z = p[p.length - 1];
           lineChart(byId("chart" + q[0]), p);
-          byId("cap" + q[0]).textContent = q[1] + "　" + q[2] + "（" + VER_NAME[ver] + "）：α = 0 では交差数 " + a.c.toFixed(2) + "・配置変化率 " + a.k.toFixed(2) + "。配置変化率は α = " + m.a.toFixed(1) + " で最小の " + m.k.toFixed(2) + "（そのときの交差数 " + m.c.toFixed(2) + "）。";
+          byId("cap" + q[0]).textContent = q[1] + "　" + q[2] + "（" + VER_NAME[ver] + "）：α = 0 では交差数 " + a.c.toFixed(2) + "・配置変化率 " + a.k.toFixed(2) + "、α = 1 では交差数 " + z.c.toFixed(2) + "・配置変化率 " + z.k.toFixed(2) + "。";
         });
       }
 
@@ -364,7 +360,8 @@
         ver = v;
         byId("verSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
         pairs = L.versions[v].tradeoff.map(function (p) { return p.map(function (q) { return { a: q.alpha, c: q.c, k: q.k }; }); });
-        setAlpha(last === null ? 1 : last); // open at alpha 1: the scales disagree, then slide to 0
+        byId("alpha").disabled = v === "storyflow"; // StoryFlow has no α
+        setAlpha(last === null ? 0 : last); // open at α = 0: the fewest crossings
       }
       byId("verSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setVer(b.dataset.v); }; });
       byId("alpha").addEventListener("input", function (e) { setAlpha(+e.target.value); });
@@ -378,7 +375,7 @@
       setCmp("");
       new ResizeObserver(function () { if (last !== null) { showFigs(last); } }).observe(byId("figs"));
 
-      // mixed: synthetic data made by gen_dataset.py (seed 21); thesis: the 卒研 demo data
+      // mixed: synthetic data made by gen_dataset.py (seed 13); thesis: the 3-region data
       var DATA = { mixed: { file: "mixed", layouts: "layouts_mixed.json" }, thesis: { file: "alpha_demo", layouts: "layouts.json" } }, cache = {};
       function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " がない"); return r.json(); }); }
       function setData(name) {

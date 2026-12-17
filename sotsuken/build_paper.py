@@ -1,43 +1,52 @@
-"""Add the version "paper" (storyflow_paper.py) to a layouts file made by precompute.js.
+"""Layouts for the page, made by storyflow_paper.py.
 
     .venv/bin/python build_paper.py mixed layouts_mixed.json
-Same shape as the other versions: layouts for α = 0.00 .. 1.00 by 0.05 (each scale on its own), and the
-trade-off as the demo's Plot Tradeoff (both scales get the finer scale's α = 1 orders as the hierarchy order H).
+versions.storyflow: StoryFlow as in the paper (no α; the same layout under every α key, so the page reads both alike).
+versions.proposed:  the proposed extension for α = 0.00 .. 1.00 by 0.05.
+tradeoff: per adjacent pair of scales and α, the crossings of the two figures (also divided by their maximum
+over α) and the mean normalised Kendall distance between the two orders at the same time.
 """
 import json, sys
 from storyflow_paper import layout, crossings_between
 
 KEYS = ["municipality", "prefecture", "region"]
+ALPHAS = [i / 20 for i in range(21)]
 name, path = sys.argv[1], sys.argv[2]
 data = {k: json.load(open(f"dataset/{k}_sessions_{name}.json")) for k in KEYS}
-slim = lambda r: {"timeStart": r["timeStart"], "crossings": r["crossings"], "time": r["time"]}
+
+
+def run(alpha):
+    r = {k: layout(data[k], alpha) for k in KEYS}
+    assert all(r[k]["qp"]["status"] == "solved" and r[k]["qp"]["violation"] < 1e-4 for k in KEYS), (alpha, [r[k]["qp"] for k in KEYS])
+    return {k: {"timeStart": r[k]["timeStart"], "crossings": r[k]["crossings"], "time": r[k]["time"]} for k in KEYS}
 
 
 def kendall(a, b):
-    com = [c for c in a if c in b]; n = len(com)
-    return crossings_between(a, b) / (n * (n - 1) / 2) if n > 1 else None
+    ks = []
+    for x, y in zip(a["time"], b["time"]):
+        n = len([c for c in x["order"] if c in y["order"]])
+        if n > 1: ks.append(crossings_between(x["order"], y["order"]) / (n * (n - 1) / 2))
+    return sum(ks) / len(ks) if ks else 0
 
 
-def pair(A, B):
-    base = layout(A, 1.0, solve=False)["baseOrders"]
-    pts = []
-    for w in [0, 0.2, 0.4, 0.6, 0.8, 1.0]:
-        a, b = layout(A, 1 - w, base, solve=False), layout(B, 1 - w, base, solve=False)
-        ks = [k for k in (kendall(x["order"], y["order"]) for x, y in zip(a["time"], b["time"])) if k is not None]
-        pts.append({"alpha": round(1 - w, 2), "cw": w, "cross": a["crossings"] + b["crossings"], "k": sum(ks) / len(ks) if ks else 0})
-    mx = max(p["cross"] for p in pts) or 1
-    for p in pts: p["c"] = p["cross"] / mx
-    return sorted(pts, key=lambda p: p["alpha"])
+def tradeoff(layouts):
+    out = []
+    for a, b in [(0, 1), (1, 2)]:
+        pts = [{"alpha": al, "cross": layouts[f"{al:.2f}"][KEYS[a]]["crossings"] + layouts[f"{al:.2f}"][KEYS[b]]["crossings"],
+                "k": kendall(layouts[f"{al:.2f}"][KEYS[a]], layouts[f"{al:.2f}"][KEYS[b]])} for al in ALPHAS]
+        mx = max(p["cross"] for p in pts) or 1
+        for p in pts: p["c"] = p["cross"] / mx
+        out.append(pts)
+    return out
 
 
-out = json.load(open(path))
-layouts = {}
-for i in range(21):
-    a = i / 20
-    layouts[f"{a:.2f}"] = {k: slim(layout(data[k], a)) for k in KEYS}
-    bad = [k for k in KEYS if layout(data[k], a)["qp"]["status"] != "solved"]
-    assert not bad, (a, bad)
-out["versions"]["paper"] = {"layouts": layouts, "tradeoff": [pair(data["municipality"], data["prefecture"]), pair(data["prefecture"], data["region"])]}
+sf = run(None)
+storyflow = {f"{a:.2f}": sf for a in ALPHAS}
+proposed = {f"{a:.2f}": run(a) for a in ALPHAS}
+assert [m["order"] for k in KEYS for m in proposed["1.00"][k]["time"]] == [m["order"] for k in KEYS for m in sf[k]["time"]]  # α = 1 is StoryFlow
+out = {"note": "storyflow_paper.py: StoryFlow (Liu et al. 2013, section 5) and the proposed extension",
+       "versions": {"storyflow": {"layouts": storyflow, "tradeoff": tradeoff(storyflow)}, "proposed": {"layouts": proposed, "tradeoff": tradeoff(proposed)}}}
 json.dump(out, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
-print("wrote", path, {a: [layouts[a][k]["crossings"] for k in KEYS] for a in ["0.00", "0.50", "1.00"]})
-for p in out["versions"]["paper"]["tradeoff"]: print([(q["alpha"], round(q["c"], 2), round(q["k"], 3)) for q in p])
+print("wrote", path)
+for a in ["0.00", "0.25", "0.50", "0.75", "1.00"]:
+    print(" α", a, [proposed[a][k]["crossings"] for k in KEYS], [round(p["k"], 3) for t in out["versions"]["proposed"]["tradeoff"] for p in t if f"{p['alpha']:.2f}" == a])
