@@ -266,7 +266,8 @@ def layout(ds, alpha=None, solve=True):
 
 # ---------- nested lanes: every location keeps one y interval, at every time and every granularity ----------
 LANE_GAP = [2.5 * D_IN, 2.0 * D_IN, 1.5 * D_IN]   # least gap between sibling lanes by depth (地方, 都道府県, 市区町村): room for the bands
-W_STAY, W_HEIGHT, W_MOVE = 1000.0, 30.0, 1.0       # first keep unmoved lines level, then keep the figure low, then shorten the moves
+W_STAY, W_HEIGHT, W_LANE, W_MOVE = 1000.0, 30.0, 30.0, 1.0   # keep unmoved lines level, then keep the figure low and every lane
+                                                          # as narrow as its lines allow, then shorten the moves
 
 
 def lane_order(data, H, path, kids):
@@ -301,7 +302,8 @@ def layout_lanes(data, order="tree"):
       a line lies inside the lane of its location; a child's lane lies inside its parent's; sibling lanes follow
       the lane order with at least LANE_GAP between them; d_in inside a session, >= d_out between sessions.
       min  W_STAY sum |dy| of lines that stay in their location + W_HEIGHT (height of the figure)
-           + W_MOVE sum |dy| of lines that move.
+           + W_LANE sum (bottom - top) over the lanes + W_MOVE sum |dy| of lines that move.
+    The lane term keeps a place no wider than its lines need: a place one person at a time visits gets a lane of width 0.
     The absolute value (not the square) keeps unmoved lines exactly level."""
     import numpy as np
     from scipy import sparse
@@ -330,6 +332,7 @@ def layout_lanes(data, order="tree"):
         for a, b in zip(sib, sib[1:]):
             le([(v(("B", a)), 1), (v(("T", b)), -1)], -LANE_GAP[min(len(path[a]) - 1, len(LANE_GAP) - 1)])
     cost[v("height")] = W_HEIGHT
+    for l in used: cost[v(("B", l))] = cost.get(v(("B", l)), 0) + W_LANE; cost[v(("T", l))] = cost.get(v(("T", l)), 0) - W_LANE
     out = {}
     for name, ds in data.items():
         t0, frames = frames_of(ds)
