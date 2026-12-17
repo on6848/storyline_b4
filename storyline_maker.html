@@ -183,9 +183,11 @@
     <div class="bar" style="margin-top:28px">
       <button class="primary" id="exportBtn">JSONを書き出す</button>
       <label class="btn">JSONを読み込む（新しいプロジェクトに）<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <label class="btn">小説のテキストから作る<input type="file" id="novelFile" accept=".txt,text/plain" hidden></label>
       <button class="danger" id="deleteBtn">このプロジェクトを削除</button>
     </div>
     <p class="note">書き出すJSONは storyline_b4 の既存データセットと同じ形式（最も細かい粒度・登場順）。このページで編集し直すための情報も maker 欄に入る。入力は自動保存される。</p>
+    <p class="note">「小説のテキストから作る」は、青空文庫などのテキスト（.txt、UTF-8 または Shift_JIS）を区間に分けて LLM に読ませ、場面・人物・各場面の所在地を新しいプロジェクトにする。本文はこの端末のローカルサーバー（python3 scripts/storyline_editor_server.py）にだけ送る。公開ページでは使えない。生成後の人物名・場所の木・場面の区切りは必ず目で確かめて直すこと。</p>
   </section>
 
   <footer class="band">
@@ -757,38 +759,34 @@
         var legend = (view.label === "legend") ? '<p class="legend">' + state.chars.map(function (c) { return '<span><i style="background:' + esc(c.color) + '"></i>' + esc(c.name) + "</span>"; }).join("") + "</p>" : "";
         byId("fig").innerHTML = legend + '<svg width="' + g.width + '" height="' + Math.ceil(g.height) + '" role="img" aria-label="' + esc(state.title) + 'のStoryline">' + out.join("") + "</svg>";
       }
-      // Relations. The one chosen for "線を近づける関係" is already a session (adjacent lines): outline it.
-      // Others: a vertical connector in the middle of each scene joining the related people.
+      // Relations. Only the one chosen for "線を近づける関係" is drawn: it is already a session
+      // (adjacent lines), so outline it. No vertical connector joins people's lines any more;
+      // a second relation is shown by assigning it to the background band.
       // kind -> dash pattern, strength -> width and darkness; hue stays for people.
       function relMarks(g, view, W, gap) {
-        var out = [], rels = state.rels || [];
-        rels.forEach(function (r, ri) {
-          var sty = STRENGTH[r.strength] || STRENGTH[2], dash = DASHES[ri % DASHES.length], main = view.main === r.id;
-          var others = rels.filter(function (q) { return q.id !== view.main; }), oi = others.indexOf(r);
+        var out = [], rels = state.rels || [], ri = rels.findIndex(function (r) { return r.id === view.main; }), r = rels[ri];
+        if (r) {
+          var sty = STRENGTH[r.strength] || STRENGTH[2], dash = DASHES[ri % DASHES.length];
           g.fr.forEach(function (sid) {
             var by = new Map();
             relValues(r, sid).forEach(function (v, c) {
               var y = g.y[sid][c]; if (y === undefined) return;
-              var k = main ? atLevel(cell(c, sid), view.level) + "|" + v : v; // the chosen relation is outlined per session (place + value)
+              var k = atLevel(cell(c, sid), view.level) + "|" + v; // outlined per session (place + value)
               by.set(k, (by.get(k) || []).concat([y]));
             });
             by.forEach(function (ys) {
               if (ys.length < 2) return;
               var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), x0 = g.x[sid];
-              if (main) out.push('<rect x="' + (x0 + gap).toFixed(1) + '" y="' + (lo - 9).toFixed(1) + '" width="' + (W - 2 * gap).toFixed(1) + '" height="' + (hi - lo + 18).toFixed(1) + '" rx="9" fill="none" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>");
-              else {
-                var x = x0 + W / 2 + (oi - (others.length - 1) / 2) * 12;
-                out.push('<path d="M' + x.toFixed(1) + " " + lo.toFixed(1) + "V" + hi.toFixed(1) + '" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>");
-                ys.forEach(function (y) { out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (sty.w + 1.5) + '" fill="' + sty.c + '"/>'); });
-              }
+              out.push('<rect x="' + (x0 + gap).toFixed(1) + '" y="' + (lo - 9).toFixed(1) + '" width="' + (W - 2 * gap).toFixed(1) + '" height="' + (hi - lo + 18).toFixed(1) + '" rx="9" fill="none" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>");
             });
           });
-        });
+        }
         var lg = byId("relLegend");
-        lg.innerHTML = rels.map(function (r, ri) {
-          var sty = STRENGTH[r.strength] || STRENGTH[2], dash = DASHES[ri % DASHES.length];
-          return '<span><svg width="40" height="12" aria-hidden="true"><path d="M2 6H38" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/></svg>" + esc(r.name) +
-            "（" + (r.scale === "group" ? "集団" : "2人") + "・" + (r.span === "event" ? "出来事" : "状態") + "・" + sty.name + "）" + (view.main === r.id ? "＝線の近さ" : "") + "</span>";
+        lg.innerHTML = rels.map(function (q, qi) {
+          var sty = STRENGTH[q.strength] || STRENGTH[2], dash = DASHES[qi % DASHES.length], role = view.main === q.id ? "線の近さ" : view.band === q.id ? "背景帯" : "";
+          var swatch = role === "線の近さ" ? '<svg width="40" height="12" aria-hidden="true"><rect x="2" y="2" width="36" height="8" rx="4" fill="none" stroke="' + sty.c + '" stroke-width="' + sty.w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/></svg>" : "";
+          return "<span>" + swatch + esc(q.name) + "（" + (q.scale === "group" ? "集団" : "2人") + "・" + (q.span === "event" ? "出来事" : "状態") + "・" + sty.name + "）"
+            + (role ? "＝" + role : "＝図には出ない") + "</span>";
         }).join("");
         return out.join("");
       }
@@ -1274,6 +1272,41 @@
         f.text().then(function (txt) { var st = fromDataset(JSON.parse(txt)); if (!st.title) st.title = f.name.replace(/\.json$/i, ""); createProject(st); })
           .catch(function (err) { byId("msg").hidden = false; byId("msg").className = "err"; byId("msg").textContent = "読み込めなかった：" + err.message; })
           .finally(function () { e.target.value = ""; });
+      };
+
+      // 小説のテキスト（青空文庫など）→ ローカルサーバーの /api/novel（LLM）→ 新しいプロジェクト。
+      // 進捗は1行1件のJSON（NDJSON）で届き、最後の1件が maker のプロジェクト。
+      byId("novelFile").onchange = async function (e) {
+        var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+        var msg = byId("msg"); msg.hidden = false; msg.className = ""; msg.textContent = f.name + " を読み取り中…";
+        try {
+          var buf = await f.arrayBuffer(), text;
+          try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+          catch (err) { text = new TextDecoder("shift_jis").decode(buf); }   // 青空文庫のテキストは Shift_JIS
+          var res = await fetch("api/novel", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: text, title: f.name.replace(/\.txt$/i, "") }) });
+          if (!res.ok) throw new Error(((await res.json()).errors || []).join(" / ") || res.status);
+          var reader = res.body.getReader(), dec = new TextDecoder(), rest = "", done = null;
+          for (; ;) {
+            var got = await reader.read(), lines = (rest + (got.value ? dec.decode(got.value, { stream: true }) : "")).split("\n");
+            rest = lines.pop();
+            lines.forEach(function (line) {
+              if (!line.trim()) return;
+              var ev = JSON.parse(line);
+              if (ev.error) throw new Error(ev.error);
+              if (ev.result) done = ev; else if (ev.detail) msg.textContent = f.name + "：" + ev.detail;
+            });
+            if (got.done) break;
+          }
+          if (!done) throw new Error("生成が途中で終わった（サーバーの表示を確認）");
+          createProject(done.result.maker);
+          msg.hidden = false; msg.className = "";
+          msg.textContent = f.name + " から作った：" + done.detail + ((done.warnings || []).length ? "／" + done.warnings.join("／") : "")
+            + "。人物名・場所の木・場面の区切りを確かめて直すこと。";
+        } catch (err) {
+          msg.className = "err";
+          msg.textContent = "小説から作れなかった：" + err.message + "。ローカルサーバー（python3 scripts/storyline_editor_server.py）で開いたページでだけ使える。";
+        }
       };
 
       // Ask the browser not to evict this site's storage under pressure (it may say no; saving still works).

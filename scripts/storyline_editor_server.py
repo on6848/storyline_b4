@@ -16,6 +16,7 @@ from urllib.error import HTTPError, URLError
 
 import auto_sessions
 import deep_ingest
+import novel_sessions
 from migrate_continents import CONTINENTS, migrate
 from article_import import import_article
 from build_bungo_granularity import BASE, ROOT, main as rebuild
@@ -218,7 +219,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write((json.dumps({"error": str(error)}, ensure_ascii=False) + "\n").encode("utf-8"))
 
     def do_POST(self):
-        if self.path not in {"/api/data", "/api/article", "/api/autogen", "/api/autogen/import"}:
+        if self.path not in {"/api/data", "/api/article", "/api/autogen", "/api/autogen/import", "/api/novel"}:
             self.json_response(404, {"error": "Not found"})
             return
         try:
@@ -232,6 +233,12 @@ class Handler(SimpleHTTPRequestHandler):
                 if not isinstance(person, dict) or not isinstance(locations, list) or not isinstance(data.get("url"), str):
                     raise ValueError("人物・場所・URLを指定してください。")
                 self.json_response(200, import_article(data["url"], person, locations))
+                return
+            if self.path == "/api/novel":
+                # 小説のテキスト（storyline_maker.html が送る）→ メーカーのプロジェクト
+                if not isinstance(data.get("text"), str) or not data["text"].strip():
+                    raise ValueError("小説のテキストを送ってください。")
+                self.stream_autogen(novel_sessions.run(data["text"], str(data.get("title") or "読み込んだ小説")))
                 return
             if self.path == "/api/autogen":
                 if not isinstance(data.get("query"), str) or not isinstance(data.get("data"), dict):
