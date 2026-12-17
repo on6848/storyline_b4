@@ -2,8 +2,7 @@
 
 Each character has two home cities in different regions and walks between them (or stays, or goes anywhere).
 The three granularities are the same walk seen through the location tree, so only the session criterion differs.
-The finer scales get a flat location tree (their own places only, in region order): the engine nests sessions
-under the tree's groups, so with regions in the tree the prefectures could never interleave across regions.
+All three scales share the full location tree (日本 > 地方 > 都道府県 > 市区町村).
     python3 gen_dataset.py <n_candidates> <out_dir>    # writes cand_<seed>.json, each {municipality, prefecture, region}
 """
 import json
@@ -99,10 +98,9 @@ def make(seed, n_chars=10):
     pos = walk(rng, cities, up, n_chars)
     chars = [{"id": i, "name": CHARS[i]} for i in range(n_chars)]
     base = {"characters": chars, "locations": locs, "locationTree": tree}
-    flat = lambda ids: {"id": "root", "name": "日本", "children": [{"id": i, "children": []} for i in ids]}
     return {
-        "municipality": dict(base, locationTree=flat([cid[c] for c in range(len(cities))]), sessions=sessions(pos, lambda c: cid[c])),
-        "prefecture": dict(base, locationTree=flat(sorted(set(pid[up[c][0]] for c in range(len(cities))))), sessions=sessions(pos, lambda c: pid[up[c][0]])),
+        "municipality": dict(base, sessions=sessions(pos, lambda c: cid[c])),
+        "prefecture": dict(base, sessions=sessions(pos, lambda c: pid[up[c][0]])),
         "region": dict(base, sessions=sessions(pos, lambda c: rid[up[c][1]])),
         "seed": seed,
     }
