@@ -296,8 +296,10 @@ def lane_order(data, H, path, kids):
     return best
 
 
-def layout_lanes(data, order="tree"):
+def layout_lanes(data, order="tree", share=False):
     """Nested lanes for all scales at once. data: {scale name: dataset}, all with the same location tree.
+    share True: two sibling lanes that are never occupied at the same time may overlap (their bands are never drawn
+    at the same time), so a parent need not hold every child side by side.
     order "tree": the lanes follow the order of the location tree as given (e.g. north to south), so the height
     in the figure has a geographic meaning. order "crossings": the order with the fewest crossings (lane_order).
     One linear program places the lanes (the same for every scale) and the lines of every scale:
@@ -306,6 +308,11 @@ def layout_lanes(data, order="tree"):
       min  W_STAY sum |dy| of lines that stay in their location + W_HEIGHT (height of the figure)
            + W_LANE sum (bottom - top) over the lanes + W_MOVE sum |dy| of lines that move.
     The lane term keeps a place no wider than its lines need: a place one person at a time visits gets a lane of width 0.
+    Bands per scale (plan A): the lane of a place holds the lanes of all its descendants, which a coarse scale does not
+    need. So each scale draws a place as a band centred on the place's lane, only as wide as that scale's lines need
+    (half-width h >= 0, minimised with W_LANE): the centre of a place is the same at every scale and every time, the
+    width depends on the scale. Lines of a scale lie in the band of their location; the band lies in the lane.
+    Compacting each scale on its own instead would move a place by up to tens of line gaps between scales.
     The absolute value (not the square) keeps unmoved lines exactly level."""
     import numpy as np
     from scipy import sparse
@@ -329,9 +336,14 @@ def layout_lanes(data, order="tree"):
             le([(v(("T", par)), 1), (v(("T", l)), -1)], 0); le([(v(("B", l)), 1), (v(("B", par)), -1)], 0)
         else:
             le([(v(("B", l)), 1), (v("height"), -1)], 0); le([(v(("T", l)), -1)], 0)   # 0 <= top, bottom <= height
+    occ = {}   # location node -> frames (indices of the finest dataset) where someone is below it
+    for t, f in enumerate(frames_of(fine)[1]):
+        for si in f:
+            for p in path[fine["sessions"][si]["location"]]: occ.setdefault(p, set()).add(t)
     for parent, ch in kids.items():
         sib = sorted((c for c in ch if c in used), key=lambda c: H[c])
-        for a, b in zip(sib, sib[1:]):
+        pairs = [(a, b) for i, a in enumerate(sib) for b in sib[i + 1:] if occ[a] & occ[b]] if share else list(zip(sib, sib[1:]))
+        for a, b in pairs:
             le([(v(("B", a)), 1), (v(("T", b)), -1)], -LANE_GAP[min(len(path[a]) - 1, len(LANE_GAP) - 1)])
     cost[v("height")] = W_HEIGHT
     for l in used: cost[v(("B", l))] = cost.get(v(("B", l)), 0) + W_LANE; cost[v(("T", l))] = cost.get(v(("T", l)), 0) - W_LANE
@@ -342,9 +354,16 @@ def layout_lanes(data, order="tree"):
         loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
         ses = [{c: si for si in f for c in ds["sessions"][si]["members"]} for f in frames]
         y = lambda c, t: v((name, c, t))
+        for l in {loc[t][c] for t in range(len(orders)) for c in loc[t]}:     # the band of l at this scale: centre +- h
+            h = v((name, "h", l)); cost[h] = cost.get(h, 0) + 2 * W_LANE
+            le([(h, -1)], 0)
+            le([(v(("T", l)), 2), (v(("B", l)), -1), (v(("T", l)), -1), (h, 2)], 0)   # centre - h >= top: (T+B)/2 - h >= T
         for t, o in enumerate(orders):
             for c in o:
-                le([(v(("T", loc[t][c])), 1), (y(c, t), -1)], 0); le([(y(c, t), 1), (v(("B", loc[t][c])), -1)], 0)
+                l = loc[t][c]; h = v((name, "h", l))
+                # (T+B)/2 - h <= y <= (T+B)/2 + h
+                le([(v(("T", l)), 0.5), (v(("B", l)), 0.5), (h, -1), (y(c, t), -1)], 0)
+                le([(y(c, t), 1), (v(("T", l)), -0.5), (v(("B", l)), -0.5), (h, -1)], 0)
                 if t + 1 < len(orders) and c in loc[t + 1]:
                     d = v((name, "d", c, t)); cost[d] = W_STAY if loc[t][c] == loc[t + 1][c] else W_MOVE
                     le([(y(c, t), 1), (y(c, t + 1), -1), (d, -1)], 0); le([(y(c, t), -1), (y(c, t + 1), 1), (d, -1)], 0)
@@ -362,12 +381,17 @@ def layout_lanes(data, order="tree"):
                   bounds=[(None, None)] * n, method="highs")
     assert res.status == 0, res.message
     lanes = {l: (float(res.x[var[("T", l)]]), float(res.x[var[("B", l)]])) for l in used}
+    extent = (min(a for a, b in lanes.values()), max(b for a, b in lanes.values()))
     result = {}
     for name, (t0, orders, x, trips) in out.items():
+        bands = {}
+        for (key, val) in var.items():
+            if isinstance(key, tuple) and len(key) == 3 and key[0] == name and key[1] == "h":
+                l = key[2]; c = sum(lanes[l]) / 2; hh = float(res.x[val]); bands[l] = (c - hh, c + hh)
         ys = [{c: float(res.x[var[(name, c, t)]]) for c in o} for t, o in enumerate(orders)]
         wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3)
         result[name] = {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": {"status": "solved", "violation": 0.0},
-                        "lanes": lanes, "locRank": H, "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
+                        "lanes": bands, "places": lanes, "extent": extent, "locRank": H, "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
     return result
 
 

@@ -46,7 +46,7 @@ def tradeoff(layouts):
 def run_lanes(order):
     r = layout_lanes(data, order)
     assert all(r[k]["qp"]["status"] == "solved" and r[k]["qp"]["violation"] < 1e-3 for k in KEYS), [r[k]["qp"] for k in KEYS]
-    return {k: {"timeStart": r[k]["timeStart"], "crossings": r[k]["crossings"], "time": r[k]["time"], "lanes": {str(l): v for l, v in r[k]["lanes"].items()}} for k in KEYS}
+    return {k: {"timeStart": r[k]["timeStart"], "crossings": r[k]["crossings"], "time": r[k]["time"], "lanes": {str(l): v for l, v in r[k]["lanes"].items()}, "extent": r[k]["extent"]} for k in KEYS}
 
 
 sf = run(None)
