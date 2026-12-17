@@ -298,7 +298,85 @@ def lane_order(data, H, path, kids):
     return best
 
 
-def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True):
+def lane_order_total(data, H, path, kids):
+    """Refine a location order by the crossings of the whole figures: per parent, try every order of its children
+    (up to 7) and keep the one with the fewest crossings summed over the scales, the lines placed optimally inside
+    the places (exact_orders); repeat until stable."""
+    fr = {k: frames_of(ds)[1] for k, ds in data.items()}
+    total = lambda H: sum(exact_orders(ds, fr[k], H, path)[1] for k, ds in data.items())
+    best, cur, improved = dict(H), total(H), True
+    while improved:
+        improved = False
+        for parent, ch in kids.items():
+            if not 2 <= len(ch) <= 7: continue
+            for perm in itertools.permutations(ch):
+                cand = dict(best); cand.update({c: i for i, c in enumerate(perm)})
+                if cand == best: continue
+                v = total(cand)
+                if v < cur: cur, best, improved = v, cand, True
+    return best
+
+
+def exact_orders(ds, frames, H, path):
+    """The order of lines at every frame with the fewest crossings, given the location order H (places fixed).
+    Integer program: x[t,a,b] = 1 if a is above b at frame t, for two lines in the same place at t (lines in different
+    places have the order of their places); transitivity inside a place; c >= |x[t] - x[t+1]| counts a crossing.
+    Assumes one session per place and frame, as in these datasets (a session then is the lines of a place)."""
+    import numpy as np
+    from scipy import sparse
+    from scipy.optimize import milp, LinearConstraint, Bounds
+    loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
+    assert all(len({ds["sessions"][si]["location"] for si in f}) == len(f) for f in frames), "one session per place"
+    key = lambda l: [H[p] for p in path[l]]
+    var, cost, rows, lo, hi = {}, [], [], [], []
+    def x(t, a, b):  # 1 if a above b at t: a variable, or a constant (int) when the places decide it
+        if loc[t][a] != loc[t][b]: return int(key(loc[t][a]) < key(loc[t][b]))
+        if a > b: r = x(t, b, a); return ("neg", r)
+        return ("v", var.setdefault((t, a, b), len(var)))   # a variable; a bare int is a constant
+    def lin(term):   # term -> (coef dict, constant)
+        if isinstance(term, int): return {}, term
+        if term[0] == "neg": d, c0 = lin(term[1]); return {k: -v for k, v in d.items()}, 1 - c0
+        return {term[1]: 1}, 0
+    cvars = []
+    for t in range(len(frames) - 1):
+        for a, b in itertools.combinations(sorted(set(loc[t]) & set(loc[t + 1])), 2):
+            (d0, c0), (d1, c1) = lin(x(t, a, b)), lin(x(t + 1, a, b))
+            if not d0 and not d1: cost.append(("const", int(c0 != c1))); continue
+            k = len(cvars); cvars.append(k)
+            for sgn in (1, -1):   # c >= sgn (x0 - x1)
+                coef = {("x", i): sgn * v for i, v in d0.items()}
+                for i, v in d1.items(): coef[("x", i)] = coef.get(("x", i), 0) - sgn * v
+                coef[("c", k)] = -1
+                rows.append(coef); lo.append(-np.inf); hi.append(-sgn * (c0 - c1))
+    for t, f in enumerate(frames):        # transitivity inside a place
+        by = {}
+        for c in loc[t]: by.setdefault(loc[t][c], []).append(c)
+        for mem in by.values():
+            for a, b, c in itertools.combinations(sorted(mem), 3):
+                ab, bc, ac = var[(t, a, b)], var[(t, b, c)], var[(t, a, c)]
+                rows.append({("x", ab): 1, ("x", bc): 1, ("x", ac): -1}); lo.append(0); hi.append(1)
+    nx, nc = len(var), len(cvars)
+    col = lambda k: k[1] if k[0] == "x" else nx + k[1]
+    A = sparse.lil_matrix((len(rows), nx + nc))
+    for i, coef in enumerate(rows):
+        for k, v in coef.items(): A[i, col(k)] = v
+    cvec = np.concatenate([np.zeros(nx), np.ones(nc)])
+    if nx + nc:
+        res = milp(cvec, constraints=LinearConstraint(A.tocsr(), lo, hi) if rows else None, integrality=np.ones(nx + nc),
+                   bounds=Bounds(0, 1))
+        assert res.status == 0, res.message
+        xs = res.x
+    else: xs = np.zeros(0)   # every order is decided by the places
+    orders = []
+    for t, f in enumerate(frames):
+        cs = list(loc[t])
+        above = lambda a, b: (lambda d, c0: c0 + sum(v * round(xs[i]) for i, v in d.items()))(*lin(x(t, a, b)))
+        orders.append(sorted(cs, key=lambda c: (key(loc[t][c]), -sum(above(c, o) for o in cs if o != c and loc[t][o] == loc[t][c]))))
+    crossings = sum(crossings_between(a, b) for a, b in zip(orders, orders[1:]))
+    return orders, crossings
+
+
+def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True, exact=True):
     """Nested lanes for all scales at once. data: {scale name: dataset}, all with the same location tree.
     shift (plan B): None keeps every coarse band centred on its lane (plan A). A number w lets a coarser scale
     move its bands: each coarser scale gets its own bands in the same order, with the same gaps, its own height
@@ -326,7 +404,7 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True):
     fine = max(data.values(), key=lambda ds: len({s["location"] for s in ds["sessions"]}))
     kids, path = tree_index(fine["locationTree"])
     if order == "tree": H = {c: i for ch in kids.values() for i, c in enumerate(ch)}
-    else: H = lane_order(data, order_locations(fine, frames_of(fine)[1])[0], path, kids)
+    else: H = lane_order_total(data, lane_order(data, order_locations(fine, frames_of(fine)[1])[0], path, kids), path, kids)
     used = {p for s in fine["sessions"] for p in path[s["location"]]}
     var = {}
     def v(key):
@@ -356,7 +434,8 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True):
     out = {}
     for name, ds in data.items():
         t0, frames = frames_of(ds)
-        orders, x, trips = order_frames(ds, frames, H, path, kids, None)
+        if exact: orders, x = exact_orders(ds, frames, H, path); trips = 0
+        else: orders, x, trips = order_frames(ds, frames, H, path, kids, None)
         loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
         ses = [{c: si for si in f for c in ds["sessions"][si]["members"]} for f in frames]
         y = lambda c, t: v((name, c, t))
