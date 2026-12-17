@@ -296,8 +296,12 @@ def lane_order(data, H, path, kids):
     return best
 
 
-def layout_lanes(data, order="tree", share=False):
+def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True):
     """Nested lanes for all scales at once. data: {scale name: dataset}, all with the same location tree.
+    shift (plan B): None keeps every coarse band centred on its lane (plan A). A number w lets a coarser scale
+    move its bands: each coarser scale gets its own bands in the same order, with the same gaps, its own height
+    (minimised with W_HEIGHT), and w |centre of the band - centre of the lane| per place. in_lane True keeps
+    every band inside the place's lane (the place never leaves its own range).
     share True: two sibling lanes that are never occupied at the same time may overlap (their bands are never drawn
     at the same time), so a parent need not hold every child side by side.
     order "tree": the lanes follow the order of the location tree as given (e.g. north to south), so the height
@@ -354,16 +358,37 @@ def layout_lanes(data, order="tree", share=False):
         loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
         ses = [{c: si for si in f for c in ds["sessions"][si]["members"]} for f in frames]
         y = lambda c, t: v((name, c, t))
-        for l in {loc[t][c] for t in range(len(orders)) for c in loc[t]}:     # the band of l at this scale: centre +- h
+        places = {loc[t][c] for t in range(len(orders)) for c in loc[t]}
+        if shift is not None and ds is not fine:                              # plan B: free bands at a coarser scale
+            bt = lambda l: v((name, "bt", l)); bb = lambda l: v((name, "bb", l))
+            top, bot = v((name, "top")), v((name, "bot")); cost[bot] = cost.get(bot, 0) + W_HEIGHT; cost[top] = cost.get(top, 0) - W_HEIGHT
+            for l in places:
+                le([(bt(l), 1), (bb(l), -1)], 0); le([(top, 1), (bt(l), -1)], 0); le([(bb(l), 1), (bot, -1)], 0)
+                cost[bb(l)] = cost.get(bb(l), 0) + W_LANE; cost[bt(l)] = cost.get(bt(l), 0) - W_LANE
+                a = v((name, "shift", l)); cost[a] = shift                     # a >= |(bt+bb)/2 - (T+B)/2|
+                le([(bt(l), .5), (bb(l), .5), (v(("T", l)), -.5), (v(("B", l)), -.5), (a, -1)], 0)
+                le([(bt(l), -.5), (bb(l), -.5), (v(("T", l)), .5), (v(("B", l)), .5), (a, -1)], 0)
+                if in_lane: le([(v(("T", l)), 1), (bt(l), -1)], 0); le([(bb(l), 1), (v(("B", l)), -1)], 0)
+            seq = sorted(places, key=lambda l: [H[p] for p in path[l]])
+            for a_, b_ in zip(seq, seq[1:]):
+                depth = next(i for i, (x1, x2) in enumerate(zip(path[a_], path[b_])) if x1 != x2)
+                le([(bb(a_), 1), (bt(b_), -1)], -LANE_GAP[min(depth, len(LANE_GAP) - 1)])
+            band_of = lambda l: ([(bt(l), 1)], [(bb(l), 1)])
+        else:
+            band_of = None
+        for l in ([] if band_of else places):                                 # plan A: the band of l = centre of the lane +- h
             h = v((name, "h", l)); cost[h] = cost.get(h, 0) + 2 * W_LANE
             le([(h, -1)], 0)
             le([(v(("T", l)), 2), (v(("B", l)), -1), (v(("T", l)), -1), (h, 2)], 0)   # centre - h >= top: (T+B)/2 - h >= T
         for t, o in enumerate(orders):
             for c in o:
-                l = loc[t][c]; h = v((name, "h", l))
-                # (T+B)/2 - h <= y <= (T+B)/2 + h
-                le([(v(("T", l)), 0.5), (v(("B", l)), 0.5), (h, -1), (y(c, t), -1)], 0)
-                le([(y(c, t), 1), (v(("T", l)), -0.5), (v(("B", l)), -0.5), (h, -1)], 0)
+                l = loc[t][c]
+                if band_of:
+                    le([(v((name, "bt", l)), 1), (y(c, t), -1)], 0); le([(y(c, t), 1), (v((name, "bb", l)), -1)], 0)
+                else:
+                    h = v((name, "h", l))           # (T+B)/2 - h <= y <= (T+B)/2 + h
+                    le([(v(("T", l)), 0.5), (v(("B", l)), 0.5), (h, -1), (y(c, t), -1)], 0)
+                    le([(y(c, t), 1), (v(("T", l)), -0.5), (v(("B", l)), -0.5), (h, -1)], 0)
                 if t + 1 < len(orders) and c in loc[t + 1]:
                     d = v((name, "d", c, t)); cost[d] = W_STAY if loc[t][c] == loc[t + 1][c] else W_MOVE
                     le([(y(c, t), 1), (y(c, t + 1), -1), (d, -1)], 0); le([(y(c, t), -1), (y(c, t + 1), 1), (d, -1)], 0)
@@ -388,10 +413,13 @@ def layout_lanes(data, order="tree", share=False):
         for (key, val) in var.items():
             if isinstance(key, tuple) and len(key) == 3 and key[0] == name and key[1] == "h":
                 l = key[2]; c = sum(lanes[l]) / 2; hh = float(res.x[val]); bands[l] = (c - hh, c + hh)
+            if isinstance(key, tuple) and len(key) == 3 and key[0] == name and key[1] == "bt":
+                l = key[2]; bands[l] = (float(res.x[val]), float(res.x[var[(name, "bb", l)]]))
+        ext = (extent[0], max(b for a, b in bands.values()) if (shift is not None and data[name] is not fine) else extent[1])
         ys = [{c: float(res.x[var[(name, c, t)]]) for c in o} for t, o in enumerate(orders)]
         wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3)
         result[name] = {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": {"status": "solved", "violation": 0.0},
-                        "lanes": bands, "places": lanes, "extent": extent, "locRank": H, "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
+                        "lanes": bands, "places": lanes, "extent": ext, "locRank": H, "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
     return result
 
 
