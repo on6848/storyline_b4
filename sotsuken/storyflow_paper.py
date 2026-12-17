@@ -340,11 +340,14 @@ def lane_order_total(data, H, path, kids, only_depth=None):
     return best
 
 
-def exact_orders(ds, frames, H, path):
+def exact_orders(ds, frames, H, path, entry_rule=True):
     """The order of lines at every frame with the fewest crossings, given the location order H (places fixed).
     Integer program: x[t,a,b] = 1 if a is above b at frame t, for two lines in the same place at t (lines in different
     places have the order of their places); transitivity inside a place; c >= |x[t] - x[t+1]| counts a crossing.
-    Assumes one session per place and frame, as in these datasets (a session then is the lines of a place)."""
+    Assumes one session per place and frame, as in these datasets (a session then is the lines of a place).
+    entry_rule True: among the orders with the fewest crossings, prefer Tanahashi & Ma's placement (2012, 5.3): a line
+    that enters a place from a place above goes above the lines that stay there, one from below goes below them.
+    Each break of the rule costs eps < 1 / (number of such pairs), so it never trades a crossing."""
     import numpy as np
     from scipy import sparse
     from scipy.optimize import milp, LinearConstraint, Bounds
@@ -378,12 +381,25 @@ def exact_orders(ds, frames, H, path):
             for a, b, c in itertools.combinations(sorted(mem), 3):
                 ab, bc, ac = var[(t, a, b)], var[(t, b, c)], var[(t, a, c)]
                 rows.append({("x", ab): 1, ("x", bc): 1, ("x", ac): -1}); lo.append(0); hi.append(1)
+    rule = []          # (variable term that should be 1, ...) for every entering line and staying line of a place
+    if entry_rule:
+        for t in range(1, len(frames)):
+            for c in loc[t]:
+                if c not in loc[t - 1] or loc[t - 1][c] == loc[t][c]: continue
+                from_above = key(loc[t - 1][c]) < key(loc[t][c])
+                for o in loc[t]:
+                    if o != c and loc[t][o] == loc[t][c] and o in loc[t - 1] and loc[t - 1][o] == loc[t][c]:
+                        rule.append(x(t, c, o) if from_above else x(t, o, c))     # c above o / o above c
     nx, nc = len(var), len(cvars)
     col = lambda k: k[1] if k[0] == "x" else nx + k[1]
     A = sparse.lil_matrix((len(rows), nx + nc))
     for i, coef in enumerate(rows):
         for k, v in coef.items(): A[i, col(k)] = v
     cvec = np.concatenate([np.zeros(nx), np.ones(nc)])
+    eps = 1.0 / (len(rule) + 1)
+    for term in rule:                       # cost eps * (1 - term)
+        d, c0 = lin(term)
+        for i, vv in d.items(): cvec[i] -= eps * vv
     if nx + nc:
         res = milp(cvec, constraints=LinearConstraint(A.tocsr(), lo, hi) if rows else None, integrality=np.ones(nx + nc),
                    bounds=Bounds(0, 1))
@@ -532,6 +548,107 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True, exac
         wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3)
         result[name] = {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": {"status": "solved", "violation": 0.0},
                         "lanes": bands, "places": lanes, "extent": ext, "locRank": H, "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
+    return result
+
+
+W_DRIFT = 10.0   # a band that moves between two times costs this much per unit
+
+
+def layout_flex(data, order="crossings", tau=2 * D_IN, fixed_fine=False):
+    # tau: one number for every scale, or {scale name: number} (e.g. larger for coarser scales, which have fewer bands)
+    # fixed_fine True: the finest scale keeps one fixed lane per place for all times (it has the most bands, so its
+    # places must not move); its lane centres are the references, and only the coarser scales move within tau.
+    """Nested places whose bands may move a little over time (order kept, position near a reference).
+    Every location node gets one reference height R, the same at every scale: the references keep the location
+    order, leaves at least d_in apart, and a parent's reference lies between its first and last leaf. At each scale
+    and time, the band of an occupied place is centred within tau of its reference and is only as wide as its lines
+    at that time; bands of the places occupied at the same time keep the order with the gaps of their level.
+    Bands of empty places are not drawn and need no room, so the figure can be lower than with fixed lanes.
+      min W_STAY |dy| (staying lines) + W_HEIGHT (height of each scale) + W_LANE (band widths)
+          + W_DRIFT |band centre moves between times| + W_MOVE |dy| (moving lines)."""
+    import numpy as np
+    from scipy import sparse
+    from scipy.optimize import linprog
+    fine = max(data.values(), key=lambda ds: len({s["location"] for s in ds["sessions"]}))
+    kids, path = tree_index(fine["locationTree"])
+    if order == "geo": H = lane_order_total(data, geo_order(fine, kids, path), path, kids, only_depth=3)
+    else: H = lane_order_total(data, lane_order(data, order_locations(fine, frames_of(fine)[1])[0], path, kids), path, kids)
+    used = {p for s in fine["sessions"] for p in path[s["location"]]}
+    key = lambda l: [H[p] for p in path[l]]
+    var, cost, ub, ub_b, eq, eq_b = {}, {}, [], [], [], []
+    v = lambda k: var.setdefault(k, len(var))
+    le = lambda coef, b: (ub.append(coef), ub_b.append(b))
+    def gap_of(a, b):   # least gap between places a and b, by the level where their paths part
+        if a == b: return D_OUT
+        if path[a][:-1] == path[b][:-1]: return D_SIB
+        depth = next((i for i, (p1, p2) in enumerate(zip(path[a], path[b])) if p1 != p2), len(path[a]) - 1)
+        return LANE_GAP[min(depth, len(LANE_GAP) - 1)]
+    leaves = sorted((l for l in used if not any(c in used for c in kids.get(l, []))), key=key)
+    for a, b in zip(leaves, leaves[1:]): le([(v(("R", a)), 1), (v(("R", b)), -1)], -D_IN)
+    for l in used:
+        below = [x for x in leaves if l in path[x]]
+        if l not in below:
+            le([(v(("R", below[0])), 1), (v(("R", l)), -1)], 0); le([(v(("R", l)), 1), (v(("R", below[-1])), -1)], 0)
+    le([(v(("R", leaves[0])), -1)], 0)                                       # references start at 0
+    out = {}
+    for name, ds in data.items():
+        t0, frames = frames_of(ds)
+        orders, x = exact_orders(ds, frames, H, path)
+        loc = [{c: ds["sessions"][si]["location"] for si in f for c in ds["sessions"][si]["members"]} for f in frames]
+        ses = [{c: si for si in f for c in ds["sessions"][si]["members"]} for f in frames]
+        y = lambda c, t: v((name, c, t)); top, bot = v((name, "top")), v((name, "bot"))
+        tau_s = tau[name] if isinstance(tau, dict) else tau
+        if fixed_fine and ds is fine:                  # one lane per place: same band at every time, places in order
+            for l in leaves:
+                LT, LB = v(("LT", l)), v(("LB", l))
+                le([(LT, 1), (LB, -1)], 0); le([(top, 1), (LT, -1)], 0); le([(LB, 1), (bot, -1)], 0)
+                cost[LB] = cost.get(LB, 0) + W_LANE; cost[LT] = cost.get(LT, 0) - W_LANE
+                eq.append([(LT, .5), (LB, .5), (v(("R", l)), -1)]); eq_b.append(0)       # reference = lane centre
+            for a_, b_ in zip(leaves, leaves[1:]): le([(v(("LB", a_)), 1), (v(("LT", b_)), -1)], -gap_of(a_, b_))
+        cost[bot] = cost.get(bot, 0) + W_HEIGHT; cost[top] = cost.get(top, 0) - W_HEIGHT
+        for t, o in enumerate(orders):
+            occ = sorted({loc[t][c] for c in o}, key=key)
+            for l in occ:
+                bt, bb, R = v((name, "bt", l, t)), v((name, "bb", l, t)), v(("R", l))
+                if fixed_fine and ds is fine:
+                    eq.append([(bt, 1), (v(("LT", l)), -1)]); eq_b.append(0); eq.append([(bb, 1), (v(("LB", l)), -1)]); eq_b.append(0)
+                le([(bt, 1), (bb, -1)], 0); le([(top, 1), (bt, -1)], 0); le([(bb, 1), (bot, -1)], 0)
+                cost[bb] = cost.get(bb, 0) + W_LANE; cost[bt] = cost.get(bt, 0) - W_LANE
+                le([(bt, .5), (bb, .5), (R, -1)], tau_s); le([(bt, -.5), (bb, -.5), (R, 1)], tau_s)      # |centre - R| <= tau
+                if t + 1 < len(orders) and l in {loc[t + 1][c] for c in orders[t + 1]}:
+                    d = v((name, "drift", l, t)); cost[d] = W_DRIFT
+                    bt2, bb2 = v((name, "bt", l, t + 1)), v((name, "bb", l, t + 1))
+                    le([(bt, .5), (bb, .5), (bt2, -.5), (bb2, -.5), (d, -1)], 0); le([(bt, -.5), (bb, -.5), (bt2, .5), (bb2, .5), (d, -1)], 0)
+            for a_, b_ in zip(occ, occ[1:]):
+                le([(v((name, "bb", a_, t)), 1), (v((name, "bt", b_, t)), -1)], -gap_of(a_, b_))
+            for c in o:
+                l = loc[t][c]
+                le([(v((name, "bt", l, t)), 1), (y(c, t), -1)], 0); le([(y(c, t), 1), (v((name, "bb", l, t)), -1)], 0)
+                if t + 1 < len(orders) and c in loc[t + 1]:
+                    dd = v((name, "d", c, t)); cost[dd] = W_STAY if loc[t][c] == loc[t + 1][c] else W_MOVE
+                    le([(y(c, t), 1), (y(c, t + 1), -1), (dd, -1)], 0); le([(y(c, t), -1), (y(c, t + 1), 1), (dd, -1)], 0)
+            for a_, b_ in zip(o, o[1:]):
+                if ses[t][a_] == ses[t][b_]: eq.append([(y(b_, t), 1), (y(a_, t), -1)]); eq_b.append(D_IN)
+                else: le([(y(b_, t), -1), (y(a_, t), 1)], -gap_of(loc[t][a_], loc[t][b_]))
+        out[name] = (t0, orders, x, loc)
+    n = len(var)
+    def mat(rows):
+        r, c, d = zip(*[(i, k, val) for i, coef in enumerate(rows) for k, val in coef])
+        return sparse.csr_matrix((d, (r, c)), shape=(len(rows), n))
+    cvec = np.zeros(n)
+    for k, w in cost.items(): cvec[k] = w
+    res = linprog(cvec, A_ub=mat(ub), b_ub=ub_b, A_eq=mat(eq) if eq else None, b_eq=eq_b if eq else None, bounds=[(None, None)] * n, method="highs")
+    assert res.status == 0, res.message
+    X = res.x; ref = {l: float(X[var[("R", l)]]) for l in used}
+    lo = min(float(X[var[(name, "top")]]) for name in data)
+    result = {}
+    for name, (t0, orders, x, loc) in out.items():
+        ys = [{c: float(X[var[(name, c, t)]]) for c in o} for t, o in enumerate(orders)]
+        bands_t = [{l: (float(X[var[(name, "bt", l, t)]]), float(X[var[(name, "bb", l, t)]])) for l in {loc[t][c] for c in o}} for t, o in enumerate(orders)]
+        wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3)
+        result[name] = {"timeStart": t0, "crossings": x, "wiggles": wig, "qp": {"status": "solved", "violation": 0.0}, "ref": ref,
+                        "bandsT": bands_t, "extent": (lo, float(X[var[(name, "bot")]])), "locRank": H,
+                        "time": [{"order": o, "y": yy} for o, yy in zip(orders, ys)]}
     return result
 
 
