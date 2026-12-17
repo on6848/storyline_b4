@@ -36,7 +36,8 @@
     .alpha input[type=range] { width: min(360px, 70vw); accent-color: var(--navy); height: 32px; }
     .alpha output { font-size: 20px; font-weight: 700; color: var(--navy); min-width: 3.2em; font-variant-numeric: tabular-nums; }
     .ends { display: flex; justify-content: space-between; gap: 16px; width: min(560px, 90vw); font-size: 13px; color: var(--sub); margin-left: calc(2.2em + 12px); }
-    .fig { margin-bottom: 28px; }
+    #figs { display: grid; gap: 0 20px; align-items: start; margin: 0 calc(12px - max(5vw, 16px)); } /* side by side, nearly the full window width */
+    .fig { margin-bottom: 28px; min-width: 0; }
     .fig .scroll { overflow-x: auto; }
     .fig svg { display: block; }
     .fig svg text { font-family: inherit; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
@@ -103,7 +104,7 @@
     <p class="note"><b>提案手法</b>は、StoryFlow の場所の順番の決め方だけを変える。各時刻で、同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順で、K(候補, R) は、候補が R と上下を逆にする線の組の割合（その候補が生む交差）である。H は StoryFlow が決める場所の順番（階層順序）で、K(候補, H) は候補と H の Kendall 距離である。α = 1 では場所の順番が H に固定され、StoryFlow と同じ配置になる。α = 0 では、隣の時刻との交差が最も少ない並べ方が選ばれる。セッションと人物の並べ方、線の高さの決め方は StoryFlow と同じである。</p>
     <div id="msg">レイアウトを読み込み中…</div>
     <div id="figs"></div>
-    <p class="note">線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
+    <p class="note">3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -192,7 +193,7 @@
           groups[i].forEach(function (mem) { mem.forEach(function (c) { if (y[c] !== undefined) { lo = Math.min(lo, y[c]); hi = Math.max(hi, y[c]); } }); });
           return y;
         });
-        var gutter = 60, W = Math.max(84, Math.floor((width - gutter - 60) / n)), top = 40;
+        var gutter = 60, W = Math.max(30, Math.floor((width - gutter - 34) / n)), top = 40;
         var X = function (i) { return gutter + i * W; }, gap = Math.min(16, W * 0.22), pad = 11, out = [], names = [];
         var Y = yRaw.map(function (y) { var o = {}; Object.keys(y).forEach(function (c) { o[c] = top + (y[c] - lo) * k; }); return o; });
         var H = top + (hi - lo) * k + 96;
@@ -248,7 +249,7 @@
         out.push('<path d="M' + gutter + " " + ay + "H" + (x1 + 8) + '" stroke="var(--sub)" stroke-width="3"/><path d="M' + (x1 + 4) + " " + (ay - 8) + "L" + (x1 + 20) + " " + ay + "L" + (x1 + 4) + " " + (ay + 8) + 'Z" fill="var(--sub)"/>');
         for (var i2 = 0; i2 < n; i2++) {
           if (i2 > 0) out.push('<path d="M' + X(i2) + " " + (ay - 6) + "V" + (ay + 6) + '" stroke="var(--sub)" stroke-width="2"/>');
-          out.push('<text x="' + (X(i2) + W / 2) + '" y="' + (ay + 24) + '" text-anchor="middle" font-size="15" fill="var(--ink)">時刻 ' + (t0 + i2 + 1) + "</text>");
+          out.push('<text x="' + (X(i2) + W / 2) + '" y="' + (ay + 24) + '" text-anchor="middle" font-size="15" fill="var(--ink)">' + (W < 64 ? "" : "時刻 ") + (t0 + i2 + 1) + "</text>"); // narrow columns: the number only
         }
         out.push('<text x="' + (x1 + 22) + '" y="' + (ay - 12) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">時間</text>');
         return '<svg width="' + (x1 + 30) + '" height="' + Math.ceil(H) + '" role="img" aria-label="' + esc(r.name) + 'の粒度のStoryline">' + out.join("") + "</svg>";
@@ -357,7 +358,10 @@
       }
       function verLabel(alpha) { return VER_NAME[ver] + (ver === "storyflow" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
       function showFigs(alpha) {
-        var res = runAll(alpha), m = metrics(res), width = byId("figs").clientWidth || 900, c = annotate(res);
+        var res = runAll(alpha), m = metrics(res), c = annotate(res);
+        var cols = window.matchMedia("(max-width: 900px)").matches ? 1 : (c ? 2 : 3); // side by side; one column on narrow screens
+        var width = Math.floor(((byId("figs").clientWidth || 900) - 20 * (cols - 1)) / cols);
+        byId("figs").style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
         byId("figs").innerHTML = res.map(function (r, i) {
           if (c && CMP.indexOf(i) < 0) return "";
           return '<div class="fig">' + (c ? cmpHead(c, r.name) : "") + '<h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + verLabel(alpha) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
