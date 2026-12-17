@@ -3,7 +3,7 @@
     .venv/bin/python build_paper.py mixed layouts_mixed.json
 versions.storyflow: StoryFlow as in the paper (no α; the same layout under every α key, so the page reads both alike).
 versions.swap:      the per-frame location order for α = 0.00 .. 1.00 by 0.05.
-versions.proposed:  the proposed method, nested lanes in the order of the location tree (no α): each scale carries
+versions.proposed:  the proposed method, nested lanes in geographic order (regions, prefectures north to south; no α): each scale carries
                     "lanes" = {location id: [top, bottom]}, the same for all scales.
 versions.proposed_x: the same with the lanes in the order with the fewest crossings.
 tradeoff: per adjacent pair of scales and α, the crossings of the two figures (also divided by their maximum
@@ -50,7 +50,7 @@ def run_lanes(order):
 
 
 sf = run(None)
-ln, lx = run_lanes("tree"), run_lanes("crossings")
+ln, lx = run_lanes("geo"), run_lanes("crossings")
 lanes, lanes_x = {f"{a:.2f}": ln for a in ALPHAS}, {f"{a:.2f}": lx for a in ALPHAS}
 storyflow = {f"{a:.2f}": sf for a in ALPHAS}
 swap = {f"{a:.2f}": run(a) for a in ALPHAS}

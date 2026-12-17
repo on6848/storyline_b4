@@ -298,7 +298,28 @@ def lane_order(data, H, path, kids):
     return best
 
 
-def lane_order_total(data, H, path, kids):
+# geographic order, north to south: regions, and prefectures by their JIS code (01 北海道 ... 47 沖縄県)
+GEO_REGION = ["北海道", "東北", "関東", "中部", "関西", "近畿", "中国", "四国", "九州", "沖縄"]
+GEO_PREF = {n: i for i, n in enumerate("北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 "
+    "新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 "
+    "広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県".split())}
+
+
+def geo_order(fine, kids, path):
+    """Regions and prefectures in geographic order (names not in the tables keep the order of the tree)."""
+    name = {l["id"]: l["name"] for l in fine["locations"]}
+    H = {c: i for ch in kids.values() for i, c in enumerate(ch)}
+    for parent, ch in kids.items():
+        def rank(c):
+            n = name.get(c, "")
+            if len(path.get(c, [])) == 1 and n in GEO_REGION: return (0, GEO_REGION.index(n))
+            if len(path.get(c, [])) == 2 and n in GEO_PREF: return (0, GEO_PREF[n])
+            return (1, H[c])
+        for i, c in enumerate(sorted(ch, key=rank)): H[c] = i
+    return H
+
+
+def lane_order_total(data, H, path, kids, only_depth=None):
     """Refine a location order by the crossings of the whole figures: per parent, try every order of its children
     (up to 7) and keep the one with the fewest crossings summed over the scales, the lines placed optimally inside
     the places (exact_orders); repeat until stable."""
@@ -309,6 +330,7 @@ def lane_order_total(data, H, path, kids):
         improved = False
         for parent, ch in kids.items():
             if not 2 <= len(ch) <= 7: continue
+            if only_depth is not None and len(path.get(ch[0], [])) != only_depth: continue   # reorder this level only
             for perm in itertools.permutations(ch):
                 cand = dict(best); cand.update({c: i for i, c in enumerate(perm)})
                 if cand == best: continue
@@ -384,6 +406,7 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True, exac
     every band inside the place's lane (the place never leaves its own range).
     share True: two sibling lanes that are never occupied at the same time may overlap (their bands are never drawn
     at the same time), so a parent need not hold every child side by side.
+    order "geo": regions and prefectures north to south (geo_order), cities in the order with the fewest crossings.
     order "tree": the lanes follow the order of the location tree as given (e.g. north to south), so the height
     in the figure has a geographic meaning. order "crossings": the order with the fewest crossings (lane_order).
     One linear program places the lanes (the same for every scale) and the lines of every scale:
@@ -404,6 +427,7 @@ def layout_lanes(data, order="tree", share=False, shift=30.0, in_lane=True, exac
     fine = max(data.values(), key=lambda ds: len({s["location"] for s in ds["sessions"]}))
     kids, path = tree_index(fine["locationTree"])
     if order == "tree": H = {c: i for ch in kids.values() for i, c in enumerate(ch)}
+    elif order == "geo": H = lane_order_total(data, geo_order(fine, kids, path), path, kids, only_depth=3)   # cities only
     else: H = lane_order_total(data, lane_order(data, order_locations(fine, frames_of(fine)[1])[0], path, kids), path, kids)
     used = {p for s in fine["sessions"] for p in path[s["location"]]}
     var = {}
