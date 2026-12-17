@@ -30,6 +30,7 @@
     .seg button[aria-pressed=true] { background: var(--navy); color: #fff; }
     button { font: inherit; font-size: 15px; padding: 5px 14px; border: 1px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); cursor: pointer; min-height: 36px; }
     button:hover { background: #EAF0F6; }
+    button:disabled { opacity: .45; cursor: default; }
     button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .alpha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .alpha label { font-weight: 700; }
@@ -92,6 +93,9 @@
       <div class="seg" id="verSeg"><span>手法</span>
         <button data-v="proposed">提案手法</button><button data-v="storyflow">StoryFlow</button>
       </div>
+      <div class="seg" id="viewSeg"><span>並べ方</span>
+        <button data-m="scales">3つの粒度を横に</button><button data-m="ab">α = 0 と α = 1 を左右に</button>
+      </div>
       <div class="seg" id="cmpSeg"><span>比較</span>
         <button data-c="">なし</button><button data-c="0,1">市区町村 × 都道府県</button><button data-c="1,2">都道府県 × 地方</button><button data-c="0,2">市区町村 × 地方</button>
       </div>
@@ -104,7 +108,7 @@
     <p class="note"><b>提案手法</b>は、StoryFlow の場所の順番の決め方だけを変える。各時刻で、同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順で、K(候補, R) は、候補が R と上下を逆にする線の組の割合（その候補が生む交差）である。H は StoryFlow が決める場所の順番（階層順序）で、K(候補, H) は候補と H の Kendall 距離である。α = 1 では場所の順番が H に固定され、StoryFlow と同じ配置になる。α = 0 では、隣の時刻との交差が最も少ない並べ方が選ばれる。セッションと人物の並べ方、線の高さの決め方は StoryFlow と同じである。</p>
     <div id="msg">レイアウトを読み込み中…</div>
     <div id="figs"></div>
-    <p class="note">3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
+    <p class="note">並べ方を「α = 0 と α = 1 を左右に」にすると、粒度ごとに、左に提案手法の α = 0、右に α = 1（StoryFlow と同じ配置）の図が並ぶ。このとき、α のスライダーと手法の選択は図に効かない。3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -168,8 +172,8 @@
         for (var t = s0; t < e; t++) { var k = kendall(a.time[t - a.timeStart].order, b.time[t - b.timeStart].order); if (k !== null) { sum += k; cnt++; } }
         return { aName: an, bName: bn, kendallAvg: cnt ? sum / cnt : null, crossingsTotal: a.crossings + b.crossings, overlap: cnt };
       }
-      function runAll(alpha) {
-        var set = L.versions[ver].layouts[alpha.toFixed(2)];
+      function runAll(alpha, v) {
+        var set = L.versions[v || ver].layouts[alpha.toFixed(2)];
         return SCALES.map(function (sc) { return { name: sc.name, ds: data[sc.key], data: set[sc.key] }; });
       }
       function metrics(res) {
@@ -357,12 +361,25 @@
         byId("treeCap").textContent = "図0　このデータの location tree。箱の色は、Storyline の背景帯の色と同じ。粒度を地方・都道府県・市区町村のどれにしても、この木を使う。";
       }
       function verLabel(alpha) { return VER_NAME[ver] + (ver === "storyflow" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
+      var VIEW = "scales"; // "scales": the three scales side by side; "ab": per scale, α = 0 on the left and α = 1 on the right
+      function showAB() {
+        var A = runAll(0, "proposed"), B = runAll(1, "proposed"), narrow = window.matchMedia("(max-width: 900px)").matches, cols = narrow ? 1 : 2;
+        var width = Math.floor(((byId("figs").clientWidth || 900) - 20 * (cols - 1)) / cols), o = [];
+        byId("figs").style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+        A.forEach(function (a, i) {
+          [[a, "α = 0（提案手法）"], [B[i], "α = 1（StoryFlow）"]].forEach(function (q) {
+            o.push('<div class="fig"><h3>' + esc(q[0].name) + "　" + q[1] + '</h3><div class="scroll">' + draw(q[0], width) + '</div><p class="cap">' + esc(q[0].name) + "の粒度、" + q[1] + "、線の交差 " + q[0].data.crossings + " 回</p></div>");
+          });
+        });
+        byId("figs").innerHTML = o.join("");
+      }
       function showFigs(alpha) {
-        var res = runAll(alpha), m = metrics(res), c = annotate(res);
+        var res = runAll(alpha), m = metrics(res), c = VIEW === "ab" ? (res.forEach(function (r) { r.ann = null; }), null) : annotate(res);
         var cols = window.matchMedia("(max-width: 900px)").matches ? 1 : (c ? 2 : 3); // side by side; one column on narrow screens
         var width = Math.floor(((byId("figs").clientWidth || 900) - 20 * (cols - 1)) / cols);
         byId("figs").style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
-        byId("figs").innerHTML = res.map(function (r, i) {
+        if (VIEW === "ab") showAB();
+        else byId("figs").innerHTML = res.map(function (r, i) {
           if (c && CMP.indexOf(i) < 0) return "";
           return '<div class="fig">' + (c ? cmpHead(c, r.name) : "") + '<h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + verLabel(alpha) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
         }).join("");
@@ -371,7 +388,7 @@
         last = alpha; drawCharts();
       }
 
-      // ---- trade-off: computed by precompute.js as the thesis demo's renderTradeoffChart ----
+      // ---- trade-off per α, computed by build_paper.py ----
       var WEIGHTS = [0, 0.2, 0.4, 0.6, 0.8, 1.0], pairs = null;
       function lineChart(svg, pts) {
         var w = svg.clientWidth || 420, h = 260, L = 44, R = 132, T = 16, B = 44;
@@ -422,6 +439,14 @@
         if (last !== null) showFigs(last);
       }
       byId("cmpSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setCmp(b.dataset.c); }; });
+      function setView(m) {
+        VIEW = m;
+        byId("viewSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === m)); });
+        byId("cmpSeg").querySelectorAll("button").forEach(function (b) { b.disabled = m === "ab"; }); // the comparison marks belong to the scales view
+        if (last !== null) showFigs(last);
+      }
+      byId("viewSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setView(b.dataset.m); }; });
+      setView("scales");
       setCmp("");
       new ResizeObserver(function () { if (last !== null) { showFigs(last); } }).observe(byId("figs"));
 
