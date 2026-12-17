@@ -35,7 +35,7 @@
     .alpha label { font-weight: 700; }
     .alpha input[type=range] { width: min(360px, 70vw); accent-color: var(--navy); height: 32px; }
     .alpha output { font-size: 20px; font-weight: 700; color: var(--navy); min-width: 3.2em; font-variant-numeric: tabular-nums; }
-    .ends { display: flex; justify-content: space-between; width: min(360px, 70vw); font-size: 13px; color: var(--sub); margin-left: calc(2.2em + 12px); }
+    .ends { display: flex; justify-content: space-between; gap: 16px; width: min(560px, 90vw); font-size: 13px; color: var(--sub); margin-left: calc(2.2em + 12px); }
     .fig { margin-bottom: 28px; }
     .fig .scroll { overflow-x: auto; }
     .fig svg { display: block; }
@@ -69,8 +69,14 @@
     <div class="rule"></div>
     <h1>複数粒度のStoryline：StoryFlow と提案手法</h1>
     <p class="lead">同じ移動のデータを、<b>市区町村・都道府県・地方</b>の3つの粒度のStorylineで描く。<b>StoryFlow</b>は場所の順番を全時刻で固定する。<b>提案手法</b>は場所の順番を時刻ごとに入れ替えて、線の交差を減らす。<b>重み α</b>で、交差の少なさと場所の順番の安定のどちらを優先するかを調整する。</p>
-    <p class="note"><b>合成データ</b>（既定）：5つの地方・8つの都道府県・13の市区町村を、10人が8時刻のあいだ移動するデータである（gen_dataset.py が作る。seed 13）。各人は、地方の異なる2つの市区町村を行き来する。<b>3地方のデータ</b>は、北海道・関東・関西の3つの地方を10人が8時刻のあいだ移動するデータである。どちらも、3つの粒度で、日本・地方・都道府県・市区町村の4段の location tree を使う。</p>
+    <p class="note"><b>合成データ 1</b>（既定）：5つの地方・8つの都道府県・13の市区町村を、10人が8時刻のあいだ移動するデータである（gen_dataset.py、seed 13）。各人は、地方の異なる2つの市区町村を行き来する。<b>合成データ 2</b>：4つの地方・8つの都道府県・16の市区町村を、10人が8時刻のあいだ移動するデータである（gen_dataset2.py、q = 0.5、seed 31）。同じ地方にいる人が、2つの都道府県に半々に分かれる。<b>3地方のデータ</b>：北海道・関東・関西の3つの地方を、10人が8時刻のあいだ移動するデータである。どのデータも、3つの粒度で同じ location tree（下の図0）を使う。</p>
   </header>
+
+  <section class="band" style="padding-top:0">
+    <h2>場所の階層（location tree）</h2>
+    <div class="scroll"><div id="tree"></div></div>
+    <p class="cap" id="treeCap"></p>
+  </section>
 
   <section class="band" style="padding-top:0">
     <div class="views">
@@ -80,7 +86,7 @@
         <output id="alphaVal" for="alpha">0.00</output>
       </div>
       <div class="seg" id="dataSeg"><span>データ</span>
-        <button data-d="mixed">合成データ</button><button data-d="thesis">3地方のデータ</button>
+        <button data-d="mixed">合成データ 1</button><button data-d="mixed2">合成データ 2</button><button data-d="thesis">3地方のデータ</button>
       </div>
       <div class="seg" id="verSeg"><span>手法</span>
         <button data-v="proposed">提案手法</button><button data-v="storyflow">StoryFlow</button>
@@ -92,7 +98,7 @@
         <button data-a="0">0.0</button><button data-a="0.25">0.25</button><button data-a="0.5">0.5</button><button data-a="0.75">0.75</button><button data-a="1">1.0</button>
       </div>
     </div>
-    <div class="ends"><span>← 交差を減らす（R を優先）</span><span>場所の順番を保つ（H を優先） →</span></div>
+    <div class="ends"><span><b>← 提案手法</b>（α = 0：交差を減らす）</span><span>（α = 1：場所の順番を保つ）<b>StoryFlow →</b></span></div>
     <p class="note"><b>StoryFlow</b>は、Liu ほか（2013）の5章の手順と値に従うエンジン（storyflow_paper.py）で配置する。場所の順番は全時刻で1つに決める（同じ親の下で人数の多い場所から置き、残りは交差が最少の位置に入れる）。セッションと人物は重心法の往復（最大20往復）で並べる。線の高さは、セッションどうしの対応づけ（重み付き LCS）と2次計画（線の上下の移動の2乗和 + y の2乗和、din = 線幅の3倍、dout = 線幅の9倍以上）で決める。StoryFlow は α を使わない。</p>
     <p class="note"><b>提案手法</b>は、StoryFlow の場所の順番の決め方だけを変える。各時刻で、同じ親の下にある場所の並べ方の候補に S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、S(t) が最小の候補を採用する。R は隣の時刻の線の並び順で、K(候補, R) は、候補が R と上下を逆にする線の組の割合（その候補が生む交差）である。H は StoryFlow が決める場所の順番（階層順序）で、K(候補, H) は候補と H の Kendall 距離である。α = 1 では場所の順番が H に固定され、StoryFlow と同じ配置になる。α = 0 では、隣の時刻との交差が最も少ない並べ方が選ばれる。セッションと人物の並べ方、線の高さの決め方は StoryFlow と同じである。</p>
     <div id="msg">レイアウトを読み込み中…</div>
@@ -113,6 +119,20 @@
       <div class="chart"><h3>都道府県 × 地方</h3><svg id="chart12" role="img" aria-label="都道府県と地方の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap12"></p></div>
     </div>
     <p class="note">α を 0 から 1.0 まで 0.05 刻みで変え、2つの粒度をそれぞれ配置して比べる。交差数は2枚の合計を、全部の α の中の最大値で割った値である。配置変化率は、同じ時刻の2枚の並び順の Kendall 距離の平均である。紺の縦線が、いま上の図に使っている α。StoryFlow は α を使わないため、横一線になる。</p>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <h2>合成データでの検証</h2>
+    <h3>検証 1：提案手法は交差数を減らすか（合成データ 300 個）</h3>
+    <img src="figures/eval_many.png" alt="合成データ300個について、交差数の比を横軸、粒度間の並びの変化率を縦軸にした散布図。StoryFlow、提案手法 α = 0.25、提案手法 α = 0 の3つを色分けしている。" style="max-width:min(100%,900px);height:auto;display:block">
+    <p class="cap">図6　合成データ 300 個での StoryFlow と提案手法の比較</p>
+    <p class="note">人数（6・10・12人）、時刻の数（8・16）、都道府県の数（8・17）を変えた5つの条件で、合成データを300個作った（eval_many.py）。交差数は3つの粒度の合計で、StoryFlow を1とした比である。並びの変化率は、市区町村×都道府県と都道府県×地方の平均である。提案手法の α = 0 は、300個中298個で StoryFlow より交差数が少ない（比の平均 0.68）。その一方、33個では並びの変化率が0.2を超える。α = 0.25 は、交差数の比の平均が 0.72 で、変化率が0.2を超えるのは4個である。</p>
+    <h3>検証 2：どんなデータで粒度間の並びが変わるか（合成データ 2）</h3>
+    <img src="figures/eval_q.png" alt="同じ地方の中で2つ目の都道府県にいる人の割合 q を横軸、都道府県の図と地方の図の並びの変化率を縦軸にした折れ線グラフ。提案手法 α = 0 は q とともに 0 から 0.16 まで上がる。" style="max-width:min(100%,900px);height:auto;display:block">
+    <p class="cap">図7　同じ地方の中で都道府県が分かれる割合 q と、粒度間の並びの変化率</p>
+    <p class="note">検証1で並びの変化率が0.2を超えたデータでは、2枚の図で上下が逆になる人物の組の74%が、別々の地方にいる組だった（0.2以下のデータでは29%）。つまり、2枚の図で地方の順番そのものが違っている。移動の多さ、1人だけの場所の割合、その時刻の地方の数は、変化率と相関しなかった（順位相関 −0.15〜+0.02）。相関したのは、「同じ地方の別々の都道府県にいた2人が、隣の時刻で別々の地方に分かれる」組の割合である（順位相関 +0.32）。</p>
+    <p class="note">原因は次のように考えられる。提案手法は、隣の時刻の線の並び順 R だけを見て、地方の順番を選ぶ。同じ地方にいる2人の上下は、都道府県の図では都道府県の順番で決まり、地方の図では重心法で決まるため、2枚の図で違うことがある。この2人が次の時刻に別々の地方へ移ると、2人の上下の違いが、2つの地方の順番の違いになる。その違いは、さらに次の時刻の順番にも引き継がれる。α が大きいと、地方の順番が階層順序 H に引き寄せられるため、この違いは広がらない。</p>
+    <p class="note">この考えを確かめるために、同じ地方の中で2つ目の都道府県にいる人の割合 q を指定できるデータ（合成データ 2、gen_dataset2.py）を作り、q ごとに100個で測った。q = 0 では、同じ地方の人が全員同じ都道府県にいるので、都道府県の図と地方の図の並びは同じになる（変化率 0）。α = 0 の変化率の平均は、q = 0.1 で 0.09、q = 0.25 で 0.12、q = 0.5 で 0.16 と、q とともに上がる。α = 0.25 では、q = 0.5 でも 0.09 で、StoryFlow（0.07）に近い。上の図で「合成データ 2」を選ぶと、α = 0 で都道府県の図と地方の図の並びが大きく違い（変化率 0.79）、α = 0.25 でそろう（0.04）例を見られる。</p>
   </section>
 
   <footer class="band">
@@ -309,6 +329,32 @@
         return '<div class="cmphead"><b>' + esc(r) + 'の図（' + esc(other) + 'の図と比較）</b><span class="badge">' + esc(c.b) + 'の順番が違う時刻 ' + c.bad + ' / ' + c.n + '</span>' +
           '<span class="key"><svg width="26" height="16" aria-hidden="true"><rect x="2" y="2" width="22" height="12" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>' + esc(other) + 'の図と上からの順番が違う' + esc(c.b) + '。数字は上から何番目か（この図 → ' + esc(other) + 'の図）</span></div>';
       }
+      // ---- the location tree, left to right: 日本 > 地方 > 都道府県 > 市区町村, in the colours of the bands ----
+      function drawTree() {
+        var tree = data.region.locationTree, name = {}, col = placeColors(tree), LEVELS = ["全体", "地方", "都道府県", "市区町村"];
+        data.region.locations.forEach(function (l) { name[l.id] = l.name; });
+        var ROW = 30, COLW = 190, BW = 132, BH = 24, TOP = 34, leaves = 0, nodes = [], links = [], depthMax = 0;
+        (function walk(n, d, parent) {
+          var kids = n.children || [], me = { id: n.id, d: d, label: n.id === "root" ? (n.name || "日本") : name[n.id] };
+          depthMax = Math.max(depthMax, d);
+          if (!kids.length) me.y = TOP + ROW * leaves++ + ROW / 2;
+          else { var ys = kids.map(function (k) { return walk(k, d + 1, me).y; }); me.y = (ys[0] + ys[ys.length - 1]) / 2; }
+          nodes.push(me); if (parent) links.push([parent, me]);
+          return me;
+        })(tree, 0, null);
+        var X = function (d) { return 8 + d * COLW; }, o = [];
+        for (var d = 0; d <= depthMax; d++) o.push('<text x="' + (X(d) + BW / 2) + '" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--navy)">' + LEVELS[d] + "</text>");
+        links.forEach(function (l) {
+          var x0 = X(l[0].d) + BW, x1 = X(l[1].d), m = (x0 + x1) / 2;
+          o.push('<path d="M' + x0 + " " + l[0].y + "C" + m + " " + l[0].y + " " + m + " " + l[1].y + " " + x1 + " " + l[1].y + '" fill="none" stroke="var(--rule)" stroke-width="1.5"/>');
+        });
+        nodes.forEach(function (n) {
+          o.push('<rect x="' + X(n.d) + '" y="' + (n.y - BH / 2) + '" width="' + BW + '" height="' + BH + '" rx="4" fill="' + (col[n.id] || "#fff") + '" stroke="var(--rule)"/>' +
+            '<text x="' + (X(n.d) + BW / 2) + '" y="' + (n.y + 5) + '" text-anchor="middle" font-size="14" fill="var(--ink)">' + esc(n.label) + "</text>");
+        });
+        byId("tree").innerHTML = '<svg width="' + (X(depthMax) + BW + 8) + '" height="' + (TOP + ROW * leaves + 6) + '" role="img" aria-label="場所の階層のツリー図">' + o.join("") + "</svg>";
+        byId("treeCap").textContent = "図0　このデータの location tree。箱の色は、Storyline の背景帯の色と同じ。粒度を地方・都道府県・市区町村のどれにしても、この木を使う。";
+      }
       function verLabel(alpha) { return VER_NAME[ver] + (ver === "storyflow" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
       function showFigs(alpha) {
         var res = runAll(alpha), m = metrics(res), width = byId("figs").clientWidth || 900, c = annotate(res);
@@ -376,7 +422,7 @@
       new ResizeObserver(function () { if (last !== null) { showFigs(last); } }).observe(byId("figs"));
 
       // mixed: synthetic data made by gen_dataset.py (seed 13); thesis: the 3-region data
-      var DATA = { mixed: { file: "mixed", layouts: "layouts_mixed.json" }, thesis: { file: "alpha_demo", layouts: "layouts.json" } }, cache = {};
+      var DATA = { mixed: { file: "mixed", layouts: "layouts_mixed.json" }, mixed2: { file: "mixed2", layouts: "layouts_mixed2.json" }, thesis: { file: "alpha_demo", layouts: "layouts.json" } }, cache = {};
       function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " がない"); return r.json(); }); }
       function setData(name) {
         byId("dataSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.d === name)); });
@@ -385,7 +431,7 @@
         cache[name].then(function (r) {
           SCALES.forEach(function (sc, i) { data[sc.key] = r[i]; });
           L = r[3];
-          byId("msg").hidden = true;
+          byId("msg").hidden = true; drawTree();
           setVer(ver);
         }).catch(fail);
       }
