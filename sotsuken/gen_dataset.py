@@ -1,7 +1,9 @@
 """Synthetic datasets for the multi-granularity storyline (地方 > 都道府県 > 市区町村), in the thesis engine's format.
 
-Each character walks between cities (stay, move within the prefecture, within the region, or anywhere).
+Each character has two home cities in different regions and walks between them (or stays, or goes anywhere).
 The three granularities are the same walk seen through the location tree, so only the session criterion differs.
+The finer scales get a flat location tree (their own places only, in region order): the engine nests sessions
+under the tree's groups, so with regions in the tree the prefectures could never interleave across regions.
     python3 gen_dataset.py <n_candidates> <out_dir>    # writes cand_<seed>.json, each {municipality, prefecture, region}
 """
 import json
@@ -50,21 +52,20 @@ def build_places():
     return locs, tree, cities, up, rid, pid, cid
 
 
-def walk(rng, cities, up, n_chars):
+def walk(rng, cities, up, n_chars, p_stay=0.45, p_home=0.4):
     n = len(cities)
-    pos = [[rng.randrange(n)] for _ in range(n_chars)]
+    homes = []
+    for _ in range(n_chars):
+        a = rng.randrange(n)
+        homes.append((a, rng.choice([x for x in range(n) if up[x][1] != up[a][1]])))
+    pos = [[h[0]] for h in homes]
     for t in range(1, T):
-        for path in pos:
-            c = path[-1]
-            u = rng.random()
-            same_pref = [x for x in range(n) if up[x][0] == up[c][0] and x != c]
-            same_reg = [x for x in range(n) if up[x][1] == up[c][1] and up[x][0] != up[c][0]]
-            if u < 0.45:
+        for path, h in zip(pos, homes):
+            c, u = path[-1], rng.random()
+            if u < p_stay:
                 nxt = c
-            elif u < 0.65 and same_pref:
-                nxt = rng.choice(same_pref)
-            elif u < 0.8 and same_reg:
-                nxt = rng.choice(same_reg)
+            elif u < p_stay + p_home:
+                nxt = h[1] if c == h[0] else h[0]
             else:
                 nxt = rng.randrange(n)
             path.append(nxt)
@@ -98,9 +99,10 @@ def make(seed, n_chars=10):
     pos = walk(rng, cities, up, n_chars)
     chars = [{"id": i, "name": CHARS[i]} for i in range(n_chars)]
     base = {"characters": chars, "locations": locs, "locationTree": tree}
+    flat = lambda ids: {"id": "root", "name": "日本", "children": [{"id": i, "children": []} for i in ids]}
     return {
-        "municipality": dict(base, sessions=sessions(pos, lambda c: cid[c])),
-        "prefecture": dict(base, sessions=sessions(pos, lambda c: pid[up[c][0]])),
+        "municipality": dict(base, locationTree=flat([cid[c] for c in range(len(cities))]), sessions=sessions(pos, lambda c: cid[c])),
+        "prefecture": dict(base, locationTree=flat(sorted(set(pid[up[c][0]] for c in range(len(cities))))), sessions=sessions(pos, lambda c: pid[up[c][0]])),
         "region": dict(base, sessions=sessions(pos, lambda c: rid[up[c][1]])),
         "seed": seed,
     }
