@@ -1,0 +1,804 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "二葉亭四迷",
+   "birth": "元治元年2月28日〈1864年4月4日〉",
+   "death": "明治42年〈1909年〉5月10日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "尾張藩上屋敷",
+    "start": "元治元年2月28日〈1864年4月4日〉",
+    "end": "1868年11月",
+    "place": "江戸市ヶ谷合羽坂",
+    "modernNote": "現在の東京都新宿区市ヶ谷",
+    "source": "S1",
+    "quote": "江戸市ヶ谷合羽坂の尾張藩上屋敷に生まれた"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "後藤家",
+    "start": "1868年11月",
+    "end": "1872年10月",
+    "place": "名古屋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4歳のときに母の実家後藤家のある名古屋に移る"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1872年10月",
+    "end": "1875年5月",
+    "place": "麹町区飯田町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月、東京に移り、麹町区飯田町に住む。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1875年5月",
+    "end": "1878年3月",
+    "place": "松江",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父の移動のため、松江へ転居"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1878年3月",
+    "end": "1902年5月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1878年 - 3月、東京に再び移る。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "徳永商会",
+    "start": "1902年5月",
+    "end": "1902年9月",
+    "place": "ハルビン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大陸に渡りハルビンで徳永商会相談役となる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "京師警務学堂",
+    "start": "1902年9月",
+    "end": "1903年7月",
+    "place": "北京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "北京の京師警務学堂提調代理となる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1903年7月",
+    "end": "1908年6月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1903年 - 7月、上職を辞して帰国。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1908年6月",
+    "end": null,
+    "place": "ペテルブルク",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "朝日新聞特派員としてロシア赴任...ペテルブルクへ向かった"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "野村秋足塾",
+    "start": "1868年頃",
+    "end": null,
+    "place": "名古屋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "野村秋足の塾で漢学を学び"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "名古屋藩学校",
+    "start": "1871年8月",
+    "end": "1872年5月",
+    "place": "名古屋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "名古屋藩学校に入学後は、林正十郎らにフランス語を学んだ"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "洋学校",
+    "start": "1872年頃",
+    "end": "1875年頃",
+    "place": "名古屋",
+    "modernNote": "現在の愛知県立旭丘高等学校",
+    "source": "S1",
+    "quote": "洋学校（現在の愛知県立旭丘高等学校）卒業後"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": null,
+    "start": "1875年5月",
+    "end": "1878年3月",
+    "place": "松江",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "内村友輔から漢学を学ぶ。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "森川塾",
+    "start": "1878年5月",
+    "end": "1878年10月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月、森川塾に入るが、10月退塾。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "森川塾",
+    "start": "1880年2月",
+    "end": "1880年4月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2月から4月まで再び森川塾に通う"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "東京外国語学校",
+    "start": "1881年5月",
+    "end": "1885年9月",
+    "place": "東京",
+    "modernNote": "現在の東京外国語大学",
+    "source": "S1",
+    "quote": "5月、東京外国語学校（現東京外国語大学）に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "専修学校",
+    "start": "1883年2月1日",
+    "end": "1885年12月25日",
+    "place": "東京",
+    "modernNote": "現在の専修大学",
+    "source": "S1",
+    "quote": "1883年2月1日から1885年12月25日まで、専修学校に学んでいる"
+   },
+   {
+    "category": "education",
+    "subtype": "通学・聴講・研究",
+    "name": "東京商業学校第三部露語科",
+    "start": "1885年9月",
+    "end": "1886年1月",
+    "place": "東京",
+    "modernNote": "現在の一橋大学",
+    "source": "S1",
+    "quote": "改めてその露語科第五年に転じる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "内閣官報局",
+    "start": "1889年8月",
+    "end": "1897年12月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月、内閣官報局に奉職。英字新聞・露字新聞の翻訳に従事。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "陸軍大学校露語科教示嘱託",
+    "start": "1895年",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1895年に陸軍大学校露語科教示嘱託"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "海軍編修書記",
+    "start": "1898年11月",
+    "end": "1899年7月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月、海軍編修書記となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "東京外国語学校教授",
+    "start": "1899年9月",
+    "end": "1902年5月",
+    "place": "東京",
+    "modernNote": "現在の東京外国語大学",
+    "source": "S1",
+    "quote": "9月、東京外国語学校教授になる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "海軍大学校露語教授嘱託",
+    "start": "1901年",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1901年には海軍大学校露語教授嘱託を務める。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "徳永商会相談役",
+    "start": "1902年5月",
+    "end": "1902年9月",
+    "place": "ハルビン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ハルビンで徳永商会相談役となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "京師警務学堂提調代理",
+    "start": "1902年9月",
+    "end": "1903年7月",
+    "place": "北京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "北京の京師警務学堂提調代理となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "大阪朝日新聞東京出張員",
+    "start": "1904年3月4日",
+    "end": "1904年頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月4日に大阪朝日新聞に入社し、東京出張員となった。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "東京朝日新聞",
+    "start": "1904年頃",
+    "end": "1908年6月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "池辺三山のはからいで東京朝日に移籍し、小説を連載する。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "朝日新聞特派員",
+    "start": "1908年6月",
+    "end": null,
+    "place": "ペテルブルク",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "朝日新聞特派員としてロシア赴任、ペテルブルクへ向かった"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路・入院・静養・湯治・滞在",
+    "name": null,
+    "start": "1902年",
+    "end": null,
+    "place": "ロシア",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1902年、ロシア滞在中にエスペラントを学び"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路・入院・静養・湯治・滞在",
+    "name": null,
+    "start": "1909年3月",
+    "end": "1909年4月",
+    "place": "ペテルブルク",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月、肺炎、肺結核のため入院。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路・入院・静養・湯治・滞在",
+    "name": null,
+    "start": "1909年4月",
+    "end": "1909年4月10日",
+    "place": "ロンドン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月10日に...ロンドンを発ち"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行・航路・入院・静養・湯治・滞在",
+    "name": "加茂丸（日本郵船）",
+    "start": "1909年4月10日",
+    "end": "1909年5月10日",
+    "place": "ベンガル湾上",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "日本への帰国途中に容体が重篤となり、5月10日ベンガル湾上で...死去。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "小説総論",
+    "date": "1886年4月",
+    "description": "坪内逍遥の勧めで中央学術雑誌に発表。"
+   },
+   {
+    "type": "work",
+    "title": "浮雲",
+    "date": "1887年6月20日",
+    "description": "新編浮雲第一篇を刊行。"
+   },
+   {
+    "type": "work",
+    "title": "めぐりあひ",
+    "date": "1888年",
+    "description": "ツルゲーネフ作品の翻訳として訳出。"
+   },
+   {
+    "type": "work",
+    "title": "あひゞき",
+    "date": "1888年7月25日-8月27日",
+    "description": "国民之友に翻訳掲載。"
+   },
+   {
+    "type": "work",
+    "title": "かた恋",
+    "date": "1896年2月",
+    "description": "翻訳作品として出版。"
+   },
+   {
+    "type": "work",
+    "title": "其面影",
+    "date": "1906年10月",
+    "description": "連載を開始。"
+   },
+   {
+    "type": "work",
+    "title": "平凡",
+    "date": "1907年10月",
+    "description": "連載を開始。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本 武蔵国 豊島郡 市ヶ谷合羽坂",
+    "modernAddress": "東京都新宿区市谷本村町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "市谷本村町",
+     "尾張藩上屋敷跡（二葉亭四迷生誕地）"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 1,
+    "historicalAddress": "日本 尾張国 名古屋",
+    "modernAddress": "愛知県名古屋市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛知県",
+     "名古屋市"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 尾張国 名古屋",
+    "modernAddress": "愛知県名古屋市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛知県",
+     "名古屋市"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 尾張国 名古屋藩 名古屋城下三之丸",
+    "modernAddress": "愛知県名古屋市中区三の丸",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛知県",
+     "名古屋市中区",
+     "三の丸",
+     "名古屋藩学校（明倫堂）跡"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 愛知県 名古屋",
+    "modernAddress": "愛知県名古屋市東区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛知県",
+     "名古屋市東区",
+     "愛知県立旭丘高等学校"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 東京府 飯田町",
+    "modernAddress": "東京都千代田区飯田橋3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "飯田橋",
+     "二葉亭四迷寄寓地（旧飯田町）"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 島根県 松江",
+    "modernAddress": "島根県松江市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "島根県",
+     "松江市"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 東京",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 本郷区森川町",
+    "modernAddress": "東京都文京区本郷6",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "森川塾跡"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 本郷区森川町",
+    "modernAddress": "東京都文京区本郷6",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "森川塾跡"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 神田区一ツ橋",
+    "modernAddress": "東京都千代田区一ツ橋2-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "東京外国語学校跡（一橋大学発祥の地）"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 神田区神保町",
+    "modernAddress": "東京都千代田区神田神保町3-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田神保町",
+     "専修大学発祥の地"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 東京府 神田区一ツ橋",
+    "modernAddress": "東京都千代田区一ツ橋2-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "一橋大学発祥の地"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 東京府 麹町区大手町",
+    "modernAddress": "東京都千代田区大手町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "大手町",
+     "内閣官報局跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 東京府 麹町区三宅坂",
+    "modernAddress": "東京都千代田区隼町4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "隼町",
+     "陸軍大学校跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 東京府 麹町区霞ヶ関",
+    "modernAddress": "東京都千代田区霞が関1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "霞が関",
+     "旧海軍省跡"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 東京府 神田区一ツ橋",
+    "modernAddress": "東京都千代田区一ツ橋2-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "東京外国語学校跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 東京府 京橋区築地",
+    "modernAddress": "東京都中央区築地5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "築地",
+     "海軍大学校跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 18,
+    "historicalAddress": "ロシア帝国",
+    "modernAddress": "ロシア",
+    "modernPath": [
+     "ユーラシア",
+     "ロシア"
+    ],
+    "confidence": 0.2
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大清帝国 黒竜江省 哈爾浜",
+    "modernAddress": "中国黒竜江省哈尔滨市道里区",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "黒竜江省",
+     "哈尔滨市",
+     "道里区",
+     "徳永商会"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大清帝国 黒竜江省 哈爾浜",
+    "modernAddress": "中国黒竜江省哈尔滨市道里区",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "黒竜江省",
+     "哈尔滨市",
+     "道里区",
+     "徳永商会"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大清帝国 京師 北京",
+    "modernAddress": "中国北京市",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "北京市"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大清帝国 京師 北京",
+    "modernAddress": "中国北京市",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "北京市"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大日本帝国 東京府 東京市京橋区滝山町",
+    "modernAddress": "東京都中央区銀座1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "銀座",
+     "東京朝日新聞社跡"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 25,
+    "historicalAddress": "大日本帝国 東京府 東京市京橋区滝山町",
+    "modernAddress": "東京都中央区銀座1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "銀座",
+     "大阪朝日新聞東京出張所跡"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 26,
+    "historicalAddress": "ロシア帝国 サンクトペテルブルク",
+    "modernAddress": "ロシア サンクトペテルブルク",
+    "modernPath": [
+     "ヨーロッパ",
+     "ロシア",
+     "サンクトペテルブルク"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 27,
+    "historicalAddress": "ロシア帝国 サンクトペテルブルク",
+    "modernAddress": "ロシア サンクトペテルブルク",
+    "modernPath": [
+     "ヨーロッパ",
+     "ロシア",
+     "サンクトペテルブルク"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 28,
+    "historicalAddress": "ロシア帝国 サンクトペテルブルク",
+    "modernAddress": "ロシア サンクトペテルブルク",
+    "modernPath": [
+     "ヨーロッパ",
+     "ロシア",
+     "サンクトペテルブルク"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 29,
+    "historicalAddress": "英国 ロンドン",
+    "modernAddress": "London, UK",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 30,
+    "historicalAddress": "日本郵船 ベンガル湾上 加茂丸船上",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.8
+   }
+  ]
+ }
+}

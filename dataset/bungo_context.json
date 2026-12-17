@@ -1,0 +1,60 @@
+{
+  "description": "Context layers for storyline_drilldown.html: eras (Layer 1), movement affiliations (Layer 4), joint salons/magazines (Layer 5) and remote interactions (Layer 6). Person ids are dataset/bungo_relationships.json character ids; years are decimal (1868.81 = 1868-10-23). Spans follow the usual literary-history periodisation; 'note' says where dates are approximate.",
+  "eras": [
+    { "name": "江戸", "from": 1830, "to": 1868.81 },
+    { "name": "明治", "from": 1868.81, "to": 1912.58, "note": "1868-10-23 改元 – 1912-07-30" },
+    { "name": "大正", "from": 1912.58, "to": 1926.98, "note": "1912-07-30 – 1926-12-25" },
+    { "name": "昭和", "from": 1926.98, "to": 1989.02, "note": "1926-12-25 –" }
+  ],
+  "movements": [
+    { "id": "meirokusha", "name": "明六社（啓蒙思想）", "color": "#8c6d31",
+      "members": [{ "id": 0, "from": 1873, "to": 1875.9 }, { "id": 3, "from": 1873, "to": 1875.9 }],
+      "note": "明六社 1873 結成、明六雑誌 1874–1875" },
+    { "id": "minken", "name": "自由民権・政治小説", "color": "#b5503c",
+      "members": [{ "id": 2, "from": 1881, "to": 1890 }, { "id": 5, "from": 1883, "to": 1890 }, { "id": 6, "from": 1886, "to": 1890 }],
+      "note": "東洋自由新聞 1881（兆民）、経国美談 1883（龍渓）、雪中梅 1886（鉄腸）" },
+    { "id": "shajitsu", "name": "写実主義", "color": "#3b7ea1",
+      "members": [{ "id": 1, "from": 1885, "to": 1891 }, { "id": 7, "from": 1886, "to": 1889.5 }],
+      "note": "小説神髄 1885、小説総論 1886・浮雲 1887–1889" },
+    { "id": "kenyusha", "name": "硯友社", "color": "#c47f17",
+      "members": [{ "id": 8, "from": 1885, "to": 1903.8 }, { "id": 9, "from": 1885, "to": 1888.5 }, { "id": 14, "from": 1891, "to": 1903.8 }, { "id": 19, "from": 1895, "to": 1903.8 }],
+      "note": "1885 結成（紅葉・美妙）、美妙 1888 離脱、鏡花 1891・秋声 1895 紅葉に入門、紅葉 1903 没" },
+    { "id": "gikoten", "name": "擬古典主義（紅露時代）", "color": "#7a5c99",
+      "members": [{ "id": 10, "from": 1889, "to": 1903.8 }],
+      "note": "風流仏 1889、五重塔 1891–1892" },
+    { "id": "roman", "name": "浪漫主義", "color": "#d1477a",
+      "members": [{ "id": 11, "from": 1889, "to": 1894 }, { "id": 12, "from": 1889, "to": 1894.36 }, { "id": 16, "from": 1893, "to": 1901.9 }, { "id": 13, "from": 1893, "to": 1896.89 }, { "id": 15, "from": 1897, "to": 1901.9 }],
+      "note": "於母影 1889・舞姫 1890（鷗外）、楚囚之詩 1889（透谷）、文學界 1893–1898、若菜集 1897、武蔵野 1898/1901" },
+    { "id": "shizen", "name": "自然主義", "color": "#4f8a3a",
+      "members": [{ "id": 16, "from": 1906, "to": 1913 }, { "id": 18, "from": 1907, "to": 1918 }, { "id": 15, "from": 1906, "to": 1908.47 }, { "id": 19, "from": 1908, "to": 1941 }, { "id": 20, "from": 1907, "to": 1915 }],
+      "note": "破戒 1906、蒲団 1907、何処へ 1908、新世帯 1908、黴 1911" },
+    { "id": "yoyu", "name": "余裕派", "color": "#2f9e9e",
+      "members": [{ "id": 21, "from": 1905, "to": 1916.93 }],
+      "note": "吾輩は猫である 1905 – 1916 没" },
+    { "id": "koto", "name": "高踏派", "color": "#5c6bc0",
+      "members": [{ "id": 11, "from": 1909, "to": 1922.51 }],
+      "note": "スバル 1909 創刊への参加、歴史小説期まで" }
+  ],
+  "jointEvents": [
+    { "id": "garakuta", "name": "我楽多文庫", "kind": "magazine",
+      "participants": [{ "id": 8, "from": 1885.4, "to": 1889.2 }, { "id": 9, "from": 1885.4, "to": 1888.5 }],
+      "note": "硯友社の機関誌 1885–1889" },
+    { "id": "bungakukai", "name": "文學界", "kind": "magazine",
+      "participants": [{ "id": 12, "from": 1893, "to": 1894.36 }, { "id": 16, "from": 1893, "to": 1898.1 }, { "id": 13, "from": 1894, "to": 1896.89 }],
+      "note": "1893–1898。一葉「たけくらべ」1895–1896 連載" },
+    { "id": "ryudokai", "name": "竜土会", "kind": "salon",
+      "participants": [{ "id": 15, "from": 1904, "to": 1908.47 }, { "id": 18, "from": 1904, "to": 1908.47 }, { "id": 16, "from": 1904, "to": 1908.47 }],
+      "note": "麻布・竜土軒での会合。発足時期は諸説（明治35–37年頃）" },
+    { "id": "kanchoro", "name": "観潮楼歌会", "kind": "salon",
+      "participants": [{ "id": 11, "from": 1907.2, "to": 1910.4 }],
+      "note": "千駄木の鷗外邸。与謝野鉄幹・伊藤左千夫・佐佐木信綱・石川啄木・北原白秋・斎藤茂吉らが参加（本データ外）" }
+  ],
+  "interactions": [
+    { "id": "botsuriso", "name": "没理想論争", "kind": "dispute", "a": 1, "b": 11, "from": 1891.8, "to": 1892.5,
+      "note": "早稲田文学（逍遥）としがらみ草紙（鷗外）の論争 1891–1892" },
+    { "id": "ukigumo", "name": "『浮雲』坪内雄蔵名義で刊行", "kind": "collaboration", "a": 7, "b": 1, "from": 1887.5, "to": 1887.5 },
+    { "id": "kyoka-nyumon", "name": "泉鏡花、紅葉に入門", "kind": "mentorship", "a": 8, "b": 14, "from": 1891.8, "to": 1891.8 },
+    { "id": "shusei-nyumon", "name": "徳田秋声、紅葉に入門", "kind": "mentorship", "a": 8, "b": 19, "from": 1895.5, "to": 1895.5 },
+    { "id": "nikko", "name": "独歩・花袋、日光照尊院に滞在", "kind": "friendship", "a": 15, "b": 18, "from": 1897.3, "to": 1897.5 }
+  ]
+}

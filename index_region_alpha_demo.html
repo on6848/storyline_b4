@@ -12,6 +12,7 @@
   <script type="text/javascript" src="lib/jquery-ui-1.11.4/jquery-ui.min.js"></script>
   <script type="text/javascript" src="lib/jquery.sumoselect/jquery.sumoselect.js"></script>
   <script type="text/javascript" src="lib/osqp/osqp.js"></script>
+  <script type="text/javascript" src="lib/storyline_focus.js"></script>
 
   <style>
     body {
@@ -115,6 +116,7 @@
     }
 
     .line {
+      cursor: pointer;
       stroke-linecap: round;
       stroke-linejoin: round;
       filter: drop-shadow(0 1px 1px rgba(30, 41, 59, 0.08));
@@ -125,29 +127,82 @@
       cursor: help;
     }
 
-    .secondaryLine {
+    /* Homes (residence) are thick solid lines; school, work, travel, hospital stays are thin dashed lines. */
+    .branchConnector,
+    .nonResidenceLine {
       stroke-linecap: round;
-      stroke-dasharray: 3,4;
+      stroke-dasharray: 4,4;
       opacity: 0.85;
     }
 
-    .secondaryLineLabel {
-      font-size: 11px;
-      font-style: italic;
-      fill: #3a4750;
+    #categoryLegend {
+      display: inline-flex;
+      gap: 14px;
+      align-items: center;
+      margin-left: 16px;
+      color: #374151;
     }
 
-    #canvases.hideSecondaryLines .secondaryLineGroup {
+    #categoryLegend svg {
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    /* Flow-anchored name chips along each person's line (see the chip layout). */
+    .nameChip {
+      cursor: pointer;
+    }
+
+    .nameChip rect {
+      fill: rgba(255, 255, 255, 0.92);
+      stroke-width: 1.5px;
+    }
+
+    .nameChip text {
+      font-size: 11px;
+      font-weight: 700;
+      fill: #1f2937;
+      dominant-baseline: central;
+    }
+
+    .nameRail {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .nameBadge {
+      pointer-events: auto;
+      cursor: pointer;
+      position: absolute;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1f2937;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      border-left: 3px solid;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .nameDot {
+      margin-right: 4px;
+    }
+
+    #canvases.hideSecondaryLines .branchLine,
+    #canvases.hideSecondaryLines .branchConnectorGroup {
       display: none;
     }
 
-    .name,
-    .locationLabel,
-    .workEventLabel,
-    .lifeEvent,
-    .lifeMarker text,
-    .secondaryLineLabel {
-      paint-order: stroke;
+    #canvases svg text {
+      paint-order: stroke fill;
       stroke: #fbfcfd;
       stroke-width: 4px;
       stroke-linejoin: round;
@@ -208,12 +263,19 @@
     </table>
     <div style="font-size:12px;color:#666;margin-top:6px;">
       粒度:
+      <a href="storyline_continent.html">大州</a> /
       <a href="storyline_country.html">国</a> /
-      <a href="storyline_region.html">地方</a> /
-      <a href="storyline_prefecture.html">都道府県</a> /
+      <a href="storyline_region.html">地方・州</a> /
+      <a href="storyline_prefecture.html">都道府県・主要都市</a> /
       <a href="storyline_city.html">市区町村</a> /
-      <a href="storyline_facility.html">施設</a>
+      <a href="storyline_district.html">町丁・地区</a> /
+      <a href="storyline_facility.html">施設・拠点</a> /
+      <a href="storyline_subfacility.html">詳細部局</a>
       <a href="editor.html" style="margin-left:16px;">データ編集</a>
+      <span id="categoryLegend" aria-label="線の凡例">
+        <span><svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="#374151" stroke-width="5" stroke-linecap="round" /></svg>居住地（実線・太）</span>
+        <span><svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="#374151" stroke-width="2.5" stroke-dasharray="4,4" stroke-linecap="round" /></svg>通学・勤務・滞在・入院など（破線）</span>
+      </span>
     </div>
   </div>
 
@@ -283,8 +345,8 @@
     // reads exactly what its mates read, so it stays parallel to them.
     function smoothRunAt(p, x) {
       var lo = p[0][0], hi = p[p.length - 1][0], lead = p[0][4], tail = p[p.length - 1][5];
-      if (!lead && !tail && (p.length === 1 || hi - lo < 1e-9)) return p[0][1];
-      var acc = 0, wsum = 0;
+      if (!lead && !tail && (p.length === 1 || hi - lo < 1e-9)) return p[0][1] + (p.levelShift || 0);
+      var acc = 0, wsum = 0, shift = p.levelShift || 0;
       for (var u = -3 * storylineSigma; u <= 3 * storylineSigma + 1e-9; u += storylineSigma / 4) {
         var xx = x + u, y;
         if (xx < lo && lead) y = linearHold(lead.run, xx) + lead.off;
@@ -293,14 +355,16 @@
         var w = Math.exp(-u * u / (2 * storylineSigma * storylineSigma));
         acc += w * y; wsum += w;
       }
-      return acc / wsum;
+      return acc / wsum + shift;
     }
 
     function storylineRuns(p) {
       var runs = [];
       p.forEach(function (pt, i) {
         var q = p[i - 1];
-        var sameRun = q && (pt[2] === q[2] ||
+        // A solo stretch (sid -1) is one run only while it stays put: a jump
+        // between two solo places is a real move and gets a transition window.
+        var sameRun = q && ((pt[2] === q[2] && (pt[2] >= 0 || Math.abs(pt[1] - q[1]) < storylineMergeDy)) ||
           (pt[3] >= 0 && pt[3] === q[3] && Math.abs(pt[1] - q[1]) < storylineMergeDy));
         if (sameRun) runs[runs.length - 1].push(pt);
         else runs.push([pt]);
@@ -322,10 +386,25 @@
     // steepest point stays under storylineMaxSlope where there's room. Until
     // the move starts, smoothRunAt holds the line parallel to a bundle-mate
     // (tail link) or flat.
-    var storylineTransitionW = 48; // px
+    var storylineTransitionW = 48; // px, >= 40
     var storylineHandoverDx = 14; // px, < storylineTransitionW / 2
-    var storylineMaxSlope = 3.5; // |dy/dx|; a flat-ended Hermite peaks at 1.5x its mean slope
+    var storylineMaxSlope = 2.5; // |dy/dx| (68 deg); a flat-ended Hermite peaks at 1.5x its mean slope
+    var storylineApexRadius = 15; // px; min radius of curvature where a line turns back
     function transitionWindow(runs, r) {
+      var win = transitionWindowRaw(runs, r), a = runs[r], b = runs[r + 1];
+      var need = Math.max(storylineTransitionW, 1.5 * Math.abs(b[0][1] - a[a.length - 1][1]) / storylineMaxSlope);
+      // Still too narrow (a shared side pins the line to its slot, or the
+      // neighbouring run is close): take the rest from the shared side(s),
+      // leaving its band early / joining late rather than drawing a needle.
+      var short = need - (win[1] - win[0]);
+      if (short <= 0) return win;
+      var aShared = a[a.length - 1][2] >= 0, bShared = b[0][2] >= 0;
+      var aRoom = aShared ? Math.max(0, win[0] - a[0][0]) : 0, bRoom = bShared ? Math.max(0, b[b.length - 1][0] - win[1]) : 0;
+      var takeA = Math.min(aRoom, aShared && bShared ? short / 2 : short), takeB = Math.min(bRoom, short - takeA);
+      takeA = Math.min(aRoom, short - takeB);
+      return [win[0] - takeA, win[1] + takeB];
+    }
+    function transitionWindowRaw(runs, r) {
       var a = runs[r], b = runs[r + 1];
       var xa = a[a.length - 1][0], xb = b[0][0], W = storylineTransitionW;
       var need = Math.max(W, 1.5 * Math.abs(b[0][1] - a[a.length - 1][1]) / storylineMaxSlope);
@@ -364,7 +443,47 @@
         wins[r - 1][1] = wins[r][0] = split;
       }
       runs._windows = wins;
+      shiftShortSoloRuns(runs, wins);
       return wins;
+    }
+
+    // A solo stop between two moves that still can't get a wide enough runway
+    // (a short stay boxed in by its neighbours) is drawn shallower: its level
+    // shifts toward the levels around it until the move in and out peak at
+    // <= storylineMaxSlope (flat-ended Hermite: 1.5 * dy / h) and, where the
+    // line turns back, the crest keeps radius >= storylineApexRadius
+    // (curvature at a flat end: 6 dy / h^2). If both can't hold, the shift
+    // splits the excess between the two sides. Shared runs never shift (their
+    // slot is a band); this only changes the path, not the data.
+    function shiftShortSoloRuns(runs, wins) {
+      // A few sweeps: a chain of short stops settles together, each shift
+      // seeing its neighbours' latest levels (smoothRunAt includes levelShift).
+      for (var pass = 0; pass < 8; pass++) shiftPass(runs, wins);
+    }
+    function shiftPass(runs, wins) {
+      for (var r = 0; r < runs.length; r++) {
+        var run = runs[r];
+        if (!run.every(function (pt) { return pt[2] < 0; })) continue;
+        var cons = [];
+        var yIn = r > 0 ? smoothRunAt(run, wins[r - 1][1]) : null, yOut = r < wins.length ? smoothRunAt(run, wins[r][0]) : null;
+        var yA = r > 0 ? smoothRunAt(runs[r - 1], wins[r - 1][0]) : null, yB = r < wins.length ? smoothRunAt(runs[r + 1], wins[r][1]) : null;
+        var turn = yA !== null && yB !== null && (yIn - yA) * (yOut - yB) > 0;
+        function limit(h) {
+          h = Math.max(0, h);
+          var d = storylineMaxSlope * h / 1.5;
+          return turn ? Math.min(d, h * h / (6 * storylineApexRadius)) : d;
+        }
+        if (yA !== null) cons.push({ c: yA - yIn, d: limit(wins[r - 1][1] - wins[r - 1][0]) });
+        if (yB !== null) cons.push({ c: yB - yOut, d: limit(wins[r][1] - wins[r][0]) });
+        cons = cons.filter(function (k) { return isFinite(k.c) && isFinite(k.d); });
+        if (!cons.length) continue;
+        var lo = Math.max.apply(null, cons.map(function (k) { return k.c - k.d; }));
+        var hi = Math.min.apply(null, cons.map(function (k) { return k.c + k.d; }));
+        var shift;
+        if (lo <= hi) shift = Math.max(lo, Math.min(hi, 0));
+        else shift = (cons[0].c * cons[1].d + cons[1].c * cons[0].d) / (cons[0].d + cons[1].d + 1e-9); // two disjoint ranges
+        if (Math.abs(shift) > 0.5) run.levelShift = (run.levelShift || 0) + shift;
+      }
     }
 
     function smoothYAt(p, x, runs) {
@@ -410,6 +529,7 @@
     }
 
     var storylineStep = 2; // px between samples
+    var storylineMaxOutlierGap = 180; // px; a solo line sits at most this far from its inner neighbour
 
     function storylineSmoothPath(points) {
       var smp = points._samples;
@@ -426,7 +546,7 @@
     // session slot. Pairs within storylineCrossWindow of a crossing are left
     // alone so they can still cross. Each line's push is then spread with a
     // Gaussian that never shrinks it, so the detour is smooth, not a kink.
-    var storylineMinClear = 14; // px
+    var storylineMinClear = 36; // px: 3x sessionGap, so separate lines never read as one session
     var storylineCrossWindow = 24; // px
     function computeStorylineSamples(chars, sessionGap) {
       var step = storylineStep;
@@ -446,37 +566,62 @@
       var minCol = d3.min(lines, function (L) { return L.i0; }), maxCol = d3.max(lines, function (L) { return L.i1; });
       var at = function (L, arr, col) { return col < L.i0 || col > L.i1 ? undefined : arr[col - L.i0]; };
 
-      // nearCross[a][b][col]: their unadjusted order flips within the window.
-      var W = Math.round(storylineCrossWindow / step), nearCross = {};
+      // nearCross[a * N + b] (a < b): flag[col - lo] = their unadjusted order
+      // flips (or ties) within the window. A window is flip-free iff the run of
+      // equal nonzero signs around col covers it, so one O(cols) pass per pair.
+      var W = Math.round(storylineCrossWindow / step), N = lines.length, nearCross = new Array(N * N);
       lines.forEach(function (A, a) {
         lines.forEach(function (B, b) {
           if (b <= a) return;
-          var lo = Math.max(A.i0, B.i0), hi = Math.min(A.i1, B.i1), sg = {}, flag = {};
-          for (var col = lo; col <= hi; col++) sg[col] = Math.sign(at(A, A.y0, col) - at(B, B.y0, col));
-          for (col = lo; col <= hi; col++) {
-            for (var k = Math.max(lo, col - W); k <= Math.min(hi, col + W); k++) {
-              if (sg[k] !== sg[col] || sg[col] === 0) { flag[col] = true; break; }
-            }
+          var lo = Math.max(A.i0, B.i0), hi = Math.min(A.i1, B.i1), len = Math.max(0, hi - lo + 1);
+          var sg = new Float64Array(len), runStart = new Int32Array(len), runEnd = new Int32Array(len), flag = new Uint8Array(len);
+          for (var j = 0; j < len; j++) sg[j] = Math.sign(A.y0[lo + j - A.i0] - B.y0[lo + j - B.i0]);
+          for (j = 0; j < len; j++) runStart[j] = j > 0 && sg[j] === sg[j - 1] ? runStart[j - 1] : j;
+          for (j = len - 1; j >= 0; j--) runEnd[j] = j < len - 1 && sg[j] === sg[j + 1] ? runEnd[j + 1] : j;
+          for (j = 0; j < len; j++) {
+            flag[j] = sg[j] === 0 || sg[j] !== sg[j] || runStart[j] > Math.max(0, j - W) || runEnd[j] < Math.min(len - 1, j + W) ? 1 : 0;
           }
-          nearCross[a + "," + b] = flag;
+          nearCross[a * N + b] = { lo: lo, flag: flag };
         });
       });
 
-      function push() {
+      // near[i]: within R samples of a pinned (rail) sample; ease[i] goes
+      // 0 -> 1 (smoothstep) with that distance, so a push fades out onto a rail
+      // with zero slope at the joint.
+      var R = Math.ceil(3 * 8 / step);
+      lines.forEach(function (L) {
+        L.ease = L.bind.map(function (b, i) {
+          var dist = R;
+          for (var k = Math.max(0, i - R); k <= Math.min(L.bind.length - 1, i + R); k++) {
+            if (L.bind[k]) dist = Math.min(dist, Math.abs(k - i));
+          }
+          var u = dist / R;
+          return u * u * (3 - 2 * u);
+        });
+        L.near = L.ease.map(function (e) { return e < 1; });
+      });
+
+      // Lines active at each column, in unadjusted (y0) order: fixed, so sorted once.
+      var actByCol = [];
+      for (var c0 = minCol; c0 <= maxCol; c0++) {
+        var act0 = [];
+        lines.forEach(function (L, idx) { if (c0 >= L.i0 && c0 <= L.i1) act0.push(idx); });
+        act0.sort(function (a, b) { return at(lines[a], lines[a].y0, c0) - at(lines[b], lines[b].y0, c0); });
+        actByCol.push(act0);
+      }
+      function push(fixNear) {
         for (var col = minCol; col <= maxCol; col++) {
-          var act = [];
-          lines.forEach(function (L, idx) { if (col >= L.i0 && col <= L.i1) act.push(idx); });
-          act.sort(function (a, b) { return at(lines[a], lines[a].y0, col) - at(lines[b], lines[b].y0, col); });
+          var act = actByCol[col - minCol];
           for (var it = 0; it < 8; it++) {
             for (var k = 0; k + 1 < act.length; k++) {
               var ia = act[k], ib = act[k + 1], A = lines[ia], B = lines[ib];
-              var key = Math.min(ia, ib) + "," + Math.max(ia, ib);
-              if (nearCross[key][col]) continue;
+              var nc = nearCross[Math.min(ia, ib) * N + Math.max(ia, ib)];
+              if (nc.flag[col - nc.lo]) continue;
               var ga = at(A, A.grp, col), gb = at(B, B.grp, col);
               var need = ga >= 0 && ga === gb ? sessionGap : storylineMinClear;
               var ja = col - A.i0, jb = col - B.i0, deficit = need - (B.y[jb] - A.y[ja]);
               if (deficit <= 1e-6) continue;
-              var fa = A.bind[ja], fb = B.bind[jb];
+              var fa = A.bind[ja] || (fixNear && A.near[ja]), fb = B.bind[jb] || (fixNear && B.near[jb]);
               if (fa && fb) continue;
               if (fa) B.y[jb] += deficit;
               else if (fb) A.y[ja] -= deficit;
@@ -485,30 +630,94 @@
           }
         }
       }
-      function spread(L) {
+      var sig = 8 / step, gauss = [];
+      for (var gk = -R; gk <= R; gk++) gauss.push(Math.exp(-gk * gk / (2 * sig * sig)));
+      function spread(L, keepNear) {
         var n = L.y.length, d = L.y.map(function (y, i) { return y - L.y0[i]; }), out = d.slice();
-        var sig = 8 / step, R = Math.ceil(3 * sig);
-        var nearBind = L.bind.map(function (b, i) {
-          for (var k = Math.max(0, i - R); k <= Math.min(n - 1, i + R); k++) if (L.bind[k]) return true;
-          return false;
-        });
         for (var i = 0; i < n; i++) {
           if (L.bind[i]) { out[i] = 0; continue; }
+          if (keepNear && L.near[i]) continue;
           var acc = 0, ws = 0;
           for (var k = Math.max(0, i - R); k <= Math.min(n - 1, i + R); k++) {
-            var w = Math.exp(-(k - i) * (k - i) / (2 * sig * sig));
+            var w = gauss[k - i + R];
             acc += w * d[k]; ws += w;
           }
           var g = acc / ws;
           // Never shrink a push, except next to a pinned stretch, where it
-          // has to ease off to 0 (plain Gaussian) or the line would step
-          // onto its rail; clearance there can fall a little short.
-          out[i] = nearBind[i] ? g : d[i] > 0 ? Math.max(g, d[i]) : d[i] < 0 ? Math.min(g, d[i]) : g;
+          // has to ease off to 0 (smoothstep) or the line would step onto
+          // its rail; clearance there can fall a little short.
+          out[i] = L.near[i] ? g * L.ease[i] : d[i] > 0 ? Math.max(g, d[i]) : d[i] < 0 ? Math.min(g, d[i]) : g;
         }
         L.y = out.map(function (v, i) { return L.y0[i] + v; });
       }
-      for (var pass = 0; pass < 4; pass++) { push(); lines.forEach(spread); }
-      lines.forEach(function (L) { L.pts._samples = { i0: L.i0, y: L.y, y0: L.y0, bind: L.bind, grp: L.grp }; });
+      // Spikiness cap, so no sample-to-sample climb exceeds storylineMaxSlope.
+      // Stage 1: free samples only (pinned slots fixed): neighbours that climb
+      // too steeply are pulled toward each other, alternating sweeps, so a
+      // needle in open space becomes a shallower tent. Stage 2 (exact): the
+      // mean of a forward and a backward slope clamp, which is L-Lipschitz by
+      // construction; it only bites where stage 1 had no room (a move boxed in
+      // between two pinned stretches), and there leaves / joins the slot a
+      // little early / late, symmetrically. Both only look at differences,
+      // so bundle members (same shape, constant offset) stay parallel.
+      function limitSlope(L) {
+        var y = L.y, n = y.length, sMax = storylineMaxSlope * step;
+        for (var it = 0; it < 200; it++) {
+          var worst = 0;
+          for (var kk = 1; kk < n; kk++) {
+            var j = it % 2 ? n - kk : kk, e = y[j] - y[j - 1];
+            var ex = e > sMax ? e - sMax : e < -sMax ? e + sMax : 0;
+            if (!ex) continue;
+            var fa = L.bind[j - 1] ? 0 : 1, fb = L.bind[j] ? 0 : 1;
+            if (!fa && !fb) continue;
+            y[j - 1] += ex * fa / (fa + fb); y[j] -= ex * fb / (fa + fb);
+            worst = Math.max(worst, Math.abs(ex));
+          }
+          if (worst < 0.05) break;
+        }
+        clampSlope(y, sMax);
+      }
+      function clampSlope(y, sMax) {
+        var n = y.length, f = y.slice(), b = y.slice();
+        for (var j = 1; j < n; j++) f[j] = Math.max(f[j - 1] - sMax, Math.min(f[j - 1] + sMax, f[j]));
+        for (j = n - 2; j >= 0; j--) b[j] = Math.max(b[j + 1] - sMax, Math.min(b[j + 1] + sMax, b[j]));
+        for (j = 0; j < n; j++) y[j] = (f[j] + b[j]) / 2;
+      }
+      // The cap leaves straight ramps that meet plateaus (trapezoid shoulders)
+      // and crests at sharp corners. Every turn sharper than
+      // storylineApexRadius is smoothed locally with a Gaussian (sigma = R:
+      // radius ~R at a shoulder, and no wider, so neighbours keep their
+      // clearance), faded in/out over 3 sigma. Averaging capped slopes keeps
+      // them capped. A move boxed in between two bands leaves its rail at the
+      // cap; rounding that corner bends the rail's last few px too (bundle
+      // members bend alike, so they stay parallel).
+      var apexSig = storylineApexRadius / step, apexW = Math.ceil(3 * apexSig), apexKernel = [];
+      for (var ak = -apexW; ak <= apexW; ak++) apexKernel.push(Math.exp(-ak * ak / (2 * apexSig * apexSig)));
+      function roundCorners(L) {
+        var y = L.y, n = y.length, cMax = step * step / storylineApexRadius, fade = new Float64Array(n), any = false, i;
+        for (var c = 1; c + 1 < n; c++) {
+          if (Math.abs(y[c - 1] - 2 * y[c] + y[c + 1]) <= cMax) continue;
+          any = true;
+          for (i = Math.max(0, c - apexW); i <= Math.min(n - 1, c + apexW); i++)
+            fade[i] = Math.max(fade[i], 0.5 * (1 + Math.cos(Math.PI * (i - c) / (apexW + 1))));
+        }
+        if (!any) return;
+        var src = y.slice();
+        for (i = 0; i < n; i++) {
+          if (!fade[i]) continue;
+          var acc = 0, ws = 0;
+          for (var k = Math.max(-apexW, -i); k <= Math.min(apexW, n - 1 - i); k++) {
+            acc += apexKernel[k + apexW] * src[i + k]; ws += apexKernel[k + apexW];
+          }
+          y[i] += fade[i] * (acc / ws - y[i]);
+        }
+      }
+
+      for (var pass = 0; pass < 4; pass++) { push(false); lines.forEach(function (L) { spread(L, false); }); }
+      // Last round: samples easing onto a rail stay put, so only lines out in
+      // the open move to restore clearance; then smooth those moves.
+      push(true); lines.forEach(function (L) { spread(L, true); });
+      lines.forEach(function (L) { limitSlope(L); roundCorners(L); roundCorners(L); clampSlope(L.y, storylineMaxSlope * step); });
+      lines.forEach(function (L) { L.pts._samples = { i0: L.i0, y: L.y, y0: L.y0, bind: L.bind, near: L.near, grp: L.grp }; });
     }
 
     var options = {
@@ -532,9 +741,6 @@
         sessionCoefficient: 2,
         sessionGap: 12,      // px between same-session lines (centre to centre)
         strokeWidth: 5,
-        highlightStrokeWidth: 9,
-        highlightDuration: 300,
-        nonHighlightedOpacity: 0.2,
         toKeep: null
       },
       locations: {
@@ -572,15 +778,18 @@
 
         lambdaWhite: 0.02,   // 目的関数：whitespace項の重み
         wiggleWeight: 8.0,   // 時間方向の上下移動を抑える重み
+        alignmentHard: true, // 5.4 (5b) 整列をハード等式制約にする（false: wiggle項のみで直線性を保つ）
         sessionStabilityWeight: 60, // 同一セッションに居続けるフレーム間の移動に上乗せする重み（セッション全体の不要な上下動を抑制）
+        soloStabilityWeight: 300, // 単独の線が同じ場所に留まるフレーム間の移動に上乗せする重み（他の混雑に押されて波打つのを抑制）
+        placeAnchorWeight: 0.5,   // 同じ場所の線を全期間で同じ高さ Y_p に寄せる重み（帯のY一貫性・山形の膨らみ抑制）
         consistencyWeight: 0.0,   // 0..1: crossing優先 ↔ 配置一貫性優先
 
         // ADMM solver settings
         rho: 2.0,
         sigma: 1e-6,         // (Q + rho A^T A + sigma I) を正則化
         maxIterQP: 6000,
-        epsAbs: 1e-6,
-        epsRel: 1e-6,
+        epsAbs: 1e-3, // px: 1e-6 doubled the QP time (continent) for no visible change
+        epsRel: 1e-3,
         useOSQP: true
       },
       bundle: {
@@ -591,6 +800,9 @@
     };
 
     $(document).ready(function () {
+      // A page that embeds this engine (storyline_drilldown.html) loads its
+      // own datasets and calls annotateDataset / drawStoryFlow itself.
+      if (window.STORYLINE_EMBED) return;
       $("#redrawAll").button().on("click", function () {
         renderAllDatasets();
       });
@@ -719,7 +931,9 @@
           .attr("height", options.svg.height)
           .attr("width", options.svg.width);
 
+        console.time("[perf] drawStoryFlow total");
         drawStoryFlow(res.data, res.options, svg, "p" + idx + "-");
+        console.timeEnd("[perf] drawStoryFlow total");
       });
     }
 
@@ -755,7 +969,9 @@
               localOptions.algorithm.din = 0;
             }
 
+            console.time("[perf] annotateDataset total");
             var annotated = annotateDataset(local, localOptions);
+            console.timeEnd("[perf] annotateDataset total");
             results[idx] = { info: dsInfo, data: annotated, options: localOptions, error: false };
           }
 
@@ -768,12 +984,28 @@
     function drawStoryFlow(dataset, options, svg, idPrefix) {
       idPrefix = idPrefix || "";
 
-      var characterColors = dataset.characters.length <= 10 ? d3.scale.category10() : d3.scale.category20();
+      var isBranch = function (c) { return c && c.branchOf !== undefined && c.branchOf !== null; };
+      // Background bands only mark places >= 2 distinct people share; a
+      // branch line counts as its owner, so a solo stay never gets a band.
+      var ownerOf = {};
+      dataset.characters.forEach(function (c) { ownerOf[c.id] = isBranch(c) ? c.branchOf : c.id; });
+      function sharedByMany(ids) {
+        var seen = {}, n = 0;
+        ids.forEach(function (id) { var o = ownerOf[id] !== undefined ? ownerOf[id] : id; if (!seen[o]) { seen[o] = true; n++; } });
+        return n >= 2;
+      }
+      var actorCount = dataset.characters.filter(function (c) { return !isBranch(c); }).length;
+      var characterColors = actorCount <= 10 ? d3.scale.category10() : d3.scale.category20();
       var locationColors = dataset.locations.length <= 10 ? d3.scale.category10() : d3.scale.category20();
 
       for (var i = 0; i < dataset.characters.length; ++i) {
         dataset.characters[i].d3 = { color: dataset.characters[i].color || characterColors(i) };
       }
+      dataset.characters.forEach(function (c) {
+        if (!isBranch(c)) return;
+        var parent = dataset.characters.filter(function (p) { return p.id === c.branchOf; })[0];
+        if (parent) c.d3.color = parent.d3.color;
+      });
 
       for (i = 0; i < dataset.locations.length; ++i) {
         dataset.locations[i].d3 = { color: locationColors(i) };
@@ -811,6 +1043,10 @@
           }
         }
 
+        // A page that keeps several layouts in one QP frame (the drill-down,
+        // anchored to the view before) passes that view's origin so equal QP
+        // y draws at equal screen y; only a line above it moves the origin.
+        if (options.svg && typeof options.svg.qpOrigin === "number") minY = Math.min(minY, options.svg.qpOrigin);
         if (isFinite(minY) && isFinite(maxY)) {
           qpRange = { minY: minY, maxY: maxY, span: maxY - minY };
         }
@@ -823,7 +1059,7 @@
         var targetHeight = baseHeight;
 
         if (qpRange) {
-          var qpHeight = options.svg.topPadding + axisPadding + qpRange.span;
+          var qpHeight = options.svg.topPadding + axisPadding + qpRange.span * (typeof options.svg.qpScale === "number" ? options.svg.qpScale : 1);
           if (qpHeight > targetHeight) targetHeight = qpHeight;
         }
 
@@ -925,8 +1161,9 @@
           var avail = bottom - top;
           var span = Math.max(1e-9, maxY - minY);
 
-          // まずは距離感維持（a=1）で、上に持ち上げる
-          yA = 1.0;
+          // まずは距離感維持（a=1）で、上に持ち上げる（qpScale: the drill-down
+          // keeps the previous view's scale, as with qpOrigin）
+          yA = (typeof options.svg.qpScale === "number") ? options.svg.qpScale : 1.0;
 
           // そのままだと下にはみ出すなら縮小
           if (span * yA > avail) {
@@ -958,8 +1195,21 @@
         return -1;
       }
 
+      // Location of whatever session (shared or solo) a character is in at this frame.
+      function placeAt(time, cid) {
+        for (var li = 0; li < time.locations.length; li++) {
+          var ids = time.locations[li].sessions;
+          for (var si = 0; si < ids.length; si++) {
+            if (dataset.sessions[ids[si]].members.indexOf(cid) !== -1) return dataset.sessions[ids[si]].location;
+          }
+        }
+        return undefined;
+      }
+
       // Previous frame's final y and shared location per character (bundle anchoring below).
       var prevY = {}, prevLoc = {};
+      var qpFrames = []; // every QP frame's points, for snapSoloRuns
+
       for (var t = 0; t < dataset.d3.time.length; ++t) {
         var time = dataset.d3.time[t];
 
@@ -1024,6 +1274,8 @@
             frameAll.push(qpPoint);
             character2.d3.points.push(qpPoint);
             qpPoint.loc = qpPoint.sid >= 0 ? dataset.sessions[qpPoint.sid].location : -1;
+            qpPoint.place = placeAt(time, cid2);
+            qpPoint.frame = t;
             if (qpPoint.sid >= 0) (framePoints[qpPoint.sid] = framePoints[qpPoint.sid] || []).push(qpPoint);
           }
 
@@ -1070,7 +1322,7 @@
           var ordered = frameAll.every(function (pt, i) {
             if (i === 0) return true;
             var q = frameAll[i - 1];
-            return pt.y - q.y >= (pt.sid >= 0 && pt.sid === q.sid ? gap : 1.5 * gap) - 1e-6;
+            return pt.y - q.y >= (pt.sid >= 0 && pt.sid === q.sid ? gap : storylineMinClear) - 1e-6;
           });
           if (!ordered) placeBlocks(false);
           prevY = {}; prevLoc = {};
@@ -1079,8 +1331,92 @@
             prevY[pt.cid] = pt.y;
             prevLoc[pt.cid] = pt.sid >= 0 ? pt.loc : undefined;
           });
+          qpFrames[t] = frameAll;
         }
       }
+
+      // Outlier clamp: the QP has a minimum gap between blocks but nothing that
+      // pulls a solo line back (and hard alignment keeps it straight long after
+      // the lines that pushed it out have gone), so solo lines end up 400+px
+      // from everyone and every visit becomes a needle. In each frame, walking
+      // outward from the biggest bundle, a solo line more than
+      // storylineMaxOutlierGap from its inner neighbour is pulled in to that
+      // distance (order is kept: the gap only shrinks, never below the cap);
+      // snapSoloRuns below keeps that cap when it levels solo runs.
+      function clampOutliers() {
+        qpFrames.forEach(function (frame) {
+          if (!frame || frame.length < 2) return;
+          var size = {};
+          frame.forEach(function (pt) { if (pt.sid >= 0) size[pt.sid] = (size[pt.sid] || 0) + 1; });
+          var best = -1, anchor = Math.floor(frame.length / 2);
+          frame.forEach(function (pt, i) { if (pt.sid >= 0 && size[pt.sid] > best) { best = size[pt.sid]; anchor = i; } });
+          for (var i = anchor - 1; i >= 0; i--) {
+            if (frame[i].sid < 0) frame[i].inner = frame[i + 1];
+            if (frame[i].sid < 0 && frame[i + 1].y - frame[i].y > storylineMaxOutlierGap) frame[i].y = frame[i + 1].y - storylineMaxOutlierGap;
+          }
+          for (i = anchor + 1; i < frame.length; i++) {
+            if (frame[i].sid < 0) frame[i].inner = frame[i - 1];
+            if (frame[i].sid < 0 && frame[i].y - frame[i - 1].y > storylineMaxOutlierGap) frame[i].y = frame[i - 1].y + storylineMaxOutlierGap;
+          }
+        });
+      }
+      clampOutliers();
+
+      // A line alone at one place for several frames should run dead level,
+      // but the QP leaves it some drift per frame (city drops the hard
+      // alignment equalities), which smoothing turns into a sag. Each run of
+      // consecutive solo frames at one place is cut into as few level pieces
+      // as possible: at every frame the line may sit anywhere that keeps its
+      // order against the other lines there and stays storylineMinClear clear of
+      // them (or as close as it already was); a piece grows while those
+      // allowed ranges still overlap and is set to its median y, clamped into
+      // the overlap. Steps between pieces are smoothed into S-curves later.
+      (function snapSoloRuns() {
+        var gap = options.characters.sessionGap;
+        function allowed(p) {
+          var lo = -Infinity, hi = Infinity;
+          (qpFrames[p.frame] || []).forEach(function (o) {
+            if (o === p) return;
+            if (o.y < p.y) lo = Math.max(lo, o.y + Math.min(p.y - o.y, storylineMinClear));
+            else if (o.y > p.y) hi = Math.min(hi, o.y - Math.min(o.y - p.y, storylineMinClear));
+            else lo = hi = p.y;
+          });
+          // ...and no farther than the outlier cap from its inner neighbour.
+          if (p.inner && p.inner.y > p.y) lo = Math.max(lo, p.inner.y - storylineMaxOutlierGap);
+          if (p.inner && p.inner.y < p.y) hi = Math.min(hi, p.inner.y + storylineMaxOutlierGap);
+          return [lo, hi];
+        }
+        function level(piece, range) {
+          var ys = piece.map(function (p) { return p.y; }).sort(function (a, b) { return a - b; });
+          var y = Math.max(range[0], Math.min(range[1], ys[Math.floor(ys.length / 2)]));
+          piece.forEach(function (p) { p.y = y; });
+        }
+        dataset.characters.forEach(function (character) {
+          var pts = character.d3 && character.d3.points;
+          if (!pts) return;
+          for (var i = 0; i < pts.length;) {
+            var j = i;
+            if (pts[i].sid < 0 && pts[i].place !== undefined) {
+              while (j + 1 < pts.length && pts[j + 1].sid < 0 && pts[j + 1].place === pts[i].place && pts[j + 1].frame === pts[j].frame + 1) j++;
+            }
+            var start = i, range = allowed(pts[i]);
+            for (var k = i + 1; k <= j + 1; k++) {
+              var r = k <= j ? allowed(pts[k]) : null;
+              if (r && Math.max(range[0], r[0]) <= Math.min(range[1], r[1])) {
+                range = [Math.max(range[0], r[0]), Math.min(range[1], r[1])];
+                continue;
+              }
+              if (k - start > 1) level(pts.slice(start, k), range);
+              start = k;
+              if (r) range = r;
+            }
+            i = j + 1;
+          }
+        });
+      })();
+      // Leveling can't always honour the cap (its allowed range comes out
+      // empty); clamp once more so the cap holds exactly.
+      clampOutliers();
 
       function ensureCharacterPointsVisible() {
         var minY = Infinity;
@@ -1221,35 +1557,6 @@
         }
       }
 
-      dataset.d3.charactersHighlighted = 0;
-
-      function toggleCharacterHighlight(character) {
-        if (dataset.d3.charactersHighlighted == 0)
-          svg.selectAll("." + options.characters.class)
-            .transition()
-            .duration(options.characters.highlightDuration)
-            .style('opacity', options.characters.nonHighlightedOpacity)
-            .style('stroke-width', options.characters.strokeWidth);
-
-        character.d3.isHighlighted = !character.d3.isHighlighted;
-        dataset.d3.charactersHighlighted += character.d3.isHighlighted ? 1 : -1;
-
-        if (dataset.d3.charactersHighlighted == 0)
-          svg.selectAll("." + options.characters.class)
-            .transition()
-            .duration(options.characters.highlightDuration)
-            .style('opacity', 1.0)
-            .style('stroke-width', options.characters.strokeWidth);
-      }
-
-      svg.on("click", function () {
-        dataset.characters.forEach(function (character) {
-          if (!character.isRemoved && character.d3 && character.d3.isHighlighted) {
-            toggleCharacterHighlight(character);
-          }
-        });
-      });
-
       dataset.characters.forEach(function (character) {
         if (character.isRemoved) character.d3.points = [];
       });
@@ -1320,7 +1627,7 @@
           }
 
           function collectBounds(node, parentKey, depth, topKey, bounds, moment) {
-            if (!node) return { min: Infinity, max: -Infinity, count: 0 };
+            if (!node) return { min: Infinity, max: -Infinity, count: 0, ids: [] };
 
             var key = makeNodeKey(node, parentKey);
             var nextTopKey = topKey;
@@ -1330,7 +1637,7 @@
               nextTopKey = key;
             }
 
-            var minY = Infinity, maxY = -Infinity, cnt = 0;
+            var minY = Infinity, maxY = -Infinity, cnt = 0, ids = [];
 
             if (node.type === "entity") {
               var y = moment.d3.y[node.id];
@@ -1339,6 +1646,7 @@
                 minY = Math.min(minY, ys);
                 maxY = Math.max(maxY, ys);
                 cnt++;
+                ids.push(node.id);
               }
             }
 
@@ -1349,16 +1657,17 @@
                 minY = Math.min(minY, res.min);
                 maxY = Math.max(maxY, res.max);
                 cnt += res.count;
+                ids = ids.concat(res.ids);
               }
             }
 
             var directSession = hasSessionChild(node);
-            if (node.type === "location" && cnt > 0 && directSession &&
+            if (node.type === "location" && sharedByMany(ids) && directSession &&
               (sessionDepthTarget === null || depth === sessionDepthTarget)) {
               bounds[key] = { min: minY, max: maxY, depth: depth, topKey: nextTopKey, nodeType: node.type };
             }
 
-            return { min: minY, max: maxY, count: cnt };
+            return { min: minY, max: maxY, count: cnt, ids: ids };
           }
 
           for (var t = 0; t < ds.d3.time.length; t++) {
@@ -1434,7 +1743,9 @@
           .y0(function (d) { return d.bottom; })
           .y1(function (d) { return d.top; });
 
-        var hierarchyBands = buildHierarchyBands(dataset);
+        console.time("[perf] Hierarchy Bands (buildHierarchyBands)");
+      var hierarchyBands = buildHierarchyBands(dataset);
+      console.timeEnd("[perf] Hierarchy Bands (buildHierarchyBands)");
         var hSel = svg.selectAll(".hierarchyBand").data(hierarchyBands, function (d) { return d.key; });
         hSel.enter().append("path").attr("class", "hierarchyBand");
         hSel
@@ -1531,7 +1842,7 @@
 
         for (var sid = 0; sid < orderedSessions.length; sid++) {
           var sess = orderedSessions[sid];
-          if (!sess.members || sess.members.length < 2) continue;
+          if (!sess.members || !sharedByMany(sess.members)) continue;
           var loc = ds.locations[sess.location];
           if (!loc || !loc.d3) continue;
           var points = [];
@@ -1586,7 +1897,7 @@
             sess.members.forEach(function (cid) {
               var ch = ds.characters.filter(function (c) { return c.id === cid; })[0];
               if (!ch || !ch.d3 || !ch.d3.points) return;
-              var y = yAtXFromPoints(ch.d3.points, x);
+              var y = heldYAtX(ch.d3.points, x);
               if (y !== null && isFinite(y)) ys.push(y);
             });
             if (ys.length === 0) return;
@@ -1659,7 +1970,9 @@
         return merged;
       }
 
+      console.time("[perf] Location Bands (buildMultiMemberLocationBands)");
       var locationBands = buildMultiMemberLocationBands(dataset);
+      console.timeEnd("[perf] Location Bands (buildMultiMemberLocationBands)");
       var locations = svg.selectAll("." + options.locations.class).data(locationBands, function (d) { return d.key; });
       setLocationAttributes(locations.transition().duration(options.animation.transitionDuration));
       var enteredLocations = setLocationAttributes(locations.enter().append("path"));
@@ -1676,100 +1989,118 @@
         return an < bn ? -1 : (an > bn ? 1 : 0);
       });
 
-      function closestCharacterPoint(character, x) {
-        if (!character || !character.d3 || !character.d3.points || character.d3.points.length === 0) return null;
-        var best = character.d3.points[0];
-        var bestDist = Math.abs(best.x - x);
-        character.d3.points.forEach(function (point) {
-          var dist = Math.abs(point.x - x);
-          if (dist < bestDist) {
-            best = point;
-            bestDist = dist;
-          }
+      // Vertical clearance between a text box and the nearest line (0 if a
+      // line passes through it), checked every 4px across the box (steep
+      // transitions can cross a label between coarser samples).
+      function lineClearance(box) {
+        var best = Infinity, xs = [];
+        for (var sx = box.x; sx < box.x + box.w; sx += 4) xs.push(sx);
+        xs.push(box.x + box.w);
+        dataset.characters.forEach(function (character) {
+          if (!character.d3 || !character.d3.points || !character.d3.points.length) return;
+          xs.forEach(function (x) {
+            var pts = character.d3.points;
+            if (x < pts[0].x || x > pts[pts.length - 1].x) return;
+            var y = yAtXFromPoints(pts, x);
+            if (y === null) return;
+            var d = y < box.y ? box.y - y : (y > box.y + box.h ? y - (box.y + box.h) : 0);
+            if (d < best) best = d;
+          });
         });
         return best;
       }
 
-      function roughTextWidth(text, fontSize) {
-        var width = 0;
-        String(text || "").split("").forEach(function (ch) {
-          width += /[ -~]/.test(ch) ? fontSize * 0.55 : fontSize;
-        });
-        return Math.max(fontSize * 2, width);
+      // Labels collide when their boxes overlap, sit closer than 40px
+      // horizontally and 16px vertically (centre to centre), or repeat the
+      // same name within 40px.
+      function labelsCollide(a, b) {
+        if (boxesOverlap(a, b)) return true;
+        var dx = Math.abs((a.x + a.w / 2) - (b.x + b.w / 2)), dy = Math.abs((a.y + a.h / 2) - (b.y + b.h / 2));
+        if (dx < 40 && dy < 16) return true;
+        return a.name !== undefined && a.name === b.name && dx < 40 && dy < 40;
       }
 
-      function labelNearAnyLine(item, fontSize) {
-        var w = roughTextWidth(item.name, fontSize);
-        var box = {
-          x0: item.x - w / 2 - 8,
-          x1: item.x + w / 2 + 8,
-          y0: item.y - fontSize - 8,
-          y1: item.y + 7
-        };
-        return dataset.characters.some(function (character) {
-          var point = closestCharacterPoint(character, item.x);
-          if (!point) return false;
-          return point.x >= box.x0 && point.x <= box.x1 && point.y >= box.y0 && point.y <= box.y1;
-        });
-      }
-
-      function addLocationLabel(labels, occupied, item) {
-        if (!item || !isFinite(item.x) || !isFinite(item.y)) return;
-        var y = item.y;
-        var tries = 0;
-        while (tries < 8) {
-          item.y = y;
-          var hit = occupied.some(function (box) {
-            return Math.abs(box.x - item.x) < 120 && Math.abs(box.y - y) < 18;
-          }) || labelNearAnyLine(item, 17);
-          if (!hit) break;
-          y -= 18;
-          tries++;
+      // Among the spots (nearest first) that collide with no placed label,
+      // take the first with >= 3px clearance from every line; failing that,
+      // the one with the most clearance. null if every spot collides.
+      function pickLabelSpot(spots, placed) {
+        var free = spots.filter(function (o) { return !placed.some(function (b) { return labelsCollide(o.box, b); }); });
+        var best = null;
+        for (var i = 0; i < free.length; i++) {  // clearance is costly: stop at the first good spot
+          free[i].clear = lineClearance(free[i].box);
+          if (free[i].clear >= 3) return free[i];
+          if (!best || free[i].clear > best.clear) best = free[i];
         }
-        if (y < options.svg.topPadding - 28) y = options.svg.topPadding - 28;
-        item.y = y;
-        occupied.push({ x: item.x, y: item.y });
-        labels.push(item);
+        return best;
       }
 
+      // Location labels: one per connected band, one per run of consecutive
+      // solo sessions of the same person at the same place; nothing for a
+      // band/run narrower than 60px. Placed in priority order (bands, then
+      // solo runs, wider first); a label tries above, then below, and is
+      // dropped if both collide with an already placed label (never stacked).
+      var minLabelSpan = 60;
       function buildLocationLabelItems(ds, bands) {
-        var labels = [];
-        var occupied = [];
+        var fs = parseFloat(options.locations.fontSize) || 17;
+        var candidates = [];
         bands.forEach(function (band) {
           if (!band || !band.points || band.points.length === 0 || !band.location) return;
-          var first = band.points[0];
-          var last = band.points[band.points.length - 1];
+          var first = band.points[0], last = band.points[band.points.length - 1];
+          var span = last.top.x - first.top.x;
+          if (span < minLabelSpan) return;
           var topY = d3.min(band.points, function (p) { return p.top.y; });
-          addLocationLabel(labels, occupied, {
-            key: band.key + "-label",
-            type: "band",
-            name: band.location.name,
+          var botY = d3.max(band.points, function (p) { return p.bottom.y; });
+          candidates.push({
+            key: band.key + "-label", type: "band", name: band.location.name, locationId: band.location.id, priority: 2, span: span,
             x: (first.top.x + last.top.x) / 2,
-            y: topY - options.locations.padding - 6
+            ys: [topY - options.locations.padding - 6, botY + options.locations.padding + fs,
+              topY - options.locations.padding - 24, botY + options.locations.padding + fs + 18,
+              topY - options.locations.padding - 42, botY + options.locations.padding + fs + 36]
           });
         });
 
-        ds.sessions.forEach(function (sess, sid) {
+        var runs = {};
+        ds.sessions.forEach(function (sess) {
           if (!sess.members || sess.members.length !== 1) return;
-          var loc = ds.locations[sess.location];
-          var character = ds.characters.filter(function (c) { return c.id === sess.members[0]; })[0];
-          if (!loc || !character || !character.d3 || !character.d3.points) return;
-          var midActual = (sess.start + sess.end) / 2;
-          var localT = midActual - ds.d3.timeStart;
-          var x = xForTimeIndex(localT);
-          var p = closestCharacterPoint(character, x);
-          if (!p) return;
-          addLocationLabel(labels, occupied, {
-            key: "single-session-" + sid + "-label",
-            type: "single",
-            name: loc.name,
-            x: x,
-            y: p.y - 16
+          (runs[sess.members[0] + ":" + sess.location] = runs[sess.members[0] + ":" + sess.location] || []).push(sess);
+        });
+        Object.keys(runs).forEach(function (key) {
+          var list = runs[key].sort(function (a, b) { return a.start - b.start; });
+          var merged = [];
+          list.forEach(function (sess) {
+            var lastRun = merged[merged.length - 1];
+            if (lastRun && sess.start <= lastRun.end + 1e-6) lastRun.end = Math.max(lastRun.end, sess.end);
+            else merged.push({ start: sess.start, end: sess.end, member: sess.members[0], location: sess.location });
+          });
+          merged.forEach(function (run) {
+            var loc = ds.locations[run.location];
+            var character = ds.characters.filter(function (c) { return c.id === run.member; })[0];
+            if (!loc || !character || !character.d3 || !character.d3.points) return;
+            var x0 = xForTimeIndex(run.start - ds.d3.timeStart), x1 = xForTimeIndex(run.end - ds.d3.timeStart);
+            if (!(x1 - x0 >= minLabelSpan)) return;
+            var x = (x0 + x1) / 2, y = yAtXFromPoints(character.d3.points, x);
+            if (y === null) return;
+            candidates.push({
+              key: "single-" + key + "-" + run.start + "-label", type: "single", name: loc.name, locationId: run.location, priority: 1, span: x1 - x0,
+              x: x, ys: [y - 14, y + fs + 10, y - 30, y + fs + 26, y - 46, y + fs + 42]
+            });
           });
         });
 
+        candidates.sort(function (a, b) { return b.priority - a.priority || b.span - a.span; });
+        var labels = [];
+        candidates.forEach(function (item) {
+          var w = estimateLabelWidth(item.name, fs);
+          var spots = item.ys.map(function (y) { return { y: y, box: { x: item.x - w / 2, y: y - fs + 2, w: w, h: fs, name: item.name } }; });
+          var pick = pickLabelSpot(spots, locationLabelBoxes);
+          if (!pick) return;
+          item.y = pick.y;
+          locationLabelBoxes.push(pick.box);
+          labels.push(item);
+        });
         return labels;
       }
+      var locationLabelBoxes = [];
 
       function setLocationNamesAttributes(locationNames) {
         return locationNames
@@ -1827,6 +2158,7 @@
           for (var sid = 0; sid < orderedSessions.length; sid++) {
             var sess = orderedSessions[sid];
             var members = sess.members || [];
+            if (!sharedByMany(members)) continue;
             var color = blendColorForMembers(members);
             var seg = [];
             var segIndex = 0;
@@ -1898,9 +2230,28 @@
         return i + 1 < smp.y.length ? smp.y[i] + (smp.y[i + 1] - smp.y[i]) * (f - i) : smp.y[i];
       }
 
+      // y where the line still sits on its session slot at x, else null: a
+      // line that leaves early / joins late for runway (spikiness cap) must
+      // not drag the band with it.
+      function heldYAtX(points, x) {
+        var smp = points && points._samples;
+        if (!smp) return yAtXFromPoints(points, x);
+        var i = Math.round(x / storylineStep - smp.i0);
+        if (i < 0 || i >= smp.y.length || !smp.bind[i] || Math.abs(smp.y[i] - smp.y0[i]) > 2) return null;
+        return yAtXFromPoints(points, x);
+      }
+
+      // A line stands wholly for a non-residence stay when its nonResidence spans (build_bungo_granularity
+      // .non_residence_spans) cover its whole life; a line with some spans is dashed only there (renderCategoryStyles).
+      function wholeNonResidence(d) {
+        var spans = d.nonResidence || [];
+        return spans.length === 1 && spans[0][0] <= +d.birthYear + 1e-6 && spans[0][1] >= +d.deathYear - 1e-6;
+      }
+      function lineWidth(d) { return options.characters.strokeWidth * (wholeNonResidence(d) ? 0.5 : 1); }
+
       function setCharacterLinesAttributes(lines) {
         return lines
-          .attr("class", options.characters.class)
+          .attr("class", function (d) { return options.characters.class + (isBranch(d) ? " branchLine" : "") + (wholeNonResidence(d) ? " nonResidenceLine" : ""); })
           .attr("id", function (d) { return idPrefix + options.characters.class + d.id; })
           .attr("xlink:href", function (d) { return options.characters.class + d.id; })
           .attr("d", function (d) { return storylineSmoothPath(d.d3.points); })
@@ -1908,126 +2259,113 @@
           .attr("stroke-linecap", "round")
           .attr("fill", "none")
           .attr("stroke", function (d) { return d.d3.color; })
-          .attr("stroke-width", options.characters.strokeWidth)
-          .style('opacity', 1.0);
+          .attr("stroke-width", lineWidth)
+          .attr("data-owner", function (d) { return ownerOf[d.id]; })
+          .each(function (d) {
+            this.style.setProperty("stroke", "var(--owner-" + ownerOf[d.id] + ", " + d.d3.color + ")");
+            this.style.setProperty("--w", lineWidth(d) + "px");
+          });
+      }
+
+      // A main line that rests on a school / work / travel stay for a while (no home recorded then): the solid line
+      // is clipped away over those spans and a thin dashed copy is drawn there instead.
+      function renderCategoryStyles(lines) {
+        var mixed = displayCharacters.filter(function (d) {
+          return d.nonResidence && d.nonResidence.length && !wholeNonResidence(d) && d.d3 && d.d3.points && d.d3.points.length;
+        });
+        var far = 1e6, clips = [];
+        mixed.forEach(function (d) {
+          var xs = d.nonResidence.map(function (span) { return [horizontalScale(span[0]), horizontalScale(span[1])]; });
+          var solid = [], cursor = -far;
+          xs.forEach(function (x) { solid.push([cursor, x[0]]); cursor = x[1]; });
+          solid.push([cursor, far]);
+          clips.push({ id: idPrefix + "home-" + d.id, xs: solid }, { id: idPrefix + "away-" + d.id, xs: xs });
+        });
+        var defs = svg.selectAll("defs.categoryClips").data([0]);
+        defs.enter().append("defs").attr("class", "categoryClips");
+        var clipSel = svg.select("defs.categoryClips").selectAll("clipPath").data(clips, function (c) { return c.id; });
+        clipSel.enter().append("clipPath").attr("id", function (c) { return c.id; });
+        clipSel.exit().remove();
+        var rects = clipSel.selectAll("rect").data(function (c) { return c.xs; });
+        rects.enter().append("rect");
+        rects.exit().remove();
+        rects.attr("x", function (x) { return x[0]; }).attr("width", function (x) { return Math.max(0, x[1] - x[0]); })
+          .attr("y", -far).attr("height", 2 * far);
+        var mixedIds = {};
+        mixed.forEach(function (d) { mixedIds[d.id] = true; });
+        lines.attr("clip-path", function (d) { return mixedIds[d.id] ? "url(#" + idPrefix + "home-" + d.id + ")" : null; });
+        var away = svg.selectAll(".nonResidenceOverlay").data(mixed, function (d) { return d.id; });
+        away.enter().append("path").attr("class", "nonResidenceOverlay nonResidenceLine").attr("fill", "none").append("title");
+        away.exit().remove();
+        away.attr("d", function (d) { return storylineSmoothPath(d.d3.points); })
+          .attr("clip-path", function (d) { return "url(#" + idPrefix + "away-" + d.id + ")"; })
+          .attr("stroke-width", options.characters.strokeWidth * 0.5)
+          .attr("data-owner", function (d) { return ownerOf[d.id]; })
+          .each(function (d) {
+            this.style.setProperty("stroke", "var(--owner-" + ownerOf[d.id] + ", " + d.d3.color + ")");
+            this.style.setProperty("--w", options.characters.strokeWidth * 0.5 + "px");
+          });
+        away.select("title").text(function (d) { return d.name + "（居住地以外）"; });
       }
 
       if (!(options.bundle && options.bundle.enabled)) {
-        var lines = svg.selectAll("." + options.characters.class).data(displayCharacters, function (d) { return d.name || d.id; });
+        // A person can branch to the same place twice, so branches are keyed by id, not name.
+        var lines = svg.selectAll("." + options.characters.class).data(displayCharacters, function (d) { return isBranch(d) ? "branch-" + d.id : (d.name || d.id); });
         setCharacterLinesAttributes(lines.transition().duration(options.animation.transitionDuration));
-        var enteredLines = setCharacterLinesAttributes(lines.enter().append("path"))
-          .on("click", function (d) {
-
-            toggleCharacterHighlight(d);
-
-            d3.select(this)
-              .transition()
-              .duration(options.characters.highlightDuration)
-              .style('opacity', dataset.d3.charactersHighlighted == 0 || d.d3.isHighlighted ? 1.0 : options.characters.nonHighlightedOpacity)
-              .style('stroke-width', d.d3.isHighlighted ? options.characters.highlightStrokeWidth : options.characters.strokeWidth);
-
-            d3.event.stopPropagation();
-          });
+        var enteredLines = setCharacterLinesAttributes(lines.enter().append("path"));
         enteredLines.append("title").text(function (d) { return d.name; });
         lines.select("title").text(function (d) { return d.name; });
         lines.exit().remove();
+        renderCategoryStyles(svg.selectAll("." + options.characters.class));
       } else {
         svg.selectAll("." + options.characters.class).remove();
+        svg.selectAll(".nonResidenceOverlay").remove();
       }
 
-      function renderSecondaryBranches(dataset, options) {
-        var groupSel = svg.selectAll(".secondaryLineGroup").data([0]);
-        groupSel.enter().append("g").attr("class", "secondaryLineGroup");
-        var secondaryLine = d3.svg.line().interpolate(options.characters.interpolation)
-          .x(function (d) { return d.x; })
-          .y(function (d) { return d.y; });
-
-        var entries = (dataset.secondarySessions || []).map(function (entry) {
-          var character = dataset.characters.filter(function (c) { return c.id === entry.character; })[0];
-          var location = dataset.locations[entry.location];
-          if (!character || !character.d3 || !character.d3.points || !character.d3.points.length || !location) return null;
-          var xStart = eventX(+entry.startYear);
-          var xEnd = eventX(+entry.endYear);
-          if (xStart === null || xEnd === null || xEnd <= xStart) return null;
-          var mid = (xStart + xEnd) / 2;
-          // Read from the already-computed in-memory point arrays (yAtXFromPoints)
-          // instead of querying the live SVG path (pointOnPathAtX does a linear
-          // getPointAtLength scan over the whole path, which is very expensive
-          // when called this many times per secondary session).
-          var midMainY = yAtXFromPoints(character.d3.points, mid);
-          if (midMainY === null) return null;
-
-          // Pick the branch's side and arc height: full arcs first, then damped
-          // ones, keeping the branch's middle (its ends sit on its own main
-          // line) at least branchClear px clear of every other line, edge to
-          // edge, along the whole span. If nothing fits, take the fewest clashes.
-          var rowHeight = (options.svg && options.svg.rowHeight) || 36;
-          var branchClear = 6 + options.characters.strokeWidth * 0.75; // centre distance: 6px gap + half of each stroke
-          var steps = Math.max(6, Math.min(40, Math.round((xEnd - xStart) / 18)));
-          var xsB = [], baseYs = [], otherYs = [];
-          for (var s = 0; s <= steps; s++) {
-            var xB = xStart + (xEnd - xStart) * s / steps, by = yAtXFromPoints(character.d3.points, xB);
-            xsB.push(xB);
-            baseYs.push(by === null ? midMainY : by);
-          }
-          dataset.characters.forEach(function (other) {
-            if (other.id === character.id || !other.d3 || !other.d3.points || !other.d3.points.length) return;
-            otherYs.push(xsB.map(function (xB) { return yAtXFromPoints(other.d3.points, xB); }));
-          });
-          var best = null;
-          [1, 0.6, 0.35].forEach(function (damp) {
-            [0.65, -0.65, 1.3, -1.3].forEach(function (k) {
-              var off = k * rowHeight * damp, clashes = 0;
-              for (var s2 = 0; s2 <= steps; s2++) {
-                var t2 = s2 / steps;
-                if (t2 < 0.15 || t2 > 0.85) continue;
-                var yB = baseYs[s2] + off * Math.sin(Math.PI * t2);
-                otherYs.forEach(function (ys) { if (ys[s2] !== null && Math.abs(ys[s2] - yB) < branchClear) clashes++; });
-              }
-              if (!best || clashes < best.clashes) best = { off: off, clashes: clashes };
-            });
-          });
-          var offset = best.off;
-
-          var points = [];
-          for (s = 0; s <= steps; s++) {
-            // ease so the branch splits away from and merges back into the main line
-            points.push({ x: xsB[s], y: baseYs[s] + offset * Math.sin(Math.PI * s / steps) });
-          }
-          return {
-            key: entry.character + "-" + entry.location + "-" + entry.startYear,
-            color: character.d3.color,
-            locationName: location.name,
-            points: points,
-            labelX: mid,
-            labelY: midMainY + offset
-          };
-        }).filter(function (x) { return x; });
-
-        var lines2 = svg.select(".secondaryLineGroup").selectAll(".secondaryLine").data(entries, function (d) { return d.key; });
-        lines2.enter().append("path").attr("class", "secondaryLine").append("title");
-        lines2
-          .attr("d", function (d) { return secondaryLine(d.points); })
+      // Ubiquitous actors (Di Giacomo et al., GD 2020): a branch is a real line laid
+      // out inside its own session; these dashed connectors fork it off the parent's
+      // main line where the concurrent stay starts and merge it back where it ends.
+      function renderBranchConnectors(dataset, options) {
+        var groupSel = svg.selectAll(".branchConnectorGroup").data([0]);
+        groupSel.enter().append("g").attr("class", "branchConnectorGroup");
+        var half = storylineTransitionW / 2;
+        var connectors = [];
+        dataset.characters.forEach(function (branch) {
+          if (!isBranch(branch) || !branch.d3 || !branch.d3.points || !branch.d3.points.length) return;
+          var parent = dataset.characters.filter(function (c) { return c.id === branch.branchOf; })[0];
+          if (!parent || !parent.d3 || !parent.d3.points || !parent.d3.points.length) return;
+          var first = firstPoint(branch), last = lastPoint(branch);
+          var x0 = Math.min(eventX(+branch.birthYear) || first.x, first.x) - half;
+          var x1 = Math.max(eventX(+branch.deathYear) || last.x, last.x) + half;
+          var y0 = yAtXFromPoints(parent.d3.points, x0), y1 = yAtXFromPoints(parent.d3.points, x1);
+          if (y0 !== null) connectors.push({ key: branch.id + "-in", owner: branch.branchOf, color: branch.d3.color, name: branch.name, a: { x: x0, y: y0 }, b: first });
+          if (y1 !== null) connectors.push({ key: branch.id + "-out", owner: branch.branchOf, color: branch.d3.color, name: branch.name, a: last, b: { x: x1, y: y1 } });
+        });
+        function sCurve(d) {
+          var mx = (d.a.x + d.b.x) / 2;
+          return "M" + d.a.x + "," + d.a.y + "C" + mx + "," + d.a.y + " " + mx + "," + d.b.y + " " + d.b.x + "," + d.b.y;
+        }
+        var sel = svg.select(".branchConnectorGroup").selectAll(".branchConnector").data(connectors, function (d) { return d.key; });
+        sel.enter().append("path").attr("class", "branchConnector").append("title");
+        sel.attr("d", sCurve)
           .attr("fill", "none")
           .attr("stroke", function (d) { return d.color; })
-          .attr("stroke-width", options.characters.strokeWidth * 0.5);
-        lines2.select("title").text(function (d) { return d.locationName; });
-        lines2.exit().remove();
-
-        var labels2 = svg.select(".secondaryLineGroup").selectAll(".secondaryLineLabel").data(entries, function (d) { return d.key; });
-        labels2.enter().append("text").attr("class", "secondaryLineLabel");
-        labels2
-          .attr("x", function (d) { return d.labelX; })
-          .attr("y", function (d) { return d.labelY - 8; })
-          .attr("text-anchor", "middle")
-          .text(function (d) { return d.locationName; });
-        labels2.exit().remove();
+          .attr("stroke-width", options.characters.strokeWidth * 0.5)
+          .attr("data-owner", function (d) { return d.owner; })
+          .each(function (d) {
+            this.style.setProperty("stroke", "var(--owner-" + d.owner + ", " + d.color + ")");
+            this.style.setProperty("--w", options.characters.strokeWidth * 0.5 + "px");
+          });
+        sel.select("title").text(function (d) { return d.name; });
+        sel.exit().remove();
       }
 
       if (!(options.bundle && options.bundle.enabled)) {
-        renderSecondaryBranches(dataset, options);
+        console.time("[perf] Secondary Branches (renderBranchConnectors)");
+      renderBranchConnectors(dataset, options);
+      console.timeEnd("[perf] Secondary Branches (renderBranchConnectors)");
       } else {
-        svg.selectAll(".secondaryLineGroup").remove();
+        svg.selectAll(".branchConnectorGroup").remove();
       }
 
       function firstPoint(character) {
@@ -2064,26 +2402,18 @@
         return markers;
       }
 
-      var birthIcons = svg.selectAll(".birthMarker").data(displayCharacters, function (d) { return d.name || d.id; });
-      var birthEnter = birthIcons.enter().append("g").attr("class", "lifeMarker birthMarker");
-      birthEnter.append("rect");
-      birthEnter.append("text");
-      setLifeMarkerAttributes(birthIcons, "🎂", firstPoint, -14);
-      setLifeMarkerAttributes(birthEnter, "🎂", firstPoint, -14);
-      svg.selectAll(".birthMarker").each(function (d) {
-        var title = d3.select(this).select("title");
-        if (title.empty()) title = d3.select(this).append("title");
-        title.text(d.name + " / 誕生 " + (d.birthYear || ""));
-      });
-      birthIcons.exit().remove();
+      var actorCharacters = displayCharacters.filter(function (d) { return !isBranch(d); });
+      // Birth 🎂 + name live in the HTML name badge (see the name rail below).
+      svg.selectAll(".birthMarker, ." + options.characters.labelClass).remove();
 
-      var deathIcons = svg.selectAll(".deathMarker").data(displayCharacters, function (d) { return d.name || d.id; });
+      var deathIcons = svg.selectAll(".deathMarker").data(actorCharacters, function (d) { return d.name || d.id; });
       var deathEnter = deathIcons.enter().append("g").attr("class", "lifeMarker deathMarker");
       deathEnter.append("rect");
       deathEnter.append("text");
       setLifeMarkerAttributes(deathIcons, "⚰", lastPoint, 14);
       setLifeMarkerAttributes(deathEnter, "⚰", lastPoint, 14);
       svg.selectAll(".deathMarker").each(function (d) {
+        this.setAttribute("data-owner", d.id);
         var title = d3.select(this).select("title");
         if (title.empty()) title = d3.select(this).append("title");
         title.text(d.name + " / 死没 " + (d.deathYear || ""));
@@ -2103,30 +2433,14 @@
         return horizontalScale(labels[labels.length - 1]);
       }
 
+      // Same y the drawn path has at x, read from the line's cached samples
+      // (scanning the SVG path with getPointAtLength is O(path length) per call
+      // and made the page take tens of seconds once paths got dense).
       function pointOnPathAtX(character, x) {
         if (!character || x === null) return null;
-        var path = document.getElementById(idPrefix + options.characters.class + character.id);
-        if (!path || typeof path.getTotalLength !== "function") return null;
-        var len = path.getTotalLength();
-        if (!isFinite(len) || len <= 0) return null;
-
-        var samples = Math.max(120, Math.ceil(len / 6));
-        var prev = path.getPointAtLength(0);
-        var best = prev;
-        for (var step = 1; step <= samples; step++) {
-          var cur = path.getPointAtLength((len * step) / samples);
-          if (Math.abs(cur.x - x) < Math.abs(best.x - x)) best = cur;
-          if ((prev.x <= x && x <= cur.x) || (cur.x <= x && x <= prev.x)) {
-            var span = cur.x - prev.x;
-            var ratio = Math.abs(span) < 1e-9 ? 0 : (x - prev.x) / span;
-            return {
-              x: x,
-              y: prev.y + (cur.y - prev.y) * ratio
-            };
-          }
-          prev = cur;
-        }
-        return { x: x, y: best.y };
+        if (!document.getElementById(idPrefix + options.characters.class + character.id)) return null;
+        var y = yAtXFromPoints(character.d3 && character.d3.points, x);
+        return y === null ? null : { x: x, y: y };
       }
 
       var workEvents = (dataset.events || []).map(function (event) {
@@ -2139,8 +2453,10 @@
           x: x,
           y: pathPoint.y,
           title: event.title,
+          description: event.description || "",
           year: event.year,
           characterName: character.name,
+          owner: ownerOf[character.id],
           color: character.d3.color
         };
       }).filter(function (event) { return !!event; });
@@ -2157,70 +2473,38 @@
         return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
       }
 
-      function buildWorkEventLabelLayout(events, placeLabels) {
-        var occupied = [];
-        placeLabels.forEach(function (label) {
-          var w = estimateLabelWidth(label.name, 17);
-          occupied.push({ x: label.x - w / 2, y: label.y - 14, w: w, h: 16 });
-        });
-
-        function labelBoxNearLine(box) {
-          var x = box.x + box.w / 2;
-          return dataset.characters.some(function (character) {
-            var p = pointOnPathAtX(character, x);
-            if (!p) return false;
-            return p.x >= box.x - 4 && p.x <= box.x + box.w + 4 &&
-              p.y >= box.y - 8 && p.y <= box.y + box.h + 8;
-          });
-        }
-
+      // Work-event labels: candidate spots around the dot, nearest first,
+      // picked by pickLabelSpot (free of other labels, clear of lines). If no
+      // spot is free the label is hidden (the dot and its tooltip stay).
+      function buildWorkEventLabelLayout(events) {
+        var occupied = locationLabelBoxes.slice();
         events.slice().sort(function (a, b) {
           if (a.x !== b.x) return a.x - b.x;
           return a.y - b.y;
         }).forEach(function (event) {
-          var fontSize = 12;
-          var w = estimateLabelWidth(event.title, fontSize);
-          var h = 15;
-          var candidates = [
-            { dx: 7, dy: -9 },
-            { dx: 7, dy: -23 },
-            { dx: 7, dy: 17 },
-            { dx: -w - 7, dy: -9 },
-            { dx: -w - 7, dy: 17 },
-            { dx: 7, dy: -37 },
-            { dx: -w - 7, dy: -23 },
-            { dx: 7, dy: 31 },
-            { dx: -w - 7, dy: 31 }
-          ];
-          var chosen = null;
-          for (var ci = 0; ci < candidates.length; ci++) {
-            var c = candidates[ci];
-            var box = { x: event.x + c.dx, y: event.y + c.dy - h, w: w, h: h };
-            if (box.y < options.svg.topPadding - 34) continue;
-            if (!occupied.some(function (taken) { return boxesOverlap(box, taken); }) && !labelBoxNearLine(box)) {
-              chosen = { x: event.x + c.dx, y: event.y + c.dy, box: box };
-              break;
-            }
+          var w = estimateLabelWidth(event.title, 12), h = 15;
+          // Rings of spots above/below (right, then left of the dot), out to
+          // ~100px: inside a dense bundle the nearest clear row can be several
+          // lines away. Far spots get a leader line back to the dot.
+          var spots = [];
+          for (var ring = 0; ring < 7; ring++) {
+            [-9 - 14 * ring, 17 + 14 * ring].forEach(function (dy) {
+              spots.push({ dx: 7, dy: dy }, { dx: -w - 7, dy: dy });
+            });
           }
-          if (!chosen) {
-            var fallbackY = event.y - 9;
-            var tries = 0;
-            var fallbackBox = { x: event.x + 7, y: fallbackY - h, w: w, h: h };
-            while (tries < 12 &&
-              (occupied.some(function (taken) { return boxesOverlap(fallbackBox, taken); }) || labelBoxNearLine(fallbackBox))) {
-              fallbackY -= 14;
-              fallbackBox.y = fallbackY - h;
-              tries++;
-            }
-            chosen = { x: event.x + 7, y: fallbackY, box: fallbackBox };
-          }
-          event.labelX = chosen.x;
-          event.labelY = chosen.y;
-          occupied.push(chosen.box);
+          var best = pickLabelSpot(spots.map(function (c) {
+            return { x: event.x + c.dx, y: event.y + c.dy, box: { x: event.x + c.dx, y: event.y + c.dy - h + 3, w: w, h: h } };
+          }).filter(function (o) { return o.box.y >= options.svg.topPadding - 34; }), occupied);
+          event.labelHidden = !best;
+          if (!best) return;
+          event.labelX = best.x;
+          event.labelY = best.y;
+          event.leader = Math.abs(best.y - event.y) > 30;
+          occupied.push(best.box);
         });
       }
 
-      buildWorkEventLabelLayout(workEvents, labelLocations);
+      buildWorkEventLabelLayout(workEvents);
 
       var eventSel = svg.selectAll(".workEvent").data(workEvents, function (d) {
         return d.characterName + "-" + d.year + "-" + d.title;
@@ -2236,10 +2520,26 @@
         .attr("cx", function (d) { return d.x; })
         .attr("cy", function (d) { return d.y; })
         .attr("fill", function (d) { return d.color; })
+        .attr("data-owner", function (d) { return d.owner; })
+        .each(function (d) { this.style.setProperty("fill", "var(--owner-" + d.owner + ", " + d.color + ")"); })
         .select("title")
-        .text(function (d) { return d.characterName + " / " + d.year + " / " + d.title; });
+        .text(function (d) { return d.characterName + " / " + Math.floor(d.year) + " / " + d.title + (d.description ? "\n" + d.description : ""); });
 
       eventSel.exit().remove();
+
+      var leaderSel = svg.selectAll(".workEventLeader").data(workEvents.filter(function (d) { return d.leader && !d.labelHidden; }), function (d) {
+        return d.characterName + "-" + d.year + "-" + d.title;
+      });
+      leaderSel.enter().insert("line", ".workEvent").attr("class", "workEventLeader");
+      svg.selectAll(".workEventLeader")
+        .attr("x1", function (d) { return d.x; })
+        .attr("y1", function (d) { return d.y; })
+        .attr("x2", function (d) { return d.labelX < d.x ? d.labelX + estimateLabelWidth(d.title, 12) : d.labelX; })
+        .attr("y2", function (d) { return d.labelY < d.y ? d.labelY + 2 : d.labelY - 12; })
+        .attr("stroke", "#9ca3af")
+        .attr("stroke-width", 1)
+        .attr("data-owner", function (d) { return d.owner; });
+      leaderSel.exit().remove();
 
       var eventLabelSel = svg.selectAll(".workEventLabel").data(workEvents, function (d) {
         return d.characterName + "-" + d.year + "-" + d.title;
@@ -2252,90 +2552,198 @@
       eventLabelSel
         .attr("x", function (d) { return d.labelX; })
         .attr("y", function (d) { return d.labelY; })
+        .style("display", function (d) { return d.labelHidden ? "none" : null; })
+        .attr("data-owner", function (d) { return d.owner; })
         .text(function (d) { return d.title; });
 
       eventLabelSel.exit().remove();
 
-      function resolveRenderedLabelOverlaps() {
-        var fixed = [];
-        svg.selectAll(".name").each(function () {
-          fixed.push(this);
-        });
-
-        function nodeBox(node) {
-          return node.getBBox();
+      // Flow-anchored name chips, so a line can be named where it is, without
+      // its colour: where a person leaves a shared session, at the start of
+      // each branch line, and about every chipSpacing px along a long run
+      // (the badge covers the origin). Like the other labels: the nearest spot
+      // free of labels and clear of lines; a chip with no such spot is left out.
+      var chipSpacing = 600, chipMinGap = 260, chipFont = 11;
+      function chipCandidates(c) {
+        var pts = c.d3.points || [];
+        if (!pts.length) return [];
+        var out = [];
+        if (isBranch(c)) {
+          out.push({ x: pts[0].x + 16, prio: 2 });
+        } else {
+          for (var i = 0; i + 1 < pts.length; i++) {
+            if (pts[i].sid >= 0 && pts[i + 1].sid !== pts[i].sid) out.push({ x: pts[i + 1].x + storylineTransitionW, prio: 1 });
+          }
+          for (var x = pts[0].x + chipSpacing; x < pts[pts.length - 1].x - 80; x += chipSpacing) out.push({ x: x, prio: 0 });
         }
+        out.sort(function (a, b) { return a.x - b.x || b.prio - a.prio; });
+        var kept = [];
+        out.forEach(function (cand) {
+          if (cand.x > pts[pts.length - 1].x) return;
+          var prev = kept[kept.length - 1];
+          if (prev && cand.x - prev.x < chipMinGap) {
+            if (cand.prio > prev.prio) kept[kept.length - 1] = cand;
+            return;
+          }
+          kept.push(cand);
+        });
+        return kept;
+      }
+      var chipBoxes = locationLabelBoxes.concat(workEvents.filter(function (e) { return !e.labelHidden; }).map(function (e) {
+        return { x: e.labelX, y: e.labelY - 12, w: estimateLabelWidth(e.title, 12), h: 15 };
+      }));
+      // Line heights per sample column (every line's cached samples), so a
+      // chip's clearance is a lookup over the few lines at those columns
+      // instead of lineClearance's scan of every line.
+      var colYs = {};
+      displayCharacters.forEach(function (c) {
+        var smp = c.d3.points && c.d3.points._samples;
+        if (!smp) return;
+        smp.y.forEach(function (y, j) { (colYs[smp.i0 + j] = colYs[smp.i0 + j] || []).push(y); });
+      });
+      function boxClearance(box) {
+        var best = Infinity;
+        for (var col = Math.floor(box.x / storylineStep); col * storylineStep <= box.x + box.w; col += 2) {
+          (colYs[col] || []).forEach(function (y) {
+            var d = y < box.y ? box.y - y : (y > box.y + box.h ? y - (box.y + box.h) : 0);
+            if (d < best) best = d;
+          });
+        }
+        return best;
+      }
+      var chips = [];
+      if (!(options.bundle && options.bundle.enabled)) {
+        displayCharacters.forEach(function (c) {
+          var owner = ownerOf[c.id], name = isBranch(c) ? (dataset.characters.filter(function (p) { return p.id === owner; })[0] || c).name : c.name;
+          var w = estimateLabelWidth(name, chipFont) + 10, h = 15;
+          chipCandidates(c).forEach(function (cand) {
+            var y = yAtXFromPoints(c.d3.points, cand.x);
+            if (y === null) return;
+            var spots = [-13, 13, -27, 27].map(function (dy) {
+              return { x: cand.x, y: y + dy, box: { x: cand.x - w / 2, y: y + dy - h / 2, w: w, h: h } };
+            });
+            var pick = spots.filter(function (o) {
+              return boxClearance(o.box) >= 2 && !chipBoxes.some(function (b) { return labelsCollide(o.box, b); });
+            })[0];
+            if (!pick) return;
+            chipBoxes.push(pick.box);
+            chips.push({ key: c.id + "-" + Math.round(cand.x), owner: owner, name: name, color: c.d3.color, box: pick.box });
+          });
+        });
+      }
+      var chipSel = svg.selectAll(".nameChip").data(chips, function (d) { return d.key; });
+      var chipEnter = chipSel.enter().append("g").attr("class", "nameChip");
+      chipEnter.append("rect");
+      chipEnter.append("text");
+      chipSel.attr("data-owner", function (d) { return d.owner; })
+        .attr("transform", function (d) { return "translate(" + d.box.x + "," + d.box.y + ")"; });
+      chipSel.select("rect")
+        .attr("width", function (d) { return d.box.w; })
+        .attr("height", function (d) { return d.box.h; })
+        .attr("rx", 3).attr("ry", 3)
+        .each(function (d) { this.style.setProperty("stroke", "var(--owner-" + d.owner + ", " + d.color + ")"); });
+      chipSel.select("text")
+        .attr("x", 5)
+        .attr("y", function (d) { return d.box.h / 2; })
+        .text(function (d) { return d.name; });
+      chipSel.exit().remove();
 
+      // Last check on the real rendered boxes: character names are fixed;
+      // location labels, then work-event labels, are kept in that order and a
+      // label that still overlaps a kept one is hidden (not moved, which used
+      // to stack labels into piles).
+      function resolveRenderedLabelOverlaps() {
+        var kept = [];
+        badges.each(function () { kept.push(this.__home); });
         function overlapsBox(a, b) {
           return a.x < b.x + b.width && a.x + a.width > b.x &&
             a.y < b.y + b.height && a.y + a.height > b.y;
         }
-
-        function moveLabelAway(node, step, limit) {
-          var sel = d3.select(node || this);
-          var y = parseFloat(sel.attr("y"));
-          var tries = 0;
-          while (tries < limit) {
-            var box = nodeBox(node || this);
-            var hit = fixed.some(function (other) { return overlapsBox(box, nodeBox(other)); });
-            if (!hit) break;
-            y -= step;
-            sel.attr("y", y);
-            tries++;
-          }
-          fixed.push(node || this);
+        function keepOrHide() {
+          if (this.style.display === "none") return;
+          var box = this.getBBox();
+          if (kept.some(function (k) { return overlapsBox(box, k); })) this.style.display = "none";
+          else kept.push(box);
         }
-
-        svg.selectAll(".locationLabel").each(function () {
-          moveLabelAway(this, 16, 10);
-        });
-
-        svg.selectAll(".workEventLabel").each(function () {
-          moveLabelAway(this, 14, 12);
-        });
+        svg.selectAll(".locationLabel").each(keepOrHide);
+        svg.selectAll(".workEventLabel").each(keepOrHide);
       }
 
-      function buildCharacterLabelY(characters) {
-        var sorted = characters.slice().sort(function (a, b) {
-          return firstPoint(a).y - firstPoint(b).y;
-        });
-        var labelY = {};
-        var last = -Infinity;
-        sorted.forEach(function (character) {
-          var y = firstPoint(character).y + 4;
-          if (y - last < 22) y = last + 22;
-          labelY[character.id] = y;
-          last = y;
-        });
-        return labelY;
-      }
-
-      var characterLabelY = buildCharacterLabelY(dataset.characters);
-
-      function setCharacterNamesAttributes(names) {
-        return names
-          .attr("class", options.characters.labelClass)
-          .attr("x", function (d) { return firstPoint(d).x - 36; })
-          .attr("y", function (d) { return characterLabelY[d.id] || (firstPoint(d).y + 4); })
-          .attr("text-anchor", "end")
-          .style("font-size", "17px")
-          .text(function (d) { return d.name; });
-      }
-
-      if (!(options.bundle && options.bundle.enabled)) {
-        var names = svg.selectAll("." + options.characters.labelClass).data(displayCharacters, function (d) { return d.name || d.id; });
-        setCharacterNamesAttributes(names.transition().duration(options.animation.transitionDuration));
-        setCharacterNamesAttributes(names.enter().append("text"));
-        names.exit().remove();
-      } else {
-        svg.selectAll("." + options.characters.labelClass).remove();
-      }
+      // Name badges (HTML, the window is the horizontal scroller): one per
+      // person, sitting just left of its line origin; once that slot scrolls
+      // past the viewport's left edge + railInset it pins there, at the y where
+      // its line crosses that x, and hides after the line ends.
+      console.time("[perf] NameRail Initialization");
+      var railInset = 20;
+      var host = d3.select(svg.node().parentNode).style("position", "relative");
+      host.select(".nameRail").remove();
+      var rail = host.append("div").attr("class", "nameRail");
+      var badges = rail.selectAll(".nameBadge").data(actorCharacters).enter().append("div")
+        .attr("class", "nameBadge")
+        .attr("title", function (d) { return d.name + " / 誕生 " + (d.birthYear || ""); })
+        .attr("data-owner", function (d) { return d.id; })
+        .style("border-left-color", function (d) { return "var(--owner-" + d.id + ", " + d.d3.color + ")"; });
+      badges.append("span").attr("class", "nameDot").style("color", function (d) { return "var(--owner-" + d.id + ", " + d.d3.color + ")"; }).text("●");
+      badges.append("span").text(function (d) { return "🎂 " + d.name; });
+      badges.each(function (d) {
+        var r = this.getBoundingClientRect(), w = r.width, h = r.height, p = firstPoint(d);
+        this.__home = { x: p.x - w, y: p.y - h / 2, width: w, height: h };
+      });
 
       resolveRenderedLabelOverlaps();
+
+      function syncRail() {
+        var hostNode = host.node();
+        if (!hostNode.isConnected) return;
+        var hr = hostNode.getBoundingClientRect(), sr = svg.node().getBoundingClientRect();
+        var x = railInset - sr.left, offX = sr.left - hr.left - hostNode.clientLeft, top = sr.top - hr.top - hostNode.clientTop;
+        var items = [];
+        badges.each(function (d) {
+          var P = d.d3.points || [], home = this.__home;
+          var pinned = home.x < x;
+          var on = P.length && !(pinned && x > P[P.length - 1].x);
+          this.style.display = on ? "" : "none";
+          this.style.left = (offX + (pinned ? x : home.x)) + "px";
+          if (!on) return;
+          if (pinned) items.push({ node: this, y: yAtXFromPoints(P, x) });
+          else this.style.top = (top + home.y + home.height / 2) + "px";
+        });
+        // Bundled lines sit closer than a badge is tall: stack colliding badges
+        // centred on their bundle so none overlap (exact y when isolated).
+        var h = items.length ? items[0].node.offsetHeight + 1 : 0, groups = [];
+        items.sort(function (a, b) { return a.y - b.y; }).forEach(function (it) {
+          groups.push({ items: [it], c: it.y });
+          while (groups.length > 1) {
+            var a = groups[groups.length - 2], b = groups[groups.length - 1];
+            if (a.c + (a.items.length + 1) * h / 2 <= b.c - (b.items.length - 1) * h / 2) break;
+            a.items = a.items.concat(b.items);
+            a.c = d3.mean(a.items, function (q) { return q.y; });
+            groups.pop();
+          }
+        });
+        groups.forEach(function (g) {
+          g.items.forEach(function (it, i) { it.node.style.top = (top + g.c + (i - (g.items.length - 1) / 2) * h) + "px"; });
+        });
+      }
+      var railQueued = false;
+      d3.select(window).on("scroll.nameRail" + idPrefix + " resize.nameRail" + idPrefix, function () {
+        if (railQueued) return;
+        railQueued = true;
+        requestAnimationFrame(function () { railQueued = false; syncRail(); });
+      });
+      syncRail();
+      console.timeEnd("[perf] NameRail Initialization");
+
+      // Hover traces a person (all their lines, branches, works, chips),
+      // click pins up to 7 in high-contrast hues; see lib/storyline_focus.js.
+      if (typeof StorylineFocus !== "undefined") {
+        StorylineFocus.attach(host.node(), actorCharacters.map(function (c) { return { id: c.id, color: c.d3.color }; }));
+      }
     }
 
     // annotateDataset はあなたの貼ったまま（省略せず残してOK）
     function annotateDataset(dataset, options) {
+      var anchor = (options.algorithm && options.algorithm.anchor) || null;
       var timeframe = dataset.sessions.map(function (x) {
         return { start: x.start, end: x.end }
       }).reduce(function (x, y) {
@@ -2942,7 +3350,7 @@
         }
       }
 
-      function findBestLocRankByScore(root, referenceSortedCharacters, alpha, maxPermute) {
+      function findBestLocRankByScore(root, referenceSortedCharacters, alpha, maxPermute, anchorOrder) {
         if (!root) return null;
 
         var info = collectActiveLocationInfo(root);
@@ -2957,21 +3365,137 @@
 
         var targetOrder = orderLocationIdsByTree(activeLocIds, locationPathMap);
 
+        // Places in tree order, re-sorted by the mean rank (in rankOf) of the
+        // people in them; a place none of whose people is ranked keeps its
+        // tree-order place right after its predecessor.
+        var locEntities = null;
+        function orderByMeanRank(order, rankOf) {
+          if (!locEntities) {
+            locEntities = {};
+            (function walk(node, locId) {
+              if (!node) return;
+              if (node.type === "location" && node.id !== undefined && node.id !== null) locId = node.id;
+              if (node.type === "entity" && locId !== undefined) (locEntities[locId] = locEntities[locId] || []).push(node.id);
+              (node.children || []).forEach(function (ch) { walk(ch, locId); });
+            })(root, undefined);
+          }
+          var key = {}, lastKey = -1;
+          order.forEach(function (id, i) {
+            var rs = (locEntities[id] || []).map(function (c) { return rankOf[c]; }).filter(function (r) { return r !== undefined; });
+            if (rs.length) lastKey = key[id] = rs.reduce(function (a, b) { return a + b; }, 0) / rs.length;
+            else key[id] = lastKey + 1e-3 * (i + 1);
+          });
+          return order.slice().sort(function (a, b) { return key[a] - key[b]; });
+        }
+        // With a cross-view anchor, stability means staying where the anchor
+        // (the view on screen before) had these people, not tree order.
+        if (anchorOrder && anchorOrder.length) {
+          var anchorRank = {};
+          anchorOrder.forEach(function (c, i) { anchorRank[c] = i; });
+          targetOrder = orderByMeanRank(targetOrder, anchorRank);
+        }
+
+        // scoreForOrder runs for every permutation (up to 7! per frame), so
+        // everything that doesn't depend on the permutation is computed once:
+        // each tree node's location leaves, and the rank tables of the two
+        // fixed orders. Same values as collectEntitiesInOrderWithLocRank +
+        // kendallDistance(...).normalized, just without redoing that work.
+        var leafCache = new Map();
+        function leafLocIds(node) {
+          if (leafCache.has(node)) return leafCache.get(node);
+          var ids = [];
+          if (node && node.type === "location" && node.id !== undefined && node.id !== null) ids = [node.id];
+          else if (node && node.children) node.children.forEach(function (ch) { ids = ids.concat(leafLocIds(ch)); });
+          leafCache.set(node, ids);
+          return ids;
+        }
+        // Per node, once: a subtree without location-tree nodes always yields
+        // the same entity sequence, so it is flattened ahead of time; only the
+        // location-tree nodes are re-ordered per permutation.
+        var planCache = new Map();
+        function isLocTree(n) { return n && (n.type === "root" || n.type === "locGroup" || n.type === "location"); }
+        function plan(node) {
+          if (planCache.has(node)) return planCache.get(node);
+          var pl;
+          if (!node) pl = { ent: [] };
+          else if (node.type === "entity") pl = { ent: [node.id] };
+          else if (!node.children) pl = { ent: [] };
+          else if (!isLocTree(node)) {
+            var kidPlans = node.children.map(plan);
+            pl = kidPlans.every(function (k) { return k.ent; })
+              ? { ent: [].concat.apply([], kidPlans.map(function (k) { return k.ent; })) }
+              : { seq: node.children };
+          } else {
+            var locTreeKids = [], otherKids = [];
+            node.children.forEach(function (ch) {
+              if (ch && (ch.type === "locGroup" || ch.type === "location")) locTreeKids.push(ch);
+              else otherKids.push(ch);
+            });
+            pl = {
+              loc: locTreeKids, other: otherKids,
+              leaves: locTreeKids.map(leafLocIds),
+              ties: locTreeKids.map(function (n) { return (n.name || "") + ":" + (n.id || ""); })
+            };
+          }
+          planCache.set(node, pl);
+          return pl;
+        }
+        function collectFast(node, out, locRank) {
+          var pl = plan(node), i;
+          if (pl.ent) { for (i = 0; i < pl.ent.length; i++) out.push(pl.ent[i]); return; }
+          if (pl.seq) { for (i = 0; i < pl.seq.length; i++) collectFast(pl.seq[i], out, locRank); return; }
+          var locTreeKids = pl.loc;
+          if (locTreeKids.length > 1) {
+            var fallback = 1e18, keyed = new Array(locTreeKids.length);
+            for (i = 0; i < locTreeKids.length; i++) {
+              var best = fallback, ids = pl.leaves[i];
+              for (var q = 0; q < ids.length; q++) { var r = locRank[ids[q]] !== undefined ? locRank[ids[q]] : fallback; if (r < best) best = r; }
+              keyed[i] = { node: locTreeKids[i], rank: best, tie: pl.ties[i] };
+            }
+            keyed.sort(function (a, b) {
+              if (a.rank !== b.rank) return a.rank - b.rank;
+              return a.tie < b.tie ? -1 : (a.tie > b.tie ? 1 : 0);
+            });
+            for (i = 0; i < keyed.length; i++) collectFast(keyed[i].node, out, locRank);
+          } else {
+            for (i = 0; i < locTreeKids.length; i++) collectFast(locTreeKids[i], out, locRank);
+          }
+          for (i = 0; i < pl.other.length; i++) collectFast(pl.other[i], out, locRank);
+        }
+        // kendallDistance(A, B).normalized: share of discordant pairs among
+        // the ids present in both orders = inversions of B (restricted to A's
+        // ids) when mapped to A's ranks.
+        function rankTable(order) {
+          var r = {};
+          for (var i = 0; i < order.length; i++) r[order[i]] = i;
+          return r;
+        }
+        function kendallNorm(rankA, orderB) {
+          var seq = [];
+          for (var i = 0; i < orderB.length; i++) if (rankA[orderB[i]] !== undefined) seq.push(rankA[orderB[i]]);
+          var n = seq.length;
+          if (n < 2) return 0;
+          var inv = 0;
+          for (var a = 0; a < n - 1; a++) for (var b = a + 1; b < n; b++) if (seq[a] > seq[b]) inv++;
+          return inv / (n * (n - 1) / 2);
+        }
+        var refRankTable = referenceSortedCharacters ? rankTable(referenceSortedCharacters) : null;
+        var targetRankTable = targetOrder ? rankTable(targetOrder) : null;
+
         function scoreForOrder(order) {
           var locRank = buildLocRankFromOrder(order);
           var currentOrder = [];
-          collectEntitiesInOrderWithLocRank(root, currentOrder, locRank);
+          collectFast(root, currentOrder, locRank);
 
           var crossNorm = 0;
           if (referenceSortedCharacters && referenceSortedCharacters.length > 1 && currentOrder.length > 1) {
-            var kdCross = kendallDistance(referenceSortedCharacters, currentOrder);
-            crossNorm = kdCross.normalized;
+            crossNorm = kendallNorm(refRankTable, currentOrder);
           }
 
           var stableNorm = 0;
           if (targetOrder && targetOrder.length > 1) {
-            var kdStable = kendallDistance(order, targetOrder);
-            stableNorm = kdStable.normalized;
+            // kendallDistance(order, targetOrder): ids of targetOrder in order's ranks
+            stableNorm = kendallNorm(rankTable(order), targetOrder);
           }
 
           return (1.0 - w) * crossNorm + w * stableNorm;
@@ -2992,17 +3516,138 @@
         if (activeLocIds.length > limit) {
           if (info.order && info.order.length) consider(info.order);
           consider(activeLocIds);
+          // Too many locations for the exhaustive search: the candidates above
+          // carry no memory of the reference (previous) frame, so whole
+          // location groups could swap top <-> bottom between frames. With
+          // alpha > 0, also weigh how much the location order changes from the
+          // reference frame (Kendall distance, weight alpha), try the reference
+          // frame's order as a candidate and improve by adjacent swaps.
+          // alpha = 0 keeps the original behaviour exactly.
+          if (w > 0 && referenceSortedCharacters && referenceSortedCharacters.length) {
+            // Reference-frame order: each location at the mean reference rank
+            // of its people; one nobody came from keeps its tree-order place.
+            var prevOrder = orderByMeanRank(targetOrder, refRankTable);
+            var inertia = function (o) { return scoreForOrder(o) + w * kendallNorm(rankTable(o), prevOrder); };
+            var cur = inertia(prevOrder) < inertia(bestOrder) ? prevOrder.slice() : bestOrder.slice();
+            var curScore = inertia(cur);
+            for (var pass = 0, improved = true; improved && pass < 50; pass++) {
+              improved = false;
+              for (var si = 0; si + 1 < cur.length; si++) {
+                var tmp = cur[si]; cur[si] = cur[si + 1]; cur[si + 1] = tmp;
+                var sc = inertia(cur);
+                if (sc < curScore) { curScore = sc; improved = true; }
+                else { tmp = cur[si]; cur[si] = cur[si + 1]; cur[si + 1] = tmp; }
+              }
+            }
+            bestOrder = cur;
+          }
           return buildLocRankFromOrder(bestOrder);
         }
 
         var perm = new Array(activeLocIds.length);
         var usedPerm = new Array(activeLocIds.length);
 
+        // Branch and bound. For a prefix perm[0..depth-1] (ranks 0..depth-1),
+        // every completion's score is >= lowerBound(depth):
+        //  - stable term: a placed location precedes every unplaced one, so
+        //    each pair with at least one placed location is already decided;
+        //    only pairs of two unplaced ones are open (they can only add).
+        //  - cross term: a location-tree subtree sorts by its smallest leaf
+        //    rank, so a subtree holding a placed location precedes every
+        //    subtree holding only unplaced ones. Two entities' order is still
+        //    open only where their branches split into two subtrees that both
+        //    hold no placed location; every other pair is decided.
+        // Counting only decided discordant pairs, with the same normalisation
+        // and arithmetic as scoreForOrder, gives a valid bound. consider()
+        // only takes strictly lower scores, so cutting a branch whose bound is
+        // >= bestScore never changes the result.
+        var nTargetIds = targetOrder ? targetOrder.filter(function (id) { return activeLocIds.indexOf(id) !== -1; }).length : 0;
+        // Cross-term bound, prepared once per search: walk the tree in its
+        // structural order (location kids, then the others) recording each
+        // entity's path. For a pair of entities, the node where their paths
+        // split decides their order: between two location kids it depends on
+        // the permutation (the kid holding the smaller placed rank goes first;
+        // open while neither holds a placed location); anywhere else it is
+        // fixed and equals their structural order.
+        var crossPrep = null;
+        var entityCount = (function () { var o = []; collectFast(root, o, {}); return o.length; })();
+        function prepareCross() {
+          var ents = [];
+          (function walk(node, path) {
+            var pl = plan(node), i;
+            if (pl.ent) { for (i = 0; i < pl.ent.length; i++) ents.push({ id: pl.ent[i], path: path }); return; }
+            if (pl.seq) { for (i = 0; i < pl.seq.length; i++) walk(pl.seq[i], path.concat([{ node: node, k: i, loc: null }])); return; }
+            for (i = 0; i < pl.loc.length; i++) walk(pl.loc[i], path.concat([{ node: node, k: i, loc: pl.loc[i] }]));
+            for (i = 0; i < pl.other.length; i++) walk(pl.other[i], path.concat([{ node: node, k: pl.loc.length + i, loc: null }]));
+          })(root, []);
+          ents = ents.filter(function (e) { return refRankTable[e.id] !== undefined; });
+          var kidIndex = new Map(), kids = [], fixedDisc = 0, dyn = [];
+          function kidId(n) { if (!kidIndex.has(n)) { kidIndex.set(n, kids.length); kids.push(leafLocIds(n)); } return kidIndex.get(n); }
+          for (var i = 0; i < ents.length - 1; i++) {
+            for (var j = i + 1; j < ents.length; j++) {
+              var pa = ents[i].path, pb = ents[j].path, k = 0;
+              while (k < pa.length && k < pb.length && pa[k].node === pb[k].node && pa[k].k === pb[k].k) k++;
+              var refAFirst = refRankTable[ents[i].id] < refRankTable[ents[j].id];
+              if (k < pa.length && k < pb.length && pa[k].loc && pb[k].loc) {
+                dyn.push({ ka: kidId(pa[k].loc), kb: kidId(pb[k].loc), refAFirst: refAFirst });
+              } else if (!refAFirst) {
+                fixedDisc++; // structural order puts i before j, reference disagrees
+              }
+            }
+          }
+          crossPrep = { n: ents.length, kids: kids, fixedDisc: fixedDisc, dyn: dyn };
+        }
+        function lowerBound(depth) {
+          var placedRank = {}, i, j;
+          for (i = 0; i < depth; i++) placedRank[perm[i]] = i;
+
+          var crossNorm = 0;
+          if (referenceSortedCharacters && referenceSortedCharacters.length > 1 && entityCount > 1) {
+            if (!crossPrep) prepareCross();
+            var kr = crossPrep.kids.map(function (ids) {
+              var best = Infinity;
+              for (var q = 0; q < ids.length; q++) if (placedRank[ids[q]] !== undefined && placedRank[ids[q]] < best) best = placedRank[ids[q]];
+              return best;
+            });
+            var inv = crossPrep.fixedDisc;
+            for (i = 0; i < crossPrep.dyn.length; i++) {
+              var d = crossPrep.dyn[i], ra = kr[d.ka], rb = kr[d.kb];
+              if (ra === Infinity && rb === Infinity) continue; // still open
+              if ((ra < rb) !== d.refAFirst) inv++;
+            }
+            var n = crossPrep.n;
+            crossNorm = n < 2 ? 0 : inv / (n * (n - 1) / 2);
+          }
+          var stableNorm = 0;
+          if (targetOrder && targetOrder.length > 1 && nTargetIds >= 2) {
+            var disc = 0;
+            for (i = 0; i < depth; i++) {
+              var ri = targetRankTable[perm[i]];
+              if (ri === undefined) continue;
+              for (j = i + 1; j < depth; j++) {
+                var rj = targetRankTable[perm[j]];
+                if (rj !== undefined && ri > rj) disc++;
+              }
+              for (var q = 0; q < activeLocIds.length; q++) {
+                if (usedPerm[q]) continue;
+                var rq = targetRankTable[activeLocIds[q]];
+                if (rq !== undefined && ri > rq) disc++;
+              }
+            }
+            stableNorm = disc / (nTargetIds * (nTargetIds - 1) / 2);
+          }
+
+          return (1.0 - w) * crossNorm + w * stableNorm;
+        }
+
         function backtrack(depth) {
           if (depth === activeLocIds.length) {
             consider(perm);
             return;
           }
+          // At depth n-1 only one completion is left: scoring it costs the same
+          // as bounding it, so bound only where it can cut 2+ completions.
+          if (depth > 0 && depth <= activeLocIds.length - 2 && lowerBound(depth) >= bestScore) return;
           for (var p = 0; p < activeLocIds.length; p++) {
             if (usedPerm[p]) continue;
             usedPerm[p] = true;
@@ -3028,7 +3673,6 @@
 
         var blocks = [];
         var used = {};
-
         moment.locations.forEach(function (location) {
           if (!location || !location.sessions) return;
           location.sessions.forEach(function (sid) {
@@ -3092,7 +3736,7 @@
         barycenterSortBottomUp(moment.relationshipRoot);
 
         // 2) locationTree順固定（αに応じて交差最小化↔安定をブレンド）
-        var locRank = findBestLocRankByScore(moment.relationshipRoot, referenceSortedCharacters, consistencyWeight, 7);
+        var locRank = findBestLocRankByScore(moment.relationshipRoot, referenceSortedCharacters, consistencyWeight, 7, anchor && moment.d3 ? moment.d3.baseOrder : null);
         if (!locRank) {
           locRank = (moment.d3 && moment.d3.locRank) ? moment.d3.locRank : null;
         }
@@ -3602,6 +4246,17 @@
           }
         }
       }
+      // Cross-view anchor (storyline_drilldown.html): the order and y the view
+      // on screen had, per frame, in this dataset's ids. It becomes each
+      // frame's baseOrder, and the stages below that would otherwise override
+      // it (place-order search, block swaps, group freeze, flip filter) take
+      // it into account; the QP pulls lines toward anchor.y. Without an
+      // anchor every stage runs exactly as before.
+      if (anchor && anchor.order) {
+        for (var tan = 0; tan < dataset.d3.time.length; tan++) {
+          if (anchor.order[tan]) dataset.d3.time[tan].d3.baseOrder = anchor.order[tan].slice();
+        }
+      }
 
       function computeRealizationMatrix(referenceMoment, currentMoment) {
         var matrix = [];
@@ -3613,13 +4268,22 @@
         return matrix;
       }
 
+      // Number of (topRow < bottomRow, leftColumn < rightColumn) with
+      // matrix[topRow][rightColumn] = matrix[bottomRow][leftColumn] = 1. Each row
+      // holds at most one 1 (character ids are unique), so this is the number of
+      // inversions among the rows' column positions: O(n^2) instead of the
+      // direct four nested loops' O(n^4), same result.
       var computeCrossings = function (matrix, referenceMoment, currentMoment) {
+        var pos = [];
+        for (var r = 0; r < referenceMoment.length; ++r) {
+          for (var c = 0; c < currentMoment.length; ++c) {
+            if (matrix[r][c]) { pos.push(c); break; }
+          }
+        }
         var crossings = 0;
-        for (var topRow = 0; topRow < referenceMoment.length - 1; ++topRow)
-          for (var bottomRow = topRow + 1; bottomRow < referenceMoment.length; ++bottomRow)
-            for (var leftColumn = 0; leftColumn < currentMoment.length - 1; ++leftColumn)
-              for (var rightColumn = leftColumn + 1; rightColumn < currentMoment.length; ++rightColumn)
-                crossings += matrix[topRow][rightColumn] * matrix[bottomRow][leftColumn];
+        for (var i = 0; i < pos.length; ++i)
+          for (var j = i + 1; j < pos.length; ++j)
+            if (pos[i] > pos[j]) crossings++;
         return crossings;
       };
 
@@ -3664,6 +4328,7 @@
         return { mapping: currentMapping, crossings: crossingsAfter };
       }
 
+      console.time("[perf] Sweeps (ordering)");
       var bestScore = null;
       var bestDataset = jQuery.extend(true, {}, dataset);
 
@@ -3799,7 +4464,8 @@
         if (next) score += orderDistance(order, next) * (1 + smoothWeight);
 
         var base = ds.d3.time[timeIndex].d3 && ds.d3.time[timeIndex].d3.baseOrder;
-        if (base) score += orderDistance(base, order) * 0.08;
+        var baseWeight = anchor ? options.algorithm.consistencyWeight * 2 * (1 + smoothWeight) : 0.08;
+        if (base) score += orderDistance(base, order) * baseWeight;
         return score;
       }
 
@@ -3850,6 +4516,7 @@
         }
       }
 
+      console.timeEnd("[perf] Sweeps (ordering)");
       optimizeGlobalBlockOrdering(bestDataset);
 
       // ============================================================
@@ -3894,6 +4561,14 @@
             });
           }
         }
+        // Use the final vertical order (sortedCharacters, which crossing reduction
+        // may have changed after the location order was set): the LCS must match
+        // sessions in the order the constraints see them, or two aligned lines can
+        // swap places and make the QP infeasible.
+        var rank = {};
+        moment.sortedCharacters.forEach(function (cid, i) { rank[cid] = i; });
+        var top = function (s) { return s.membersOrdered.length ? rank[s.membersOrdered[0]] : Infinity; };
+        seq.sort(function (a, b) { return top(a) - top(b); });
         return seq;
       }
 
@@ -4035,6 +4710,23 @@
         return { score: dp[m][n], pairs: pairs };
       }
 
+      // (5c) fixes in-session spacing to din, so lines held straight by (5b) must
+      // keep their slot gaps on both sides: if a line joins between two aligned
+      // members, aligning both would demand din and 2*din at once and the QP is
+      // infeasible. Keep the largest group shifted by the same number of slots.
+      function rigidAlignedElements(entities, left, right) {
+        var byShift = {};
+        entities.forEach(function (cid) {
+          var shift = right.indexOf(cid) - left.indexOf(cid);
+          (byShift[shift] = byShift[shift] || []).push(cid);
+        });
+        var best = [];
+        Object.keys(byShift).forEach(function (shift) {
+          if (byShift[shift].length > best.length) best = byShift[shift];
+        });
+        return best;
+      }
+
       function computeAlignmentForAllFrames(ds, options) {
         var alpha = (options.algorithm && typeof options.algorithm.alpha === "number")
           ? options.algorithm.alpha
@@ -4060,7 +4752,7 @@
 
             // line alignment inside matched session pair:
             // aligned entity segments = LCS elements between ordered member lists
-            var alignedEntities = lcsMatchedElements(sL.membersOrdered, sR.membersOrdered);
+            var alignedEntities = rigidAlignedElements(lcsMatchedElements(sL.membersOrdered, sR.membersOrdered), sL.membersOrdered, sR.membersOrdered);
 
             sessionPairs.push({
               sidL: sL.sid,
@@ -4098,9 +4790,10 @@
       // to. Forward pass: at each frame, order each bundle's members by the
       // previous frame; backward pass: by the next frame. The new order is
       // applied to every frame the same members stay bundled together, so it
-      // never creates a swap inside a bundle, and it's kept only if crossings
-      // over that span strictly drop (swaps between lines bundled in both
-      // frames weigh 10, as they read as lines running over each other).
+      // never creates a swap inside a bundle, and it's kept only if the span's
+      // cost strictly drops: crossings, swaps between lines bundled in both
+      // frames (x10, they read as lines running over each other) and slot
+      // changes of members staying in a bundle (x0.1, tie-breaker).
       function reorderWithinSessions(ds) {
         var times = ds.d3.time, T = times.length;
         var before = countCrossingsAll(ds);
@@ -4113,22 +4806,55 @@
           });
           return sidOf;
         });
+        // Position / in-bundle rank tables: these run for every candidate order,
+        // and indexOf inside the pair loops made them cubic (seconds on district).
+        function positions(order) {
+          var pos = {};
+          for (var i = 0; i < order.length; i++) pos[order[i]] = i;
+          return pos;
+        }
+        function bundleRanks(order, sidOf) {
+          var seen = {}, rank = {};
+          for (var i = 0; i < order.length; i++) {
+            var s = sidOf[order[i]];
+            rank[order[i]] = seen[s] || 0;
+            seen[s] = rank[order[i]] + 1;
+          }
+          return rank;
+        }
         function bundleSwaps(a, sa, b, sb) {
-          var ids = a.filter(function (c) { return b.indexOf(c) !== -1; }), n = 0;
+          var pa = positions(a), pb = positions(b), ids = a.filter(function (c) { return pb[c] !== undefined; }), n = 0;
           for (var i = 0; i < ids.length; i++) {
             for (var j = i + 1; j < ids.length; j++) {
               var u = ids[i], v = ids[j];
               if (sa[u] !== sa[v] || sb[u] !== sb[v]) continue;
-              if ((a.indexOf(u) < a.indexOf(v)) !== (b.indexOf(u) < b.indexOf(v))) n++;
+              if ((pa[u] < pa[v]) !== (pb[u] < pb[v])) n++;
             }
           }
+          return n;
+        }
+        // Slot changes of lines staying in a bundle at the same location
+        // (|rank change| within the bundle). Each one shows up as a small
+        // step in an otherwise flat run, so it breaks ties between orders
+        // with equal crossings (e.g. a newcomer goes to the bundle's edge
+        // instead of wedging between members who'd then have to shift).
+        function slotShifts(a, sa, b, sb) {
+          var ra = bundleRanks(a, sa), rb = bundleRanks(b, sb), pb = positions(b);
+          var n = 0;
+          a.forEach(function (u) {
+            if (pb[u] === undefined || sa[u] === undefined || sb[u] === undefined) return;
+            if (ds.sessions[sa[u]].members.length < 2 || ds.sessions[sb[u]].members.length < 2) return;
+            if (ds.sessions[sa[u]].location !== ds.sessions[sb[u]].location) return;
+            n += Math.abs(ra[u] - rb[u]);
+          });
           return n;
         }
         function spanCost(lo, hi) {
           var c = 0;
           for (var t = Math.max(0, lo); t < Math.min(T - 1, hi); t++) {
             var a = times[t].sortedCharacters, b = times[t + 1].sortedCharacters;
-            c += computeCrossings(computeRealizationMatrix(a, b), a, b) + 10 * bundleSwaps(a, sids[t], b, sids[t + 1]);
+            c += computeCrossings(computeRealizationMatrix(a, b), a, b) + 10 * bundleSwaps(a, sids[t], b, sids[t + 1])
+              + 0.1 * slotShifts(a, sids[t], b, sids[t + 1]);
           }
           return c;
         }
@@ -4176,6 +4902,308 @@
       }
       reorderWithinSessions(bestDataset);
 
+      // Tree-span minimization for ubiquitous actors (Di Giacomo et al., GD 2020):
+      // every view is laid out per granularity, so instead of keeping the
+      // geographic stacking we move each branch's session block right next to
+      // its parent's block, keeping the dashed connectors short. The side
+      // (above/below) is taken from the crossing-minimized order on the branch's
+      // first frame and then kept, so the branch does not flip sides over time.
+      function attachBranchesToParents(ds) {
+        var parentOf = {};
+        ds.characters.forEach(function (c) { if (c.branchOf !== undefined && c.branchOf !== null) parentOf[c.id] = c.branchOf; });
+        if (!Object.keys(parentOf).length) return;
+        var side = {};
+        ds.d3.time.forEach(function (moment) {
+          if (!moment.sortedCharacters || !moment.sortedCharacters.length) return;
+          var blocks = getSessionBlocksAtTime(ds, moment), blockOf = {};
+          blocks.forEach(function (block) { block.members.forEach(function (c) { blockOf[c] = block.members; }); });
+          moment.sortedCharacters.slice().forEach(function (b) {
+            var p = parentOf[b], order = moment.sortedCharacters;
+            if (p === undefined || order.indexOf(p) < 0 || !blockOf[b] || !blockOf[p] || blockOf[b].indexOf(p) >= 0) return;
+            var mine = blockOf[b], theirs = blockOf[p];
+            if (side[b] === undefined) side[b] = order.indexOf(b) < order.indexOf(p) ? -1 : 1;
+            var rest = order.filter(function (c) { return mine.indexOf(c) < 0; });
+            var at = rest.map(function (c, i) { return theirs.indexOf(c) >= 0 ? i : null; }).filter(function (i) { return i !== null; });
+            var insertAt = side[b] < 0 ? Math.min.apply(null, at) : Math.max.apply(null, at) + 1;
+            moment.sortedCharacters = rest.slice(0, insertAt).concat(order.filter(function (c) { return mine.indexOf(c) >= 0; }), rest.slice(insertAt));
+          });
+        });
+        console.log("[branch] attached to parents; crossings now", countCrossingsAll(ds));
+      }
+      attachBranchesToParents(bestDataset);
+
+      // StoryFlow 5.1/5.2 for grouped location trees (wards under 東京都): the
+      // passes above swap whole blocks for single crossings, flipping groups
+      // top <-> bottom and slotting outside places between siblings. Last word
+      // goes to the tree: every session block is placed by its location's fixed
+      // tree rank (ties keep the crossing-minimized order), so each group is one
+      // contiguous corridor in a frozen order. A branch's block takes its
+      // owner's location (if only branches are in it), staying next to it as
+      // attachBranchesToParents put it.
+      // For grouped location trees: moment -> (block members -> fixed tree
+      // rank of the block's location); null when the tree has no groups.
+      function locationGroupRanker(ds) {
+        var kids = (ds.locationTree && ds.locationTree.children) || [];
+        if (!kids.some(function (g) { return typeof g.id !== "number"; })) return null;
+        var rank = {}, n = 0, groupOf = {};
+        (function walk(node, g) {
+          if (typeof node.id === "number") { rank[node.id] = n++; groupOf[node.id] = g; }
+          (node.children || []).forEach(function (ch, i) { walk(ch, node === ds.locationTree ? i : g); });
+        })(ds.locationTree, -1);
+        var parentOf = {};
+        ds.characters.forEach(function (c) { if (c.branchOf !== undefined && c.branchOf !== null) parentOf[c.id] = c.branchOf; });
+        function locsAt(moment) {
+          var locOf = {};
+          moment.locations.forEach(function (l) {
+            l.sessions.forEach(function (sid) { ds.sessions[sid].members.forEach(function (c) { locOf[c] = ds.sessions[sid].location; }); });
+          });
+          return locOf;
+        }
+        // With a cross-view anchor the groups come in the order the anchor has
+        // their people: mean normalised anchor rank over the whole timeline (a
+        // group without anchored people stays after its tree predecessor). One
+        // order for all frames, like the frozen tree order: ordering per frame
+        // swapped whole groups between frames (prefecture -> city +30% crossings).
+        // The places inside a group are re-ranked the same way (one order too).
+        var groupRank = null;
+        if (anchor) {
+          var sum = {}, cnt = {}, lsum = {}, lcnt = {};
+          ds.d3.time.forEach(function (moment) {
+            var base = moment.d3 && moment.d3.baseOrder;
+            if (!base || !moment.locations || base.length < 2) return;
+            var locOf = locsAt(moment);
+            base.forEach(function (c, i) {
+              var l = locOf[c], g = groupOf[l];
+              if (g === undefined) return;
+              sum[g] = (sum[g] || 0) + i / (base.length - 1); cnt[g] = (cnt[g] || 0) + 1;
+              lsum[l] = (lsum[l] || 0) + i / (base.length - 1); lcnt[l] = (lcnt[l] || 0) + 1;
+            });
+          });
+          // within a group: anchored places by mean rank, the rest after their tree predecessor
+          var byTree = Object.keys(rank).sort(function (a, b) { return rank[a] - rank[b]; });
+          var lkey = {}, llast = -1;
+          byTree.forEach(function (l, i) { lkey[l] = lcnt[l] ? (llast = lsum[l] / lcnt[l]) : llast + 1e-6 * (i + 1); });
+          byTree.sort(function (a, b) { return lkey[a] - lkey[b]; }).forEach(function (l, i) { rank[l] = i; });
+          var gkey = {}, last = -1;
+          kids.forEach(function (_, g) { gkey[g] = cnt[g] ? (last = sum[g] / cnt[g]) : last + 1e-3 * (g + 1); });
+          groupRank = {};
+          kids.map(function (_, g) { return g; }).sort(function (a, b) { return gkey[a] - gkey[b]; })
+            .forEach(function (g, i) { groupRank[g] = i; });
+        }
+        return function (moment) {
+          var locOf = locsAt(moment), pos = {};
+          moment.sortedCharacters.forEach(function (c, i) { pos[c] = i; });
+          return function (members) {
+            var key = locOf[members[0]], owner = parentOf[members[0]];
+            if (members.every(function (c) { return parentOf[c] !== undefined; }) && pos[owner] !== undefined) key = locOf[owner];
+            if (rank[key] === undefined) return groupRank ? (kids.length + 1) * (n + 1) : n;
+            return groupRank ? groupRank[groupOf[key]] * (n + 1) + rank[key] : rank[key];
+          };
+        };
+      }
+      function enforceLocationGroups(ds) {
+        var ranker = locationGroupRanker(ds);
+        if (!ranker) return;
+        ds.d3.time.forEach(function (moment) {
+          var order = moment.sortedCharacters;
+          if (!order || order.length < 2) return;
+          var pos = {}, rankOf = ranker(moment);
+          order.forEach(function (c, i) { pos[c] = i; });
+          var blocks = getSessionBlocksAtTime(ds, moment).map(function (block) {
+            return { members: block.members, rank: rankOf(block.members), at: Math.min.apply(null, block.members.map(function (c) { return pos[c]; })) };
+          });
+          blocks.sort(function (a, b) { return a.rank - b.rank || a.at - b.at; });
+          moment.sortedCharacters = [].concat.apply([], blocks.map(function (b) { return b.members; }));
+        });
+        console.log("[groups] location groups enforced; crossings now", countCrossingsAll(ds));
+      }
+      // Drill-down (anchor.groupOf: place id -> key of the expanded place it
+      // lies under): the blocks of each expanded subtree are gathered into one
+      // contiguous run at their median position, so the children fill the
+      // slot their parent had; every other block keeps its order. (Placing the
+      // run at the anchor's slot instead was tried: Kendall 0.19 -> 0.16 on
+      // prefecture ▸東京都 but +29% crossings, past the +10% budget.)
+      function gatherDrillGroups(ds) {
+        if (!anchor || !anchor.groupOf) return;
+        var parentOf = {};
+        ds.characters.forEach(function (c) { if (c.branchOf !== undefined && c.branchOf !== null) parentOf[c.id] = c.branchOf; });
+        ds.d3.time.forEach(function (moment) {
+          var order = moment.sortedCharacters;
+          if (!order || order.length < 2) return;
+          var pos = {}, locOf = {};
+          order.forEach(function (c, i) { pos[c] = i; });
+          moment.locations.forEach(function (l) {
+            l.sessions.forEach(function (sid) { ds.sessions[sid].members.forEach(function (c) { locOf[c] = ds.sessions[sid].location; }); });
+          });
+          var blocks = getSessionBlocksAtTime(ds, moment).map(function (b) {
+            var loc = locOf[b.members[0]], owner = parentOf[b.members[0]];
+            if (b.members.every(function (c) { return parentOf[c] !== undefined; }) && pos[owner] !== undefined) loc = locOf[owner];
+            var at = Math.min.apply(null, b.members.map(function (c) { return pos[c]; }));
+            return { members: b.members, at: at, key: at, group: anchor.groupOf[loc] };
+          });
+          var byGroup = {};
+          blocks.forEach(function (b) { if (b.group !== undefined) (byGroup[b.group] = byGroup[b.group] || []).push(b); });
+          Object.keys(byGroup).forEach(function (g) {
+            var ats = byGroup[g].map(function (b) { return b.at; }).sort(function (a, b) { return a - b; });
+            var mid = ats[(ats.length - 1) >> 1];
+            byGroup[g].forEach(function (b) { b.key = mid + 1e-3 * b.at / order.length; });
+          });
+          blocks.sort(function (a, b) { return a.key - b.key; });
+          moment.sortedCharacters = [].concat.apply([], blocks.map(function (b) { return b.members; }));
+        });
+        console.log("[groups] drill subtrees gathered; crossings now", countCrossingsAll(ds));
+      }
+      // Transient order flips: a pair of lines swaps for 1-3 frames and swaps
+      // back (Region 1868.0-1868.58: a whole group drops below the main bundle
+      // for three frames). The sweeps judge each frame against its neighbours
+      // one at a time, so on a crossing tie they may flip and flip back,
+      // which the renderer can only draw as a hill. countTransientFlips[k] =
+      // pair events (A, B) whose order at t-1 and t+k agrees but is reversed
+      // on every frame t..t+k-1; with stayingOnly, only pairs that both stay
+      // at the same place throughout (nothing in the data asks them to swap).
+      var maxFlipFrames = 3;
+      function countTransientFlips(ds, stayingOnly) {
+        var T = ds.d3.time.length, counts = [0, 0, 0, 0];
+        var places = ds.d3.time.map(function (m) {
+          var p = {};
+          (m.locations || []).forEach(function (l) { l.sessions.forEach(function (sid) { ds.sessions[sid].members.forEach(function (c) { p[c] = ds.sessions[sid].location; }); }); });
+          return p;
+        });
+        var ranks = ds.d3.time.map(function (m) {
+          var r = {};
+          (m.sortedCharacters || []).forEach(function (c, i) { r[c] = i; });
+          return r;
+        });
+        for (var k = 1; k <= maxFlipFrames; k++) {
+          for (var t = 1; t + k < T; t++) {
+            var before = ds.d3.time[t - 1].sortedCharacters || [];
+            for (var i = 0; i < before.length; i++) {
+              for (var j = i + 1; j < before.length; j++) {
+                var a = before[i], b = before[j], ok = true;
+                for (var f = t; f <= t + k && ok; f++) {
+                  if (ranks[f][a] === undefined || ranks[f][b] === undefined) ok = false;
+                  else if (f < t + k) ok = ranks[f][a] > ranks[f][b];
+                  else ok = ranks[f][a] < ranks[f][b];
+                  if (ok && stayingOnly) ok = places[f][a] === places[t - 1][a] && places[f][b] === places[t - 1][b];
+                }
+                if (ok) counts[k]++;
+              }
+            }
+          }
+        }
+        return counts.slice(1);
+      }
+      function crossingsBetween(a, b) {
+        var m = computeRealizationMatrix(a, b);
+        return computeCrossings(m, a, b);
+      }
+      // Filter: for each window t..t+k-1 (k = 1..3), re-sort that window's
+      // session blocks by where their members sit at t-1 and t+k (only blocks
+      // with members in both move, among their own slots; the rest stay put,
+      // so blocks stay contiguous; on a grouped tree the location group rank
+      // comes first, so group corridors stay intact). Kept only if the
+      // crossings from t-1 to t+k do not go up and fewer pairs are reversed
+      // against the order both ends agree on: flips that bought nothing go.
+      function suppressTransientFlips(ds) {
+        var T = ds.d3.time.length, kept = 0, ranker = locationGroupRanker(ds);
+        function reversedPairs(seq) {
+          var first = seq[0], last = seq[seq.length - 1], ranks = seq.map(function (o) {
+            var r = {};
+            o.forEach(function (c, i) { r[c] = i; });
+            return r;
+          }), count = 0;
+          for (var i = 0; i < first.length; i++) {
+            for (var j = i + 1; j < first.length; j++) {
+              var a = first[i], b = first[j];
+              if (!(ranks[ranks.length - 1][a] < ranks[ranks.length - 1][b])) continue;
+              for (var f = 1; f + 1 < seq.length; f++) {
+                if (ranks[f][a] !== undefined && ranks[f][b] !== undefined && ranks[f][a] > ranks[f][b]) count++;
+              }
+            }
+          }
+          return count;
+        }
+        function blocksInOrder(moment) {
+          var pos = {};
+          moment.sortedCharacters.forEach(function (c, i) { pos[c] = i; });
+          return getSessionBlocksAtTime(ds, moment).map(function (b) {
+            return { members: b.members, at: Math.min.apply(null, b.members.map(function (c) { return pos[c]; })) };
+          }).sort(function (x, y) { return x.at - y.at; });
+        }
+        function rankOf(order) {
+          var r = {};
+          order.forEach(function (c, i) { r[c] = i / Math.max(1, order.length - 1); });
+          return r;
+        }
+        for (var k = 1; k <= maxFlipFrames; k++) {
+          for (var t = 1; t + k < T; t++) {
+            var prev = ds.d3.time[t - 1].sortedCharacters, next = ds.d3.time[t + k].sortedCharacters;
+            if (!prev || !next || !prev.length || !next.length) continue;
+            var rp = rankOf(prev), rn = rankOf(next), proposal = [], changed = false;
+            for (var f = t; f < t + k; f++) {
+              var moment = ds.d3.time[f];
+              if (!moment.sortedCharacters || moment.sortedCharacters.length < 2) { proposal.push(moment.sortedCharacters); continue; }
+              var blocks = blocksInOrder(moment), keyed = [], groupOf = ranker ? ranker(moment) : function () { return 0; };
+              blocks.forEach(function (b, i) {
+                var ks = b.members.filter(function (c) { return rp[c] !== undefined && rn[c] !== undefined; })
+                  .map(function (c) { return (rp[c] + rn[c]) / 2; });
+                if (ks.length) keyed.push({ slot: i, group: groupOf(b.members), key: d3.mean(ks), block: b });
+              });
+              // Inside a block too (two lines that meet for a frame or two
+              // swap places in the shared session and swap back on leaving).
+              blocks = blocks.map(function (b) {
+                var slots = [], ms = [];
+                b.members.forEach(function (c, i) { if (rp[c] !== undefined && rn[c] !== undefined) { slots.push(i); ms.push(c); } });
+                ms.sort(function (x, y) { return (rp[x] + rn[x]) - (rp[y] + rn[y]); });
+                var members = b.members.slice();
+                slots.forEach(function (sl, i) { members[sl] = ms[i]; });
+                return { members: members, at: b.at };
+              });
+              keyed.forEach(function (kb) { kb.block = blocks[kb.slot]; });
+              var sorted = keyed.slice().sort(function (x, y) { return x.group - y.group || x.key - y.key || x.slot - y.slot; });
+              var out = blocks.slice();
+              keyed.forEach(function (kb, i) { out[kb.slot] = sorted[i].block; });
+              var order = [].concat.apply([], out.map(function (b) { return b.members; }));
+              if (order.join() !== moment.sortedCharacters.join()) changed = true;
+              proposal.push(order);
+            }
+            if (!changed) continue;
+            var oldSeq = [prev], newSeq = [prev];
+            for (f = t; f < t + k; f++) { oldSeq.push(ds.d3.time[f].sortedCharacters); newSeq.push(proposal[f - t]); }
+            oldSeq.push(next); newSeq.push(next);
+            var oldC = 0, newC = 0;
+            for (var q = 0; q + 1 < oldSeq.length; q++) { oldC += crossingsBetween(oldSeq[q], oldSeq[q + 1]); newC += crossingsBetween(newSeq[q], newSeq[q + 1]); }
+            var oldR = reversedPairs(oldSeq), newR = reversedPairs(newSeq);
+            if (anchor) {
+              // a flip filter must not undo the anchor: weigh discordance with
+              // each frame's anchor order by alpha against the reversed pairs
+              var aw = options.algorithm.consistencyWeight;
+              for (f = t; f < t + k; f++) {
+                var bo2 = ds.d3.time[f].d3 && ds.d3.time[f].d3.baseOrder;
+                if (!bo2) continue;
+                oldR += aw * orderDistance(bo2, ds.d3.time[f].sortedCharacters);
+                newR += aw * orderDistance(bo2, proposal[f - t]);
+              }
+            }
+            if (newC > oldC || newR >= oldR) continue;
+            for (f = t; f < t + k; f++) ds.d3.time[f].sortedCharacters = proposal[f - t];
+            kept++;
+          }
+        }
+        console.log("[flips] suppressed", kept, "windows; crossings now", countCrossingsAll(ds), "flips now", countTransientFlips(ds).join("/"));
+        return kept;
+      }
+      console.time("[perf] enforceLocationGroups");
+      enforceLocationGroups(bestDataset);
+      gatherDrillGroups(bestDataset);
+      console.timeEnd("[perf] enforceLocationGroups");
+      var flipsBefore = countTransientFlips(bestDataset), stayBefore = countTransientFlips(bestDataset, true), crossBefore = countCrossingsAll(bestDataset);
+      for (var flipPass = 0; flipPass < 4 && suppressTransientFlips(bestDataset); flipPass++);
+      gatherDrillGroups(bestDataset);
+      console.log("[flips] transient flips (1/2/3 frames) before", flipsBefore.join("/"), "after", countTransientFlips(bestDataset).join("/"),
+        "| both staying put: before", stayBefore.join("/"), "after", countTransientFlips(bestDataset, true).join("/"),
+        "| crossings before", crossBefore, "after", countCrossingsAll(bestDataset));
+
       // After sweeping, compute alignment on the bestDataset (not the transient dataset)
       computeAlignmentForAllFrames(bestDataset, options);
 
@@ -4186,12 +5214,22 @@
       // ============================================================
 
       // ---- sparse builder (CSC-like but we use dense ops eventually) ----
-      function makeVarIndexer(nChars, nTimes) {
+      // One variable per (character, frame) where the character is on screen
+      // (in sortedCharacters). Branch lines live a few frames each, so a
+      // variable for every frame left ~90% of the QP free (district/facility:
+      // 95k variables, 9k used) and OSQP took 10-25s. idx() is -1 elsewhere.
+      function makeVarIndexer(ds, nChars, nTimes) {
+        var index = new Int32Array(nChars * nTimes).fill(-1), nVar = 0;
+        for (var t = 0; t < nTimes; t++) {
+          (ds.d3.time[t].sortedCharacters || []).forEach(function (cid) {
+            if (index[cid * nTimes + t] < 0) index[cid * nTimes + t] = nVar++;
+          });
+        }
         return {
           nChars: nChars,
           nTimes: nTimes,
-          nVar: nChars * nTimes,
-          idx: function (cid, t) { return cid * nTimes + t; }
+          nVar: nVar,
+          idx: function (cid, t) { return index[cid * nTimes + t]; }
         };
       }
 
@@ -4257,9 +5295,10 @@
       function buildObjective(ds, varIx, lambdaWhite, dout, wiggleWeight, sessionStabilityWeight) {
         var n = varIx.nVar;
 
-        // dense symmetric Q
+        // sparse symmetric Q: Q[i] maps column -> value. A dense n x n matrix
+        // (n = characters x frames) took ~14s and hundreds of MB on City.
         var Q = new Array(n);
-        for (var i = 0; i < n; i++) Q[i] = new Float64Array(n);
+        for (var i = 0; i < n; i++) Q[i] = {};
 
         // linear term q
         var q = new Float64Array(n);
@@ -4267,10 +5306,10 @@
         function addQuadDiff(a, b, w) {
           // contributes w*(xa-xb)^2 to objective
           // objective is 0.5 x^T Q x + q^T x
-          Q[a][a] += 2 * w;
-          Q[b][b] += 2 * w;
-          Q[a][b] += -2 * w;
-          Q[b][a] += -2 * w;
+          Q[a][a] = (Q[a][a] || 0) + 2 * w;
+          Q[b][b] = (Q[b][b] || 0) + 2 * w;
+          Q[a][b] = (Q[a][b] || 0) - 2 * w;
+          Q[b][a] = (Q[b][a] || 0) - 2 * w;
         }
 
         function addBoundarySlackSquared(a, b, w, d) {
@@ -4286,10 +5325,15 @@
         var nChars = varIx.nChars, nTimes = varIx.nTimes;
         var wWiggle = (typeof wiggleWeight === "number") ? wiggleWeight : 1.0;
 
-        // (1) wiggle
+        // (1) wiggle between a character's consecutive on-screen frames; across
+        // a gap of g frames the weight is w / g, exactly what the g - 1 free
+        // in-between variables (springs in series) used to add.
         for (var cid = 0; cid < nChars; cid++) {
-          for (var t = 0; t < nTimes - 1; t++) {
-            addQuadDiff(varIx.idx(cid, t), varIx.idx(cid, t + 1), wWiggle);
+          var prevT = -1;
+          for (var t = 0; t < nTimes; t++) {
+            if (varIx.idx(cid, t) < 0) continue;
+            if (prevT >= 0) addQuadDiff(varIx.idx(cid, prevT), varIx.idx(cid, t), wWiggle / (t - prevT));
+            prevT = t;
           }
         }
 
@@ -4304,7 +5348,17 @@
         // so the QP prefers absorbing unrelated changes elsewhere instead of
         // drifting an already-stable session block.
         var wSessionStability = (typeof sessionStabilityWeight === "number") ? sessionStabilityWeight : 0;
-        if (wSessionStability > 0) {
+        var wSoloStability = options.algorithm.soloStabilityWeight || 0;
+        function placeOf(moment) {
+          var out = {};
+          (moment.locations || []).forEach(function (loc) {
+            (loc.sessions || []).forEach(function (sid) {
+              ds.sessions[sid].members.forEach(function (cid) { out[cid] = ds.sessions[sid].location; });
+            });
+          });
+          return out;
+        }
+        if (wSessionStability > 0 || wSoloStability > 0) {
           for (var ts = 0; ts < nTimes - 1; ts++) {
             var momentA = ds.d3.time[ts], momentB = ds.d3.time[ts + 1];
             if (!momentA || !momentB) continue;
@@ -4325,6 +5379,35 @@
               if (sidOfB[cidKey] !== undefined && sidOfB[cidKey] === sidOfA[cidKey]) {
                 addQuadDiff(varIx.idx(+cidKey, ts), varIx.idx(+cidKey, ts + 1), wSessionStability);
               }
+            }
+            // Same for a line alone at one place in both frames: otherwise it
+            // pays only the plain wiggle, so it is the cheapest thing for a
+            // busy session elsewhere to push around (waves and mountains).
+            if (wSoloStability > 0) {
+              var placeA = placeOf(momentA), placeB = placeOf(momentB);
+              (momentA.sortedCharacters || []).forEach(function (cid) {
+                var ia = varIx.idx(cid, ts), ib = varIx.idx(cid, ts + 1);
+                if (ia < 0 || ib < 0 || sidOfA[cid] !== undefined || sidOfB[cid] !== undefined) return;
+                if (placeA[cid] !== undefined && placeA[cid] === placeB[cid]) addQuadDiff(ia, ib, wSoloStability);
+              });
+            }
+          }
+        }
+
+        // (1c) cross-view anchor: mu * (y - y_prev)^2 toward the y the view on
+        // screen before had (anchor.y[t][cid], same QP units; anchor.mu[t][cid]
+        // large outside the expanded/collapsed subtree, small inside). It also
+        // pins the translation the objective is otherwise blind to.
+        if (anchor && anchor.y) {
+          for (var ta = 0; ta < nTimes; ta++) {
+            var ya = anchor.y[ta], ma = anchor.mu && anchor.mu[ta], ordA = ds.d3.time[ta] && ds.d3.time[ta].sortedCharacters;
+            if (!ya || !ordA) continue;
+            for (var ka = 0; ka < ordA.length; ka++) {
+              var ca = ordA[ka], mu = ma ? ma[ca] : 0;
+              if (ya[ca] === undefined || !(mu > 0)) continue;
+              var ia = varIx.idx(ca, ta);
+              Q[ia][ia] = (Q[ia][ia] || 0) + 2 * mu;
+              q[ia] += -2 * mu * ya[ca];
             }
           }
         }
@@ -4366,7 +5449,7 @@
 
       // Build linear constraints in row form:
       // each row is (cols[], vals[]), with bounds l,u
-      function buildConstraintsRows(ds, varIx, din, dout, epsOrder) {
+      function buildConstraintsRows(ds, varIx, din, dout, epsOrder, softAlign) {
         var rows = [];
         var l = [];
         var u = [];
@@ -4396,12 +5479,16 @@
         }
 
       // (5b) alignment: y(cid,t+1) - y(cid,t) = 0
-      for (var t2 = 0; t2 < nTimes - 1; t2++) {
+      // alignmentHard: false drops these hard equalities and leaves straightness
+      // to the wiggle term, so the whitespace term can close gaps that aligned
+      // lines would otherwise hold open for the rest of the timeline.
+      for (var t2 = 0; !softAlign && options.algorithm.alignmentHard !== false && t2 < nTimes - 1; t2++) {
         var al = ds.d3.time[t2].d3 && ds.d3.time[t2].d3.alignment;
         if (!al || !al.alignedSegments) continue;
           var segs = al.alignedSegments;
           for (var s = 0; s < segs.length; s++) {
             var cid = segs[s].cid;
+            if (varIx.idx(cid, t2) < 0 || varIx.idx(cid, t2 + 1) < 0) continue;
             addRow(
               [varIx.idx(cid, t2 + 1), varIx.idx(cid, t2)],
               [1, -1],
@@ -4503,6 +5590,7 @@
           var segs = al.alignedSegments;
           for (var s = 0; s < segs.length; s++) {
             var cid = segs[s].cid;
+            if (varIx.idx(cid, t2) < 0 || varIx.idx(cid, t2 + 1) < 0) continue;
             x[varIx.idx(cid, t2 + 1)] = x[varIx.idx(cid, t2)];
           }
         }
@@ -4553,7 +5641,7 @@
         for (var i2 = 0; i2 < n; i2++) {
           M[i2] = new Float64Array(n);
           for (var j2 = 0; j2 < n; j2++) {
-            M[i2][j2] = Q[i2][j2] + rho * AtA[i2][j2];
+            M[i2][j2] = (Q[i2][j2] || 0) + rho * AtA[i2][j2];
           }
           M[i2][i2] += sigma;
         }
@@ -4711,7 +5799,7 @@
         var m = rows.length;
         var n = q.length;
 
-        function denseToUpperCsc(mat, tol) {
+        function sparseToUpperCsc(mat, tol) {
           var p = new Int32Array(n + 1);
           var iList = [];
           var xList = [];
@@ -4719,8 +5807,10 @@
 
           for (var col = 0; col < n; col++) {
             p[col] = nnz;
-            for (var row = 0; row <= col; row++) {
-              var v = mat[row][col];
+            // Q is symmetric, so column col's upper part is row col's entries <= col.
+            var upper = Object.keys(mat[col]).map(Number).filter(function (r) { return r <= col; }).sort(function (a, b) { return a - b; });
+            for (var ri = 0; ri < upper.length; ri++) {
+              var row = upper[ri], v = mat[col][row];
               if (Math.abs(v) > tol) {
                 iList.push(row);
                 xList.push(v);
@@ -4765,7 +5855,7 @@
           return { p: p, i: iArr, x: xArr, nnz: nnz2 };
         }
 
-        var P = denseToUpperCsc(Q, 1e-12);
+        var P = sparseToUpperCsc(Q, 1e-12);
         var A = rowsToCsc(rows, n);
 
         var solve = osqpModule.cwrap("osqp_solve_csc", "number",
@@ -4843,7 +5933,7 @@
       function runCompactionQP(ds, options) {
         var nChars = ds.characters.length;
         var nTimes = ds.d3.time.length;
-        var varIx = makeVarIndexer(nChars, nTimes);
+        var varIx = makeVarIndexer(ds, nChars, nTimes);
 
         var din = options.algorithm.din;
         var dout = options.algorithm.dout;
@@ -4864,25 +5954,70 @@
         var Q = obj.Q;
         var q = obj.q;
 
+        // (1d) place anchor: one free y per place (Y_p, appended after the
+        // line variables) and placeAnchorWeight * (y - Y_p)^2 for every line
+        // at p in every frame, so a place keeps one height across all its
+        // visits (separate stretches too) and the stack can't drift into a
+        // hump where it is crowded.
+        var wPlace = options.algorithm.placeAnchorWeight || 0, placeVar = {};
+        if (wPlace > 0) {
+          ds.d3.time.forEach(function (moment, t) {
+            (moment.locations || []).forEach(function (loc) {
+              (loc.sessions || []).forEach(function (sid) {
+                var place = ds.sessions[sid].location;
+                ds.sessions[sid].members.forEach(function (cid) {
+                  var a = varIx.idx(cid, t);
+                  if (a < 0) return;
+                  if (placeVar[place] === undefined) { placeVar[place] = Q.length; Q.push({}); }
+                  var b = placeVar[place];
+                  Q[a][a] = (Q[a][a] || 0) + 2 * wPlace; Q[b][b] = (Q[b][b] || 0) + 2 * wPlace;
+                  Q[a][b] = (Q[a][b] || 0) - 2 * wPlace; Q[b][a] = (Q[b][a] || 0) - 2 * wPlace;
+                });
+              });
+            });
+          });
+          var qPlace = new Float64Array(Q.length);
+          qPlace.set(q);
+          q = qPlace;
+        }
+
         var cons = buildConstraintsRows(ds, varIx, din, dout, epsOrder);
 
         var x0 = buildInitialFeasible(ds, varIx, din, dout, epsOrder);
+        if (Q.length > x0.length) { var x0Place = new Float64Array(Q.length); x0Place.set(x0); x0 = x0Place; }
         var x = null;
 
         if (options.algorithm.useOSQP && osqpModule) {
           x = solveQP_OSQP(Q, q, cons, rho, sigma, maxIter, epsAbs, epsRel);
+          // The hard alignment equalities can leave OSQP crawling (continent:
+          // max iterations at eps 1e-4 too, 27s with 40000). Keep straightness
+          // soft (wiggle term) as the prefecture/city pages do, rather than
+          // the dense ADMM below, which takes minutes at this size.
+          if (!x && options.algorithm.alignmentHard !== false) {
+            console.warn("OSQP: retrying with alignment as a soft term");
+            cons = buildConstraintsRows(ds, varIx, din, dout, epsOrder, true);
+            x = solveQP_OSQP(Q, q, cons, rho, sigma, maxIter, epsAbs, epsRel);
+          }
         }
         if (!x) {
           x = solveQP_ADMM(Q, q, cons, x0, rho, sigma, maxIter, epsAbs, epsRel);
         }
 
-        // store y back
+        // store y back; off-screen frames get what the dropped free variables
+        // would have solved to: linear between on-screen frames, held at the ends.
         for (var t = 0; t < nTimes; t++) {
           var moment = ds.d3.time[t];
           if (!moment.d3) moment.d3 = {};
           moment.d3.y = new Array(nChars);
-          for (var cid = 0; cid < nChars; cid++) {
-            moment.d3.y[cid] = x[varIx.idx(cid, t)];
+        }
+        for (var cid = 0, k; cid < nChars; cid++) {
+          var on = [];
+          for (t = 0; t < nTimes; t++) if (varIx.idx(cid, t) >= 0) on.push(t);
+          for (t = 0, k = 0; t < nTimes; t++) {
+            while (k + 1 < on.length && on[k + 1] <= t) k++;
+            if (!on.length) { ds.d3.time[t].d3.y[cid] = 0; continue; }
+            var t0 = on[k], t1 = on[Math.min(k + 1, on.length - 1)], y0 = x[varIx.idx(cid, t0)], y1 = x[varIx.idx(cid, t1)];
+            ds.d3.time[t].d3.y[cid] = t <= t0 || t1 === t0 ? y0 : t >= t1 ? y1 : y0 + (y1 - y0) * (t - t0) / (t1 - t0);
           }
         }
 
@@ -4968,7 +6103,9 @@
       }
 
       console.log("[cross] before QP =", countCrossingsAll(bestDataset));
+      console.time("[perf] QP Solve & Compaction");
       runCompactionQP(bestDataset, options);
+      console.timeEnd("[perf] QP Solve & Compaction");
       console.log("[cross] after  QP =", countCrossingsAll(bestDataset));
 
       computeDatasetMetrics(bestDataset);

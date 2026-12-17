@@ -1,0 +1,518 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "尾崎紅葉",
+   "birth": "1868年1月10日（慶応3年12月16日）",
+   "death": "1903年（明治36年）10月30日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1868年1月10日（慶応3年12月16日）",
+    "end": "1872年（明治5年）",
+    "place": "江戸芝中門前町",
+    "modernNote": "東京都港区芝大門",
+    "source": "S1",
+    "quote": "江戸（現東京都）芝中門前町（現在の芝大門）に生まれる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "養家",
+    "name": "荒木舜庵邸",
+    "start": "1872年（明治5年）",
+    "end": "1891年頃",
+    "place": "芝神明町",
+    "modernNote": "浜松町",
+    "source": "S1",
+    "quote": "母と死別し、母方の祖父母荒木舜庵、せんの下で育てられる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "自宅",
+    "start": "1891年頃",
+    "end": "1903年（明治36年）10月30日",
+    "place": "東京府東京市牛込区横寺町",
+    "modernNote": "東京都新宿区横寺町",
+    "source": "S1",
+    "quote": "日本・東京府東京市牛込区横寺町（現・東京都新宿区横寺町）"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "梅泉堂（梅泉学校）",
+    "start": "1872年頃",
+    "end": null,
+    "place": "梅泉堂（梅泉学校）",
+    "modernNote": "のち港区立桜川小、現在の港区立御成門小",
+    "source": "S1",
+    "quote": "寺子屋・梅泉堂（梅泉学校、のち港区立桜川小、現在の港区立御成門小）を経て"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "府第二中学（府中学）",
+    "start": "1870年代頃",
+    "end": null,
+    "place": "府第二中学",
+    "modernNote": "日比谷高校",
+    "source": "S1",
+    "quote": "府第二中学...に進学。一期生で...いたが、中退。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "綏猷堂（岡鹿門塾）",
+    "start": "1870年代頃",
+    "end": null,
+    "place": "愛宕",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "愛宕の岡千仭（岡鹿門）の綏猷堂（岡鹿門塾）で漢学を学んだ"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "崇文館",
+    "start": "1870年代頃",
+    "end": null,
+    "place": "崇文館",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "石川鴻斎の崇文館で漢詩文を学んだ"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "三田英学校",
+    "start": "1870年代頃",
+    "end": null,
+    "place": "三田",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "三田英学校で英語などを学び、大学予備門入学を目指した"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京大学予備門",
+    "start": "1883年（明治16年）9月",
+    "end": "1886年（明治19年）",
+    "place": "東京大学予備門",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1883年（明治16年）9月、東京大学予備門に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "第一高等中学校英語政治科",
+    "start": "1886年（明治19年）",
+    "end": "1888年（明治21年）",
+    "place": "第一高等中学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1886年（明治19年）に第一高等中学校英語政治科に編入。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "帝国大学法科大学政治科",
+    "start": "1888年（明治21年）",
+    "end": "1889年（明治22年）",
+    "place": "帝国大学法科大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1888年（明治21年）、帝国大学法科大学政治科に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "帝国大学国文科",
+    "start": "1889年（明治22年）",
+    "end": "1890年（明治23年）",
+    "place": "帝国大学国文科",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌年に国文科に転科し、その翌年退学した。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京女子専門学校",
+    "start": "1887年（明治20年）4月",
+    "end": null,
+    "place": "東京女子専門学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京女子専門学校で漢学の教師のアルバイトをする。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "読売新聞社",
+    "start": "1889年（明治22年）12月",
+    "end": "1902年（明治35年）",
+    "place": "読売新聞社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1889年（明治22年）12月、読売新聞社に入社。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "二六新報",
+    "start": "1902年（明治35年）",
+    "end": null,
+    "place": "二六新報",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "読売新聞社を退社し、二六新報に入社。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "静養",
+    "name": null,
+    "start": "1899年（明治32年）6月",
+    "end": null,
+    "place": "塩原",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "健康を害する。6月に塩原...赴く。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1899年（明治32年）7月",
+    "end": "1899年（明治32年）8月",
+    "place": "新潟",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "7月から8月にかけて新潟へ赴く。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1899年（明治32年）",
+    "end": null,
+    "place": "佐渡",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "紅葉が1899年（明治32年）に佐渡に旅した際に新潟で立ち寄った"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "静養",
+    "name": null,
+    "start": "1901年（明治34年）5月",
+    "end": null,
+    "place": "修善寺",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "療養のために修善寺へ赴く。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "二人比丘尼色懺悔",
+    "date": "1889年",
+    "description": "刊行、代表作。"
+   },
+   {
+    "type": "work",
+    "title": "伽羅枕",
+    "date": "1890年",
+    "description": "刊行、代表作。"
+   },
+   {
+    "type": "work",
+    "title": "二人女房",
+    "date": "1892年",
+    "description": "刊行、代表作。"
+   },
+   {
+    "type": "work",
+    "title": "三人妻",
+    "date": "1892年",
+    "description": "刊行、代表作。"
+   },
+   {
+    "type": "work",
+    "title": "多情多恨",
+    "date": "1896年",
+    "description": "刊行、代表作。"
+   },
+   {
+    "type": "work",
+    "title": "金色夜叉",
+    "date": "1902年",
+    "description": "刊行、代表作。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本 江戸 芝中門前町",
+    "modernAddress": "東京都港区芝大門1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "芝大門",
+     "尾崎紅葉生誕地"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都千代田区永田町2-16-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "永田町",
+     "都立日比谷高等学校"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 東京府 芝愛宕下",
+    "modernAddress": "東京都港区愛宕1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "愛宕",
+     "綏猷堂（岡鹿門塾）跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.15
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 芝三田",
+    "modernAddress": "東京都港区三田2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "三田",
+     "三田英学校跡"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 東京府 芝",
+    "modernAddress": "東京都港区虎ノ門3-1-39",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "虎ノ門",
+     "港区立御成門小学校"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 東京府 芝神明町",
+    "modernAddress": "東京都港区浜松町1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "浜松町",
+     "荒木舜庵邸跡"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 神田区 一ツ橋通町",
+    "modernAddress": "東京都千代田区一ツ橋2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "東京大学予備門跡"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 神田区 一ツ橋通町",
+    "modernAddress": "東京都千代田区一ツ橋2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "第一高等中学校跡"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.15
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 本郷区 本富士町",
+    "modernAddress": "東京都文京区本郷7-3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "東京大学（帝国大学法科大学跡）"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 本富士町",
+    "modernAddress": "東京都文京区本郷7-3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "東京大学（帝国大学文科大学跡）"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 東京府 東京市 京橋区",
+    "modernAddress": "東京都中央区京橋",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "京橋",
+     "読売新聞社（明治22年当時）"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 東京府 東京市 牛込区 横寺町",
+    "modernAddress": "東京都新宿区横寺町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "横寺町",
+     "尾崎紅葉旧居跡"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 新潟県 佐渡郡",
+    "modernAddress": "新潟県佐渡市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "新潟県",
+     "佐渡市"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 栃木県 塩谷郡 塩原村",
+    "modernAddress": "栃木県那須塩原市塩原",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "栃木県",
+     "那須塩原市",
+     "塩原",
+     "塩原温泉"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 新潟県 新潟市",
+    "modernAddress": "新潟県新潟市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "新潟県",
+     "新潟市"
+    ],
+    "confidence": 0.5
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 修善寺村",
+    "modernAddress": "静岡県伊豆市修善寺",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "伊豆市",
+     "修善寺",
+     "修善寺温泉"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 東京府 東京市 京橋区",
+    "modernAddress": "東京都中央区京橋",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "京橋",
+     "二六新報社"
+    ],
+    "confidence": 0.25
+   }
+  ]
+ }
+}

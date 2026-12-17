@@ -7,3 +7,11 @@ __pycache__/
 crop_*.png
 # unmodified reference clone of the original repo (github.com/ksh-zimuzu/storyflow-d3)
 real-data/
+# local secrets (Gemini API key) loaded by the editor server
+.env
+# LaTeX build artifacts
+report/*.aux
+report/*.blg
+report/*.log
+report/*.out
+report/*.synctex.gz

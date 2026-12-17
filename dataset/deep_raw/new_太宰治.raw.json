@@ -1,0 +1,862 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "太宰治",
+   "birth": "1909年〈明治42年〉6月19日",
+   "death": "1948年〈昭和23年〉6月13日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "津島家",
+    "start": "1909年6月19日",
+    "end": "1923年（大正12年）",
+    "place": "青森県北津軽郡金木村",
+    "modernNote": "（現：五所川原市金木町）",
+    "source": "S2",
+    "quote": "太宰が中学進学に伴い1923年（大正12年）に青森市へ転居するまでこの家で暮らした。"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "遠縁の家",
+    "start": "1923年4月",
+    "end": "1927年4月",
+    "place": "青森市内",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "青森県立青森中学校に入学。青森市内の遠縁の家より通学。"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "藤田家",
+    "start": "1927年4月",
+    "end": "1930年3月",
+    "place": "弘前",
+    "modernNote": "（現・太宰治まなびの家）",
+    "source": "S1",
+    "quote": "津島家の親戚筋にあたる藤田家（現・太宰治まなびの家）で下宿生活をしていた。"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1930年4月",
+    "end": "1937年6月21日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京帝国大学文学部仏文学科に入学、上京。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1937年6月21日",
+    "end": "1939年1月8日",
+    "place": "杉並区天沼1丁目",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "井伏鱒二の斡旋で杉並区天沼1丁目へ転居。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "新居",
+    "start": "1939年1月8日",
+    "end": "1939年9月1日",
+    "place": "山梨県甲府市御崎町",
+    "modernNote": "（現・甲府市朝日五丁目）",
+    "source": "S1",
+    "quote": "同日、山梨県甲府市御崎町の新居に移る。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1939年9月1日",
+    "end": "1945年4月2日",
+    "place": "東京府北多摩郡三鷹村下連雀",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月1日、東京府北多摩郡三鷹村下連雀に転居。"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "石原家",
+    "start": "1945年4月2日",
+    "end": "1945年7月",
+    "place": "甲府",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月2日、三鷹も空襲を受ける。甲府の石原家に疎開。"
+   },
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "津島家",
+    "start": "1945年7月",
+    "end": "1946年11月14日",
+    "place": "津軽",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "妻子を連れ、かろうじて津軽の生家へたどりつく。"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "三鷹の自宅",
+    "start": "1946年11月14日",
+    "end": "1948年6月13日",
+    "place": "三鷹",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "妻子とともに三鷹の自宅に帰る。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "金木第一尋常小学校",
+    "start": "1916年4月",
+    "end": "1922年4月",
+    "place": "金木",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "金木第一尋常小学校に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "四ヵ村組合立明治高等小学校",
+    "start": "1922年4月",
+    "end": "1923年頃",
+    "place": null,
+    "modernNote": null,
+    "source": "S1",
+    "quote": "四ヵ村組合立明治高等小学校に一年間通学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "青森県立青森中学校",
+    "start": "1923年4月",
+    "end": "1927年4月",
+    "place": "青森市内",
+    "modernNote": "（新制県立青森高校の前身）",
+    "source": "S1",
+    "quote": "青森県立青森中学校（新制県立青森高校の前身）に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "弘前高等学校文科甲類",
+    "start": "1927年4月",
+    "end": "1930年3月",
+    "place": "弘前",
+    "modernNote": "（新制弘前大学の前身の一つ）",
+    "source": "S1",
+    "quote": "弘前高等学校（新制弘前大学の前身の一つ）文科甲類に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京帝国大学文学部仏文学科",
+    "start": "1930年4月",
+    "end": "1935年9月30日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京帝国大学文学部仏文学科に入学、上京。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "静養",
+    "name": null,
+    "start": "1929年12月10日深夜",
+    "end": "1月7日",
+    "place": "大鰐温泉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "母たねの付き添いで大鰐温泉で1月7日まで静養した。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1930年11月28日",
+    "end": "1930年11月28日",
+    "place": "小動岬",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月28日、銀座のバーの女給田部シメ子と小動岬にて自殺を図る。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "柴田旅館",
+    "start": "1930年頃",
+    "end": "1930年頃",
+    "place": "南津軽郡の碇ヶ関温泉郷",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "碇ヶ関温泉郷の柴田旅館で、初代と仮祝言をあげる。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1935年3月18日",
+    "end": "1935年3月18日",
+    "place": "鎌倉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月18日、鎌倉で首吊り自殺を図る。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": null,
+    "start": "1935年4月",
+    "end": null,
+    "place": null,
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月、腹膜炎の手術を受ける。入院中に鎮痛剤パビナールの注射を受けた。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "済生会芝病院",
+    "start": "1936年（昭和11年）",
+    "end": "1936年（昭和11年）",
+    "place": null,
+    "modernNote": null,
+    "source": "S1",
+    "quote": "済生会芝病院に10日間入院した。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "東京武蔵野病院",
+    "start": "1936年10月13日",
+    "end": "1936年11月12日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月13日 - パビナール中毒治療のため東京武蔵野病院に入院。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1937年3月下旬",
+    "end": "1937年3月下旬",
+    "place": "水上温泉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月下旬、水上温泉で初代とカルモチン自殺未遂。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "旅館明治",
+    "start": "戦前から戦中",
+    "end": "戦前から戦中",
+    "place": "甲府の湯村温泉",
+    "modernNote": "（現・信玄の湯 湯村温泉）",
+    "source": "S1",
+    "quote": "甲府の湯村温泉に度々逗留し、同温泉の「旅館明治」を定宿としていた。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1947年2月21日",
+    "end": "一週間滞在した後",
+    "place": "神奈川県下曾我",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "神奈川県下曾我に愛人の太田静子を訪ね、一週間滞在した。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "安田屋旅館",
+    "start": "1947年2月頃",
+    "end": "1947年3月上旬",
+    "place": "沼津市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "沼津市に行き、安田屋旅館に逗留して3月上旬までかかって『斜陽』を書く。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "起雲閣",
+    "start": "1948年3月7日",
+    "end": null,
+    "place": "熱海",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "『人間失格』を執筆するため熱海の「起雲閣」に向かう。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1948年5月10日頃",
+    "end": "1948年5月10日",
+    "place": "埼玉県大宮市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同作品は5月10日、埼玉県大宮市で完成。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "宇治病院",
+    "start": "1948年6月12日",
+    "end": "1948年6月12日",
+    "place": "埼玉県大宮市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "埼玉県大宮市の宇治病院を訪ねる。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1948年（昭和23年）6月13日",
+    "end": "1948年（昭和23年）6月13日",
+    "place": "玉川上水",
+    "modernNote": "（東京都北多摩郡三鷹町、現：三鷹市）",
+    "source": "S1",
+    "quote": "愛人の山崎富栄と玉川上水の急流にて入水心中。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "列車",
+    "date": "1933年2月19日",
+    "description": "『サンデー東奥』に太宰治の筆名で発表。"
+   },
+   {
+    "type": "work",
+    "title": "逆行",
+    "date": "1935年（昭和10年）",
+    "description": "『文藝』2月号に発表。"
+   },
+   {
+    "type": "work",
+    "title": "道化の華",
+    "date": "1935年5月号",
+    "description": "同人雑誌『日本浪曼派』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "晩年",
+    "date": "1936年6月25日",
+    "description": "砂子屋書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "虚構の彷徨",
+    "date": "1937年6月1日",
+    "description": "新潮社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "二十世紀旗手",
+    "date": "1937年7月20日",
+    "description": "版画荘より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "富嶽百景",
+    "date": "1939年",
+    "description": "短編として発表。"
+   },
+   {
+    "type": "work",
+    "title": "女生徒",
+    "date": "1939年7月20日",
+    "description": "砂子屋書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "走れメロス",
+    "date": "1940年5月",
+    "description": "出版。"
+   },
+   {
+    "type": "work",
+    "title": "新ハムレット",
+    "date": "1941年7月2日",
+    "description": "文藝春秋より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "右大臣実朝",
+    "date": "1943年9月25日",
+    "description": "錦城出版社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "津軽",
+    "date": "1944年11月15日",
+    "description": "小山書店より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "お伽草紙",
+    "date": "1945年10月25日",
+    "description": "筑摩書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "パンドラの匣",
+    "date": "1945年10月から翌1946年1月まで",
+    "description": "『河北新報』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "ヴィヨンの妻",
+    "date": "1947年8月5日",
+    "description": "筑摩書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "斜陽",
+    "date": "1947年12月15日",
+    "description": "新潮社より単行本として出版。"
+   },
+   {
+    "type": "work",
+    "title": "人間失格",
+    "date": "1948年7月25日",
+    "description": "筑摩書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "桜桃",
+    "date": "1948年7月25日",
+    "description": "実業之日本社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "グッド・バイ",
+    "date": "1948年",
+    "description": "『朝日新聞』と『朝日評論』に掲載された未完の遺作。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 青森県 北津軽郡 金木村 大字金木字朝日山 津島家",
+    "modernAddress": "青森県五所川原市金木町朝日山412-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "五所川原市",
+     "金木町朝日山",
+     "太宰治記念館「斜陽館」"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 青森県 北津軽郡 金木村 金木第一尋常小学校",
+    "modernAddress": "青森県五所川原市金木町芦野84-54",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "五所川原市",
+     "金木町芦野",
+     "五所川原市立金木小学校"
+    ],
+    "confidence": 0.58
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 青森県 北津軽郡 金木町 大字金木字芦野 四箇村組合立明治高等小学校",
+    "modernAddress": "青森県五所川原市金木町芦野",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "五所川原市",
+     "金木町芦野",
+     "明治高等小学校之跡"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 青森県 青森市 寺町14番地 豊田家",
+    "modernAddress": "青森県青森市橋本",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "青森市",
+     "橋本",
+     "豊田家跡"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 青森県 青森市 大字造道字浪打 青森県立青森中学校",
+    "modernAddress": "青森県青森市合浦2丁目14",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "青森市",
+     "合浦二丁目",
+     "青森県立青森中学校跡"
+    ],
+    "confidence": 0.91
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 青森県 弘前市 富田新町57番地 藤田家",
+    "modernAddress": "青森県弘前市御幸町9-35",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "弘前市",
+     "御幸町",
+     "太宰治まなびの家"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 青森県 弘前市 富田町 官立弘前高等学校",
+    "modernAddress": "青森県弘前市文京町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "弘前市",
+     "文京町",
+     "弘前大学文京町地区"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 青森県 南津軽郡 大鰐町 大字大鰐",
+    "modernAddress": "青森県南津軽郡大鰐町大鰐",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "南津軽郡大鰐町",
+     "大鰐",
+     "大鰐温泉"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 青森県 南津軽郡 碇ヶ関村 大字碇ヶ関 柴田旅館",
+    "modernAddress": "青森県平川市碇ヶ関",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "平川市",
+     "碇ヶ関",
+     "柴田旅館跡"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "東京都",
+     "東京都区部"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 本富士町 東京帝国大学文学部",
+    "modernAddress": "東京都文京区本郷7-3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉郡 腰越町 大字腰越 小動岬",
+    "modernAddress": "神奈川県鎌倉市腰越2-9-12",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "腰越二丁目",
+     "小動岬"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉郡 鎌倉町",
+    "modernAddress": "神奈川県鎌倉市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "鎌倉",
+     "鎌倉"
+    ],
+    "confidence": 0.58
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国",
+    "modernAddress": "日本",
+    "modernPath": [
+     "アジア",
+     "日本"
+    ],
+    "confidence": 0.1
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 東京府 東京市 芝区 赤羽町 済生会芝病院",
+    "modernAddress": "東京都港区三田1-4-17",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "三田一丁目",
+     "東京都済生会中央病院"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 東京府 東京市 板橋区 江古田町 東京武蔵野病院",
+    "modernAddress": "東京都板橋区小茂根4-11-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "板橋区",
+     "小茂根四丁目",
+     "東京武蔵野病院"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 群馬県 利根郡 水上町",
+    "modernAddress": "群馬県利根郡みなかみ町湯原",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "利根郡みなかみ町",
+     "湯原",
+     "水上温泉"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 東京府 東京市 杉並区 天沼一丁目213番地 鎌瀧方",
+    "modernAddress": "東京都杉並区天沼3-15",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "杉並区",
+     "天沼三丁目",
+     "鎌瀧方跡"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 山梨県 甲府市 御崎町56番地 新居",
+    "modernAddress": "山梨県甲府市朝日5-8-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "山梨県",
+     "甲府市",
+     "朝日五丁目",
+     "太宰治僑居跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 東京府 北多摩郡 三鷹村 大字下連雀113番地",
+    "modernAddress": "東京都三鷹市下連雀2-14",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "三鷹市",
+     "下連雀二丁目",
+     "太宰治旧居跡"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 山梨県 甲府市 水門町29番地 石原家",
+    "modernAddress": "山梨県甲府市朝日1-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "山梨県",
+     "甲府市",
+     "朝日一丁目",
+     "石原家跡"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 青森県 北津軽郡 金木町 大字金木字朝日山 津島家",
+    "modernAddress": "青森県五所川原市金木町朝日山412-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "青森県",
+     "五所川原市",
+     "金木町朝日山",
+     "太宰治記念館「斜陽館」"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 22,
+    "historicalAddress": "日本 東京都 北多摩郡 三鷹町 下連雀113番地 太宰治宅",
+    "modernAddress": "東京都三鷹市下連雀2-14",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "三鷹市",
+     "下連雀二丁目",
+     "太宰治旧居跡"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 23,
+    "historicalAddress": "日本 静岡県 駿東郡 内浦村 大字三津 安田屋旅館",
+    "modernAddress": "静岡県沼津市内浦三津19",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "沼津市",
+     "内浦三津",
+     "安田屋旅館"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 24,
+    "historicalAddress": "日本 神奈川県 足柄下郡 下曽我村",
+    "modernAddress": "神奈川県小田原市曽我谷津",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "小田原市",
+     "曽我谷津",
+     "下曽我"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 25,
+    "historicalAddress": "日本 静岡県 熱海市 昭和町 起雲閣",
+    "modernAddress": "静岡県熱海市昭和町4-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "昭和町",
+     "起雲閣"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 26,
+    "historicalAddress": "日本 埼玉県 大宮市",
+    "modernAddress": "埼玉県さいたま市大宮区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "埼玉県",
+     "さいたま市大宮区",
+     "大宮",
+     "大宮"
+    ],
+    "confidence": 0.52
+   },
+   {
+    "i": 27,
+    "historicalAddress": "日本 埼玉県 大宮市 宇治病院",
+    "modernAddress": "埼玉県さいたま市大宮区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "埼玉県",
+     "さいたま市大宮区",
+     "大宮",
+     "宇治病院跡"
+    ],
+    "confidence": 0.48
+   },
+   {
+    "i": 28,
+    "historicalAddress": "日本 東京都 北多摩郡 三鷹町 大字下連雀 玉川上水",
+    "modernAddress": "東京都三鷹市下連雀3-1-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "三鷹市",
+     "下連雀三丁目",
+     "太宰治入水地点"
+    ],
+    "confidence": 0.9
+   }
+  ]
+ }
+}

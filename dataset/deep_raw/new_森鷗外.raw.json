@@ -1,0 +1,1579 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "森鷗外",
+   "birth": "文久2年1月19日〈1862年2月17日〉",
+   "death": "大正11年〈1922年〉7月9日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "森鷗外生家",
+    "start": "文久2年1月19日〈1862年2月17日〉",
+    "end": "1872年（明治05年）06月",
+    "place": "石見国津和野町田村",
+    "modernNote": "現在の島根県鹿足郡津和野町町田",
+    "source": "S1",
+    "quote": "石見国津和野町田村（現在の島根県鹿足郡津和野町町田）で生まれた"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1872年（明治05年）8月",
+    "end": "1872年（明治05年）頃",
+    "place": "向島小梅村",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父とともに津和野を発ち、8月に東京入り（向島小梅村）"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1872年（明治05年）頃",
+    "end": "1872年（明治05年）頃",
+    "place": "向島曳舟通り",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "その後、向島曳舟通りに転居"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "西周邸",
+    "start": "1872年（明治05年）10月頃",
+    "end": "1873年（明治06年）頃",
+    "place": null,
+    "modernNote": null,
+    "source": "S1",
+    "quote": "一時期、鷗外少年は、西周邸から進文学社に通学した"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "橘井堂医院",
+    "start": "1873年（明治06年）頃",
+    "end": "1880年（明治13年）",
+    "place": "千住",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父が経営する医院のある千住に移り住む"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "上条",
+    "start": "1880年（明治13年）",
+    "end": "1881年（明治14年）07月",
+    "place": "本郷龍岡町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "本郷龍岡町の下宿屋「上条」に移る"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "橘井堂医院",
+    "start": "1881年（明治14年）07月",
+    "end": "1884年（明治17年）8月24日",
+    "place": "南足立郡千住町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父・静男の経営する南足立郡千住町の橘井堂医院に転居"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1884年11月22日",
+    "end": "翌年10月11日",
+    "place": "ライプツィヒ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "最初の1年を過ごしたライプツィヒ（1884年11月22日–翌年10月11日）"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1885年10月11日",
+    "end": "翌年3月7日",
+    "place": "ドレスデン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "次の滞在地ドレスデン（1885年10月11日–翌年3月7日）"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1886年3月8日",
+    "end": "翌年4月15日",
+    "place": "ミュンヘン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ミュンヘン（1886年3月8日–翌年4月15日）"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1887年4月16日",
+    "end": "翌年7月5日",
+    "place": "ベルリン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "次のベルリン（1887年4月16日–翌年7月5日）"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "橘井堂医院",
+    "start": "1888年（明治21年）9月8日",
+    "end": "1889年5月",
+    "place": "南足立郡千住町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父は後に北千住で橘井堂医院を開業。鷗外も4年間住んでおり"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "森鷗外旧邸",
+    "start": "1889年5月",
+    "end": "1890年10月",
+    "place": "池之端",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "最初の妻の赤松登志子と1889年5月から住んでいた邸宅"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "千朶山房",
+    "start": "1890年（明治23年）10月",
+    "end": "1892年（明治25年）08月",
+    "place": "本郷駒込千駄木町57",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "本郷駒込千駄木町57に居住を移す。鷗外は、そこを「千朶山房」と呼ぶ"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "観潮楼",
+    "start": "1892年（明治25年）08月",
+    "end": "1922年（大正11年）07月09日",
+    "place": "東京府東京市本郷区の千駄木",
+    "modernNote": "現・東京都文京区",
+    "source": "S1",
+    "quote": "1892年（明治25年）に東京府東京市本郷区の千駄木に建設された"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "森鷗外旧居",
+    "start": "1899年6月19日",
+    "end": "1902年3月26日",
+    "place": "小倉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "小倉の第12師団軍医部長に「左遷」された（1899年6月19日-1902年3月26日）"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "養老館",
+    "start": "1869年（明治02年）",
+    "end": "1871年（明治04年）頃",
+    "place": "津和野",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "養老館では四書五経を復読した"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "進文学社",
+    "start": "1872年（明治05年）10月",
+    "end": "1873年（明治06年）11月",
+    "place": "本郷",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ドイツ語習得のため、本郷の進文学社（私塾）に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "第一大学区医学校・東京医学校医学本科予科",
+    "start": "1873年（明治6年）11月",
+    "end": "1877年（明治10年）",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第一大学区医学校・東京医学校医学本科予科に入学した"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京大学医学部",
+    "start": "1877年（明治10年）",
+    "end": "1881年（明治14年）7月4日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1881年（明治14年）7月4日、東京医学校本科を席次8番で卒業した"
+   },
+   {
+    "category": "education",
+    "subtype": "研究",
+    "name": "ライプツィヒ大学",
+    "start": "1884年（明治17年）10月",
+    "end": "1885年10月11日",
+    "place": "ライプツィヒ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ライプツィヒ大学でホフマン教授などに学ぶ"
+   },
+   {
+    "category": "education",
+    "subtype": "聴講",
+    "name": "軍医学講習会",
+    "start": "1885年10月11日",
+    "end": "1886年3月7日",
+    "place": "ドレスデン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "主として軍医学講習会に参加するため、5か月ほど生活した"
+   },
+   {
+    "category": "education",
+    "subtype": "研究",
+    "name": "ミュンヘン大学衛生部",
+    "start": "1886年（明治19年）3月",
+    "end": "1887年4月15日",
+    "place": "ミュンヘン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大学衛生部に入学し、ペッテンコーフェルに衛生学を学ぶ"
+   },
+   {
+    "category": "education",
+    "subtype": "研究",
+    "name": "コッホの衛生試験所",
+    "start": "1887年（明治20年）05月",
+    "end": "1888年7月5日",
+    "place": "ベルリン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "細菌学の入門講座を経てコッホの衛生試験所に入った"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "橘井堂医院",
+    "start": "1881年（明治14年）07月",
+    "end": "1881年（明治14年）12月16日",
+    "place": "南足立郡千住町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父の病院を手伝っていた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京陸軍病院",
+    "start": "1881年（明治14年）12月16日",
+    "end": "1882年（明治15年）05月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同年12月16日に陸軍軍医副になり、東京陸軍病院に勤務した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "陸軍軍医本部",
+    "start": "1882年（明治15年）05月",
+    "end": "1884年（明治17年）8月24日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "陸軍軍医本部課僚になり、プロシア陸軍衛生制度の調査に駆り出される"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "プロシア近衛歩兵第2連隊",
+    "start": "1888年（明治21年）03月",
+    "end": "1888年7月5日",
+    "place": "ベルリン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "プロシア近衛歩兵第2連隊の軍隊任務に就く"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "陸軍軍医学舎",
+    "start": "1888年（明治21年）9月8日",
+    "end": "1893年（明治26年）11月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同日付で陸軍軍医学舎の教官に補され"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "陸軍大学校",
+    "start": "1888年（明治21年）11月",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月には陸軍大学校教官の兼補を命じられた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京美術学校",
+    "start": "1889年（明治22年）05月",
+    "end": "1894年（明治27年）頃",
+    "place": "東京",
+    "modernNote": "現・東京藝術大学",
+    "source": "S1",
+    "quote": "東京美術学校専修科の美術解剖学講師に就任"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京専門学校",
+    "start": "1890年9月",
+    "end": "1892年9月頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1890年9月から約2年間東京専門学校の科外講師を"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "慶應義塾大学部",
+    "start": "1892年（明治25年）9月",
+    "end": "1894年（明治27年）頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "慶應義塾大学部の審美学講師を委嘱された"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "陸軍軍医学校",
+    "start": "1893年（明治26年）11月",
+    "end": "1899年（明治32年）頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "陸軍一等軍医正に昇進し、軍医学校長になる"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "第2軍兵站部軍医部",
+    "start": "1894年（明治27年）8月29日",
+    "end": "1895年（明治28年）05月頃",
+    "place": "広島・大連ほか",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第2軍兵站部軍医部長の鷗外を訪ねた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "台湾総督府陸軍局軍医部",
+    "start": "1895年（明治28年）08月",
+    "end": "1895年（明治28年）09月",
+    "place": "台湾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "台湾総督府陸軍局軍医部長になり、台湾に赴任"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "近衛師団軍医部",
+    "start": "1898年（明治31年）10月",
+    "end": "1899年6月19日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "近衛師団軍医部長兼軍医学校長に就任"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "第12師団軍医部",
+    "start": "1899年6月19日",
+    "end": "1902年3月26日",
+    "place": "小倉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第12師団軍医部長に「左遷」された（1899年6月19日-1902年3月26日）"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "第1師団軍医部",
+    "start": "1902年（明治35年）03月",
+    "end": "1904年（明治37年）02月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第1師団軍医部長の辞令を受け、新妻とともに東京に赴任した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "第2軍軍医部",
+    "start": "1904年（明治37年）02月",
+    "end": "1906年（明治39年）01月",
+    "place": "日露戦争戦地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "日露戦争に第2軍軍医部長として出征"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "陸軍省医務局",
+    "start": "1907年（明治40年）10月",
+    "end": "1916年（大正5年）4月13日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "陸軍省医務局長に就任した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "慶應義塾大学部文学科",
+    "start": "1910年（明治43年）02月",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "慶應義塾大学部の文学科顧問に就任"
+   },
+   {
+    "category": "employment",
+    "subtype": "嘱託",
+    "name": "宮内省",
+    "start": "1913年（大正02年）02月",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "臨時宮内省御用掛に就任"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "帝室博物館・宮内省図書寮",
+    "start": "1917年（大正06年）12月",
+    "end": "1922年（大正11年）07月09日",
+    "place": "東京",
+    "modernNote": "帝室博物館（現：東京国立博物館）",
+    "source": "S1",
+    "quote": "帝室博物館総長兼図書頭に任ぜられ"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "帝国美術院",
+    "start": "1919年（大正08年）09月",
+    "end": "1922年（大正11年）07月09日",
+    "place": "東京",
+    "modernNote": "現：日本芸術院",
+    "source": "S1",
+    "quote": "帝国美術院の初代院長に就任"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "臨時国語調査会",
+    "start": "1921年（大正10年）06月",
+    "end": "1922年（大正11年）07月09日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "臨時国語調査会長に就任"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "渡欧航路",
+    "start": "1884年（明治17年）8月24日",
+    "end": "1884年（明治17年）10月7日",
+    "place": "横浜港からマルセイユ港",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月24日、横浜港から出国し、10月7日にマルセイユ港に到着"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1884年（明治17年）10月11日",
+    "end": "1884年11月22日",
+    "place": "ベルリン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同月11日にドイツ帝国首都ベルリンに入った"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "第4回赤十字国際会議",
+    "start": "1887年9月下旬",
+    "end": "1887年9月27日",
+    "place": "カールスルーエ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "カールスルーエで開催される第4回赤十字国際会議"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "万国衛生会",
+    "start": "1887年9月28日",
+    "end": "1887年10月頃",
+    "place": "ウイーン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月28日にオーストリア＝ハンガリー帝国首都ウイーンに移動"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1888年7月5日",
+    "end": "1888年7月29日",
+    "place": "ロンドン・パリ・マルセイユ港",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ロンドンやフランス首都パリに立ち寄りながら、7月29日にマルセイユ港を後にした"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "帰国航路",
+    "start": "1888年7月29日",
+    "end": "1888年9月8日",
+    "place": "マルセイユ港から横浜港",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "7月29日にマルセイユ港を後にした。9月8日に横浜港へ着き"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "日清戦争出征",
+    "start": "1894年（明治27年）8月29日",
+    "end": "1895年（明治28年）05月",
+    "place": "広島市・宇品港・大連",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月29日に東京を離れ、9月2日に広島の宇品港を発った"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "台湾勤務",
+    "start": "1895年（明治28年）05月24日頃",
+    "end": "1895年（明治28年）10月4日",
+    "place": "台湾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2日後には初代台湾総督の樺山資紀らとともに台湾に向かった"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "日露戦争出征",
+    "start": "1904年（明治37年）02月",
+    "end": "1906年（明治39年）01月",
+    "place": "広島市・宇品港・日露戦争戦地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1904年2月から1906年1月まで、日露戦争に第2軍軍医部長として出征"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "正倉院御物開封立会",
+    "start": "1918年（大正07年）11月",
+    "end": "1918年（大正07年）11月",
+    "place": "奈良",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "正倉院御物開封に立ち会うため奈良に一時滞在"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "正倉院出張",
+    "start": "1919年（大正08年）秋",
+    "end": "1919年（大正08年）秋",
+    "place": "奈良",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "以後1921年（大正10年）まで毎秋、奈良を訪れた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "正倉院出張",
+    "start": "1920年（大正09年）秋",
+    "end": "1920年（大正09年）秋",
+    "place": "奈良",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "以後1921年（大正10年）まで毎秋、奈良を訪れた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "正倉院出張",
+    "start": "1921年（大正10年）秋",
+    "end": "1921年（大正10年）秋",
+    "place": "奈良",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "以後1921年（大正10年）まで毎秋、奈良を訪れた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "正倉院出張",
+    "start": "1922年（大正11年）04月",
+    "end": "1922年（大正11年）04月",
+    "place": "奈良",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "イギリス皇太子の正倉院参観に合わせ、奈良へ5度目の出張"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "於母影",
+    "date": "1889年8月",
+    "description": "『国民之友』夏期文芸付録に発表。"
+   },
+   {
+    "type": "work",
+    "title": "舞姫",
+    "date": "1890年1月",
+    "description": "『国民之友』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "うたかたの記",
+    "date": "1890年8月",
+    "description": "『しがらみ草紙』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "文づかひ",
+    "date": "1891年1月28日",
+    "description": "「新著百種」12号に発表。"
+   },
+   {
+    "type": "work",
+    "title": "即興詩人",
+    "date": "1892年（明治25年）–1901年（明治34年）",
+    "description": "断続的に発表。"
+   },
+   {
+    "type": "work",
+    "title": "半日",
+    "date": "1909年3月",
+    "description": "『スバル』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "ヰタ・セクスアリス",
+    "date": "1909年7月",
+    "description": "『スバル』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "青年",
+    "date": "1910年3月–11年8月",
+    "description": "『スバル』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "雁",
+    "date": "1911年9月–1913年5月",
+    "description": "『スバル』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "興津弥五右衛門の遺書",
+    "date": "1912年10月",
+    "description": "『中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "阿部一族",
+    "date": "1913年1月",
+    "description": "『中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "山椒大夫",
+    "date": "1915年1月",
+    "description": "『中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "最後の一句",
+    "date": "1915年10月",
+    "description": "『中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "高瀬舟",
+    "date": "1916年1月",
+    "description": "『中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "渋江抽齋",
+    "date": "1916年1月-5月",
+    "description": "『東京日日新聞』『大阪毎日新聞』に連載。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本 江戸幕府 石見国 鹿足郡 津和野藩 田村",
+    "modernAddress": "島根県鹿足郡津和野町町田イ230",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "島根県",
+     "鹿足郡津和野町",
+     "町田",
+     "森鷗外旧宅"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 石見国 鹿足郡 津和野藩 津和野",
+    "modernAddress": "島根県鹿足郡津和野町後田ロ66",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "島根県",
+     "鹿足郡津和野町",
+     "後田",
+     "藩校養老館"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 浜田県 石見国 鹿足郡 津和野 田村",
+    "modernAddress": "島根県鹿足郡津和野町町田イ230",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "島根県",
+     "鹿足郡津和野町",
+     "町田",
+     "森鷗外旧宅"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 東京府 武蔵国 葛飾郡 小梅村 曳舟通り",
+    "modernAddress": "東京都墨田区向島3丁目37",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "墨田区",
+     "向島三丁目"
+    ],
+    "confidence": 0.83
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 武蔵国 葛飾郡 小梅村",
+    "modernAddress": "東京都墨田区向島3丁目37",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "墨田区",
+     "向島三丁目"
+    ],
+    "confidence": 0.83
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 東京府 神田 西周邸",
+    "modernAddress": "東京都千代田区神田錦町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田錦町",
+     "西周邸"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 東京府 本郷 進文学社",
+    "modernAddress": "東京都文京区本郷",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "進文学社"
+    ],
+    "confidence": 0.58
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 武蔵国 足立郡 千住町 橘井堂医院",
+    "modernAddress": "東京都足立区千住1丁目30-3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "足立区",
+     "千住一丁目",
+     "橘井堂医院跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 第一大学区 本郷元富士町 第一大学区医学校",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "第一大学区医学校・東京医学校医学本科予科跡"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 本郷区 本郷元富士町 東京大学医学部",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 本郷区 龍岡町 上条方",
+    "modernAddress": "東京都文京区湯島4丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "湯島四丁目",
+     "上条下宿跡"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 南足立郡 千住町一丁目19番地 橘井堂医院",
+    "modernAddress": "東京都足立区千住1丁目30-3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "足立区",
+     "千住一丁目",
+     "橘井堂医院跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 東京府 麹町区 三宅坂 東京陸軍病院",
+    "modernAddress": "東京都千代田区隼町4-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "隼町",
+     "東京陸軍病院跡"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 東京府 麹町区 三宅坂 陸軍軍医本部",
+    "modernAddress": "東京都千代田区隼町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "隼町",
+     "陸軍軍医本部跡"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 横浜港発 フランス共和国 マルセイユ港着 渡欧航路",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.99
+   },
+   {
+    "i": 15,
+    "historicalAddress": "ドイツ帝国 ザクセン王国 ライプツィヒ ライプツィヒ大学",
+    "modernAddress": "Augustusplatz 10, 04109 Leipzig, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ザクセン州",
+     "ライプツィヒ市",
+     "ミッテ地区",
+     "ライプツィヒ大学"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 16,
+    "historicalAddress": "ドイツ帝国 プロイセン王国 ブランデンブルク州 ベルリン",
+    "modernAddress": "Berlin, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ベルリン州",
+     "ベルリン市"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 17,
+    "historicalAddress": "ドイツ帝国 ザクセン王国 ライプツィヒ",
+    "modernAddress": "Leipzig, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ザクセン州",
+     "ライプツィヒ市"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 18,
+    "historicalAddress": "ドイツ帝国 ザクセン王国 ドレスデン",
+    "modernAddress": "Dresden, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ザクセン州",
+     "ドレスデン市"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 19,
+    "historicalAddress": "ドイツ帝国 ザクセン王国 ドレスデン 軍医学講習会",
+    "modernAddress": "Dresden, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ザクセン州",
+     "ドレスデン市",
+     "軍医学講習会"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 20,
+    "historicalAddress": "ドイツ帝国 バイエルン王国 ミュンヘン ミュンヘン大学衛生部",
+    "modernAddress": "Pettenkoferstraße 9a, 80336 München, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "バイエルン州",
+     "ミュンヘン市",
+     "ルートヴィヒスフォアシュタット＝イザールフォアシュタット区",
+     "ミュンヘン大学衛生学教室跡"
+    ],
+    "confidence": 0.85
+   },
+   {
+    "i": 21,
+    "historicalAddress": "ドイツ帝国 バイエルン王国 ミュンヘン",
+    "modernAddress": "München, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "バイエルン州",
+     "ミュンヘン市"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 22,
+    "historicalAddress": "ドイツ帝国 プロイセン王国 ブランデンブルク州 ベルリン",
+    "modernAddress": "Berlin, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ベルリン州",
+     "ベルリン市"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 23,
+    "historicalAddress": "ドイツ帝国 プロイセン王国 ブランデンブルク州 ベルリン コッホ衛生試験所",
+    "modernAddress": "Klosterstraße, 10179 Berlin, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ベルリン州",
+     "ベルリン市",
+     "ミッテ区",
+     "コッホ衛生試験所跡"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 24,
+    "historicalAddress": "ドイツ帝国 バーデン大公国 カールスルーエ 第4回赤十字国際会議",
+    "modernAddress": "Karlsruhe, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "バーデン＝ヴュルテンベルク州",
+     "カールスルーエ市",
+     "第4回赤十字国際会議会場"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 25,
+    "historicalAddress": "オーストリア＝ハンガリー帝国 オーストリア大公国 ウィーン 万国衛生会",
+    "modernAddress": "Wien, Austria",
+    "modernPath": [
+     "ヨーロッパ",
+     "オーストリア",
+     "ウィーン州",
+     "ウィーン市",
+     "万国衛生会会場"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 26,
+    "historicalAddress": "ドイツ帝国 プロイセン王国 ブランデンブルク州 ベルリン プロイセン近衛歩兵第2連隊",
+    "modernAddress": "Berlin, Germany",
+    "modernPath": [
+     "ヨーロッパ",
+     "ドイツ",
+     "ベルリン州",
+     "ベルリン市",
+     "プロイセン近衛歩兵第2連隊兵営跡"
+    ],
+    "confidence": 0.6
+   },
+   {
+    "i": 27,
+    "historicalAddress": "英国 ロンドン フランス共和国 パリ マルセイユ港",
+    "modernAddress": "Marseille, France",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス",
+     "プロヴァンス＝アルプ＝コート・ダジュール地域圏",
+     "マルセイユ市",
+     "マルセイユ港"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 28,
+    "historicalAddress": "フランス共和国 マルセイユ港発 大日本帝国 横浜港着 帰国航路",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.99
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 東京府 南足立郡 千住町一丁目19番地 橘井堂医院",
+    "modernAddress": "東京都足立区千住1丁目30-3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "足立区",
+     "千住一丁目",
+     "橘井堂医院跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 富士見町四丁目 陸軍軍医学舎",
+    "modernAddress": "東京都千代田区富士見2丁目14-23",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "富士見二丁目",
+     "陸軍軍医学舎跡"
+    ],
+    "confidence": 0.87
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 紀尾井町 陸軍大学校",
+    "modernAddress": "東京都千代田区紀尾井町4-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "紀尾井町",
+     "陸軍大学校跡"
+    ],
+    "confidence": 0.77
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野花園町11番地 森鷗外邸",
+    "modernAddress": "東京都台東区池之端3丁目3-21",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "池之端三丁目",
+     "森鷗外旧邸跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 33,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野公園地 東京美術学校",
+    "modernAddress": "東京都台東区上野公園12-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "上野公園",
+     "東京藝術大学上野キャンパス"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 34,
+    "historicalAddress": "大日本帝国 東京府 東京市 牛込区 早稲田 東京専門学校",
+    "modernAddress": "東京都新宿区西早稲田1丁目6-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "西早稲田一丁目",
+     "早稲田大学早稲田キャンパス"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 35,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込千駄木町57番地 千朶山房",
+    "modernAddress": "東京都文京区向丘2丁目20-7",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "向丘二丁目",
+     "千朶山房跡"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 36,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込千駄木町21番地 観潮楼",
+    "modernAddress": "東京都文京区千駄木1丁目23-4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木一丁目",
+     "文京区立森鷗外記念館・観潮楼跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 37,
+    "historicalAddress": "大日本帝国 東京府 東京市 芝区 三田二丁目 慶應義塾大学部",
+    "modernAddress": "東京都港区三田2丁目15-45",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "三田二丁目",
+     "慶應義塾大学三田キャンパス"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 38,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 富士見町四丁目 陸軍軍医学校",
+    "modernAddress": "東京都千代田区富士見2丁目14-23",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "富士見二丁目",
+     "陸軍軍医学校跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 39,
+    "historicalAddress": "大日本帝国 広島県 広島市 第2軍兵站部軍医部",
+    "modernAddress": "広島県広島市南区宇品海岸3丁目12",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "広島県",
+     "広島市南区",
+     "宇品海岸三丁目",
+     "旧宇品港"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 40,
+    "historicalAddress": "大日本帝国 広島県 広島市 宇品港 日清戦争出征地",
+    "modernAddress": "広島県広島市南区宇品海岸3丁目12",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "広島県",
+     "広島市南区",
+     "宇品海岸三丁目",
+     "旧宇品港"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 41,
+    "historicalAddress": "大日本帝国 台湾",
+    "modernAddress": "台湾",
+    "modernPath": [
+     "アジア",
+     "台湾"
+    ],
+    "confidence": 0.68
+   },
+   {
+    "i": 42,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込千駄木町21番地 観潮楼",
+    "modernAddress": "東京都文京区千駄木1丁目23-4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木一丁目",
+     "文京区立森鷗外記念館・観潮楼跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 43,
+    "historicalAddress": "大日本帝国 福岡県 企救郡 小倉町 小倉城内 第十二師団軍医部",
+    "modernAddress": "福岡県北九州市小倉北区城内2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "福岡県",
+     "北九州市小倉北区",
+     "城内",
+     "第十二師団司令部跡"
+    ],
+    "confidence": 0.83
+   },
+   {
+    "i": 44,
+    "historicalAddress": "大日本帝国 福岡県 企救郡 小倉町 鍛冶町 森林太郎邸",
+    "modernAddress": "福岡県北九州市小倉北区鍛冶町1丁目7-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "福岡県",
+     "北九州市小倉北区",
+     "鍛冶町一丁目",
+     "森鷗外旧居"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 45,
+    "historicalAddress": "大日本帝国 福岡県 小倉市 紺屋町 森林太郎邸",
+    "modernAddress": "福岡県北九州市小倉北区紺屋町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "福岡県",
+     "北九州市小倉北区",
+     "紺屋町",
+     "森鷗外旧居跡"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 46,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込千駄木町21番地 観潮楼",
+    "modernAddress": "東京都文京区千駄木1丁目23-4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木一丁目",
+     "文京区立森鷗外記念館・観潮楼跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 47,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込千駄木町21番地 観潮楼",
+    "modernAddress": "東京都文京区千駄木1丁目23-4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木一丁目",
+     "文京区立森鷗外記念館・観潮楼跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 48,
+    "historicalAddress": "大日本帝国 第2軍軍医部 日露戦争戦地",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.82
+   },
+   {
+    "i": 49,
+    "historicalAddress": "大日本帝国 広島県 広島市 宇品港 日露戦争出征地",
+    "modernAddress": "広島県広島市南区宇品海岸3丁目12",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "広島県",
+     "広島市南区",
+     "宇品海岸三丁目",
+     "旧宇品港"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 50,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 永田町一丁目 陸軍省医務局",
+    "modernAddress": "東京都千代田区永田町1丁目8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "永田町一丁目",
+     "陸軍省跡"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 51,
+    "historicalAddress": "大日本帝国 東京府 東京市 芝区 三田二丁目 慶應義塾大学部文学科",
+    "modernAddress": "東京都港区三田2丁目15-45",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "三田二丁目",
+     "慶應義塾大学三田キャンパス"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 52,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 宮城内 宮内省",
+    "modernAddress": "東京都千代田区千代田1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "千代田",
+     "皇居・宮内庁"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 53,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野公園地 帝室博物館",
+    "modernAddress": "東京都台東区上野公園13-9",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "上野公園",
+     "東京国立博物館"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 54,
+    "historicalAddress": "大日本帝国 奈良県 奈良市 雑司町 正倉院",
+    "modernAddress": "奈良県奈良市雑司町129",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "奈良市",
+     "雑司町",
+     "正倉院"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 55,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野公園地 帝国美術院",
+    "modernAddress": "東京都台東区上野公園1-30",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "上野公園",
+     "日本芸術院"
+    ],
+    "confidence": 0.84
+   },
+   {
+    "i": 56,
+    "historicalAddress": "大日本帝国 奈良県 奈良市 雑司町 正倉院",
+    "modernAddress": "奈良県奈良市雑司町129",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "奈良市",
+     "雑司町",
+     "正倉院"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 57,
+    "historicalAddress": "大日本帝国 奈良県 奈良市 雑司町 正倉院",
+    "modernAddress": "奈良県奈良市雑司町129",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "奈良市",
+     "雑司町",
+     "正倉院"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 58,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 霞ヶ関 文部省 臨時国語調査会",
+    "modernAddress": "東京都千代田区霞が関3丁目2-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "霞が関三丁目",
+     "臨時国語調査会跡"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 59,
+    "historicalAddress": "大日本帝国 奈良県 奈良市 雑司町 正倉院",
+    "modernAddress": "奈良県奈良市雑司町129",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "奈良市",
+     "雑司町",
+     "正倉院"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 60,
+    "historicalAddress": "大日本帝国 奈良県 奈良市 雑司町 正倉院",
+    "modernAddress": "奈良県奈良市雑司町129",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "奈良市",
+     "雑司町",
+     "正倉院"
+    ],
+    "confidence": 0.98
+   }
+  ]
+ }
+}

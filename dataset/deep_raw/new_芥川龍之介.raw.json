@@ -1,0 +1,673 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "芥川龍之介",
+   "birth": "1892年〈明治25年〉3月1日",
+   "death": "1927年〈昭和2年〉7月24日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "新原敏三、フクの家",
+    "start": "1892年（明治25年）",
+    "end": "生後7か月ごろ",
+    "place": "東京市京橋区入船町8丁目",
+    "modernNote": "現：東京都中央区明石町",
+    "source": "S1",
+    "quote": "東京市京橋区入船町8丁目（現：東京都中央区明石町）に…生まれる"
+   },
+   {
+    "category": "residence",
+    "subtype": "養家",
+    "name": "芥川家",
+    "start": "生後7か月ごろ",
+    "end": "1919年（大正8年）3月12日頃",
+    "place": "東京市本所区小泉町",
+    "modernNote": "現：東京都墨田区両国",
+    "source": "S1",
+    "quote": "東京市本所区小泉町…にある母の実家の芥川家に預けられ"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1919年（大正8年）頃",
+    "end": "1919年（大正8年）3月12日頃",
+    "place": "鎌倉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "鎌倉から東京府北豊島郡滝野川町に戻る"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "田端の自宅",
+    "start": "1919年（大正8年）3月12日頃",
+    "end": "1927年（昭和2年）7月24日",
+    "place": "東京府北豊島郡滝野川町",
+    "modernNote": "現：東京都北区田端",
+    "source": "S1",
+    "quote": "鎌倉から東京府北豊島郡滝野川町に戻る"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "東屋の貸別荘「イ-4号」",
+    "start": "7月20日",
+    "end": "9月20日",
+    "place": "鵠沼",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "7月20日には東屋の貸別荘「イ-4号」を借り、妻・文、三男・也寸志と住む"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "柴さんの二階家",
+    "start": "9月20日",
+    "end": "年末",
+    "place": "鵠沼",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月20日…「柴さんの二階家」を年末まで借りて移る"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "東屋の貸別荘「イ-4号」",
+    "start": "元号が昭和に変わってから",
+    "end": "1927年（昭和2年）1月頃",
+    "place": "鵠沼",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "元号が昭和に変わってから…龍之介は「イ-4号」に戻った"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "江東尋常小学校",
+    "start": "1898年（明治31年）",
+    "end": "1904年頃",
+    "place": "江東尋常小学校",
+    "modernNote": "現在の墨田区立両国小学校",
+    "source": "S1",
+    "quote": "1898年（明治31年）、江東尋常小学校入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京府立第三中学校",
+    "start": "1904年頃",
+    "end": "1910年（明治43年）頃",
+    "place": "東京府立第三中学校",
+    "modernNote": "現在の東京都立両国高等学校・附属中学校",
+    "source": "S1",
+    "quote": "東京府立第三中学校…を卒業の際に「多年成績優等者」の賞状を受け"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "第一高等学校第一部乙類英文科",
+    "start": "1910年（明治43年）9月",
+    "end": "1913年（大正2年）",
+    "place": "第一高等学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1910年（明治43年）9月、第一高等学校第一部乙類英文科に入学"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "第一高等学校寄宿寮",
+    "start": "2年生になり",
+    "end": "1913年（大正2年）",
+    "place": "第一高等学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2年生になり一高の全寮主義のため寄宿寮に入る"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京帝国大学文科大学英文学科",
+    "start": "1913年（大正2年）",
+    "end": "1916年（大正5年）",
+    "place": "東京帝国大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京帝国大学文科大学英文学科へ進学"
+   },
+   {
+    "category": "employment",
+    "subtype": "嘱託",
+    "name": "海軍機関学校",
+    "start": "1916年（大正5年）12月頃",
+    "end": "1919年（大正8年）3月",
+    "place": "海軍機関学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "海軍機関学校の嘱託教官（担当は英語）として教鞭を執った"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "大阪毎日新聞社",
+    "start": "1919年（大正8年）3月",
+    "end": null,
+    "place": "大阪毎日新聞社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "薄田泣菫の招聘により大阪毎日新聞社に入社"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "文化学院文学部",
+    "start": "1925年（大正14年）ごろ",
+    "end": null,
+    "place": "文化学院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1925年（大正14年）ごろから文化学院文学部講師に就任"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1919年（大正8年）5月",
+    "end": "1919年（大正8年）5月",
+    "place": "長崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同年5月には菊池とともに長崎旅行を行い"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "海外視察",
+    "start": "1921年（大正10年）3月",
+    "end": "7月",
+    "place": "中国",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1921年（大正10年）3月、海外視察員として中国を訪れ…7月帰国"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1921年（大正10年）3月頃",
+    "end": "7月頃",
+    "place": "北京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "北京を訪れた折には胡適に会っている"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1921年（大正10年）頃",
+    "end": "1921年（大正10年）頃",
+    "place": "上海",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "芥川は上海で章炳麟（章太炎先生）から聞いた話を"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "湯治",
+    "name": null,
+    "start": "1923年（大正12年）",
+    "end": "1923年（大正12年）",
+    "place": "湯河原町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1923年（大正12年）には湯河原町へ湯治に赴いている"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1923年（大正12年）9月1日頃",
+    "end": "1923年（大正12年）9月頃",
+    "place": "吉原遊廓付近",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "震災後の吉原遊廓付近へ…死骸を見物しに出かけた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "つるや旅館",
+    "start": "1924年夏",
+    "end": "1924年夏",
+    "place": "旧軽井沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1924年と翌年の2回…夏の約1ヶ月間を旧軽井沢のつるや旅館で過ごし"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "つるや旅館",
+    "start": "1925年夏",
+    "end": "1925年夏",
+    "place": "旧軽井沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1924年と翌年の2回…夏の約1ヶ月間を旧軽井沢のつるや旅館で過ごし"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "療養",
+    "name": null,
+    "start": "1926年（大正15年）",
+    "end": "1926年（大正15年）",
+    "place": "湯河原",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1926年（大正15年）…ふたたび湯河原で療養"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "旅館東屋",
+    "start": "2月22日",
+    "end": "7月20日",
+    "place": "鵠沼",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2月22日、龍之介も鵠沼の旅館東屋に滞在して妻子を呼び寄せる"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "年末",
+    "end": "1927年（昭和2年）1月頃",
+    "place": "鎌倉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "甥の葛巻義敏と鎌倉で年越しをしてから田端に戻る"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "東屋の貸別荘「イ-4号」",
+    "start": "1927年（昭和2年）1月頃",
+    "end": "4月",
+    "place": "鵠沼",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "鵠沼の家は4月まで借りており、時折訪れている"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "老年",
+    "date": "1914年（大正3年）",
+    "description": "『新思潮』に処女小説として発表。"
+   },
+   {
+    "type": "work",
+    "title": "羅生門",
+    "date": "1915年（大正4年）10月",
+    "description": "『帝国文学』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "鼻",
+    "date": "1916年（大正5年）",
+    "description": "第4次『新思潮』創刊号に掲載。"
+   },
+   {
+    "type": "work",
+    "title": "羅生門",
+    "date": "翌年5月",
+    "description": "初の短編集として刊行。"
+   },
+   {
+    "type": "work",
+    "title": "煙草と悪魔",
+    "date": "11月",
+    "description": "第二短編集として発刊。"
+   },
+   {
+    "type": "work",
+    "title": "戯作三昧",
+    "date": "1917年",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "地獄変",
+    "date": "1918年",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "奉教人の死",
+    "date": "1918年",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "杜子春",
+    "date": "1920年",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "藪の中",
+    "date": "1922年",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "漱石山房の冬",
+    "date": "1923年（大正12年）1月",
+    "description": "『サンデー毎日』に掲載。"
+   },
+   {
+    "type": "work",
+    "title": "桃太郎",
+    "date": "1924年（大正13年）",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "点鬼簿",
+    "date": "1926年",
+    "description": "鵠沼滞在中に脱稿。"
+   },
+   {
+    "type": "work",
+    "title": "河童",
+    "date": "1927年",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "歯車",
+    "date": "1927年",
+    "description": "発表。"
+   },
+   {
+    "type": "work",
+    "title": "続西方の人",
+    "date": "1927年（昭和2年）7月24日未明",
+    "description": "自宅で書き上げた。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 東京府 東京市 京橋区 入船町八丁目1番地",
+    "modernAddress": "東京都中央区明石町10-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "明石町",
+     "新原敏三・フク旧居跡（芥川龍之介生誕地）"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 東京府 東京市 本所区 本所元町 江東尋常小学校",
+    "modernAddress": "東京都墨田区両国4-26-6",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "墨田区",
+     "両国四丁目",
+     "墨田区立両国小学校"
+    ],
+    "confidence": 0.93
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 東京府 東京市 本所区 柳原町一丁目 東京府立第三中学校",
+    "modernAddress": "東京都墨田区江東橋1-7-14",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "墨田区",
+     "江東橋一丁目",
+     "東京都立両国高等学校・附属中学校"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 向ヶ岡弥生町 第一高等学校",
+    "modernAddress": "東京都文京区弥生1-1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "弥生一丁目",
+     "第一高等学校旧址（東京大学弥生キャンパス）"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 本富士町 東京帝国大学文科大学",
+    "modernAddress": "東京都文京区本郷7-3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 神奈川県 横須賀市 白浜 海軍機関学校",
+    "modernAddress": "神奈川県横須賀市稲岡町82",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横須賀市",
+     "稲岡町",
+     "海軍機関学校旧址（横須賀学院）"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉郡 鎌倉町",
+    "modernAddress": "神奈川県鎌倉市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 大阪府 大阪市 東区 大川町55番地 大阪毎日新聞社",
+    "modernAddress": "大阪府大阪市中央区北浜1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市中央区",
+     "北浜一丁目",
+     "大阪毎日新聞社旧本社跡"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 北豊島郡 滝野川町 大字田端435番地",
+    "modernAddress": "東京都北区田端1-20-9",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "北区",
+     "田端一丁目",
+     "芥川龍之介旧居跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 長崎県 長崎市",
+    "modernAddress": "長崎県長崎市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長崎県",
+     "長崎市"
+    ],
+    "confidence": 0.85
+   },
+   {
+    "i": 10,
+    "historicalAddress": "中華民国 江蘇省 上海県 上海",
+    "modernAddress": "上海市, 中国",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "上海市"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 11,
+    "historicalAddress": "中華民国",
+    "modernAddress": "中国",
+    "modernPath": [
+     "アジア",
+     "中国"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 12,
+    "historicalAddress": "中華民国 京兆地方 京都市",
+    "modernAddress": "北京市, 中国",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "北京市"
+    ],
+    "confidence": 0.84
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 神奈川県 足柄下郡 土肥村 大字宮上",
+    "modernAddress": "神奈川県足柄下郡湯河原町宮上",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "湯河原町",
+     "宮上"
+    ],
+    "confidence": 0.81
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 東京府 東京市 浅草区 新吉原",
+    "modernAddress": "東京都台東区千束4丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "千束四丁目"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 長野県 北佐久郡 軽井沢町 大字軽井沢 つるや旅館",
+    "modernAddress": "長野県北佐久郡軽井沢町旧軽井沢678",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "軽井沢町",
+     "旧軽井沢",
+     "つるや旅館"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 東京府 東京市 神田区 駿河台袋町12番地 文化学院",
+    "modernAddress": "東京都千代田区神田駿河台2-5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田駿河台二丁目",
+     "旧文化学院"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 長野県 北佐久郡 軽井沢町 大字軽井沢 つるや旅館",
+    "modernAddress": "長野県北佐久郡軽井沢町旧軽井沢678",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "軽井沢町",
+     "旧軽井沢",
+     "つるや旅館"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 神奈川県 足柄下郡 湯河原町 大字宮上",
+    "modernAddress": "神奈川県足柄下郡湯河原町宮上",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "湯河原町",
+     "宮上"
+    ],
+    "confidence": 0.73
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 神奈川県 高座郡 藤沢町 大字鵠沼 東屋貸別荘イ号第四",
+    "modernAddress": "神奈川県藤沢市鵠沼海岸2-7-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "藤沢市",
+     "鵠沼海岸二丁目",
+     "東屋貸別荘イ-4号跡"
+    ],
+    "confidence": 0.9
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 {
-  "title": "日本近現代文学史: 都道府県粒度",
-  "description": "Wikipedia「日本の近現代文学史」と各人物ページをもとに、指定作者の生涯線、同時期同所の所在地セッション、作品イベントをStoryFlow入力として整理したデータ。 セッション粒度: 都道府県。",
+  "title": "日本近現代文学史: 都道府県・主要都市粒度",
+  "description": "Wikipedia「日本の近現代文学史」と各人物ページをもとに、指定作者の生涯線、同時期同所の所在地セッション、作品イベントをStoryFlow入力として整理したデータ。 セッション粒度: 都道府県・主要都市。",
   "timeLabels": [
     "1830",
     "1835",
@@ -25,7 +25,24 @@
     "1930",
     "1935",
     "1940",
-    "1945"
+    "1945",
+    "1950",
+    "1955",
+    "1960",
+    "1965",
+    "1970",
+    "1975",
+    "1980",
+    "1985",
+    "1990",
+    "1995",
+    "2000",
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030"
   ],
   "placeGranularity": [
     "国",
@@ -37,933 +54,7997 @@
   "characters": [
     {
       "id": 0,
-      "name": "福澤諭吉",
-      "birthYear": 1835,
-      "deathYear": 1901
+      "name": "夏目漱石",
+      "birthYear": 1867.10685,
+      "deathYear": 1916.0,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%A4%8F%E7%9B%AE%E6%BC%B1%E7%9F%B3",
+      "nonResidence": [
+        [
+          1897.53699,
+          1897.66667
+        ],
+        [
+          1900.66667,
+          1900.81644
+        ],
+        [
+          1902.92603,
+          1903.16712
+        ]
+      ]
     },
     {
       "id": 1,
-      "name": "坪内逍遥",
-      "birthYear": 1859.47123,
-      "deathYear": 1935.1589
+      "name": "森鷗外",
+      "birthYear": 1862.12877,
+      "deathYear": 1922.0,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%A3%AE%E9%B7%97%E5%A4%96",
+      "nonResidence": [
+        [
+          1884.75,
+          1884.89071
+        ]
+      ]
     },
     {
       "id": 2,
-      "name": "中江兆民",
-      "birthYear": 1847,
-      "deathYear": 1901
+      "name": "芥川龍之介",
+      "birthYear": 1892.0,
+      "deathYear": 1927.0,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%8A%A5%E5%B7%9D%E9%BE%8D%E4%B9%8B%E4%BB%8B"
     },
     {
       "id": 3,
-      "name": "中村正直",
-      "birthYear": 1832.47814,
-      "deathYear": 1891.43014
+      "name": "太宰治",
+      "birthYear": 1909.0,
+      "deathYear": 1948.0,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%A4%AA%E5%AE%B0%E6%B2%BB",
+      "nonResidence": [
+        [
+          1930.16667,
+          1937.46849
+        ]
+      ]
     },
     {
       "id": 4,
-      "name": "川島忠之助",
-      "birthYear": 1853,
-      "deathYear": 1938
+      "name": "谷崎潤一郎",
+      "birthYear": 1886.5589,
+      "deathYear": 1965.57534,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%B0%B7%E5%B4%8E%E6%BD%A4%E4%B8%80%E9%83%8E"
     },
     {
       "id": 5,
-      "name": "矢野龍渓",
-      "birthYear": 1851,
-      "deathYear": 1931
+      "name": "川端康成",
+      "birthYear": 1899.44932,
+      "deathYear": 1972.28962,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%B7%9D%E7%AB%AF%E5%BA%B7%E6%88%90"
     },
     {
       "id": 6,
-      "name": "末広鉄腸",
-      "birthYear": 1849,
-      "deathYear": 1896
+      "name": "宮沢賢治",
+      "birthYear": 1896.65301,
+      "deathYear": 1933.72055,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%AE%AE%E6%B2%A2%E8%B3%A2%E6%B2%BB"
     },
     {
       "id": 7,
-      "name": "二葉亭四迷",
-      "birthYear": 1864.25683,
-      "deathYear": 1909.35342
+      "name": "江戸川乱歩",
+      "birthYear": 1894.80274,
+      "deathYear": 1965.56986,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%B1%9F%E6%88%B8%E5%B7%9D%E4%B9%B1%E6%AD%A9"
     },
     {
       "id": 8,
-      "name": "尾崎紅葉",
-      "birthYear": 1868.08333,
-      "deathYear": 1903
+      "name": "村上春樹",
+      "birthYear": 1949.03,
+      "deathYear": 2026.87,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%9D%91%E4%B8%8A%E6%98%A5%E6%A8%B9",
+      "nonResidence": [
+        [
+          1971.0,
+          1971.75
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "name": "三島由紀夫",
+      "birthYear": 1925.03562,
+      "deathYear": 1970.89863,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E4%B8%89%E5%B3%B6%E7%94%B1%E7%B4%80%E5%A4%AB"
+    },
+    {
+      "id": 10,
+      "name": "夏目漱石（静岡県）",
+      "branchOf": 0,
+      "birthYear": 1887.53699,
+      "deathYear": 1887.53973,
+      "nonResidence": [
+        [
+          1887.53699,
+          1887.53973
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "name": "夏目漱石（千葉県）",
+      "branchOf": 0,
+      "birthYear": 1889.58333,
+      "deathYear": 1889.66666,
+      "nonResidence": [
+        [
+          1889.58333,
+          1889.66666
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "name": "夏目漱石（静岡県）",
+      "branchOf": 0,
+      "birthYear": 1891.5,
+      "deathYear": 1891.58333,
+      "nonResidence": [
+        [
+          1891.5,
+          1891.58333
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "name": "夏目漱石（京都府）",
+      "branchOf": 0,
+      "birthYear": 1892.51639,
+      "deathYear": 1892.52186,
+      "nonResidence": [
+        [
+          1892.51639,
+          1892.52186
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "name": "夏目漱石（岡山県）",
+      "branchOf": 0,
+      "birthYear": 1892.52459,
+      "deathYear": 1892.60656,
+      "nonResidence": [
+        [
+          1892.52459,
+          1892.60656
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "name": "夏目漱石（愛媛県）",
+      "branchOf": 0,
+      "birthYear": 1892.60656,
+      "deathYear": 1894.91667,
+      "nonResidence": [
+        [
+          1892.60656,
+          1894.91667
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "name": "夏目漱石（神奈川県）",
+      "branchOf": 0,
+      "birthYear": 1894.91667,
+      "deathYear": 1897.53699,
+      "nonResidence": [
+        [
+          1894.91667,
+          1897.53699
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "name": "夏目漱石（東京都）",
+      "branchOf": 0,
+      "birthYear": 1895,
+      "deathYear": 1895.25,
+      "nonResidence": [
+        [
+          1895,
+          1895.25
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "name": "夏目漱石（愛媛県）",
+      "branchOf": 0,
+      "birthYear": 1896.0,
+      "deathYear": 1896.25
+    },
+    {
+      "id": 19,
+      "name": "夏目漱石（熊本県）",
+      "branchOf": 0,
+      "birthYear": 1897.53699,
+      "deathYear": 1897.66667,
+      "nonResidence": [
+        [
+          1897.53699,
+          1897.66667
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "name": "夏目漱石（大分県）",
+      "branchOf": 0,
+      "birthYear": 1899.0,
+      "deathYear": 1899.08333,
+      "nonResidence": [
+        [
+          1899.0,
+          1899.08333
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "name": "夏目漱石（熊本県）",
+      "branchOf": 0,
+      "birthYear": 1900.69041,
+      "deathYear": 1902.92603,
+      "nonResidence": [
+        [
+          1900.69041,
+          1902.92603
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "name": "夏目漱石（遼寧省）",
+      "branchOf": 0,
+      "birthYear": 1909.0,
+      "deathYear": 1909.75,
+      "nonResidence": [
+        [
+          1909.0,
+          1909.75
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "name": "夏目漱石（大阪府）",
+      "branchOf": 0,
+      "birthYear": 1909.75,
+      "deathYear": 1909.83333,
+      "nonResidence": [
+        [
+          1909.75,
+          1909.83333
+        ]
+      ]
+    },
+    {
+      "id": 24,
+      "name": "夏目漱石（静岡県）",
+      "branchOf": 0,
+      "birthYear": 1910.58333,
+      "deathYear": 1910.75,
+      "nonResidence": [
+        [
+          1910.58333,
+          1910.75
+        ]
+      ]
+    },
+    {
+      "id": 25,
+      "name": "夏目漱石（大阪府）",
+      "branchOf": 0,
+      "birthYear": 1911.58333,
+      "deathYear": 1915.16667,
+      "nonResidence": [
+        [
+          1911.58333,
+          1915.16667
+        ]
+      ]
+    },
+    {
+      "id": 26,
+      "name": "夏目漱石（京都府）",
+      "branchOf": 0,
+      "birthYear": 1915.16667,
+      "deathYear": 1915.25,
+      "nonResidence": [
+        [
+          1915.16667,
+          1915.25
+        ]
+      ]
+    },
+    {
+      "id": 27,
+      "name": "夏目漱石（神奈川県）",
+      "branchOf": 0,
+      "birthYear": 1915.83333,
+      "deathYear": 1915.91666,
+      "nonResidence": [
+        [
+          1915.83333,
+          1915.91666
+        ]
+      ]
+    },
+    {
+      "id": 28,
+      "name": "森鷗外（島根県）",
+      "branchOf": 1,
+      "birthYear": 1872.10656,
+      "deathYear": 1872.1093
+    },
+    {
+      "id": 29,
+      "name": "森鷗外（ザクセン州）",
+      "branchOf": 1,
+      "birthYear": 1884.77596,
+      "deathYear": 1884.89071,
+      "nonResidence": [
+        [
+          1884.77596,
+          1884.89071
+        ]
+      ]
+    },
+    {
+      "id": 30,
+      "name": "森鷗外（バイエルン州）",
+      "branchOf": 1,
+      "birthYear": 1886.16667,
+      "deathYear": 1886.18082,
+      "nonResidence": [
+        [
+          1886.16667,
+          1886.18082
+        ]
+      ]
+    },
+    {
+      "id": 31,
+      "name": "森鷗外（バーデン＝ヴュルテンベルク州）",
+      "branchOf": 1,
+      "birthYear": 1887.73151,
+      "deathYear": 1887.73699,
+      "nonResidence": [
+        [
+          1887.73151,
+          1887.73699
+        ]
+      ]
+    },
+    {
+      "id": 32,
+      "name": "森鷗外（ウィーン州）",
+      "branchOf": 1,
+      "birthYear": 1887.73973,
+      "deathYear": 1887.75,
+      "nonResidence": [
+        [
+          1887.73973,
+          1887.75
+        ]
+      ]
+    },
+    {
+      "id": 33,
+      "name": "森鷗外（プロヴァンス＝アルプ＝コート・ダジュール地域圏）",
+      "branchOf": 1,
+      "birthYear": 1888.5082,
+      "deathYear": 1888.57377,
+      "nonResidence": [
+        [
+          1888.5082,
+          1888.57377
+        ]
+      ]
+    },
+    {
+      "id": 34,
+      "name": "森鷗外（広島県）",
+      "branchOf": 1,
+      "birthYear": 1894.65753,
+      "deathYear": 1895.33333,
+      "nonResidence": [
+        [
+          1894.65753,
+          1895.33333
+        ]
+      ]
+    },
+    {
+      "id": 35,
+      "name": "森鷗外（台湾）",
+      "branchOf": 1,
+      "birthYear": 1895.39178,
+      "deathYear": 1895.75616,
+      "nonResidence": [
+        [
+          1895.39178,
+          1895.75616
+        ]
+      ]
+    },
+    {
+      "id": 36,
+      "name": "森鷗外（福岡県）",
+      "branchOf": 1,
+      "birthYear": 1898.75,
+      "deathYear": 1899.46301,
+      "nonResidence": [
+        [
+          1898.75,
+          1899.46301
+        ]
+      ]
+    },
+    {
+      "id": 37,
+      "name": "森鷗外（東京都）",
+      "branchOf": 1,
+      "birthYear": 1902.16667,
+      "deathYear": 1902.23014,
+      "nonResidence": [
+        [
+          1902.16667,
+          1902.23014
+        ]
+      ]
+    },
+    {
+      "id": 38,
+      "name": "森鷗外（広島県）",
+      "branchOf": 1,
+      "birthYear": 1904.08333,
+      "deathYear": 1906.0,
+      "nonResidence": [
+        [
+          1904.08333,
+          1906.0
+        ]
+      ]
+    },
+    {
+      "id": 39,
+      "name": "森鷗外（奈良県）",
+      "branchOf": 1,
+      "birthYear": 1918.83333,
+      "deathYear": 1918.91666,
+      "nonResidence": [
+        [
+          1918.83333,
+          1918.91666
+        ]
+      ]
+    },
+    {
+      "id": 40,
+      "name": "森鷗外（奈良県）",
+      "branchOf": 1,
+      "birthYear": 1919.78904,
+      "deathYear": 1919.79178,
+      "nonResidence": [
+        [
+          1919.78904,
+          1919.79178
+        ]
+      ]
+    },
+    {
+      "id": 41,
+      "name": "森鷗外（奈良県）",
+      "branchOf": 1,
+      "birthYear": 1920.78962,
+      "deathYear": 1920.79236,
+      "nonResidence": [
+        [
+          1920.78962,
+          1920.79236
+        ]
+      ]
+    },
+    {
+      "id": 42,
+      "name": "森鷗外（奈良県）",
+      "branchOf": 1,
+      "birthYear": 1921.78904,
+      "deathYear": 1921.79178,
+      "nonResidence": [
+        [
+          1921.78904,
+          1921.79178
+        ]
+      ]
+    },
+    {
+      "id": 43,
+      "name": "芥川龍之介（神奈川県）",
+      "branchOf": 2,
+      "birthYear": 1916.91667,
+      "deathYear": 1919.0,
+      "nonResidence": [
+        [
+          1916.91667,
+          1919.0
+        ]
+      ]
+    },
+    {
+      "id": 44,
+      "name": "芥川龍之介（大阪府）",
+      "branchOf": 2,
+      "birthYear": 1919.16667,
+      "deathYear": 1925,
+      "nonResidence": [
+        [
+          1919.16667,
+          1925
+        ]
+      ]
+    },
+    {
+      "id": 45,
+      "name": "芥川龍之介（長崎県）",
+      "branchOf": 2,
+      "birthYear": 1919.33333,
+      "deathYear": 1919.41666,
+      "nonResidence": [
+        [
+          1919.33333,
+          1919.41666
+        ]
+      ]
+    },
+    {
+      "id": 46,
+      "name": "芥川龍之介（上海市）",
+      "branchOf": 2,
+      "birthYear": 1921.0,
+      "deathYear": 1922.0,
+      "nonResidence": [
+        [
+          1921.0,
+          1922.0
+        ]
+      ]
+    },
+    {
+      "id": 47,
+      "name": "芥川龍之介（中国）",
+      "branchOf": 2,
+      "birthYear": 1921.16667,
+      "deathYear": 1923.0,
+      "nonResidence": [
+        [
+          1921.16667,
+          1923.0
+        ]
+      ]
+    },
+    {
+      "id": 48,
+      "name": "芥川龍之介（北京市）",
+      "branchOf": 2,
+      "birthYear": 1921.16667,
+      "deathYear": 1923.0,
+      "nonResidence": [
+        [
+          1921.16667,
+          1923.0
+        ]
+      ]
+    },
+    {
+      "id": 49,
+      "name": "芥川龍之介（神奈川県）",
+      "branchOf": 2,
+      "birthYear": 1923.0,
+      "deathYear": 1924.0,
+      "nonResidence": [
+        [
+          1923.0,
+          1924.0
+        ]
+      ]
+    },
+    {
+      "id": 50,
+      "name": "芥川龍之介（長野県）",
+      "branchOf": 2,
+      "birthYear": 1924.53825,
+      "deathYear": 1924.54099,
+      "nonResidence": [
+        [
+          1924.53825,
+          1924.54099
+        ]
+      ]
+    },
+    {
+      "id": 51,
+      "name": "芥川龍之介（長野県）",
+      "branchOf": 2,
+      "birthYear": 1925.53699,
+      "deathYear": 1925.53973,
+      "nonResidence": [
+        [
+          1925.53699,
+          1925.53973
+        ]
+      ]
+    },
+    {
+      "id": 52,
+      "name": "芥川龍之介（神奈川県）",
+      "branchOf": 2,
+      "birthYear": 1926.0,
+      "deathYear": 1927.0,
+      "nonResidence": [
+        [
+          1926.0,
+          1927.0
+        ]
+      ]
+    },
+    {
+      "id": 53,
+      "name": "太宰治（東京都）",
+      "branchOf": 3,
+      "birthYear": 1930.25,
+      "deathYear": 1931.0,
+      "nonResidence": [
+        [
+          1930.25,
+          1931.0
+        ]
+      ]
+    },
+    {
+      "id": 54,
+      "name": "太宰治（青森県）",
+      "branchOf": 3,
+      "birthYear": 1930.90685,
+      "deathYear": 1930.90959,
+      "nonResidence": [
+        [
+          1930.90685,
+          1930.90959
+        ]
+      ]
+    },
+    {
+      "id": 55,
+      "name": "太宰治（東京都）",
+      "branchOf": 3,
+      "birthYear": 1935.20822,
+      "deathYear": 1935.21096,
+      "nonResidence": [
+        [
+          1935.20822,
+          1935.21096
+        ]
+      ]
+    },
+    {
+      "id": 56,
+      "name": "太宰治（東京都）",
+      "branchOf": 3,
+      "birthYear": 1935.25,
+      "deathYear": 1935.74521,
+      "nonResidence": [
+        [
+          1935.25,
+          1935.74521
+        ]
+      ]
+    },
+    {
+      "id": 57,
+      "name": "太宰治（静岡県）",
+      "branchOf": 3,
+      "birthYear": 1947.08333,
+      "deathYear": 1947.1726,
+      "nonResidence": [
+        [
+          1947.08333,
+          1947.1726
+        ]
+      ]
+    },
+    {
+      "id": 58,
+      "name": "太宰治（神奈川県）",
+      "branchOf": 3,
+      "birthYear": 1947.13973,
+      "deathYear": 1948.0,
+      "nonResidence": [
+        [
+          1947.13973,
+          1948.0
+        ]
+      ]
+    },
+    {
+      "id": 59,
+      "name": "谷崎潤一郎（茨城県）",
+      "branchOf": 4,
+      "birthYear": 1909.0,
+      "deathYear": 1910,
+      "nonResidence": [
+        [
+          1909.0,
+          1910
+        ]
+      ]
+    },
+    {
+      "id": 60,
+      "name": "谷崎潤一郎（京都府）",
+      "branchOf": 4,
+      "birthYear": 1912.25,
+      "deathYear": 1913.25,
+      "nonResidence": [
+        [
+          1912.25,
+          1913.25
+        ]
+      ]
+    },
+    {
+      "id": 61,
+      "name": "谷崎潤一郎（日本）",
+      "branchOf": 4,
+      "birthYear": 1912.25,
+      "deathYear": 1913.25,
+      "nonResidence": [
+        [
+          1912.25,
+          1913.25
+        ]
+      ]
+    },
+    {
+      "id": 62,
+      "name": "谷崎潤一郎（中国）",
+      "branchOf": 4,
+      "birthYear": 1918.0,
+      "deathYear": 1919.0,
+      "nonResidence": [
+        [
+          1918.0,
+          1919.0
+        ]
+      ]
+    },
+    {
+      "id": 63,
+      "name": "谷崎潤一郎（中国東北部）",
+      "branchOf": 4,
+      "birthYear": 1918.0,
+      "deathYear": 1919.0,
+      "nonResidence": [
+        [
+          1918.0,
+          1919.0
+        ]
+      ]
+    },
+    {
+      "id": 64,
+      "name": "谷崎潤一郎（大韓民国）",
+      "branchOf": 4,
+      "birthYear": 1918.0,
+      "deathYear": 1919.0,
+      "nonResidence": [
+        [
+          1918.0,
+          1919.0
+        ]
+      ]
+    },
+    {
+      "id": 65,
+      "name": "谷崎潤一郎（神奈川県）",
+      "branchOf": 4,
+      "birthYear": 1923.66575,
+      "deathYear": 1923.66849,
+      "nonResidence": [
+        [
+          1923.66575,
+          1923.66849
+        ]
+      ]
+    },
+    {
+      "id": 66,
+      "name": "谷崎潤一郎（京都府）",
+      "branchOf": 4,
+      "birthYear": 1923.91667,
+      "deathYear": 1924.16667
+    },
+    {
+      "id": 67,
+      "name": "谷崎潤一郎（兵庫県）",
+      "branchOf": 4,
+      "birthYear": 1924.16667,
+      "deathYear": 1924.73699
+    },
+    {
+      "id": 68,
+      "name": "谷崎潤一郎（上海市）",
+      "branchOf": 4,
+      "birthYear": 1926.0,
+      "deathYear": 1927.0,
+      "nonResidence": [
+        [
+          1926.0,
+          1927.0
+        ]
+      ]
+    },
+    {
+      "id": 69,
+      "name": "谷崎潤一郎（和歌山県）",
+      "branchOf": 4,
+      "birthYear": 1931.0,
+      "deathYear": 1932.0,
+      "nonResidence": [
+        [
+          1931.0,
+          1932.0
+        ]
+      ]
+    },
+    {
+      "id": 70,
+      "name": "谷崎潤一郎（静岡県）",
+      "branchOf": 4,
+      "birthYear": 1954.0,
+      "deathYear": 1956.0
+    },
+    {
+      "id": 71,
+      "name": "谷崎潤一郎（静岡県）",
+      "branchOf": 4,
+      "birthYear": 1963.0,
+      "deathYear": 1964.0
+    },
+    {
+      "id": 72,
+      "name": "谷崎潤一郎（京都府）",
+      "branchOf": 4,
+      "birthYear": 1965,
+      "deathYear": 1965.57534,
+      "nonResidence": [
+        [
+          1965,
+          1965.57534
+        ]
+      ]
+    },
+    {
+      "id": 73,
+      "name": "谷崎潤一郎（東京都）",
+      "branchOf": 4,
+      "birthYear": 1965,
+      "deathYear": 1965.57534,
+      "nonResidence": [
+        [
+          1965,
+          1965.57534
+        ]
+      ]
+    },
+    {
+      "id": 74,
+      "name": "川端康成（静岡県）",
+      "branchOf": 5,
+      "birthYear": 1918.8274,
+      "deathYear": 1918.84932,
+      "nonResidence": [
+        [
+          1918.8274,
+          1918.84932
+        ]
+      ]
+    },
+    {
+      "id": 75,
+      "name": "川端康成（岐阜県）",
+      "branchOf": 5,
+      "birthYear": 1921.70685,
+      "deathYear": 1921.79018,
+      "nonResidence": [
+        [
+          1921.70685,
+          1921.79018
+        ]
+      ]
+    },
+    {
+      "id": 76,
+      "name": "川端康成（岩手県）",
+      "branchOf": 5,
+      "birthYear": 1921.81644,
+      "deathYear": 1921.81918,
+      "nonResidence": [
+        [
+          1921.81644,
+          1921.81918
+        ]
+      ]
+    },
+    {
+      "id": 77,
+      "name": "川端康成（静岡県）",
+      "branchOf": 5,
+      "birthYear": 1922.53699,
+      "deathYear": 1922.53973,
+      "nonResidence": [
+        [
+          1922.53699,
+          1922.53973
+        ]
+      ]
+    },
+    {
+      "id": 78,
+      "name": "川端康成（静岡県）",
+      "branchOf": 5,
+      "birthYear": 1925,
+      "deathYear": 1927.25753,
+      "nonResidence": [
+        [
+          1925,
+          1927.25753
+        ]
+      ]
+    },
+    {
+      "id": 79,
+      "name": "川端康成（神奈川県）",
+      "branchOf": 5,
+      "birthYear": 1926.0,
+      "deathYear": 1927.0,
+      "nonResidence": [
+        [
+          1926.0,
+          1927.0
+        ]
+      ]
+    },
+    {
+      "id": 80,
+      "name": "川端康成（千葉県）",
+      "branchOf": 5,
+      "birthYear": 1933.53699,
+      "deathYear": 1933.53973,
+      "nonResidence": [
+        [
+          1933.53699,
+          1933.53973
+        ]
+      ]
+    },
+    {
+      "id": 81,
+      "name": "川端康成（新潟県）",
+      "branchOf": 5,
+      "birthYear": 1934.41667,
+      "deathYear": 1934.5,
+      "nonResidence": [
+        [
+          1934.41667,
+          1934.5
+        ]
+      ]
+    },
+    {
+      "id": 82,
+      "name": "川端康成（東京都）",
+      "branchOf": 5,
+      "birthYear": 1935.92603,
+      "deathYear": 1945.25,
+      "nonResidence": [
+        [
+          1935.92603,
+          1945.25
+        ]
+      ]
+    },
+    {
+      "id": 83,
+      "name": "川端康成（兵庫県）",
+      "branchOf": 5,
+      "birthYear": 1936.13661,
+      "deathYear": 1936.13935,
+      "nonResidence": [
+        [
+          1936.13661,
+          1936.13935
+        ]
+      ]
+    },
+    {
+      "id": 84,
+      "name": "川端康成（新潟県）",
+      "branchOf": 5,
+      "birthYear": 1936.33333,
+      "deathYear": 1936.41666,
+      "nonResidence": [
+        [
+          1936.33333,
+          1936.41666
+        ]
+      ]
+    },
+    {
+      "id": 85,
+      "name": "川端康成（長野県）",
+      "branchOf": 5,
+      "birthYear": 1936.58333,
+      "deathYear": 1936.66666,
+      "nonResidence": [
+        [
+          1936.58333,
+          1936.66666
+        ]
+      ]
+    },
+    {
+      "id": 86,
+      "name": "川端康成（静岡県）",
+      "branchOf": 5,
+      "birthYear": 1940,
+      "deathYear": 1941.0,
+      "nonResidence": [
+        [
+          1940,
+          1941.0
+        ]
+      ]
+    },
+    {
+      "id": 87,
+      "name": "川端康成（吉林省）",
+      "branchOf": 5,
+      "birthYear": 1941.25,
+      "deathYear": 1942.25,
+      "nonResidence": [
+        [
+          1941.25,
+          1942.25
+        ]
+      ]
+    },
+    {
+      "id": 88,
+      "name": "川端康成（遼寧省）",
+      "branchOf": 5,
+      "birthYear": 1941.66667,
+      "deathYear": 1941.89863,
+      "nonResidence": [
+        [
+          1941.66667,
+          1941.89863
+        ]
+      ]
+    },
+    {
+      "id": 89,
+      "name": "川端康成（大阪府）",
+      "branchOf": 5,
+      "birthYear": 1943.19178,
+      "deathYear": 1943.27511,
+      "nonResidence": [
+        [
+          1943.19178,
+          1943.27511
+        ]
+      ]
+    },
+    {
+      "id": 90,
+      "name": "川端康成（鹿児島県）",
+      "branchOf": 5,
+      "birthYear": 1945.25,
+      "deathYear": 1945.39726,
+      "nonResidence": [
+        [
+          1945.25,
+          1945.39726
+        ]
+      ]
+    },
+    {
+      "id": 91,
+      "name": "川端康成（東京都）",
+      "branchOf": 5,
+      "birthYear": 1945.66667,
+      "deathYear": 1950,
+      "nonResidence": [
+        [
+          1945.66667,
+          1950
+        ]
+      ]
+    },
+    {
+      "id": 92,
+      "name": "川端康成（広島県）",
+      "branchOf": 5,
+      "birthYear": 1949.83333,
+      "deathYear": 1949.91666,
+      "nonResidence": [
+        [
+          1949.83333,
+          1949.91666
+        ]
+      ]
+    },
+    {
+      "id": 93,
+      "name": "川端康成（広島県）",
+      "branchOf": 5,
+      "birthYear": 1950.25,
+      "deathYear": 1950.33333,
+      "nonResidence": [
+        [
+          1950.25,
+          1950.33333
+        ]
+      ]
+    },
+    {
+      "id": 94,
+      "name": "川端康成（大分県）",
+      "branchOf": 5,
+      "birthYear": 1952.75,
+      "deathYear": 1952.83333,
+      "nonResidence": [
+        [
+          1952.75,
+          1952.83333
+        ]
+      ]
+    },
+    {
+      "id": 95,
+      "name": "川端康成（イングランド）",
+      "branchOf": 5,
+      "birthYear": 1957.21918,
+      "deathYear": 1957.33333,
+      "nonResidence": [
+        [
+          1957.21918,
+          1957.33333
+        ]
+      ]
+    },
+    {
+      "id": 96,
+      "name": "川端康成（沖縄県）",
+      "branchOf": 5,
+      "birthYear": 1958.41667,
+      "deathYear": 1958.5,
+      "nonResidence": [
+        [
+          1958.41667,
+          1958.5
+        ]
+      ]
+    },
+    {
+      "id": 97,
+      "name": "川端康成（東京都）",
+      "branchOf": 5,
+      "birthYear": 1958.83333,
+      "deathYear": 1959.25,
+      "nonResidence": [
+        [
+          1958.83333,
+          1959.25
+        ]
+      ]
+    },
+    {
+      "id": 98,
+      "name": "川端康成（ヘッセン州）",
+      "branchOf": 5,
+      "birthYear": 1959.5,
+      "deathYear": 1959.58333,
+      "nonResidence": [
+        [
+          1959.5,
+          1959.58333
+        ]
+      ]
+    },
+    {
+      "id": 99,
+      "name": "川端康成（サンパウロ州）",
+      "branchOf": 5,
+      "birthYear": 1960.33333,
+      "deathYear": 1960.58333,
+      "nonResidence": [
+        [
+          1960.33333,
+          1960.58333
+        ]
+      ]
+    },
+    {
+      "id": 100,
+      "name": "川端康成（東京都）",
+      "branchOf": 5,
+      "birthYear": 1962.08333,
+      "deathYear": 1962.16666,
+      "nonResidence": [
+        [
+          1962.08333,
+          1962.16666
+        ]
+      ]
+    },
+    {
+      "id": 101,
+      "name": "川端康成（静岡県）",
+      "branchOf": 5,
+      "birthYear": 1963.32877,
+      "deathYear": 1963.33151,
+      "nonResidence": [
+        [
+          1963.32877,
+          1963.33151
+        ]
+      ]
+    },
+    {
+      "id": 102,
+      "name": "川端康成（オスロ県）",
+      "branchOf": 5,
+      "birthYear": 1964.41667,
+      "deathYear": 1964.58333,
+      "nonResidence": [
+        [
+          1964.41667,
+          1964.58333
+        ]
+      ]
+    },
+    {
+      "id": 103,
+      "name": "川端康成（東京都）",
+      "branchOf": 5,
+      "birthYear": 1966.0,
+      "deathYear": 1966.16667,
+      "nonResidence": [
+        [
+          1966.0,
+          1966.16667
+        ]
+      ]
+    },
+    {
+      "id": 104,
+      "name": "川端康成（北海道）",
+      "branchOf": 5,
+      "birthYear": 1967.91667,
+      "deathYear": 1967.94247,
+      "nonResidence": [
+        [
+          1967.91667,
+          1967.94247
+        ]
+      ]
+    },
+    {
+      "id": 105,
+      "name": "川端康成（ストックホルム県）",
+      "branchOf": 5,
+      "birthYear": 1968.92077,
+      "deathYear": 1969.0041,
+      "nonResidence": [
+        [
+          1968.92077,
+          1969.0041
+        ]
+      ]
+    },
+    {
+      "id": 106,
+      "name": "川端康成（ハワイ州）",
+      "branchOf": 5,
+      "birthYear": 1969.16667,
+      "deathYear": 1969.41667,
+      "nonResidence": [
+        [
+          1969.16667,
+          1969.41667
+        ]
+      ]
+    },
+    {
+      "id": 107,
+      "name": "川端康成（カリフォルニア州）",
+      "branchOf": 5,
+      "birthYear": 1969.66667,
+      "deathYear": 1969.75,
+      "nonResidence": [
+        [
+          1969.66667,
+          1969.75
+        ]
+      ]
+    },
+    {
+      "id": 108,
+      "name": "川端康成（長野県）",
+      "branchOf": 5,
+      "birthYear": 1970.36164,
+      "deathYear": 1970.44497,
+      "nonResidence": [
+        [
+          1970.36164,
+          1970.44497
+        ]
+      ]
+    },
+    {
+      "id": 109,
+      "name": "川端康成（ソウル特別市）",
+      "branchOf": 5,
+      "birthYear": 1970.41667,
+      "deathYear": 1970.49863,
+      "nonResidence": [
+        [
+          1970.41667,
+          1970.49863
+        ]
+      ]
+    },
+    {
+      "id": 110,
+      "name": "川端康成（台北市）",
+      "branchOf": 5,
+      "birthYear": 1970.45205,
+      "deathYear": 1970.46301,
+      "nonResidence": [
+        [
+          1970.45205,
+          1970.46301
+        ]
+      ]
+    },
+    {
+      "id": 111,
+      "name": "川端康成（奈良県）",
+      "branchOf": 5,
+      "birthYear": 1972.05464,
+      "deathYear": 1972.05738,
+      "nonResidence": [
+        [
+          1972.05464,
+          1972.05738
+        ]
+      ]
+    },
+    {
+      "id": 112,
+      "name": "宮沢賢治（岩手県）",
+      "branchOf": 6,
+      "birthYear": 1918.98356,
+      "deathYear": 1919.16712,
+      "nonResidence": [
+        [
+          1918.98356,
+          1919.16712
+        ]
+      ]
+    },
+    {
+      "id": 113,
+      "name": "宮沢賢治（三重県）",
+      "branchOf": 6,
+      "birthYear": 1921.25,
+      "deathYear": 1921.33333,
+      "nonResidence": [
+        [
+          1921.25,
+          1921.33333
+        ]
+      ]
+    },
+    {
+      "id": 114,
+      "name": "宮沢賢治（サハリン州）",
+      "branchOf": 6,
+      "birthYear": 1923.5,
+      "deathYear": 1923.58333,
+      "nonResidence": [
+        [
+          1923.5,
+          1923.58333
+        ]
+      ]
+    },
+    {
+      "id": 115,
+      "name": "宮沢賢治（東京都）",
+      "branchOf": 6,
+      "birthYear": 1926.91781,
+      "deathYear": 1926.92055,
+      "nonResidence": [
+        [
+          1926.91781,
+          1926.92055
+        ]
+      ]
+    },
+    {
+      "id": 116,
+      "name": "宮沢賢治（東京都）",
+      "branchOf": 6,
+      "birthYear": 1926.96164,
+      "deathYear": 1926.96438,
+      "nonResidence": [
+        [
+          1926.96164,
+          1926.96438
+        ]
+      ]
+    },
+    {
+      "id": 117,
+      "name": "宮沢賢治（東京都）",
+      "branchOf": 6,
+      "birthYear": 1928.41667,
+      "deathYear": 1928.5,
+      "nonResidence": [
+        [
+          1928.41667,
+          1928.5
+        ]
+      ]
+    },
+    {
+      "id": 118,
+      "name": "宮沢賢治（東京都）",
+      "branchOf": 6,
+      "birthYear": 1931.71507,
+      "deathYear": 1931.73973,
+      "nonResidence": [
+        [
+          1931.71507,
+          1931.73973
+        ]
+      ]
+    },
+    {
+      "id": 119,
+      "name": "江戸川乱歩（愛知県）",
+      "branchOf": 7,
+      "birthYear": 1907.0,
+      "deathYear": 1912.0,
+      "nonResidence": [
+        [
+          1907.0,
+          1912.0
+        ]
+      ]
+    },
+    {
+      "id": 120,
+      "name": "江戸川乱歩（東京都）",
+      "branchOf": 7,
+      "birthYear": 1912.0,
+      "deathYear": 1916.0,
+      "nonResidence": [
+        [
+          1912.0,
+          1916.0
+        ]
+      ]
+    },
+    {
+      "id": 121,
+      "name": "江戸川乱歩（東京都）",
+      "branchOf": 7,
+      "birthYear": 1919.0,
+      "deathYear": 1926.0,
+      "nonResidence": [
+        [
+          1919.0,
+          1926.0
+        ]
+      ]
+    },
+    {
+      "id": 122,
+      "name": "村上春樹（兵庫県）",
+      "branchOf": 8,
+      "birthYear": 1955,
+      "deathYear": 1961.0,
+      "nonResidence": [
+        [
+          1955,
+          1961.0
+        ]
+      ]
+    },
+    {
+      "id": 123,
+      "name": "村上春樹（アッティカ地方）",
+      "branchOf": 8,
+      "birthYear": 1983.5,
+      "deathYear": 1983.58333,
+      "nonResidence": [
+        [
+          1983.5,
+          1983.58333
+        ]
+      ]
+    },
+    {
+      "id": 124,
+      "name": "村上春樹（イタリア）",
+      "branchOf": 8,
+      "birthYear": 1986.75,
+      "deathYear": 1990
+    },
+    {
+      "id": 125,
+      "name": "村上春樹（ギリシャ）",
+      "branchOf": 8,
+      "birthYear": 1986.75,
+      "deathYear": 1990
+    },
+    {
+      "id": 126,
+      "name": "村上春樹（ヨーロッパ）",
+      "branchOf": 8,
+      "birthYear": 1986.75,
+      "deathYear": 1990
+    },
+    {
+      "id": 127,
+      "name": "村上春樹（マサチューセッツ州）",
+      "branchOf": 8,
+      "birthYear": 1993.0,
+      "deathYear": 1995.33333,
+      "nonResidence": [
+        [
+          1993.0,
+          1995.33333
+        ]
+      ]
+    },
+    {
+      "id": 128,
+      "name": "村上春樹（マサチューセッツ州）",
+      "branchOf": 8,
+      "birthYear": 2005,
+      "deathYear": 2026.87,
+      "nonResidence": [
+        [
+          2005,
+          2026.87
+        ]
+      ]
+    },
+    {
+      "id": 129,
+      "name": "村上春樹（エルサレム地区）",
+      "branchOf": 8,
+      "birthYear": 2009.12329,
+      "deathYear": 2009.12603,
+      "nonResidence": [
+        [
+          2009.12329,
+          2009.12603
+        ]
+      ]
+    },
+    {
+      "id": 130,
+      "name": "村上春樹（福島県）",
+      "branchOf": 8,
+      "birthYear": 2015.90685,
+      "deathYear": 2015.90959,
+      "nonResidence": [
+        [
+          2015.90685,
+          2015.90959
+        ]
+      ]
+    },
+    {
+      "id": 131,
+      "name": "三島由紀夫（千葉県）",
+      "branchOf": 9,
+      "birthYear": 1931.33333,
+      "deathYear": 1931.41666,
+      "nonResidence": [
+        [
+          1931.33333,
+          1931.41666
+        ]
+      ]
+    },
+    {
+      "id": 132,
+      "name": "三島由紀夫（茨城県）",
+      "branchOf": 9,
+      "birthYear": 1932.83333,
+      "deathYear": 1932.91666,
+      "nonResidence": [
+        [
+          1932.83333,
+          1932.91666
+        ]
+      ]
+    },
+    {
+      "id": 133,
+      "name": "三島由紀夫（群馬県）",
+      "branchOf": 9,
+      "birthYear": 1933.83333,
+      "deathYear": 1933.91666,
+      "nonResidence": [
+        [
+          1933.83333,
+          1933.91666
+        ]
+      ]
+    },
+    {
+      "id": 134,
+      "name": "三島由紀夫（埼玉県）",
+      "branchOf": 9,
+      "birthYear": 1934.83333,
+      "deathYear": 1934.91666,
+      "nonResidence": [
+        [
+          1934.83333,
+          1934.91666
+        ]
+      ]
+    },
+    {
+      "id": 135,
+      "name": "三島由紀夫（茨城県）",
+      "branchOf": 9,
+      "birthYear": 1935.33333,
+      "deathYear": 1935.41666,
+      "nonResidence": [
+        [
+          1935.33333,
+          1935.41666
+        ]
+      ]
+    },
+    {
+      "id": 136,
+      "name": "三島由紀夫（栃木県）",
+      "branchOf": 9,
+      "birthYear": 1935.83333,
+      "deathYear": 1935.91666,
+      "nonResidence": [
+        [
+          1935.83333,
+          1935.91666
+        ]
+      ]
+    },
+    {
+      "id": 137,
+      "name": "三島由紀夫（三重県）",
+      "branchOf": 9,
+      "birthYear": 1936.33333,
+      "deathYear": 1936.41666,
+      "nonResidence": [
+        [
+          1936.33333,
+          1936.41666
+        ]
+      ]
+    },
+    {
+      "id": 138,
+      "name": "三島由紀夫（千葉県）",
+      "branchOf": 9,
+      "birthYear": 1937.58333,
+      "deathYear": 1937.66666,
+      "nonResidence": [
+        [
+          1937.58333,
+          1937.66666
+        ]
+      ]
+    },
+    {
+      "id": 139,
+      "name": "三島由紀夫（千葉県）",
+      "branchOf": 9,
+      "birthYear": 1938.33333,
+      "deathYear": 1938.41666,
+      "nonResidence": [
+        [
+          1938.33333,
+          1938.41666
+        ]
+      ]
+    },
+    {
+      "id": 140,
+      "name": "三島由紀夫（三重県）",
+      "branchOf": 9,
+      "birthYear": 1941.33333,
+      "deathYear": 1941.41666,
+      "nonResidence": [
+        [
+          1941.33333,
+          1941.41666
+        ]
+      ]
+    },
+    {
+      "id": 141,
+      "name": "三島由紀夫（群馬県）",
+      "branchOf": 9,
+      "birthYear": 1941.41667,
+      "deathYear": 1941.5,
+      "nonResidence": [
+        [
+          1941.41667,
+          1941.5
+        ]
+      ]
+    },
+    {
+      "id": 142,
+      "name": "三島由紀夫（兵庫県）",
+      "branchOf": 9,
+      "birthYear": 1944.37158,
+      "deathYear": 1944.37432,
+      "nonResidence": [
+        [
+          1944.37158,
+          1944.37432
+        ]
+      ]
+    },
+    {
+      "id": 143,
+      "name": "三島由紀夫（長野県）",
+      "branchOf": 9,
+      "birthYear": 1944.65027,
+      "deathYear": 1944.65301,
+      "nonResidence": [
+        [
+          1944.65027,
+          1944.65301
+        ]
+      ]
+    },
+    {
+      "id": 144,
+      "name": "三島由紀夫（東京都）",
+      "branchOf": 9,
+      "birthYear": 1945,
+      "deathYear": 1945.09315,
+      "nonResidence": [
+        [
+          1945,
+          1945.09315
+        ]
+      ]
+    },
+    {
+      "id": 145,
+      "name": "三島由紀夫（兵庫県）",
+      "branchOf": 9,
+      "birthYear": 1945.09863,
+      "deathYear": 1945.11233,
+      "nonResidence": [
+        [
+          1945.09863,
+          1945.11233
+        ]
+      ]
+    },
+    {
+      "id": 146,
+      "name": "三島由紀夫（群馬県）",
+      "branchOf": 9,
+      "birthYear": 1945.18356,
+      "deathYear": 1945.1863,
+      "nonResidence": [
+        [
+          1945.18356,
+          1945.1863
+        ]
+      ]
+    },
+    {
+      "id": 147,
+      "name": "三島由紀夫（東京都）",
+      "branchOf": 9,
+      "birthYear": 1945.33333,
+      "deathYear": 1945.60548,
+      "nonResidence": [
+        [
+          1945.33333,
+          1945.60548
+        ]
+      ]
+    },
+    {
+      "id": 148,
+      "name": "三島由紀夫（長野県）",
+      "branchOf": 9,
+      "birthYear": 1945.44384,
+      "deathYear": 1945.45205,
+      "nonResidence": [
+        [
+          1945.44384,
+          1945.45205
+        ]
+      ]
+    },
+    {
+      "id": 149,
+      "name": "三島由紀夫（神奈川県）",
+      "branchOf": 9,
+      "birthYear": 1946.07123,
+      "deathYear": 1946.07397,
+      "nonResidence": [
+        [
+          1946.07123,
+          1946.07397
+        ]
+      ]
+    },
+    {
+      "id": 150,
+      "name": "三島由紀夫（大阪府）",
+      "branchOf": 9,
+      "birthYear": 1949.75,
+      "deathYear": 1949.83333,
+      "nonResidence": [
+        [
+          1949.75,
+          1949.83333
+        ]
+      ]
+    },
+    {
+      "id": 151,
+      "name": "三島由紀夫（神奈川県）",
+      "branchOf": 9,
+      "birthYear": 1950.5,
+      "deathYear": 1950.58333,
+      "nonResidence": [
+        [
+          1950.5,
+          1950.58333
+        ]
+      ]
+    },
+    {
+      "id": 152,
+      "name": "三島由紀夫（神奈川県）",
+      "branchOf": 9,
+      "birthYear": 1951.98082,
+      "deathYear": 1952.35519,
+      "nonResidence": [
+        [
+          1951.98082,
+          1952.35519
+        ]
+      ]
+    },
+    {
+      "id": 153,
+      "name": "三島由紀夫（イル＝ド＝フランス地域圏）",
+      "branchOf": 9,
+      "birthYear": 1952.16667,
+      "deathYear": 1952.25,
+      "nonResidence": [
+        [
+          1952.16667,
+          1952.25
+        ]
+      ]
+    },
+    {
+      "id": 154,
+      "name": "三島由紀夫（三重県）",
+      "branchOf": 9,
+      "birthYear": 1953.16667,
+      "deathYear": 1953.25,
+      "nonResidence": [
+        [
+          1953.16667,
+          1953.25
+        ]
+      ]
+    },
+    {
+      "id": 155,
+      "name": "三島由紀夫（三重県）",
+      "branchOf": 9,
+      "birthYear": 1953.64932,
+      "deathYear": 1953.66667,
+      "nonResidence": [
+        [
+          1953.64932,
+          1953.66667
+        ]
+      ]
+    },
+    {
+      "id": 156,
+      "name": "三島由紀夫（群馬県）",
+      "branchOf": 9,
+      "birthYear": 1954.75,
+      "deathYear": 1954.83333,
+      "nonResidence": [
+        [
+          1954.75,
+          1954.83333
+        ]
+      ]
+    },
+    {
+      "id": 157,
+      "name": "三島由紀夫（京都府）",
+      "branchOf": 9,
+      "birthYear": 1955.83333,
+      "deathYear": 1955.91666,
+      "nonResidence": [
+        [
+          1955.83333,
+          1955.91666
+        ]
+      ]
+    },
+    {
+      "id": 158,
+      "name": "三島由紀夫（長野県）",
+      "branchOf": 9,
+      "birthYear": 1956.53825,
+      "deathYear": 1956.54099,
+      "nonResidence": [
+        [
+          1956.53825,
+          1956.54099
+        ]
+      ]
+    },
+    {
+      "id": 159,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1956.56557,
+      "deathYear": 1956.56831,
+      "nonResidence": [
+        [
+          1956.56557,
+          1956.56831
+        ]
+      ]
+    },
+    {
+      "id": 160,
+      "name": "三島由紀夫（ニューヨーク州）",
+      "branchOf": 9,
+      "birthYear": 1957.5,
+      "deathYear": 1957.87123,
+      "nonResidence": [
+        [
+          1957.5,
+          1957.87123
+        ]
+      ]
+    },
+    {
+      "id": 161,
+      "name": "三島由紀夫（マドリード州）",
+      "branchOf": 9,
+      "birthYear": 1958.0,
+      "deathYear": 1958.08333,
+      "nonResidence": [
+        [
+          1958.0,
+          1958.08333
+        ]
+      ]
+    },
+    {
+      "id": 162,
+      "name": "三島由紀夫（神奈川県）",
+      "branchOf": 9,
+      "birthYear": 1958.41667,
+      "deathYear": 1958.5,
+      "nonResidence": [
+        [
+          1958.41667,
+          1958.5
+        ]
+      ]
+    },
+    {
+      "id": 163,
+      "name": "三島由紀夫（山梨県）",
+      "branchOf": 9,
+      "birthYear": 1959.0,
+      "deathYear": 1959.08333,
+      "nonResidence": [
+        [
+          1959.0,
+          1959.08333
+        ]
+      ]
+    },
+    {
+      "id": 164,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1960.58333,
+      "deathYear": 1960.66666,
+      "nonResidence": [
+        [
+          1960.58333,
+          1960.66666
+        ]
+      ]
+    },
+    {
+      "id": 165,
+      "name": "三島由紀夫（カリフォルニア州）",
+      "branchOf": 9,
+      "birthYear": 1960.83333,
+      "deathYear": 1961.05205,
+      "nonResidence": [
+        [
+          1960.83333,
+          1961.05205
+        ]
+      ]
+    },
+    {
+      "id": 166,
+      "name": "三島由紀夫（カリフォルニア州）",
+      "branchOf": 9,
+      "birthYear": 1961.66667,
+      "deathYear": 1961.75,
+      "nonResidence": [
+        [
+          1961.66667,
+          1961.75
+        ]
+      ]
+    },
+    {
+      "id": 167,
+      "name": "三島由紀夫（石川県）",
+      "branchOf": 9,
+      "birthYear": 1961.91667,
+      "deathYear": 1962.0,
+      "nonResidence": [
+        [
+          1961.91667,
+          1962.0
+        ]
+      ]
+    },
+    {
+      "id": 168,
+      "name": "三島由紀夫（滋賀県）",
+      "branchOf": 9,
+      "birthYear": 1963.58333,
+      "deathYear": 1963.66666,
+      "nonResidence": [
+        [
+          1963.58333,
+          1963.66666
+        ]
+      ]
+    },
+    {
+      "id": 169,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1964.58333,
+      "deathYear": 1964.66666,
+      "nonResidence": [
+        [
+          1964.58333,
+          1964.66666
+        ]
+      ]
+    },
+    {
+      "id": 170,
+      "name": "三島由紀夫（奈良県）",
+      "branchOf": 9,
+      "birthYear": 1965.15342,
+      "deathYear": 1965.23675,
+      "nonResidence": [
+        [
+          1965.15342,
+          1965.23675
+        ]
+      ]
+    },
+    {
+      "id": 171,
+      "name": "三島由紀夫（イギリス）",
+      "branchOf": 9,
+      "birthYear": 1965.16667,
+      "deathYear": 1965.25,
+      "nonResidence": [
+        [
+          1965.16667,
+          1965.25
+        ]
+      ]
+    },
+    {
+      "id": 172,
+      "name": "三島由紀夫（バンコク都）",
+      "branchOf": 9,
+      "birthYear": 1965.66667,
+      "deathYear": 1965.83333,
+      "nonResidence": [
+        [
+          1965.66667,
+          1965.83333
+        ]
+      ]
+    },
+    {
+      "id": 173,
+      "name": "三島由紀夫（奈良県）",
+      "branchOf": 9,
+      "birthYear": 1966.41667,
+      "deathYear": 1966.5,
+      "nonResidence": [
+        [
+          1966.41667,
+          1966.5
+        ]
+      ]
+    },
+    {
+      "id": 174,
+      "name": "三島由紀夫（広島県）",
+      "branchOf": 9,
+      "birthYear": 1966.58333,
+      "deathYear": 1966.66666,
+      "nonResidence": [
+        [
+          1966.58333,
+          1966.66666
+        ]
+      ]
+    },
+    {
+      "id": 175,
+      "name": "三島由紀夫（熊本県）",
+      "branchOf": 9,
+      "birthYear": 1966.58333,
+      "deathYear": 1966.66666,
+      "nonResidence": [
+        [
+          1966.58333,
+          1966.66666
+        ]
+      ]
+    },
+    {
+      "id": 176,
+      "name": "三島由紀夫（奈良県）",
+      "branchOf": 9,
+      "birthYear": 1966.64932,
+      "deathYear": 1966.65206,
+      "nonResidence": [
+        [
+          1966.64932,
+          1966.65206
+        ]
+      ]
+    },
+    {
+      "id": 177,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1967.29589,
+      "deathYear": 1967.4,
+      "nonResidence": [
+        [
+          1967.29589,
+          1967.4
+        ]
+      ]
+    },
+    {
+      "id": 178,
+      "name": "三島由紀夫（北海道）",
+      "branchOf": 9,
+      "birthYear": 1967.49863,
+      "deathYear": 1967.51507,
+      "nonResidence": [
+        [
+          1967.49863,
+          1967.51507
+        ]
+      ]
+    },
+    {
+      "id": 179,
+      "name": "三島由紀夫（ウッタル・プラデーシュ州）",
+      "branchOf": 9,
+      "birthYear": 1967.73151,
+      "deathYear": 1967.75,
+      "nonResidence": [
+        [
+          1967.73151,
+          1967.75
+        ]
+      ]
+    },
+    {
+      "id": 180,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1968.16393,
+      "deathYear": 1968.2459,
+      "nonResidence": [
+        [
+          1968.16393,
+          1968.2459
+        ]
+      ]
+    },
+    {
+      "id": 181,
+      "name": "三島由紀夫（京都府）",
+      "branchOf": 9,
+      "birthYear": 1969.41667,
+      "deathYear": 1969.5,
+      "nonResidence": [
+        [
+          1969.41667,
+          1969.5
+        ]
+      ]
+    },
+    {
+      "id": 182,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1970.33333,
+      "deathYear": 1970.41666,
+      "nonResidence": [
+        [
+          1970.33333,
+          1970.41666
+        ]
+      ]
+    },
+    {
+      "id": 183,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1970.41667,
+      "deathYear": 1970.5,
+      "nonResidence": [
+        [
+          1970.41667,
+          1970.5
+        ]
+      ]
+    },
+    {
+      "id": 184,
+      "name": "三島由紀夫（静岡県）",
+      "branchOf": 9,
+      "birthYear": 1970.58333,
+      "deathYear": 1970.66666,
+      "nonResidence": [
+        [
+          1970.58333,
+          1970.66666
+        ]
+      ]
     }
   ],
   "locations": [
     {
       "id": 0,
-      "name": "大分県",
-      "sourceId": 49
+      "name": "アッティカ地方",
+      "sourceId": 676
     },
     {
       "id": 1,
-      "name": "大阪府",
-      "sourceId": 32
+      "name": "アメリカ合衆国",
+      "modernPath": [
+        "北アメリカ",
+        "アメリカ合衆国"
+      ],
+      "historicalName": "アメリカ合衆国",
+      "formattedLink": "アメリカ合衆国 = アメリカ合衆国",
+      "sourceId": 555
     },
     {
       "id": 2,
-      "name": "山梨県",
-      "sourceId": 28
+      "name": "イギリス",
+      "modernPath": [
+        "ヨーロッパ",
+        "イギリス"
+      ],
+      "historicalName": "英国",
+      "formattedLink": "英国 = イギリス",
+      "sourceId": 103
     },
     {
       "id": 3,
-      "name": "岐阜県",
-      "sourceId": 18
+      "name": "イギリス",
+      "sourceId": 844
     },
     {
       "id": 4,
-      "name": "島根県",
-      "sourceId": 78
+      "name": "イタリア",
+      "modernPath": [
+        "ヨーロッパ",
+        "イタリア"
+      ],
+      "historicalName": "イタリア共和国",
+      "formattedLink": "イタリア共和国 = イタリア",
+      "sourceId": 680
     },
     {
       "id": 5,
-      "name": "徳島県",
-      "sourceId": 45
+      "name": "イル・ド・フランス",
+      "sourceId": 99
     },
     {
       "id": 6,
-      "name": "愛媛県",
-      "sourceId": 42
+      "name": "イル＝ド＝フランス地域圏",
+      "sourceId": 791
     },
     {
       "id": 7,
-      "name": "愛知県",
-      "sourceId": 72
+      "name": "イングランド",
+      "sourceId": 104
     },
     {
       "id": 8,
-      "name": "日本",
-      "sourceId": 0
+      "name": "ウィーン州",
+      "sourceId": 181
     },
     {
       "id": 9,
-      "name": "東京都",
-      "sourceId": 2
+      "name": "ウッタル・プラデーシュ州",
+      "sourceId": 867
     },
     {
       "id": 10,
-      "name": "海外",
-      "sourceId": 57
+      "name": "エルサレム地区",
+      "sourceId": 694
     },
     {
       "id": 11,
-      "name": "神奈川県",
-      "sourceId": 12
+      "name": "オスロ県",
+      "sourceId": 541
     },
     {
       "id": 12,
-      "name": "群馬県",
-      "sourceId": 54
+      "name": "カリフォルニア州",
+      "sourceId": 560
     },
     {
       "id": 13,
-      "name": "静岡県",
-      "sourceId": 23
+      "name": "ギリシャ",
+      "modernPath": [
+        "ヨーロッパ",
+        "ギリシャ"
+      ],
+      "historicalName": "ギリシャ共和国",
+      "formattedLink": "ギリシャ共和国 = ギリシャ",
+      "sourceId": 675
     },
     {
       "id": 14,
-      "name": "高知県",
-      "sourceId": 39
+      "name": "サハリン州",
+      "modernPath": [
+        "アジア",
+        "ロシア",
+        "サハリン州"
+      ],
+      "historicalName": "大日本帝国 樺太庁 樺太",
+      "formattedLink": "大日本帝国 樺太庁 樺太 = ロシア・サハリン州",
+      "sourceId": 613
+    },
+    {
+      "id": 15,
+      "name": "サンパウロ州",
+      "sourceId": 534
+    },
+    {
+      "id": 16,
+      "name": "ザクセン州",
+      "sourceId": 161
+    },
+    {
+      "id": 17,
+      "name": "ストックホルム県",
+      "sourceId": 550
+    },
+    {
+      "id": 18,
+      "name": "ソウル特別市",
+      "sourceId": 568
+    },
+    {
+      "id": 19,
+      "name": "ニュージャージー州",
+      "modernPath": [
+        "北アメリカ",
+        "アメリカ合衆国",
+        "ニュージャージー州"
+      ],
+      "historicalName": "アメリカ合衆国 ニュージャージー州",
+      "formattedLink": "アメリカ合衆国 ニュージャージー州 = アメリカ合衆国・ニュージャージー州",
+      "sourceId": 681
+    },
+    {
+      "id": 20,
+      "name": "ニューヨーク州",
+      "sourceId": 804
+    },
+    {
+      "id": 21,
+      "name": "ハワイ州",
+      "sourceId": 556
+    },
+    {
+      "id": 22,
+      "name": "バイエルン州",
+      "sourceId": 170
+    },
+    {
+      "id": 23,
+      "name": "バンコク都",
+      "sourceId": 847
+    },
+    {
+      "id": 24,
+      "name": "バーデン＝ヴュルテンベルク州",
+      "sourceId": 176
+    },
+    {
+      "id": 25,
+      "name": "プロヴァンス＝アルプ＝コート・ダジュール地域圏",
+      "sourceId": 186
+    },
+    {
+      "id": 26,
+      "name": "ヘッセン州",
+      "sourceId": 528
+    },
+    {
+      "id": 27,
+      "name": "ベルリン州",
+      "sourceId": 165
+    },
+    {
+      "id": 28,
+      "name": "マサチューセッツ州",
+      "sourceId": 685
+    },
+    {
+      "id": 29,
+      "name": "マドリード州",
+      "sourceId": 809
+    },
+    {
+      "id": 30,
+      "name": "ヨーロッパ",
+      "modernPath": [
+        "ヨーロッパ"
+      ],
+      "historicalName": "ヨーロッパ",
+      "formattedLink": "ヨーロッパ = ",
+      "sourceId": 97
+    },
+    {
+      "id": 31,
+      "name": "三重県",
+      "sourceId": 605
+    },
+    {
+      "id": 32,
+      "name": "上海市",
+      "modernPath": [
+        "アジア",
+        "中国",
+        "上海市"
+      ],
+      "historicalName": "中華民国 江蘇省 上海県 上海",
+      "formattedLink": "中華民国 江蘇省 上海県 上海 = 中国・上海市",
+      "sourceId": 250
+    },
+    {
+      "id": 33,
+      "name": "中国",
+      "modernPath": [
+        "アジア",
+        "中国"
+      ],
+      "historicalName": "中華民国",
+      "formattedLink": "中華民国 = 中国",
+      "sourceId": 118
+    },
+    {
+      "id": 34,
+      "name": "中国東北部",
+      "modernPath": [
+        "アジア",
+        "中国",
+        "中国東北部"
+      ],
+      "historicalName": "中華民国 満洲",
+      "formattedLink": "中華民国 満洲 = 中国・中国東北部",
+      "sourceId": 332
+    },
+    {
+      "id": 35,
+      "name": "京都府",
+      "sourceId": 50
+    },
+    {
+      "id": 36,
+      "name": "兵庫県",
+      "sourceId": 345
+    },
+    {
+      "id": 37,
+      "name": "北京市",
+      "modernPath": [
+        "アジア",
+        "中国",
+        "北京市"
+      ],
+      "historicalName": "中華民国 京兆地方 京都市",
+      "formattedLink": "中華民国 京兆地方 京都市 = 中国・北京市",
+      "sourceId": 251
+    },
+    {
+      "id": 38,
+      "name": "北海道",
+      "sourceId": 545
+    },
+    {
+      "id": 39,
+      "name": "千葉県",
+      "sourceId": 42
+    },
+    {
+      "id": 40,
+      "name": "台北市",
+      "sourceId": 572
+    },
+    {
+      "id": 41,
+      "name": "台湾",
+      "modernPath": [
+        "アジア",
+        "台湾"
+      ],
+      "historicalName": "大日本帝国 台湾",
+      "formattedLink": "大日本帝国 台湾 = 台湾",
+      "sourceId": 211
+    },
+    {
+      "id": 42,
+      "name": "吉林省",
+      "sourceId": 492
+    },
+    {
+      "id": 43,
+      "name": "和歌山県",
+      "sourceId": 359
+    },
+    {
+      "id": 44,
+      "name": "埼玉県",
+      "sourceId": 721
+    },
+    {
+      "id": 45,
+      "name": "大分県",
+      "sourceId": 88
+    },
+    {
+      "id": 46,
+      "name": "大阪府",
+      "sourceId": 122
+    },
+    {
+      "id": 47,
+      "name": "大韓民国",
+      "modernPath": [
+        "アジア",
+        "大韓民国"
+      ],
+      "historicalName": "大日本帝国 朝鮮",
+      "formattedLink": "大日本帝国 朝鮮 = 大韓民国",
+      "sourceId": 331
+    },
+    {
+      "id": 48,
+      "name": "奈良県",
+      "sourceId": 225
+    },
+    {
+      "id": 49,
+      "name": "山梨県",
+      "sourceId": 300
+    },
+    {
+      "id": 50,
+      "name": "岐阜県",
+      "sourceId": 423
+    },
+    {
+      "id": 51,
+      "name": "岡山県",
+      "sourceId": 53
+    },
+    {
+      "id": 52,
+      "name": "岩手県",
+      "sourceId": 429
+    },
+    {
+      "id": 53,
+      "name": "島根県",
+      "sourceId": 139
+    },
+    {
+      "id": 54,
+      "name": "広島県",
+      "sourceId": 207
+    },
+    {
+      "id": 55,
+      "name": "愛媛県",
+      "sourceId": 56
+    },
+    {
+      "id": 56,
+      "name": "愛知県",
+      "sourceId": 628
+    },
+    {
+      "id": 57,
+      "name": "新潟県",
+      "sourceId": 468
+    },
+    {
+      "id": 58,
+      "name": "日本",
+      "modernPath": [
+        "アジア",
+        "日本"
+      ],
+      "historicalName": "大日本帝国",
+      "formattedLink": "大日本帝国 = ",
+      "sourceId": 1
+    },
+    {
+      "id": 59,
+      "name": "東京都",
+      "modernPath": [
+        "アジア",
+        "日本",
+        "東京都"
+      ],
+      "historicalName": "大日本帝国 東京府 東京市",
+      "formattedLink": "大日本帝国 東京府 東京市 = 東京都",
+      "sourceId": 2
+    },
+    {
+      "id": 60,
+      "name": "栃木県",
+      "sourceId": 728
+    },
+    {
+      "id": 61,
+      "name": "沖縄県",
+      "sourceId": 523
+    },
+    {
+      "id": 62,
+      "name": "滋賀県",
+      "sourceId": 835
+    },
+    {
+      "id": 63,
+      "name": "熊本県",
+      "sourceId": 70
+    },
+    {
+      "id": 64,
+      "name": "石川県",
+      "sourceId": 831
+    },
+    {
+      "id": 65,
+      "name": "神奈川県",
+      "sourceId": 62
+    },
+    {
+      "id": 66,
+      "name": "福岡県",
+      "sourceId": 212
+    },
+    {
+      "id": 67,
+      "name": "福島県",
+      "sourceId": 698
+    },
+    {
+      "id": 68,
+      "name": "群馬県",
+      "sourceId": 293
+    },
+    {
+      "id": 69,
+      "name": "茨城県",
+      "sourceId": 327
+    },
+    {
+      "id": 70,
+      "name": "遼寧省",
+      "sourceId": 119
+    },
+    {
+      "id": 71,
+      "name": "長崎県",
+      "sourceId": 248
+    },
+    {
+      "id": 72,
+      "name": "長野県",
+      "sourceId": 255
+    },
+    {
+      "id": 73,
+      "name": "青森県",
+      "sourceId": 261
+    },
+    {
+      "id": 74,
+      "name": "静岡県",
+      "sourceId": 36
+    },
+    {
+      "id": 75,
+      "name": "鹿児島県",
+      "sourceId": 503
     }
   ],
   "sessions": [
     {
       "id": 0,
-      "location": 1,
+      "location": 59,
       "members": [
         0
       ],
-      "start": 2,
-      "end": 3,
-      "startYear": 1835,
-      "endYear": 1836,
-      "sourceLocation": 32
+      "start": 9,
+      "end": 16,
+      "startYear": 1867.10685,
+      "endYear": 1872.10656,
+      "sourceLocation": 2
     },
     {
       "id": 1,
-      "location": 0,
+      "location": 53,
       "members": [
-        0
+        1
       ],
-      "start": 3,
-      "end": 10,
-      "startYear": 1836,
-      "endYear": 1851,
-      "sourceLocation": 49
+      "start": 7,
+      "end": 16,
+      "startYear": 1862.12877,
+      "endYear": 1872.10656,
+      "sourceLocation": 139
     },
     {
       "id": 2,
-      "location": 9,
+      "location": 59,
       "members": [
-        3
+        0,
+        1
       ],
-      "start": 1,
-      "end": 11,
-      "startYear": 1832.47814,
-      "endYear": 1853,
+      "start": 16,
+      "end": 17,
+      "startYear": 1872.10656,
+      "endYear": 1872.1093,
       "sourceLocation": 2
     },
     {
       "id": 3,
-      "location": 0,
+      "location": 53,
       "members": [
-        0,
-        5
+        28
       ],
-      "start": 10,
-      "end": 12,
-      "startYear": 1851,
-      "endYear": 1854,
-      "sourceLocation": 49
+      "start": 16,
+      "end": 17,
+      "startYear": 1872.10656,
+      "endYear": 1872.1093,
+      "sourceLocation": 139
     },
     {
       "id": 4,
-      "location": 9,
+      "location": 59,
       "members": [
-        3,
-        4
+        0
       ],
-      "start": 11,
-      "end": 13,
-      "startYear": 1853,
-      "endYear": 1855,
+      "start": 17,
+      "end": 19,
+      "startYear": 1872.1093,
+      "endYear": 1872.67213,
       "sourceLocation": 2
     },
     {
       "id": 5,
-      "location": 9,
+      "location": 53,
       "members": [
-        4
+        1
       ],
-      "start": 13,
-      "end": 15,
-      "startYear": 1855,
-      "endYear": 1860,
-      "sourceLocation": 2
+      "start": 17,
+      "end": 19,
+      "startYear": 1872.1093,
+      "endYear": 1872.67213,
+      "sourceLocation": 139
     },
     {
       "id": 6,
-      "location": 1,
+      "location": 59,
       "members": [
-        0
+        0,
+        1
       ],
-      "start": 12,
-      "end": 15,
-      "startYear": 1854,
-      "endYear": 1860,
-      "sourceLocation": 32
+      "start": 19,
+      "end": 41,
+      "startYear": 1872.67213,
+      "endYear": 1884.75,
+      "sourceLocation": 2
     },
     {
       "id": 7,
-      "location": 9,
+      "location": 16,
       "members": [
-        0,
-        4
+        1
       ],
-      "start": 15,
-      "end": 16,
-      "startYear": 1860,
-      "endYear": 1864.25683,
-      "sourceLocation": 2
+      "start": 41,
+      "end": 42,
+      "startYear": 1884.75,
+      "endYear": 1884.77596,
+      "sourceLocation": 161
     },
     {
       "id": 8,
-      "location": 2,
+      "location": 16,
       "members": [
-        3
+        29
       ],
-      "start": 13,
-      "end": 18,
-      "startYear": 1855,
-      "endYear": 1866.82,
-      "sourceLocation": 28
+      "start": 42,
+      "end": 43,
+      "startYear": 1884.77596,
+      "endYear": 1884.89071,
+      "sourceLocation": 161
     },
     {
       "id": 9,
-      "location": 9,
+      "location": 27,
       "members": [
-        0,
-        4,
-        7
+        1
       ],
-      "start": 16,
-      "end": 19,
-      "startYear": 1864.25683,
-      "endYear": 1868.08333,
-      "sourceLocation": 2
+      "start": 42,
+      "end": 43,
+      "startYear": 1884.77596,
+      "endYear": 1884.89071,
+      "sourceLocation": 165
     },
     {
       "id": 10,
-      "location": 10,
+      "location": 16,
       "members": [
-        3
+        1
       ],
-      "start": 18,
-      "end": 20,
-      "startYear": 1866.82,
-      "endYear": 1868.5,
-      "groupLocation": 59,
-      "sourceLocation": 57
+      "start": 43,
+      "end": 48,
+      "startYear": 1884.89071,
+      "endYear": 1886.18082,
+      "sourceLocation": 161
     },
     {
       "id": 11,
-      "location": 9,
+      "location": 22,
       "members": [
-        0,
-        4,
-        7,
-        8
+        30
       ],
-      "start": 19,
-      "end": 21,
-      "startYear": 1868.08333,
-      "endYear": 1868.83333,
-      "sourceLocation": 2
+      "start": 46,
+      "end": 48,
+      "startYear": 1886.16667,
+      "endYear": 1886.18082,
+      "sourceLocation": 170
     },
     {
       "id": 12,
-      "location": 9,
+      "location": 59,
       "members": [
-        0,
-        4,
-        8
+        0
       ],
-      "start": 21,
-      "end": 22,
-      "startYear": 1868.83333,
-      "endYear": 1870,
+      "start": 41,
+      "end": 50,
+      "startYear": 1884.75,
+      "endYear": 1886.5589,
       "sourceLocation": 2
     },
     {
       "id": 13,
-      "location": 14,
+      "location": 22,
       "members": [
-        2
+        1
       ],
-      "start": 6,
-      "end": 22,
-      "startYear": 1847,
-      "endYear": 1870,
-      "sourceLocation": 39
+      "start": 48,
+      "end": 53,
+      "startYear": 1886.18082,
+      "endYear": 1887.28767,
+      "sourceLocation": 170
     },
     {
       "id": 14,
-      "location": 6,
+      "location": 74,
       "members": [
-        6
+        10
       ],
-      "start": 8,
-      "end": 22,
-      "startYear": 1849,
-      "endYear": 1870,
-      "sourceLocation": 42
+      "start": 55,
+      "end": 56,
+      "startYear": 1887.53699,
+      "endYear": 1887.53973,
+      "sourceLocation": 36
     },
     {
       "id": 15,
-      "location": 0,
+      "location": 24,
       "members": [
-        5
+        31
       ],
-      "start": 12,
-      "end": 22,
-      "startYear": 1854,
-      "endYear": 1870,
-      "sourceLocation": 49
+      "start": 57,
+      "end": 58,
+      "startYear": 1887.73151,
+      "endYear": 1887.73699,
+      "sourceLocation": 176
     },
     {
       "id": 16,
-      "location": 9,
+      "location": 8,
       "members": [
-        0,
-        2,
-        5,
-        6,
-        8
+        32
       ],
-      "start": 22,
-      "end": 24,
-      "startYear": 1870,
-      "endYear": 1872.75,
-      "sourceLocation": 2
+      "start": 59,
+      "end": 60,
+      "startYear": 1887.73973,
+      "endYear": 1887.75,
+      "sourceLocation": 181
     },
     {
       "id": 17,
-      "location": 7,
+      "location": 25,
       "members": [
-        7
+        33
       ],
-      "start": 21,
-      "end": 24,
-      "startYear": 1868.83333,
-      "endYear": 1872.75,
-      "sourceLocation": 72
+      "start": 63,
+      "end": 64,
+      "startYear": 1888.5082,
+      "endYear": 1888.57377,
+      "sourceLocation": 186
     },
     {
       "id": 18,
-      "location": 9,
+      "location": 59,
       "members": [
         0,
-        2,
-        5,
-        6,
-        7,
-        8
+        4
       ],
-      "start": 24,
-      "end": 25,
-      "startYear": 1872.75,
-      "endYear": 1875,
+      "start": 50,
+      "end": 66,
+      "startYear": 1886.5589,
+      "endYear": 1888.68579,
       "sourceLocation": 2
     },
     {
       "id": 19,
-      "location": 11,
-      "members": [
-        4
-      ],
-      "start": 22,
-      "end": 25,
-      "startYear": 1870,
-      "endYear": 1875,
-      "sourceLocation": 12
-    },
-    {
-      "id": 20,
-      "location": 3,
+      "location": 27,
       "members": [
         1
       ],
-      "start": 14,
-      "end": 25,
-      "startYear": 1859.47123,
-      "endYear": 1875,
-      "sourceLocation": 18
+      "start": 53,
+      "end": 66,
+      "startYear": 1887.28767,
+      "endYear": 1888.68579,
+      "sourceLocation": 165
+    },
+    {
+      "id": 20,
+      "location": 39,
+      "members": [
+        11
+      ],
+      "start": 69,
+      "end": 70,
+      "startYear": 1889.58333,
+      "endYear": 1889.66666,
+      "sourceLocation": 42
     },
     {
       "id": 21,
-      "location": 13,
+      "location": 74,
       "members": [
-        3
+        12
       ],
-      "start": 20,
-      "end": 25,
-      "startYear": 1868.5,
-      "endYear": 1875,
-      "sourceLocation": 23
+      "start": 75,
+      "end": 76,
+      "startYear": 1891.5,
+      "endYear": 1891.58333,
+      "sourceLocation": 36
     },
     {
       "id": 22,
-      "location": 9,
+      "location": 59,
       "members": [
         0,
         1,
-        2,
-        3,
-        6,
-        7,
-        8
+        4
       ],
-      "start": 25,
-      "end": 26,
-      "startYear": 1875,
-      "endYear": 1875.33333,
+      "start": 66,
+      "end": 77,
+      "startYear": 1888.68579,
+      "endYear": 1892.0,
       "sourceLocation": 2
     },
     {
       "id": 23,
-      "location": 9,
+      "location": 35,
       "members": [
-        0,
-        1,
-        2,
-        3,
-        6,
-        8
+        13
       ],
-      "start": 26,
-      "end": 27,
-      "startYear": 1875.33333,
-      "endYear": 1878.16667,
-      "sourceLocation": 2
+      "start": 79,
+      "end": 80,
+      "startYear": 1892.51639,
+      "endYear": 1892.52186,
+      "sourceLocation": 50
     },
     {
       "id": 24,
-      "location": 4,
+      "location": 51,
       "members": [
-        7
+        14
       ],
-      "start": 26,
-      "end": 27,
-      "startYear": 1875.33333,
-      "endYear": 1878.16667,
-      "sourceLocation": 78
+      "start": 81,
+      "end": 83,
+      "startYear": 1892.52459,
+      "endYear": 1892.60656,
+      "sourceLocation": 53
     },
     {
       "id": 25,
-      "location": 9,
+      "location": 55,
       "members": [
-        0,
-        1,
-        2,
-        3,
-        6,
-        7,
-        8
+        15
       ],
-      "start": 27,
-      "end": 28,
-      "startYear": 1878.16667,
-      "endYear": 1880,
-      "sourceLocation": 2
+      "start": 83,
+      "end": 91,
+      "startYear": 1892.60656,
+      "endYear": 1894.91667,
+      "sourceLocation": 56
     },
     {
       "id": 26,
-      "location": 5,
+      "location": 59,
       "members": [
-        5
+        0,
+        1,
+        2,
+        4
       ],
-      "start": 25,
-      "end": 28,
-      "startYear": 1875,
-      "endYear": 1880,
-      "sourceLocation": 45
+      "start": 77,
+      "end": 92,
+      "startYear": 1892.0,
+      "endYear": 1895,
+      "sourceLocation": 2
     },
     {
       "id": 27,
-      "location": 12,
+      "location": 59,
       "members": [
-        4
+        1,
+        2,
+        4,
+        17
       ],
-      "start": 25,
-      "end": 28,
-      "startYear": 1875,
-      "endYear": 1880,
-      "sourceLocation": 54
+      "start": 92,
+      "end": 93,
+      "startYear": 1895,
+      "endYear": 1895.25,
+      "sourceLocation": 2
     },
     {
       "id": 28,
-      "location": 9,
+      "location": 54,
       "members": [
-        0,
-        1,
-        2,
-        3,
-        5,
-        6,
-        7,
-        8
+        34
       ],
-      "start": 28,
-      "end": 33,
-      "startYear": 1880,
-      "endYear": 1886,
-      "sourceLocation": 2
+      "start": 89,
+      "end": 94,
+      "startYear": 1894.65753,
+      "endYear": 1895.33333,
+      "sourceLocation": 207
     },
     {
       "id": 29,
-      "location": 9,
+      "location": 41,
       "members": [
-        0,
-        1,
-        2,
-        3,
-        5,
-        6,
-        8
+        35
       ],
-      "start": 33,
-      "end": 34,
-      "startYear": 1886,
-      "endYear": 1888.32,
-      "sourceLocation": 2
+      "start": 95,
+      "end": 98,
+      "startYear": 1895.39178,
+      "endYear": 1895.75616,
+      "sourceLocation": 211
     },
     {
       "id": 30,
-      "location": 10,
+      "location": 55,
       "members": [
-        6
+        0
       ],
-      "start": 34,
-      "end": 35,
-      "startYear": 1888.32,
-      "endYear": 1888.37,
-      "groupLocation": 68,
-      "sourceLocation": 57
+      "start": 92,
+      "end": 99,
+      "startYear": 1895,
+      "endYear": 1896.0,
+      "sourceLocation": 56
     },
     {
       "id": 31,
-      "location": 9,
+      "location": 55,
       "members": [
-        0,
-        1,
-        2,
-        3,
-        5,
-        8
+        18
       ],
-      "start": 34,
-      "end": 36,
-      "startYear": 1888.32,
-      "endYear": 1889.17,
-      "sourceLocation": 2
+      "start": 99,
+      "end": 100,
+      "startYear": 1896.0,
+      "endYear": 1896.25,
+      "sourceLocation": 56
     },
     {
       "id": 32,
-      "location": 10,
+      "location": 59,
       "members": [
-        6
+        1,
+        2,
+        4
       ],
-      "start": 35,
-      "end": 36,
-      "startYear": 1888.37,
-      "endYear": 1889.17,
-      "groupLocation": 59,
-      "sourceLocation": 57
+      "start": 93,
+      "end": 105,
+      "startYear": 1895.25,
+      "endYear": 1897.53699,
+      "sourceLocation": 2
     },
     {
       "id": 33,
-      "location": 9,
+      "location": 65,
       "members": [
-        0,
-        1,
-        2,
-        3,
-        5,
-        6,
-        8
+        16
       ],
-      "start": 36,
-      "end": 38,
-      "startYear": 1889.17,
-      "endYear": 1891.43014,
-      "sourceLocation": 2
+      "start": 91,
+      "end": 105,
+      "startYear": 1894.91667,
+      "endYear": 1897.53699,
+      "sourceLocation": 62
     },
     {
       "id": 34,
-      "location": 9,
+      "location": 63,
       "members": [
-        0,
-        1,
-        2,
-        5,
-        6,
-        8
+        0
       ],
-      "start": 38,
-      "end": 39,
-      "startYear": 1891.43014,
-      "endYear": 1895,
-      "sourceLocation": 2
+      "start": 99,
+      "end": 105,
+      "startYear": 1896.0,
+      "endYear": 1897.53699,
+      "sourceLocation": 70
     },
     {
       "id": 35,
-      "location": 10,
+      "location": 59,
       "members": [
+        0,
+        1,
+        2,
         4
       ],
-      "start": 28,
-      "end": 39,
-      "startYear": 1880,
-      "endYear": 1895,
-      "groupLocation": 61,
-      "sourceLocation": 57
+      "start": 105,
+      "end": 106,
+      "startYear": 1897.53699,
+      "endYear": 1897.66667,
+      "sourceLocation": 2
     },
     {
       "id": 36,
-      "location": 9,
+      "location": 63,
       "members": [
-        0,
-        1,
-        2,
-        6,
-        8
+        19
       ],
-      "start": 39,
-      "end": 40,
-      "startYear": 1895,
-      "endYear": 1896,
-      "sourceLocation": 2
+      "start": 105,
+      "end": 106,
+      "startYear": 1897.53699,
+      "endYear": 1897.66667,
+      "sourceLocation": 70
     },
     {
       "id": 37,
-      "location": 9,
+      "location": 45,
       "members": [
-        0,
-        1,
-        2,
-        8
+        20
       ],
-      "start": 40,
-      "end": 41,
-      "startYear": 1896,
-      "endYear": 1900,
-      "sourceLocation": 2
+      "start": 113,
+      "end": 114,
+      "startYear": 1899.0,
+      "endYear": 1899.08333,
+      "sourceLocation": 88
     },
     {
       "id": 38,
-      "location": 10,
+      "location": 59,
       "members": [
-        5
+        1,
+        2,
+        4
       ],
-      "start": 39,
-      "end": 41,
-      "startYear": 1895,
-      "endYear": 1900,
-      "groupLocation": 65,
-      "sourceLocation": 57
+      "start": 106,
+      "end": 116,
+      "startYear": 1897.66667,
+      "endYear": 1899.46301,
+      "sourceLocation": 2
     },
     {
       "id": 39,
-      "location": 9,
+      "location": 66,
+      "members": [
+        36
+      ],
+      "start": 110,
+      "end": 116,
+      "startYear": 1898.75,
+      "endYear": 1899.46301,
+      "sourceLocation": 212
+    },
+    {
+      "id": 40,
+      "location": 63,
+      "members": [
+        0
+      ],
+      "start": 106,
+      "end": 122,
+      "startYear": 1897.66667,
+      "endYear": 1900.69041,
+      "sourceLocation": 70
+    },
+    {
+      "id": 41,
+      "location": 5,
+      "members": [
+        0
+      ],
+      "start": 122,
+      "end": 123,
+      "startYear": 1900.69041,
+      "endYear": 1900.81644,
+      "sourceLocation": 99
+    },
+    {
+      "id": 42,
+      "location": 59,
+      "members": [
+        2,
+        4
+      ],
+      "start": 116,
+      "end": 126,
+      "startYear": 1899.46301,
+      "endYear": 1902.16667,
+      "sourceLocation": 2
+    },
+    {
+      "id": 43,
+      "location": 59,
+      "members": [
+        2,
+        4,
+        37
+      ],
+      "start": 126,
+      "end": 127,
+      "startYear": 1902.16667,
+      "endYear": 1902.23014,
+      "sourceLocation": 2
+    },
+    {
+      "id": 44,
+      "location": 66,
+      "members": [
+        1
+      ],
+      "start": 116,
+      "end": 127,
+      "startYear": 1899.46301,
+      "endYear": 1902.23014,
+      "sourceLocation": 212
+    },
+    {
+      "id": 45,
+      "location": 63,
+      "members": [
+        21
+      ],
+      "start": 122,
+      "end": 128,
+      "startYear": 1900.69041,
+      "endYear": 1902.92603,
+      "sourceLocation": 70
+    },
+    {
+      "id": 46,
+      "location": 7,
+      "members": [
+        0
+      ],
+      "start": 123,
+      "end": 128,
+      "startYear": 1900.81644,
+      "endYear": 1902.92603,
+      "sourceLocation": 104
+    },
+    {
+      "id": 47,
+      "location": 59,
+      "members": [
+        1,
+        2,
+        4
+      ],
+      "start": 127,
+      "end": 131,
+      "startYear": 1902.23014,
+      "endYear": 1903.16712,
+      "sourceLocation": 2
+    },
+    {
+      "id": 48,
+      "location": 63,
+      "members": [
+        0
+      ],
+      "start": 128,
+      "end": 131,
+      "startYear": 1902.92603,
+      "endYear": 1903.16712,
+      "sourceLocation": 70
+    },
+    {
+      "id": 49,
+      "location": 54,
+      "members": [
+        38
+      ],
+      "start": 134,
+      "end": 136,
+      "startYear": 1904.08333,
+      "endYear": 1906.0,
+      "sourceLocation": 207
+    },
+    {
+      "id": 50,
+      "location": 70,
+      "members": [
+        22
+      ],
+      "start": 144,
+      "end": 148,
+      "startYear": 1909.0,
+      "endYear": 1909.75,
+      "sourceLocation": 119
+    },
+    {
+      "id": 51,
+      "location": 46,
+      "members": [
+        5
+      ],
+      "start": 115,
+      "end": 148,
+      "startYear": 1899.44932,
+      "endYear": 1909.75,
+      "sourceLocation": 122
+    },
+    {
+      "id": 52,
+      "location": 46,
+      "members": [
+        5,
+        23
+      ],
+      "start": 148,
+      "end": 149,
+      "startYear": 1909.75,
+      "endYear": 1909.83333,
+      "sourceLocation": 122
+    },
+    {
+      "id": 53,
+      "location": 69,
+      "members": [
+        59
+      ],
+      "start": 144,
+      "end": 150,
+      "startYear": 1909.0,
+      "endYear": 1910,
+      "sourceLocation": 327
+    },
+    {
+      "id": 54,
+      "location": 74,
+      "members": [
+        24
+      ],
+      "start": 153,
+      "end": 155,
+      "startYear": 1910.58333,
+      "endYear": 1910.75,
+      "sourceLocation": 36
+    },
+    {
+      "id": 55,
+      "location": 46,
+      "members": [
+        5
+      ],
+      "start": 149,
+      "end": 157,
+      "startYear": 1909.83333,
+      "endYear": 1911.58333,
+      "sourceLocation": 122
+    },
+    {
+      "id": 56,
+      "location": 59,
       "members": [
         0,
         1,
         2,
-        5,
-        8
+        4
       ],
-      "start": 41,
-      "end": 42,
-      "startYear": 1900,
-      "endYear": 1901,
+      "start": 131,
+      "end": 159,
+      "startYear": 1903.16712,
+      "endYear": 1912.0,
       "sourceLocation": 2
     },
     {
-      "id": 40,
-      "location": 10,
+      "id": 57,
+      "location": 56,
       "members": [
-        7
+        119
       ],
-      "start": 33,
-      "end": 45,
-      "startYear": 1886,
-      "endYear": 1902.33333,
-      "groupLocation": 83,
-      "sourceLocation": 57
+      "start": 139,
+      "end": 159,
+      "startYear": 1907.0,
+      "endYear": 1912.0,
+      "sourceLocation": 628
     },
     {
-      "id": 41,
-      "location": 9,
+      "id": 58,
+      "location": 58,
       "members": [
-        1,
-        5,
-        8
+        61
       ],
-      "start": 42,
-      "end": 47,
-      "startYear": 1901,
-      "endYear": 1903,
+      "start": 160,
+      "end": 163,
+      "startYear": 1912.25,
+      "endYear": 1913.25,
+      "sourceLocation": 1
+    },
+    {
+      "id": 59,
+      "location": 35,
+      "members": [
+        60
+      ],
+      "start": 160,
+      "end": 163,
+      "startYear": 1912.25,
+      "endYear": 1913.25,
+      "sourceLocation": 50
+    },
+    {
+      "id": 60,
+      "location": 46,
+      "members": [
+        5,
+        25
+      ],
+      "start": 157,
+      "end": 170,
+      "startYear": 1911.58333,
+      "endYear": 1915.16667,
+      "sourceLocation": 122
+    },
+    {
+      "id": 61,
+      "location": 35,
+      "members": [
+        26
+      ],
+      "start": 170,
+      "end": 171,
+      "startYear": 1915.16667,
+      "endYear": 1915.25,
+      "sourceLocation": 50
+    },
+    {
+      "id": 62,
+      "location": 65,
+      "members": [
+        27
+      ],
+      "start": 172,
+      "end": 173,
+      "startYear": 1915.83333,
+      "endYear": 1915.91666,
+      "sourceLocation": 62
+    },
+    {
+      "id": 63,
+      "location": 59,
+      "members": [
+        0,
+        1,
+        2,
+        4,
+        120
+      ],
+      "start": 159,
+      "end": 174,
+      "startYear": 1912.0,
+      "endYear": 1916.0,
       "sourceLocation": 2
     },
     {
-      "id": 42,
-      "location": 10,
-      "members": [
-        7
-      ],
-      "start": 45,
-      "end": 48,
-      "startYear": 1902.33333,
-      "endYear": 1903.5,
-      "groupLocation": 65,
-      "sourceLocation": 57
-    },
-    {
-      "id": 43,
-      "location": 8,
-      "members": [
-        7
-      ],
-      "start": 48,
-      "end": 50,
-      "startYear": 1903.5,
-      "endYear": 1908.41667,
-      "sourceLocation": 0
-    },
-    {
-      "id": 44,
-      "location": 10,
-      "members": [
-        7
-      ],
-      "start": 50,
-      "end": 52,
-      "startYear": 1908.41667,
-      "endYear": 1909.35342,
-      "groupLocation": 83,
-      "sourceLocation": 57
-    },
-    {
-      "id": 45,
-      "location": 9,
+      "id": 64,
+      "location": 59,
       "members": [
         1,
+        2,
+        4
+      ],
+      "start": 174,
+      "end": 179,
+      "startYear": 1916.0,
+      "endYear": 1917.21644,
+      "sourceLocation": 2
+    },
+    {
+      "id": 65,
+      "location": 46,
+      "members": [
         5
       ],
-      "start": 47,
-      "end": 58,
-      "startYear": 1903,
-      "endYear": 1931,
+      "start": 170,
+      "end": 179,
+      "startYear": 1915.16667,
+      "endYear": 1917.21644,
+      "sourceLocation": 122
+    },
+    {
+      "id": 66,
+      "location": 74,
+      "members": [
+        74
+      ],
+      "start": 185,
+      "end": 187,
+      "startYear": 1918.8274,
+      "endYear": 1918.84932,
+      "sourceLocation": 36
+    },
+    {
+      "id": 67,
+      "location": 48,
+      "members": [
+        39
+      ],
+      "start": 186,
+      "end": 188,
+      "startYear": 1918.83333,
+      "endYear": 1918.91666,
+      "sourceLocation": 225
+    },
+    {
+      "id": 68,
+      "location": 59,
+      "members": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "start": 179,
+      "end": 189,
+      "startYear": 1917.21644,
+      "endYear": 1918.98356,
       "sourceLocation": 2
     },
     {
-      "id": 46,
-      "location": 9,
+      "id": 69,
+      "location": 52,
       "members": [
-        1
+        6
       ],
-      "start": 58,
-      "end": 59,
-      "startYear": 1931,
-      "endYear": 1935,
+      "start": 101,
+      "end": 189,
+      "startYear": 1896.65301,
+      "endYear": 1918.98356,
+      "sourceLocation": 429
+    },
+    {
+      "id": 70,
+      "location": 59,
+      "members": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "start": 189,
+      "end": 190,
+      "startYear": 1918.98356,
+      "endYear": 1919.0,
       "sourceLocation": 2
     },
     {
-      "id": 47,
-      "location": 13,
+      "id": 71,
+      "location": 65,
       "members": [
-        1
+        43
       ],
-      "start": 59,
-      "end": 60,
-      "startYear": 1935,
-      "endYear": 1935.1589,
-      "sourceLocation": 23
+      "start": 177,
+      "end": 190,
+      "startYear": 1916.91667,
+      "endYear": 1919.0,
+      "sourceLocation": 62
     },
     {
-      "id": 48,
-      "location": 11,
+      "id": 72,
+      "location": 33,
+      "members": [
+        62
+      ],
+      "start": 183,
+      "end": 190,
+      "startYear": 1918.0,
+      "endYear": 1919.0,
+      "sourceLocation": 118
+    },
+    {
+      "id": 73,
+      "location": 47,
+      "members": [
+        64
+      ],
+      "start": 183,
+      "end": 190,
+      "startYear": 1918.0,
+      "endYear": 1919.0,
+      "sourceLocation": 331
+    },
+    {
+      "id": 74,
+      "location": 34,
+      "members": [
+        63
+      ],
+      "start": 183,
+      "end": 190,
+      "startYear": 1918.0,
+      "endYear": 1919.0,
+      "sourceLocation": 332
+    },
+    {
+      "id": 75,
+      "location": 59,
+      "members": [
+        1,
+        5,
+        6,
+        121
+      ],
+      "start": 190,
+      "end": 192,
+      "startYear": 1919.0,
+      "endYear": 1919.16712,
+      "sourceLocation": 2
+    },
+    {
+      "id": 76,
+      "location": 52,
+      "members": [
+        112
+      ],
+      "start": 189,
+      "end": 192,
+      "startYear": 1918.98356,
+      "endYear": 1919.16712,
+      "sourceLocation": 429
+    },
+    {
+      "id": 77,
+      "location": 59,
+      "members": [
+        1,
+        5,
+        121
+      ],
+      "start": 192,
+      "end": 193,
+      "startYear": 1919.16712,
+      "endYear": 1919.19178,
+      "sourceLocation": 2
+    },
+    {
+      "id": 78,
+      "location": 65,
+      "members": [
+        2,
+        4
+      ],
+      "start": 190,
+      "end": 193,
+      "startYear": 1919.0,
+      "endYear": 1919.19178,
+      "sourceLocation": 62
+    },
+    {
+      "id": 79,
+      "location": 71,
+      "members": [
+        45
+      ],
+      "start": 194,
+      "end": 195,
+      "startYear": 1919.33333,
+      "endYear": 1919.41666,
+      "sourceLocation": 248
+    },
+    {
+      "id": 80,
+      "location": 48,
+      "members": [
+        40
+      ],
+      "start": 197,
+      "end": 198,
+      "startYear": 1919.78904,
+      "endYear": 1919.79178,
+      "sourceLocation": 225
+    },
+    {
+      "id": 81,
+      "location": 48,
+      "members": [
+        41
+      ],
+      "start": 203,
+      "end": 204,
+      "startYear": 1920.78962,
+      "endYear": 1920.79236,
+      "sourceLocation": 225
+    },
+    {
+      "id": 82,
+      "location": 59,
+      "members": [
+        1,
+        2,
+        5,
+        121
+      ],
+      "start": 193,
+      "end": 206,
+      "startYear": 1919.19178,
+      "endYear": 1921.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 83,
+      "location": 52,
+      "members": [
+        6
+      ],
+      "start": 192,
+      "end": 206,
+      "startYear": 1919.16712,
+      "endYear": 1921.0,
+      "sourceLocation": 429
+    },
+    {
+      "id": 84,
+      "location": 31,
+      "members": [
+        7
+      ],
+      "start": 90,
+      "end": 209,
+      "startYear": 1894.80274,
+      "endYear": 1921.25,
+      "sourceLocation": 605
+    },
+    {
+      "id": 85,
+      "location": 31,
+      "members": [
+        7,
+        113
+      ],
+      "start": 209,
+      "end": 210,
+      "startYear": 1921.25,
+      "endYear": 1921.33333,
+      "sourceLocation": 605
+    },
+    {
+      "id": 86,
+      "location": 59,
+      "members": [
+        1,
+        2,
+        5,
+        6,
+        121
+      ],
+      "start": 206,
+      "end": 212,
+      "startYear": 1921.0,
+      "endYear": 1921.58333,
+      "sourceLocation": 2
+    },
+    {
+      "id": 87,
+      "location": 50,
+      "members": [
+        75
+      ],
+      "start": 213,
+      "end": 217,
+      "startYear": 1921.70685,
+      "endYear": 1921.79018,
+      "sourceLocation": 423
+    },
+    {
+      "id": 88,
+      "location": 48,
+      "members": [
+        42
+      ],
+      "start": 216,
+      "end": 218,
+      "startYear": 1921.78904,
+      "endYear": 1921.79178,
+      "sourceLocation": 225
+    },
+    {
+      "id": 89,
+      "location": 52,
+      "members": [
+        6
+      ],
+      "start": 212,
+      "end": 219,
+      "startYear": 1921.58333,
+      "endYear": 1921.81644,
+      "sourceLocation": 429
+    },
+    {
+      "id": 90,
+      "location": 52,
+      "members": [
+        6,
+        76
+      ],
+      "start": 219,
+      "end": 220,
+      "startYear": 1921.81644,
+      "endYear": 1921.81918,
+      "sourceLocation": 429
+    },
+    {
+      "id": 91,
+      "location": 59,
+      "members": [
+        1,
+        2,
+        5,
+        121
+      ],
+      "start": 212,
+      "end": 222,
+      "startYear": 1921.58333,
+      "endYear": 1922.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 92,
+      "location": 32,
+      "members": [
+        46
+      ],
+      "start": 206,
+      "end": 222,
+      "startYear": 1921.0,
+      "endYear": 1922.0,
+      "sourceLocation": 250
+    },
+    {
+      "id": 93,
+      "location": 74,
+      "members": [
+        77
+      ],
+      "start": 226,
+      "end": 227,
+      "startYear": 1922.53699,
+      "endYear": 1922.53973,
+      "sourceLocation": 36
+    },
+    {
+      "id": 94,
+      "location": 65,
       "members": [
         4
       ],
-      "start": 39,
-      "end": 61,
-      "startYear": 1895,
-      "endYear": 1938,
-      "sourceLocation": 12
+      "start": 193,
+      "end": 228,
+      "startYear": 1919.19178,
+      "endYear": 1923.0,
+      "sourceLocation": 62
+    },
+    {
+      "id": 95,
+      "location": 33,
+      "members": [
+        47
+      ],
+      "start": 208,
+      "end": 228,
+      "startYear": 1921.16667,
+      "endYear": 1923.0,
+      "sourceLocation": 118
+    },
+    {
+      "id": 96,
+      "location": 37,
+      "members": [
+        48
+      ],
+      "start": 208,
+      "end": 228,
+      "startYear": 1921.16667,
+      "endYear": 1923.0,
+      "sourceLocation": 251
+    },
+    {
+      "id": 97,
+      "location": 14,
+      "members": [
+        114
+      ],
+      "start": 230,
+      "end": 231,
+      "startYear": 1923.5,
+      "endYear": 1923.58333,
+      "sourceLocation": 613
+    },
+    {
+      "id": 98,
+      "location": 65,
+      "members": [
+        49
+      ],
+      "start": 228,
+      "end": 232,
+      "startYear": 1923.0,
+      "endYear": 1923.66575,
+      "sourceLocation": 62
+    },
+    {
+      "id": 99,
+      "location": 65,
+      "members": [
+        49,
+        65
+      ],
+      "start": 232,
+      "end": 234,
+      "startYear": 1923.66575,
+      "endYear": 1923.66849,
+      "sourceLocation": 62
+    },
+    {
+      "id": 100,
+      "location": 35,
+      "members": [
+        4
+      ],
+      "start": 228,
+      "end": 236,
+      "startYear": 1923.0,
+      "endYear": 1923.91667,
+      "sourceLocation": 50
+    },
+    {
+      "id": 101,
+      "location": 65,
+      "members": [
+        49
+      ],
+      "start": 234,
+      "end": 237,
+      "startYear": 1923.66849,
+      "endYear": 1924.0,
+      "sourceLocation": 62
+    },
+    {
+      "id": 102,
+      "location": 35,
+      "members": [
+        66
+      ],
+      "start": 236,
+      "end": 238,
+      "startYear": 1923.91667,
+      "endYear": 1924.16667,
+      "sourceLocation": 50
+    },
+    {
+      "id": 103,
+      "location": 36,
+      "members": [
+        4
+      ],
+      "start": 236,
+      "end": 238,
+      "startYear": 1923.91667,
+      "endYear": 1924.16667,
+      "sourceLocation": 345
+    },
+    {
+      "id": 104,
+      "location": 72,
+      "members": [
+        50
+      ],
+      "start": 239,
+      "end": 240,
+      "startYear": 1924.53825,
+      "endYear": 1924.54099,
+      "sourceLocation": 255
+    },
+    {
+      "id": 105,
+      "location": 46,
+      "members": [
+        44
+      ],
+      "start": 191,
+      "end": 241,
+      "startYear": 1919.16667,
+      "endYear": 1924.66667,
+      "sourceLocation": 122
+    },
+    {
+      "id": 106,
+      "location": 31,
+      "members": [
+        7
+      ],
+      "start": 210,
+      "end": 241,
+      "startYear": 1921.33333,
+      "endYear": 1924.66667,
+      "sourceLocation": 605
+    },
+    {
+      "id": 107,
+      "location": 35,
+      "members": [
+        4
+      ],
+      "start": 238,
+      "end": 242,
+      "startYear": 1924.16667,
+      "endYear": 1924.73699,
+      "sourceLocation": 50
+    },
+    {
+      "id": 108,
+      "location": 36,
+      "members": [
+        67
+      ],
+      "start": 238,
+      "end": 242,
+      "startYear": 1924.16667,
+      "endYear": 1924.73699,
+      "sourceLocation": 345
+    },
+    {
+      "id": 109,
+      "location": 46,
+      "members": [
+        7,
+        44
+      ],
+      "start": 241,
+      "end": 245,
+      "startYear": 1924.66667,
+      "endYear": 1925,
+      "sourceLocation": 122
+    },
+    {
+      "id": 110,
+      "location": 59,
+      "members": [
+        2,
+        5,
+        121
+      ],
+      "start": 222,
+      "end": 246,
+      "startYear": 1922.0,
+      "endYear": 1925.03562,
+      "sourceLocation": 2
+    },
+    {
+      "id": 111,
+      "location": 72,
+      "members": [
+        51
+      ],
+      "start": 247,
+      "end": 248,
+      "startYear": 1925.53699,
+      "endYear": 1925.53973,
+      "sourceLocation": 255
+    },
+    {
+      "id": 112,
+      "location": 59,
+      "members": [
+        2,
+        5,
+        9,
+        121
+      ],
+      "start": 246,
+      "end": 249,
+      "startYear": 1925.03562,
+      "endYear": 1926.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 113,
+      "location": 46,
+      "members": [
+        7
+      ],
+      "start": 245,
+      "end": 249,
+      "startYear": 1925,
+      "endYear": 1926.0,
+      "sourceLocation": 122
+    },
+    {
+      "id": 114,
+      "location": 59,
+      "members": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "start": 249,
+      "end": 253,
+      "startYear": 1926.0,
+      "endYear": 1926.91781,
+      "sourceLocation": 2
+    },
+    {
+      "id": 115,
+      "location": 59,
+      "members": [
+        2,
+        5,
+        7,
+        9,
+        115
+      ],
+      "start": 253,
+      "end": 254,
+      "startYear": 1926.91781,
+      "endYear": 1926.92055,
+      "sourceLocation": 2
+    },
+    {
+      "id": 116,
+      "location": 59,
+      "members": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "start": 254,
+      "end": 255,
+      "startYear": 1926.92055,
+      "endYear": 1926.96164,
+      "sourceLocation": 2
+    },
+    {
+      "id": 117,
+      "location": 59,
+      "members": [
+        2,
+        5,
+        7,
+        9,
+        116
+      ],
+      "start": 255,
+      "end": 256,
+      "startYear": 1926.96164,
+      "endYear": 1926.96438,
+      "sourceLocation": 2
+    },
+    {
+      "id": 118,
+      "location": 59,
+      "members": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "start": 256,
+      "end": 257,
+      "startYear": 1926.96438,
+      "endYear": 1927.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 119,
+      "location": 65,
+      "members": [
+        52,
+        79
+      ],
+      "start": 249,
+      "end": 257,
+      "startYear": 1926.0,
+      "endYear": 1927.0,
+      "sourceLocation": 62
+    },
+    {
+      "id": 120,
+      "location": 32,
+      "members": [
+        68
+      ],
+      "start": 249,
+      "end": 257,
+      "startYear": 1926.0,
+      "endYear": 1927.0,
+      "sourceLocation": 250
+    },
+    {
+      "id": 121,
+      "location": 74,
+      "members": [
+        78
+      ],
+      "start": 245,
+      "end": 259,
+      "startYear": 1925,
+      "endYear": 1927.25753,
+      "sourceLocation": 36
+    },
+    {
+      "id": 122,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9
+      ],
+      "start": 257,
+      "end": 261,
+      "startYear": 1927.0,
+      "endYear": 1927.91667,
+      "sourceLocation": 2
+    },
+    {
+      "id": 123,
+      "location": 59,
+      "members": [
+        7,
+        9
+      ],
+      "start": 261,
+      "end": 262,
+      "startYear": 1927.91667,
+      "endYear": 1928.33333,
+      "sourceLocation": 2
+    },
+    {
+      "id": 124,
+      "location": 74,
+      "members": [
+        5
+      ],
+      "start": 261,
+      "end": 262,
+      "startYear": 1927.91667,
+      "endYear": 1928.33333,
+      "sourceLocation": 36
+    },
+    {
+      "id": 125,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9
+      ],
+      "start": 262,
+      "end": 264,
+      "startYear": 1928.33333,
+      "endYear": 1928.41667,
+      "sourceLocation": 2
+    },
+    {
+      "id": 126,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9,
+        117
+      ],
+      "start": 264,
+      "end": 265,
+      "startYear": 1928.41667,
+      "endYear": 1928.5,
+      "sourceLocation": 2
+    },
+    {
+      "id": 127,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9
+      ],
+      "start": 265,
+      "end": 275,
+      "startYear": 1928.5,
+      "endYear": 1930.25,
+      "sourceLocation": 2
+    },
+    {
+      "id": 128,
+      "location": 73,
+      "members": [
+        3
+      ],
+      "start": 144,
+      "end": 276,
+      "startYear": 1909.0,
+      "endYear": 1930.90685,
+      "sourceLocation": 261
+    },
+    {
+      "id": 129,
+      "location": 65,
+      "members": [
+        3
+      ],
+      "start": 276,
+      "end": 277,
+      "startYear": 1930.90685,
+      "endYear": 1930.90959,
+      "sourceLocation": 62
+    },
+    {
+      "id": 130,
+      "location": 73,
+      "members": [
+        54
+      ],
+      "start": 276,
+      "end": 277,
+      "startYear": 1930.90685,
+      "endYear": 1930.90959,
+      "sourceLocation": 261
+    },
+    {
+      "id": 131,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9,
+        53
+      ],
+      "start": 275,
+      "end": 278,
+      "startYear": 1930.25,
+      "endYear": 1931.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 132,
+      "location": 73,
+      "members": [
+        3
+      ],
+      "start": 277,
+      "end": 278,
+      "startYear": 1930.90959,
+      "endYear": 1931.0,
+      "sourceLocation": 261
+    },
+    {
+      "id": 133,
+      "location": 36,
+      "members": [
+        4
+      ],
+      "start": 242,
+      "end": 278,
+      "startYear": 1924.73699,
+      "endYear": 1931.0,
+      "sourceLocation": 345
+    },
+    {
+      "id": 134,
+      "location": 39,
+      "members": [
+        131
+      ],
+      "start": 281,
+      "end": 282,
+      "startYear": 1931.33333,
+      "endYear": 1931.41666,
+      "sourceLocation": 42
+    },
+    {
+      "id": 135,
+      "location": 59,
+      "members": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "start": 278,
+      "end": 283,
+      "startYear": 1931.0,
+      "endYear": 1931.71507,
+      "sourceLocation": 2
+    },
+    {
+      "id": 136,
+      "location": 59,
+      "members": [
+        3,
+        5,
+        7,
+        9,
+        118
+      ],
+      "start": 283,
+      "end": 285,
+      "startYear": 1931.71507,
+      "endYear": 1931.73973,
+      "sourceLocation": 2
+    },
+    {
+      "id": 137,
+      "location": 46,
+      "members": [
+        4
+      ],
+      "start": 278,
+      "end": 286,
+      "startYear": 1931.0,
+      "endYear": 1931.83333,
+      "sourceLocation": 122
+    },
+    {
+      "id": 138,
+      "location": 43,
+      "members": [
+        69
+      ],
+      "start": 278,
+      "end": 287,
+      "startYear": 1931.0,
+      "endYear": 1932.0,
+      "sourceLocation": 359
+    },
+    {
+      "id": 139,
+      "location": 69,
+      "members": [
+        132
+      ],
+      "start": 290,
+      "end": 291,
+      "startYear": 1932.83333,
+      "endYear": 1932.91666,
+      "sourceLocation": 327
+    },
+    {
+      "id": 140,
+      "location": 39,
+      "members": [
+        80
+      ],
+      "start": 298,
+      "end": 299,
+      "startYear": 1933.53699,
+      "endYear": 1933.53973,
+      "sourceLocation": 42
+    },
+    {
+      "id": 141,
+      "location": 52,
+      "members": [
+        6
+      ],
+      "start": 220,
+      "end": 301,
+      "startYear": 1921.81918,
+      "endYear": 1933.72055,
+      "sourceLocation": 429
+    },
+    {
+      "id": 142,
+      "location": 68,
+      "members": [
+        133
+      ],
+      "start": 302,
+      "end": 303,
+      "startYear": 1933.83333,
+      "endYear": 1933.91666,
+      "sourceLocation": 293
+    },
+    {
+      "id": 143,
+      "location": 57,
+      "members": [
+        81
+      ],
+      "start": 306,
+      "end": 307,
+      "startYear": 1934.41667,
+      "endYear": 1934.5,
+      "sourceLocation": 468
+    },
+    {
+      "id": 144,
+      "location": 44,
+      "members": [
+        134
+      ],
+      "start": 308,
+      "end": 309,
+      "startYear": 1934.83333,
+      "endYear": 1934.91666,
+      "sourceLocation": 721
+    },
+    {
+      "id": 145,
+      "location": 59,
+      "members": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "start": 285,
+      "end": 311,
+      "startYear": 1931.73973,
+      "endYear": 1935.20822,
+      "sourceLocation": 2
+    },
+    {
+      "id": 146,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9,
+        55
+      ],
+      "start": 311,
+      "end": 312,
+      "startYear": 1935.20822,
+      "endYear": 1935.21096,
+      "sourceLocation": 2
+    },
+    {
+      "id": 147,
+      "location": 65,
+      "members": [
+        3
+      ],
+      "start": 311,
+      "end": 312,
+      "startYear": 1935.20822,
+      "endYear": 1935.21096,
+      "sourceLocation": 62
+    },
+    {
+      "id": 148,
+      "location": 59,
+      "members": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "start": 312,
+      "end": 313,
+      "startYear": 1935.21096,
+      "endYear": 1935.25,
+      "sourceLocation": 2
+    },
+    {
+      "id": 149,
+      "location": 69,
+      "members": [
+        135
+      ],
+      "start": 314,
+      "end": 315,
+      "startYear": 1935.33333,
+      "endYear": 1935.41666,
+      "sourceLocation": 327
+    },
+    {
+      "id": 150,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9,
+        56
+      ],
+      "start": 313,
+      "end": 318,
+      "startYear": 1935.25,
+      "endYear": 1935.74521,
+      "sourceLocation": 2
+    },
+    {
+      "id": 151,
+      "location": 60,
+      "members": [
+        136
+      ],
+      "start": 319,
+      "end": 320,
+      "startYear": 1935.83333,
+      "endYear": 1935.91666,
+      "sourceLocation": 728
+    },
+    {
+      "id": 152,
+      "location": 59,
+      "members": [
+        5,
+        7,
+        9
+      ],
+      "start": 318,
+      "end": 321,
+      "startYear": 1935.74521,
+      "endYear": 1935.92603,
+      "sourceLocation": 2
+    },
+    {
+      "id": 153,
+      "location": 58,
+      "members": [
+        3
+      ],
+      "start": 313,
+      "end": 322,
+      "startYear": 1935.25,
+      "endYear": 1936.0,
+      "sourceLocation": 1
+    },
+    {
+      "id": 154,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        82
+      ],
+      "start": 321,
+      "end": 322,
+      "startYear": 1935.92603,
+      "endYear": 1936.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 155,
+      "location": 36,
+      "members": [
+        4
+      ],
+      "start": 286,
+      "end": 323,
+      "startYear": 1931.83333,
+      "endYear": 1936.13661,
+      "sourceLocation": 345
+    },
+    {
+      "id": 156,
+      "location": 36,
+      "members": [
+        4,
+        83
+      ],
+      "start": 323,
+      "end": 324,
+      "startYear": 1936.13661,
+      "endYear": 1936.13935,
+      "sourceLocation": 345
+    },
+    {
+      "id": 157,
+      "location": 57,
+      "members": [
+        84
+      ],
+      "start": 325,
+      "end": 326,
+      "startYear": 1936.33333,
+      "endYear": 1936.41666,
+      "sourceLocation": 468
+    },
+    {
+      "id": 158,
+      "location": 31,
+      "members": [
+        137
+      ],
+      "start": 325,
+      "end": 326,
+      "startYear": 1936.33333,
+      "endYear": 1936.41666,
+      "sourceLocation": 605
+    },
+    {
+      "id": 159,
+      "location": 72,
+      "members": [
+        85
+      ],
+      "start": 327,
+      "end": 328,
+      "startYear": 1936.58333,
+      "endYear": 1936.66666,
+      "sourceLocation": 255
+    },
+    {
+      "id": 160,
+      "location": 59,
+      "members": [
+        3,
+        7,
+        9,
+        82
+      ],
+      "start": 322,
+      "end": 335,
+      "startYear": 1936.0,
+      "endYear": 1937.23014,
+      "sourceLocation": 2
+    },
+    {
+      "id": 161,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 321,
+      "end": 339,
+      "startYear": 1935.92603,
+      "endYear": 1937.41667,
+      "sourceLocation": 62
+    },
+    {
+      "id": 162,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        82
+      ],
+      "start": 335,
+      "end": 340,
+      "startYear": 1937.23014,
+      "endYear": 1937.46849,
+      "sourceLocation": 2
+    },
+    {
+      "id": 163,
+      "location": 68,
+      "members": [
+        3
+      ],
+      "start": 335,
+      "end": 340,
+      "startYear": 1937.23014,
+      "endYear": 1937.46849,
+      "sourceLocation": 293
+    },
+    {
+      "id": 164,
+      "location": 39,
+      "members": [
+        138
+      ],
+      "start": 341,
+      "end": 342,
+      "startYear": 1937.58333,
+      "endYear": 1937.66666,
+      "sourceLocation": 42
+    },
+    {
+      "id": 165,
+      "location": 39,
+      "members": [
+        139
+      ],
+      "start": 347,
+      "end": 348,
+      "startYear": 1938.33333,
+      "endYear": 1938.41666,
+      "sourceLocation": 42
+    },
+    {
+      "id": 166,
+      "location": 59,
+      "members": [
+        3,
+        7,
+        9,
+        82
+      ],
+      "start": 340,
+      "end": 349,
+      "startYear": 1937.46849,
+      "endYear": 1939.01918,
+      "sourceLocation": 2
+    },
+    {
+      "id": 167,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        82
+      ],
+      "start": 349,
+      "end": 350,
+      "startYear": 1939.01918,
+      "endYear": 1939.66575,
+      "sourceLocation": 2
+    },
+    {
+      "id": 168,
+      "location": 49,
+      "members": [
+        3
+      ],
+      "start": 349,
+      "end": 350,
+      "startYear": 1939.01918,
+      "endYear": 1939.66575,
+      "sourceLocation": 300
+    },
+    {
+      "id": 169,
+      "location": 74,
+      "members": [
+        86
+      ],
+      "start": 351,
+      "end": 354,
+      "startYear": 1940,
+      "endYear": 1941.0,
+      "sourceLocation": 36
+    },
+    {
+      "id": 170,
+      "location": 31,
+      "members": [
+        140
+      ],
+      "start": 356,
+      "end": 357,
+      "startYear": 1941.33333,
+      "endYear": 1941.41666,
+      "sourceLocation": 605
+    },
+    {
+      "id": 171,
+      "location": 68,
+      "members": [
+        141
+      ],
+      "start": 358,
+      "end": 359,
+      "startYear": 1941.41667,
+      "endYear": 1941.5,
+      "sourceLocation": 293
+    },
+    {
+      "id": 172,
+      "location": 70,
+      "members": [
+        88
+      ],
+      "start": 360,
+      "end": 361,
+      "startYear": 1941.66667,
+      "endYear": 1941.89863,
+      "sourceLocation": 119
+    },
+    {
+      "id": 173,
+      "location": 42,
+      "members": [
+        87
+      ],
+      "start": 355,
+      "end": 363,
+      "startYear": 1941.25,
+      "endYear": 1942.25,
+      "sourceLocation": 492
+    },
+    {
+      "id": 174,
+      "location": 46,
+      "members": [
+        89
+      ],
+      "start": 366,
+      "end": 367,
+      "startYear": 1943.19178,
+      "endYear": 1943.27511,
+      "sourceLocation": 122
+    },
+    {
+      "id": 175,
+      "location": 72,
+      "members": [
+        5
+      ],
+      "start": 339,
+      "end": 369,
+      "startYear": 1937.41667,
+      "endYear": 1944.0,
+      "sourceLocation": 255
+    },
+    {
+      "id": 176,
+      "location": 36,
+      "members": [
+        4
+      ],
+      "start": 324,
+      "end": 369,
+      "startYear": 1936.13935,
+      "endYear": 1944.0,
+      "sourceLocation": 345
+    },
+    {
+      "id": 177,
+      "location": 36,
+      "members": [
+        142
+      ],
+      "start": 370,
+      "end": 371,
+      "startYear": 1944.37158,
+      "endYear": 1944.37432,
+      "sourceLocation": 345
+    },
+    {
+      "id": 178,
+      "location": 72,
+      "members": [
+        143
+      ],
+      "start": 372,
+      "end": 373,
+      "startYear": 1944.65027,
+      "endYear": 1944.65301,
+      "sourceLocation": 255
+    },
+    {
+      "id": 179,
+      "location": 59,
+      "members": [
+        3,
+        7,
+        9,
+        82
+      ],
+      "start": 350,
+      "end": 376,
+      "startYear": 1939.66575,
+      "endYear": 1945,
+      "sourceLocation": 2
+    },
+    {
+      "id": 180,
+      "location": 74,
+      "members": [
+        4
+      ],
+      "start": 369,
+      "end": 376,
+      "startYear": 1944.0,
+      "endYear": 1945,
+      "sourceLocation": 36
+    },
+    {
+      "id": 181,
+      "location": 59,
+      "members": [
+        3,
+        7,
+        82,
+        144
+      ],
+      "start": 376,
+      "end": 378,
+      "startYear": 1945,
+      "endYear": 1945.09315,
+      "sourceLocation": 2
+    },
+    {
+      "id": 182,
+      "location": 68,
+      "members": [
+        9
+      ],
+      "start": 376,
+      "end": 378,
+      "startYear": 1945,
+      "endYear": 1945.09315,
+      "sourceLocation": 293
+    },
+    {
+      "id": 183,
+      "location": 36,
+      "members": [
+        145
+      ],
+      "start": 379,
+      "end": 381,
+      "startYear": 1945.09863,
+      "endYear": 1945.11233,
+      "sourceLocation": 345
+    },
+    {
+      "id": 184,
+      "location": 68,
+      "members": [
+        146
+      ],
+      "start": 382,
+      "end": 383,
+      "startYear": 1945.18356,
+      "endYear": 1945.1863,
+      "sourceLocation": 293
+    },
+    {
+      "id": 185,
+      "location": 59,
+      "members": [
+        3,
+        7,
+        9,
+        82
+      ],
+      "start": 378,
+      "end": 384,
+      "startYear": 1945.09315,
+      "endYear": 1945.24932,
+      "sourceLocation": 2
+    },
+    {
+      "id": 186,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        82
+      ],
+      "start": 384,
+      "end": 385,
+      "startYear": 1945.24932,
+      "endYear": 1945.25,
+      "sourceLocation": 2
+    },
+    {
+      "id": 187,
+      "location": 59,
+      "members": [
+        7,
+        9
+      ],
+      "start": 385,
+      "end": 387,
+      "startYear": 1945.25,
+      "endYear": 1945.33333,
+      "sourceLocation": 2
+    },
+    {
+      "id": 188,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 369,
+      "end": 387,
+      "startYear": 1944.0,
+      "endYear": 1945.33333,
+      "sourceLocation": 62
+    },
+    {
+      "id": 189,
+      "location": 75,
+      "members": [
+        90
+      ],
+      "start": 385,
+      "end": 389,
+      "startYear": 1945.25,
+      "endYear": 1945.39726,
+      "sourceLocation": 503
+    },
+    {
+      "id": 190,
+      "location": 72,
+      "members": [
+        148
+      ],
+      "start": 390,
+      "end": 391,
+      "startYear": 1945.44384,
+      "endYear": 1945.45205,
+      "sourceLocation": 255
+    },
+    {
+      "id": 191,
+      "location": 49,
+      "members": [
+        3
+      ],
+      "start": 384,
+      "end": 392,
+      "startYear": 1945.24932,
+      "endYear": 1945.5,
+      "sourceLocation": 300
+    },
+    {
+      "id": 192,
+      "location": 59,
+      "members": [
+        7,
+        147
+      ],
+      "start": 387,
+      "end": 393,
+      "startYear": 1945.33333,
+      "endYear": 1945.60548,
+      "sourceLocation": 2
+    },
+    {
+      "id": 193,
+      "location": 65,
+      "members": [
+        5,
+        9
+      ],
+      "start": 387,
+      "end": 393,
+      "startYear": 1945.33333,
+      "endYear": 1945.60548,
+      "sourceLocation": 62
+    },
+    {
+      "id": 194,
+      "location": 59,
+      "members": [
+        7,
+        9
+      ],
+      "start": 393,
+      "end": 394,
+      "startYear": 1945.60548,
+      "endYear": 1945.66667,
+      "sourceLocation": 2
+    },
+    {
+      "id": 195,
+      "location": 51,
+      "members": [
+        4
+      ],
+      "start": 376,
+      "end": 395,
+      "startYear": 1945,
+      "endYear": 1946.0,
+      "sourceLocation": 53
+    },
+    {
+      "id": 196,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 393,
+      "end": 396,
+      "startYear": 1945.60548,
+      "endYear": 1946.07123,
+      "sourceLocation": 62
+    },
+    {
+      "id": 197,
+      "location": 65,
+      "members": [
+        5,
+        149
+      ],
+      "start": 396,
+      "end": 397,
+      "startYear": 1946.07123,
+      "endYear": 1946.07397,
+      "sourceLocation": 62
+    },
+    {
+      "id": 198,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        91
+      ],
+      "start": 394,
+      "end": 399,
+      "startYear": 1945.66667,
+      "endYear": 1946.86849,
+      "sourceLocation": 2
+    },
+    {
+      "id": 199,
+      "location": 73,
+      "members": [
+        3
+      ],
+      "start": 392,
+      "end": 399,
+      "startYear": 1945.5,
+      "endYear": 1946.86849,
+      "sourceLocation": 261
+    },
+    {
+      "id": 200,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 397,
+      "end": 403,
+      "startYear": 1946.07397,
+      "endYear": 1947.13973,
+      "sourceLocation": 62
+    },
+    {
+      "id": 201,
+      "location": 74,
+      "members": [
+        57
+      ],
+      "start": 402,
+      "end": 404,
+      "startYear": 1947.08333,
+      "endYear": 1947.1726,
+      "sourceLocation": 36
+    },
+    {
+      "id": 202,
+      "location": 59,
+      "members": [
+        3,
+        7,
+        9,
+        91
+      ],
+      "start": 399,
+      "end": 409,
+      "startYear": 1946.86849,
+      "endYear": 1948.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 203,
+      "location": 65,
+      "members": [
+        5,
+        58
+      ],
+      "start": 403,
+      "end": 409,
+      "startYear": 1947.13973,
+      "endYear": 1948.0,
+      "sourceLocation": 62
+    },
+    {
+      "id": 204,
+      "location": 35,
+      "members": [
+        4
+      ],
+      "start": 395,
+      "end": 412,
+      "startYear": 1946.0,
+      "endYear": 1949.03,
+      "sourceLocation": 50
+    },
+    {
+      "id": 205,
+      "location": 46,
+      "members": [
+        150
+      ],
+      "start": 414,
+      "end": 415,
+      "startYear": 1949.75,
+      "endYear": 1949.83333,
+      "sourceLocation": 122
+    },
+    {
+      "id": 206,
+      "location": 54,
+      "members": [
+        92
+      ],
+      "start": 415,
+      "end": 416,
+      "startYear": 1949.83333,
+      "endYear": 1949.91666,
+      "sourceLocation": 207
+    },
+    {
+      "id": 207,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        91
+      ],
+      "start": 409,
+      "end": 417,
+      "startYear": 1948.0,
+      "endYear": 1950,
+      "sourceLocation": 2
+    },
+    {
+      "id": 208,
+      "location": 35,
+      "members": [
+        4,
+        8
+      ],
+      "start": 412,
+      "end": 417,
+      "startYear": 1949.03,
+      "endYear": 1950,
+      "sourceLocation": 50
+    },
+    {
+      "id": 209,
+      "location": 54,
+      "members": [
+        93
+      ],
+      "start": 418,
+      "end": 419,
+      "startYear": 1950.25,
+      "endYear": 1950.33333,
+      "sourceLocation": 207
+    },
+    {
+      "id": 210,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 409,
+      "end": 420,
+      "startYear": 1948.0,
+      "endYear": 1950.5,
+      "sourceLocation": 62
+    },
+    {
+      "id": 211,
+      "location": 65,
+      "members": [
+        5,
+        151
+      ],
+      "start": 420,
+      "end": 422,
+      "startYear": 1950.5,
+      "endYear": 1950.58333,
+      "sourceLocation": 62
+    },
+    {
+      "id": 212,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 422,
+      "end": 424,
+      "startYear": 1950.58333,
+      "endYear": 1951.98082,
+      "sourceLocation": 62
+    },
+    {
+      "id": 213,
+      "location": 6,
+      "members": [
+        153
+      ],
+      "start": 425,
+      "end": 426,
+      "startYear": 1952.16667,
+      "endYear": 1952.25,
+      "sourceLocation": 791
+    },
+    {
+      "id": 214,
+      "location": 65,
+      "members": [
+        5,
+        152
+      ],
+      "start": 424,
+      "end": 427,
+      "startYear": 1951.98082,
+      "endYear": 1952.35519,
+      "sourceLocation": 62
+    },
+    {
+      "id": 215,
+      "location": 45,
+      "members": [
+        94
+      ],
+      "start": 428,
+      "end": 429,
+      "startYear": 1952.75,
+      "endYear": 1952.83333,
+      "sourceLocation": 88
+    },
+    {
+      "id": 216,
+      "location": 31,
+      "members": [
+        154
+      ],
+      "start": 430,
+      "end": 431,
+      "startYear": 1953.16667,
+      "endYear": 1953.25,
+      "sourceLocation": 605
+    },
+    {
+      "id": 217,
+      "location": 31,
+      "members": [
+        155
+      ],
+      "start": 432,
+      "end": 433,
+      "startYear": 1953.64932,
+      "endYear": 1953.66667,
+      "sourceLocation": 605
+    },
+    {
+      "id": 218,
+      "location": 74,
+      "members": [
+        4
+      ],
+      "start": 417,
+      "end": 434,
+      "startYear": 1950,
+      "endYear": 1954.0,
+      "sourceLocation": 36
+    },
+    {
+      "id": 219,
+      "location": 35,
+      "members": [
+        8
+      ],
+      "start": 417,
+      "end": 434,
+      "startYear": 1950,
+      "endYear": 1954.0,
+      "sourceLocation": 50
+    },
+    {
+      "id": 220,
+      "location": 68,
+      "members": [
+        156
+      ],
+      "start": 435,
+      "end": 436,
+      "startYear": 1954.75,
+      "endYear": 1954.83333,
+      "sourceLocation": 293
+    },
+    {
+      "id": 221,
+      "location": 35,
+      "members": [
+        4,
+        8
+      ],
+      "start": 434,
+      "end": 438,
+      "startYear": 1954.0,
+      "endYear": 1955.83333,
+      "sourceLocation": 50
+    },
+    {
+      "id": 222,
+      "location": 35,
+      "members": [
+        4,
+        8,
+        157
+      ],
+      "start": 438,
+      "end": 439,
+      "startYear": 1955.83333,
+      "endYear": 1955.91666,
+      "sourceLocation": 50
+    },
+    {
+      "id": 223,
+      "location": 74,
+      "members": [
+        70
+      ],
+      "start": 434,
+      "end": 440,
+      "startYear": 1954.0,
+      "endYear": 1956.0,
+      "sourceLocation": 36
+    },
+    {
+      "id": 224,
+      "location": 35,
+      "members": [
+        4,
+        8
+      ],
+      "start": 439,
+      "end": 440,
+      "startYear": 1955.91666,
+      "endYear": 1956.0,
+      "sourceLocation": 50
+    },
+    {
+      "id": 225,
+      "location": 72,
+      "members": [
+        158
+      ],
+      "start": 441,
+      "end": 442,
+      "startYear": 1956.53825,
+      "endYear": 1956.54099,
+      "sourceLocation": 255
+    },
+    {
+      "id": 226,
+      "location": 74,
+      "members": [
+        4
+      ],
+      "start": 440,
+      "end": 443,
+      "startYear": 1956.0,
+      "endYear": 1956.56557,
+      "sourceLocation": 36
+    },
+    {
+      "id": 227,
+      "location": 74,
+      "members": [
+        4,
+        159
+      ],
+      "start": 443,
+      "end": 444,
+      "startYear": 1956.56557,
+      "endYear": 1956.56831,
+      "sourceLocation": 36
+    },
+    {
+      "id": 228,
+      "location": 7,
+      "members": [
+        95
+      ],
+      "start": 445,
+      "end": 446,
+      "startYear": 1957.21918,
+      "endYear": 1957.33333,
+      "sourceLocation": 104
+    },
+    {
+      "id": 229,
+      "location": 20,
+      "members": [
+        160
+      ],
+      "start": 447,
+      "end": 448,
+      "startYear": 1957.5,
+      "endYear": 1957.87123,
+      "sourceLocation": 804
+    },
+    {
+      "id": 230,
+      "location": 29,
+      "members": [
+        161
+      ],
+      "start": 449,
+      "end": 450,
+      "startYear": 1958.0,
+      "endYear": 1958.08333,
+      "sourceLocation": 809
+    },
+    {
+      "id": 231,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 427,
+      "end": 451,
+      "startYear": 1952.35519,
+      "endYear": 1958.41667,
+      "sourceLocation": 62
+    },
+    {
+      "id": 232,
+      "location": 65,
+      "members": [
+        5,
+        162
+      ],
+      "start": 451,
+      "end": 452,
+      "startYear": 1958.41667,
+      "endYear": 1958.5,
+      "sourceLocation": 62
+    },
+    {
+      "id": 233,
+      "location": 61,
+      "members": [
+        96
+      ],
+      "start": 451,
+      "end": 452,
+      "startYear": 1958.41667,
+      "endYear": 1958.5,
+      "sourceLocation": 523
+    },
+    {
+      "id": 234,
+      "location": 59,
+      "members": [
+        7,
+        9
+      ],
+      "start": 417,
+      "end": 453,
+      "startYear": 1950,
+      "endYear": 1958.83333,
+      "sourceLocation": 2
+    },
+    {
+      "id": 235,
+      "location": 49,
+      "members": [
+        163
+      ],
+      "start": 454,
+      "end": 455,
+      "startYear": 1959.0,
+      "endYear": 1959.08333,
+      "sourceLocation": 300
+    },
+    {
+      "id": 236,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        97
+      ],
+      "start": 453,
+      "end": 456,
+      "startYear": 1958.83333,
+      "endYear": 1959.25,
+      "sourceLocation": 2
+    },
+    {
+      "id": 237,
+      "location": 26,
+      "members": [
+        98
+      ],
+      "start": 458,
+      "end": 459,
+      "startYear": 1959.5,
+      "endYear": 1959.58333,
+      "sourceLocation": 528
+    },
+    {
+      "id": 238,
+      "location": 74,
+      "members": [
+        4
+      ],
+      "start": 444,
+      "end": 464,
+      "startYear": 1956.56831,
+      "endYear": 1960.58333,
+      "sourceLocation": 36
+    },
+    {
+      "id": 239,
+      "location": 15,
+      "members": [
+        99
+      ],
+      "start": 463,
+      "end": 464,
+      "startYear": 1960.33333,
+      "endYear": 1960.58333,
+      "sourceLocation": 534
+    },
+    {
+      "id": 240,
+      "location": 74,
+      "members": [
+        4,
+        164
+      ],
+      "start": 464,
+      "end": 465,
+      "startYear": 1960.58333,
+      "endYear": 1960.66666,
+      "sourceLocation": 36
+    },
+    {
+      "id": 241,
+      "location": 35,
+      "members": [
+        8
+      ],
+      "start": 440,
+      "end": 467,
+      "startYear": 1956.0,
+      "endYear": 1961.0,
+      "sourceLocation": 50
+    },
+    {
+      "id": 242,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 452,
+      "end": 467,
+      "startYear": 1958.5,
+      "endYear": 1961.0,
+      "sourceLocation": 62
+    },
+    {
+      "id": 243,
+      "location": 36,
+      "members": [
+        122
+      ],
+      "start": 437,
+      "end": 467,
+      "startYear": 1955,
+      "endYear": 1961.0,
+      "sourceLocation": 345
+    },
+    {
+      "id": 244,
+      "location": 12,
+      "members": [
+        165
+      ],
+      "start": 466,
+      "end": 468,
+      "startYear": 1960.83333,
+      "endYear": 1961.05205,
+      "sourceLocation": 560
+    },
+    {
+      "id": 245,
+      "location": 12,
+      "members": [
+        166
+      ],
+      "start": 469,
+      "end": 470,
+      "startYear": 1961.66667,
+      "endYear": 1961.75,
+      "sourceLocation": 560
+    },
+    {
+      "id": 246,
+      "location": 35,
+      "members": [
+        5
+      ],
+      "start": 467,
+      "end": 472,
+      "startYear": 1961.0,
+      "endYear": 1962.0,
+      "sourceLocation": 50
+    },
+    {
+      "id": 247,
+      "location": 64,
+      "members": [
+        167
+      ],
+      "start": 471,
+      "end": 472,
+      "startYear": 1961.91667,
+      "endYear": 1962.0,
+      "sourceLocation": 831
+    },
+    {
+      "id": 248,
+      "location": 59,
+      "members": [
+        7,
+        9
+      ],
+      "start": 456,
+      "end": 473,
+      "startYear": 1959.25,
+      "endYear": 1962.08333,
+      "sourceLocation": 2
+    },
+    {
+      "id": 249,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        100
+      ],
+      "start": 473,
+      "end": 474,
+      "startYear": 1962.08333,
+      "endYear": 1962.16666,
+      "sourceLocation": 2
+    },
+    {
+      "id": 250,
+      "location": 59,
+      "members": [
+        7,
+        9
+      ],
+      "start": 474,
+      "end": 475,
+      "startYear": 1962.16666,
+      "endYear": 1963.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 251,
+      "location": 74,
+      "members": [
+        4
+      ],
+      "start": 465,
+      "end": 475,
+      "startYear": 1960.66666,
+      "endYear": 1963.0,
+      "sourceLocation": 36
+    },
+    {
+      "id": 252,
+      "location": 74,
+      "members": [
+        71
+      ],
+      "start": 475,
+      "end": 476,
+      "startYear": 1963.0,
+      "endYear": 1963.32877,
+      "sourceLocation": 36
+    },
+    {
+      "id": 253,
+      "location": 74,
+      "members": [
+        71,
+        101
+      ],
+      "start": 476,
+      "end": 477,
+      "startYear": 1963.32877,
+      "endYear": 1963.33151,
+      "sourceLocation": 36
+    },
+    {
+      "id": 254,
+      "location": 62,
+      "members": [
+        168
+      ],
+      "start": 478,
+      "end": 479,
+      "startYear": 1963.58333,
+      "endYear": 1963.66666,
+      "sourceLocation": 835
+    },
+    {
+      "id": 255,
+      "location": 59,
+      "members": [
+        4,
+        7,
+        9
+      ],
+      "start": 475,
+      "end": 480,
+      "startYear": 1963.0,
+      "endYear": 1964.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 256,
+      "location": 74,
+      "members": [
+        71
+      ],
+      "start": 477,
+      "end": 480,
+      "startYear": 1963.33151,
+      "endYear": 1964.0,
+      "sourceLocation": 36
+    },
+    {
+      "id": 257,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 472,
+      "end": 480,
+      "startYear": 1962.0,
+      "endYear": 1964.0,
+      "sourceLocation": 62
+    },
+    {
+      "id": 258,
+      "location": 11,
+      "members": [
+        102
+      ],
+      "start": 481,
+      "end": 482,
+      "startYear": 1964.41667,
+      "endYear": 1964.58333,
+      "sourceLocation": 541
+    },
+    {
+      "id": 259,
+      "location": 74,
+      "members": [
+        169
+      ],
+      "start": 482,
+      "end": 483,
+      "startYear": 1964.58333,
+      "endYear": 1964.66666,
+      "sourceLocation": 36
+    },
+    {
+      "id": 260,
+      "location": 59,
+      "members": [
+        7,
+        9
+      ],
+      "start": 480,
+      "end": 484,
+      "startYear": 1964.0,
+      "endYear": 1965,
+      "sourceLocation": 2
+    },
+    {
+      "id": 261,
+      "location": 48,
+      "members": [
+        170
+      ],
+      "start": 485,
+      "end": 487,
+      "startYear": 1965.15342,
+      "endYear": 1965.23675,
+      "sourceLocation": 225
+    },
+    {
+      "id": 262,
+      "location": 3,
+      "members": [
+        171
+      ],
+      "start": 486,
+      "end": 488,
+      "startYear": 1965.16667,
+      "endYear": 1965.25,
+      "sourceLocation": 844
+    },
+    {
+      "id": 263,
+      "location": 59,
+      "members": [
+        7,
+        9,
+        73
+      ],
+      "start": 484,
+      "end": 489,
+      "startYear": 1965,
+      "endYear": 1965.56986,
+      "sourceLocation": 2
+    },
+    {
+      "id": 264,
+      "location": 59,
+      "members": [
+        9,
+        73
+      ],
+      "start": 489,
+      "end": 490,
+      "startYear": 1965.56986,
+      "endYear": 1965.57534,
+      "sourceLocation": 2
+    },
+    {
+      "id": 265,
+      "location": 35,
+      "members": [
+        72
+      ],
+      "start": 484,
+      "end": 490,
+      "startYear": 1965,
+      "endYear": 1965.57534,
+      "sourceLocation": 50
+    },
+    {
+      "id": 266,
+      "location": 65,
+      "members": [
+        4,
+        5
+      ],
+      "start": 480,
+      "end": 490,
+      "startYear": 1964.0,
+      "endYear": 1965.57534,
+      "sourceLocation": 62
+    },
+    {
+      "id": 267,
+      "location": 23,
+      "members": [
+        172
+      ],
+      "start": 491,
+      "end": 492,
+      "startYear": 1965.66667,
+      "endYear": 1965.83333,
+      "sourceLocation": 847
+    },
+    {
+      "id": 268,
+      "location": 59,
+      "members": [
+        9
+      ],
+      "start": 490,
+      "end": 493,
+      "startYear": 1965.57534,
+      "endYear": 1966.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 269,
+      "location": 59,
+      "members": [
+        9,
+        103
+      ],
+      "start": 493,
+      "end": 494,
+      "startYear": 1966.0,
+      "endYear": 1966.16667,
+      "sourceLocation": 2
+    },
+    {
+      "id": 270,
+      "location": 48,
+      "members": [
+        173
+      ],
+      "start": 495,
+      "end": 496,
+      "startYear": 1966.41667,
+      "endYear": 1966.5,
+      "sourceLocation": 225
+    },
+    {
+      "id": 271,
+      "location": 48,
+      "members": [
+        176
+      ],
+      "start": 498,
+      "end": 499,
+      "startYear": 1966.64932,
+      "endYear": 1966.65206,
+      "sourceLocation": 225
+    },
+    {
+      "id": 272,
+      "location": 63,
+      "members": [
+        175
+      ],
+      "start": 497,
+      "end": 500,
+      "startYear": 1966.58333,
+      "endYear": 1966.66666,
+      "sourceLocation": 70
+    },
+    {
+      "id": 273,
+      "location": 54,
+      "members": [
+        174
+      ],
+      "start": 497,
+      "end": 500,
+      "startYear": 1966.58333,
+      "endYear": 1966.66666,
+      "sourceLocation": 207
+    },
+    {
+      "id": 274,
+      "location": 74,
+      "members": [
+        177
+      ],
+      "start": 502,
+      "end": 503,
+      "startYear": 1967.29589,
+      "endYear": 1967.4,
+      "sourceLocation": 36
+    },
+    {
+      "id": 275,
+      "location": 38,
+      "members": [
+        178
+      ],
+      "start": 504,
+      "end": 505,
+      "startYear": 1967.49863,
+      "endYear": 1967.51507,
+      "sourceLocation": 545
+    },
+    {
+      "id": 276,
+      "location": 9,
+      "members": [
+        179
+      ],
+      "start": 506,
+      "end": 507,
+      "startYear": 1967.73151,
+      "endYear": 1967.75,
+      "sourceLocation": 867
+    },
+    {
+      "id": 277,
+      "location": 38,
+      "members": [
+        104
+      ],
+      "start": 508,
+      "end": 509,
+      "startYear": 1967.91667,
+      "endYear": 1967.94247,
+      "sourceLocation": 545
+    },
+    {
+      "id": 278,
+      "location": 59,
+      "members": [
+        9
+      ],
+      "start": 494,
+      "end": 510,
+      "startYear": 1966.16667,
+      "endYear": 1968.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 279,
+      "location": 36,
+      "members": [
+        8
+      ],
+      "start": 467,
+      "end": 510,
+      "startYear": 1961.0,
+      "endYear": 1968.0,
+      "sourceLocation": 345
+    },
+    {
+      "id": 280,
+      "location": 74,
+      "members": [
+        180
+      ],
+      "start": 511,
+      "end": 512,
+      "startYear": 1968.16393,
+      "endYear": 1968.2459,
+      "sourceLocation": 36
+    },
+    {
+      "id": 281,
+      "location": 17,
+      "members": [
+        105
+      ],
+      "start": 515,
+      "end": 516,
+      "startYear": 1968.92077,
+      "endYear": 1969.0041,
+      "sourceLocation": 550
+    },
+    {
+      "id": 282,
+      "location": 21,
+      "members": [
+        106
+      ],
+      "start": 517,
+      "end": 518,
+      "startYear": 1969.16667,
+      "endYear": 1969.41667,
+      "sourceLocation": 556
+    },
+    {
+      "id": 283,
+      "location": 35,
+      "members": [
+        181
+      ],
+      "start": 518,
+      "end": 519,
+      "startYear": 1969.41667,
+      "endYear": 1969.5,
+      "sourceLocation": 50
+    },
+    {
+      "id": 284,
+      "location": 12,
+      "members": [
+        107
+      ],
+      "start": 520,
+      "end": 521,
+      "startYear": 1969.66667,
+      "endYear": 1969.75,
+      "sourceLocation": 560
+    },
+    {
+      "id": 285,
+      "location": 74,
+      "members": [
+        182
+      ],
+      "start": 526,
+      "end": 528,
+      "startYear": 1970.33333,
+      "endYear": 1970.41666,
+      "sourceLocation": 36
+    },
+    {
+      "id": 286,
+      "location": 72,
+      "members": [
+        108
+      ],
+      "start": 527,
+      "end": 530,
+      "startYear": 1970.36164,
+      "endYear": 1970.44497,
+      "sourceLocation": 255
+    },
+    {
+      "id": 287,
+      "location": 40,
+      "members": [
+        110
+      ],
+      "start": 531,
+      "end": 532,
+      "startYear": 1970.45205,
+      "endYear": 1970.46301,
+      "sourceLocation": 572
+    },
+    {
+      "id": 288,
+      "location": 18,
+      "members": [
+        109
+      ],
+      "start": 529,
+      "end": 533,
+      "startYear": 1970.41667,
+      "endYear": 1970.49863,
+      "sourceLocation": 568
+    },
+    {
+      "id": 289,
+      "location": 74,
+      "members": [
+        183
+      ],
+      "start": 529,
+      "end": 534,
+      "startYear": 1970.41667,
+      "endYear": 1970.5,
+      "sourceLocation": 36
+    },
+    {
+      "id": 290,
+      "location": 74,
+      "members": [
+        184
+      ],
+      "start": 535,
+      "end": 536,
+      "startYear": 1970.58333,
+      "endYear": 1970.66666,
+      "sourceLocation": 36
+    },
+    {
+      "id": 291,
+      "location": 59,
+      "members": [
+        8,
+        9
+      ],
+      "start": 510,
+      "end": 538,
+      "startYear": 1968.0,
+      "endYear": 1970.89863,
+      "sourceLocation": 2
+    },
+    {
+      "id": 292,
+      "location": 48,
+      "members": [
+        111
+      ],
+      "start": 542,
+      "end": 543,
+      "startYear": 1972.05464,
+      "endYear": 1972.05738,
+      "sourceLocation": 225
+    },
+    {
+      "id": 293,
+      "location": 65,
+      "members": [
+        5
+      ],
+      "start": 490,
+      "end": 544,
+      "startYear": 1965.57534,
+      "endYear": 1972.28962,
+      "sourceLocation": 62
+    },
+    {
+      "id": 294,
+      "location": 59,
+      "members": [
+        8
+      ],
+      "start": 538,
+      "end": 552,
+      "startYear": 1970.89863,
+      "endYear": 1982.0,
+      "sourceLocation": 2
+    },
+    {
+      "id": 295,
+      "location": 0,
+      "members": [
+        123
+      ],
+      "start": 553,
+      "end": 554,
+      "startYear": 1983.5,
+      "endYear": 1983.58333,
+      "sourceLocation": 676
+    },
+    {
+      "id": 296,
+      "location": 39,
+      "members": [
+        8
+      ],
+      "start": 552,
+      "end": 556,
+      "startYear": 1982.0,
+      "endYear": 1986.75,
+      "sourceLocation": 42
+    },
+    {
+      "id": 297,
+      "location": 30,
+      "members": [
+        126
+      ],
+      "start": 556,
+      "end": 557,
+      "startYear": 1986.75,
+      "endYear": 1990,
+      "sourceLocation": 97
+    },
+    {
+      "id": 298,
+      "location": 2,
+      "members": [
+        8
+      ],
+      "start": 556,
+      "end": 557,
+      "startYear": 1986.75,
+      "endYear": 1990,
+      "sourceLocation": 103
+    },
+    {
+      "id": 299,
+      "location": 13,
+      "members": [
+        125
+      ],
+      "start": 556,
+      "end": 557,
+      "startYear": 1986.75,
+      "endYear": 1990,
+      "sourceLocation": 675
+    },
+    {
+      "id": 300,
+      "location": 4,
+      "members": [
+        124
+      ],
+      "start": 556,
+      "end": 557,
+      "startYear": 1986.75,
+      "endYear": 1990,
+      "sourceLocation": 680
+    },
+    {
+      "id": 301,
+      "location": 58,
+      "members": [
+        8
+      ],
+      "start": 557,
+      "end": 558,
+      "startYear": 1990,
+      "endYear": 1991.0,
+      "sourceLocation": 1
+    },
+    {
+      "id": 302,
+      "location": 19,
+      "members": [
+        8
+      ],
+      "start": 558,
+      "end": 560,
+      "startYear": 1991.0,
+      "endYear": 1993.0,
+      "sourceLocation": 681
+    },
+    {
+      "id": 303,
+      "location": 1,
+      "members": [
+        8
+      ],
+      "start": 560,
+      "end": 561,
+      "startYear": 1993.0,
+      "endYear": 1995,
+      "sourceLocation": 555
+    },
+    {
+      "id": 304,
+      "location": 21,
+      "members": [
+        8
+      ],
+      "start": 561,
+      "end": 562,
+      "startYear": 1995,
+      "endYear": 1995.33333,
+      "sourceLocation": 556
+    },
+    {
+      "id": 305,
+      "location": 28,
+      "members": [
+        127
+      ],
+      "start": 560,
+      "end": 562,
+      "startYear": 1993.0,
+      "endYear": 1995.33333,
+      "sourceLocation": 685
+    },
+    {
+      "id": 306,
+      "location": 10,
+      "members": [
+        129
+      ],
+      "start": 565,
+      "end": 566,
+      "startYear": 2009.12329,
+      "endYear": 2009.12603,
+      "sourceLocation": 694
+    },
+    {
+      "id": 307,
+      "location": 67,
+      "members": [
+        130
+      ],
+      "start": 569,
+      "end": 570,
+      "startYear": 2015.90685,
+      "endYear": 2015.90959,
+      "sourceLocation": 698
+    },
+    {
+      "id": 308,
+      "location": 58,
+      "members": [
+        8
+      ],
+      "start": 562,
+      "end": 573,
+      "startYear": 1995.33333,
+      "endYear": 2026.87,
+      "sourceLocation": 1
+    },
+    {
+      "id": 309,
+      "location": 28,
+      "members": [
+        128
+      ],
+      "start": 564,
+      "end": 573,
+      "startYear": 2005,
+      "endYear": 2026.87,
+      "sourceLocation": 685
     }
   ],
   "events": [
     {
+      "id": "event_1_0",
       "character": 0,
-      "year": 1866,
-      "title": "西洋事情"
+      "year": 1905.0,
+      "title": "吾輩は猫である",
+      "type": "work",
+      "description": "『ホトトギス』に発表。"
     },
     {
+      "id": "event_1_1",
       "character": 0,
-      "year": 1872,
-      "title": "学問のすゝめ"
+      "year": 1905.0,
+      "title": "倫敦塔",
+      "type": "work",
+      "description": "『帝国文学』に発表。"
     },
     {
+      "id": "event_1_2",
       "character": 0,
-      "year": 1875,
-      "title": "文明論之概略"
+      "year": 1906.25,
+      "title": "坊っちやん",
+      "type": "work",
+      "description": "『ホトトギス』に発表。"
     },
     {
+      "id": "event_1_3",
       "character": 0,
-      "year": 1899,
-      "title": "福翁自伝"
+      "year": 1906.66667,
+      "title": "草枕",
+      "type": "work",
+      "description": "『新小説』に発表。"
     },
     {
+      "id": "event_1_4",
+      "character": 0,
+      "year": 1906.75,
+      "title": "二百十日",
+      "type": "work",
+      "description": "『中央公論』に発表。"
+    },
+    {
+      "id": "event_1_5",
+      "character": 0,
+      "year": 1907.0,
+      "title": "野分",
+      "type": "work",
+      "description": "『ホトトギス』に発表。"
+    },
+    {
+      "id": "event_1_6",
+      "character": 0,
+      "year": 1907.41667,
+      "title": "虞美人草",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_7",
+      "character": 0,
+      "year": 1908.0,
+      "title": "坑夫",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_8",
+      "character": 0,
+      "year": 1908.66667,
+      "title": "三四郎",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_9",
+      "character": 0,
+      "year": 1909.41667,
+      "title": "それから",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_10",
+      "character": 0,
+      "year": 1910.16667,
+      "title": "門",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_11",
+      "character": 0,
+      "year": 1912.0,
+      "title": "彼岸過迄",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_12",
+      "character": 0,
+      "year": 1912.91667,
+      "title": "行人",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_13",
+      "character": 0,
+      "year": 1914.25,
+      "title": "こゝろ",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_1_14",
+      "character": 0,
+      "year": 1915.41667,
+      "title": "道草",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_2_0",
       "character": 1,
-      "year": 1884,
-      "title": "自由太刀余波鋭鋒"
+      "year": 1889.58333,
+      "title": "於母影",
+      "type": "work",
+      "description": "『国民之友』夏期文芸付録に発表。"
     },
     {
+      "id": "event_2_1",
       "character": 1,
-      "year": 1885,
-      "title": "小説神髄"
+      "year": 1890.0,
+      "title": "舞姫",
+      "type": "work",
+      "description": "『国民之友』に発表。"
     },
     {
+      "id": "event_2_2",
       "character": 1,
-      "year": 1885,
-      "title": "当世書生気質"
+      "year": 1890.58333,
+      "title": "うたかたの記",
+      "type": "work",
+      "description": "『しがらみ草紙』に発表。"
     },
     {
+      "id": "event_2_3",
       "character": 1,
-      "year": 1894,
-      "title": "桐一葉"
+      "year": 1891.07397,
+      "title": "文づかひ",
+      "type": "work",
+      "description": "「新著百種」12号に発表。"
     },
     {
+      "id": "event_2_4",
       "character": 1,
-      "year": 1933,
-      "title": "新修シェークスピア全集"
+      "year": 1892.0,
+      "title": "即興詩人",
+      "type": "work",
+      "description": "断続的に発表。"
     },
     {
+      "id": "event_2_5",
+      "character": 1,
+      "year": 1909.16667,
+      "title": "半日",
+      "type": "work",
+      "description": "『スバル』に発表。"
+    },
+    {
+      "id": "event_2_6",
+      "character": 1,
+      "year": 1909.5,
+      "title": "ヰタ・セクスアリス",
+      "type": "work",
+      "description": "『スバル』に発表。"
+    },
+    {
+      "id": "event_2_7",
+      "character": 1,
+      "year": 1910.16667,
+      "title": "青年",
+      "type": "work",
+      "description": "『スバル』に連載。"
+    },
+    {
+      "id": "event_2_8",
+      "character": 1,
+      "year": 1911.66667,
+      "title": "雁",
+      "type": "work",
+      "description": "『スバル』に連載。"
+    },
+    {
+      "id": "event_2_9",
+      "character": 1,
+      "year": 1912.75,
+      "title": "興津弥五右衛門の遺書",
+      "type": "work",
+      "description": "『中央公論』に発表。"
+    },
+    {
+      "id": "event_2_10",
+      "character": 1,
+      "year": 1913.0,
+      "title": "阿部一族",
+      "type": "work",
+      "description": "『中央公論』に発表。"
+    },
+    {
+      "id": "event_2_11",
+      "character": 1,
+      "year": 1915.0,
+      "title": "山椒大夫",
+      "type": "work",
+      "description": "『中央公論』に発表。"
+    },
+    {
+      "id": "event_2_12",
+      "character": 1,
+      "year": 1915.75,
+      "title": "最後の一句",
+      "type": "work",
+      "description": "『中央公論』に発表。"
+    },
+    {
+      "id": "event_2_13",
+      "character": 1,
+      "year": 1916.0,
+      "title": "高瀬舟",
+      "type": "work",
+      "description": "『中央公論』に発表。"
+    },
+    {
+      "id": "event_2_14",
+      "character": 1,
+      "year": 1916.0,
+      "title": "渋江抽齋",
+      "type": "work",
+      "description": "『東京日日新聞』『大阪毎日新聞』に連載。"
+    },
+    {
+      "id": "event_3_0",
       "character": 2,
-      "year": 1881,
-      "title": "東洋自由新聞"
+      "year": 1914.0,
+      "title": "老年",
+      "type": "work",
+      "description": "『新思潮』に処女小説として発表。"
     },
     {
+      "id": "event_3_1",
       "character": 2,
-      "year": 1882,
-      "title": "民約訳解"
+      "year": 1915.75,
+      "title": "羅生門",
+      "type": "work",
+      "description": "『帝国文学』に発表。"
     },
     {
+      "id": "event_3_2",
       "character": 2,
-      "year": 1887,
-      "title": "三酔人経綸問答"
+      "year": 1916.0,
+      "title": "鼻",
+      "type": "work",
+      "description": "第4次『新思潮』創刊号に掲載。"
     },
     {
+      "id": "event_3_3",
+      "character": 2,
+      "year": 1917.0,
+      "title": "戯作三昧",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_3_4",
+      "character": 2,
+      "year": 1918.0,
+      "title": "地獄変",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_3_5",
+      "character": 2,
+      "year": 1918.0,
+      "title": "奉教人の死",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_3_6",
+      "character": 2,
+      "year": 1920.0,
+      "title": "杜子春",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_3_7",
+      "character": 2,
+      "year": 1922.0,
+      "title": "藪の中",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_3_8",
+      "character": 2,
+      "year": 1923.0,
+      "title": "漱石山房の冬",
+      "type": "work",
+      "description": "『サンデー毎日』に掲載。"
+    },
+    {
+      "id": "event_3_9",
+      "character": 2,
+      "year": 1924.0,
+      "title": "桃太郎",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_3_10",
+      "character": 2,
+      "year": 1926.0,
+      "title": "点鬼簿",
+      "type": "work",
+      "description": "鵠沼滞在中に脱稿。"
+    },
+    {
+      "id": "event_3_11",
+      "character": 2,
+      "year": 1927.0,
+      "title": "河童",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_3_12",
+      "character": 2,
+      "year": 1927.0,
+      "title": "歯車",
+      "type": "work",
+      "description": "発表。"
+    },
+    {
+      "id": "event_4_0",
       "character": 3,
-      "year": 1871,
-      "title": "西国立志編"
+      "year": 1933.13425,
+      "title": "列車",
+      "type": "work",
+      "description": "『サンデー東奥』に太宰治の筆名で発表。"
     },
     {
+      "id": "event_4_1",
       "character": 3,
-      "year": 1872,
-      "title": "自由之理"
+      "year": 1935.0,
+      "title": "逆行",
+      "type": "work",
+      "description": "『文藝』2月号に発表。"
     },
     {
+      "id": "event_4_2",
+      "character": 3,
+      "year": 1935.33333,
+      "title": "道化の華",
+      "type": "work",
+      "description": "同人雑誌『日本浪曼派』に発表。"
+    },
+    {
+      "id": "event_4_3",
+      "character": 3,
+      "year": 1936.48087,
+      "title": "晩年",
+      "type": "work",
+      "description": "砂子屋書房より刊行。"
+    },
+    {
+      "id": "event_4_4",
+      "character": 3,
+      "year": 1937.4137,
+      "title": "虚構の彷徨",
+      "type": "work",
+      "description": "新潮社より刊行。"
+    },
+    {
+      "id": "event_4_5",
+      "character": 3,
+      "year": 1937.54795,
+      "title": "二十世紀旗手",
+      "type": "work",
+      "description": "版画荘より刊行。"
+    },
+    {
+      "id": "event_4_6",
+      "character": 3,
+      "year": 1939.0,
+      "title": "富嶽百景",
+      "type": "work",
+      "description": "短編として発表。"
+    },
+    {
+      "id": "event_4_7",
+      "character": 3,
+      "year": 1939.54795,
+      "title": "女生徒",
+      "type": "work",
+      "description": "砂子屋書房より刊行。"
+    },
+    {
+      "id": "event_4_8",
+      "character": 3,
+      "year": 1940.33333,
+      "title": "走れメロス",
+      "type": "work",
+      "description": "出版。"
+    },
+    {
+      "id": "event_4_9",
+      "character": 3,
+      "year": 1941.49863,
+      "title": "新ハムレット",
+      "type": "work",
+      "description": "文藝春秋より刊行。"
+    },
+    {
+      "id": "event_4_10",
+      "character": 3,
+      "year": 1943.73151,
+      "title": "右大臣実朝",
+      "type": "work",
+      "description": "錦城出版社より刊行。"
+    },
+    {
+      "id": "event_4_11",
+      "character": 3,
+      "year": 1944.87158,
+      "title": "津軽",
+      "type": "work",
+      "description": "小山書店より刊行。"
+    },
+    {
+      "id": "event_4_12",
+      "character": 3,
+      "year": 1945.8137,
+      "title": "お伽草紙",
+      "type": "work",
+      "description": "筑摩書房より刊行。"
+    },
+    {
+      "id": "event_4_13",
+      "character": 3,
+      "year": 1945.75,
+      "title": "パンドラの匣",
+      "type": "work",
+      "description": "『河北新報』に連載。"
+    },
+    {
+      "id": "event_4_14",
+      "character": 3,
+      "year": 1947.59178,
+      "title": "ヴィヨンの妻",
+      "type": "work",
+      "description": "筑摩書房より刊行。"
+    },
+    {
+      "id": "event_4_15",
+      "character": 3,
+      "year": 1947.95342,
+      "title": "斜陽",
+      "type": "work",
+      "description": "新潮社より単行本として出版。"
+    },
+    {
+      "id": "event_4_16",
+      "character": 3,
+      "year": 1948.0,
+      "title": "グッド・バイ",
+      "type": "work",
+      "description": "『朝日新聞』と『朝日評論』に掲載された未完の遺作。"
+    },
+    {
+      "id": "event_5_0",
       "character": 4,
-      "year": 1878,
-      "title": "新説 八十日間世界一周 前編"
+      "year": 1910.66667,
+      "title": "誕生",
+      "type": "work",
+      "description": "第二次新思潮に発表。"
     },
     {
+      "id": "event_5_1",
       "character": 4,
-      "year": 1880,
-      "title": "新説 八十日間世界一周 後編"
+      "year": 1910.83333,
+      "title": "刺青",
+      "type": "work",
+      "description": "第二次新思潮に発表。"
     },
     {
+      "id": "event_5_2",
       "character": 4,
-      "year": 1882,
-      "title": "虚無党退治奇談"
+      "year": 1924.16667,
+      "title": "痴人の愛",
+      "type": "work",
+      "description": "大阪朝日新聞、のち「女性」に発表。"
     },
     {
+      "id": "event_5_3",
+      "character": 4,
+      "year": 1928.16667,
+      "title": "卍",
+      "type": "work",
+      "description": "「改造」に断続的に発表。"
+    },
+    {
+      "id": "event_5_4",
+      "character": 4,
+      "year": 1928.91667,
+      "title": "蓼喰ふ虫",
+      "type": "work",
+      "description": "大阪毎日新聞・東京日日新聞に発表。"
+    },
+    {
+      "id": "event_5_5",
+      "character": 4,
+      "year": 1933.41667,
+      "title": "春琴抄",
+      "type": "work",
+      "description": "「中央公論」に発表。"
+    },
+    {
+      "id": "event_5_6",
+      "character": 4,
+      "year": 1933.91667,
+      "title": "陰翳礼讃",
+      "type": "work",
+      "description": "「経済往来」に発表。"
+    },
+    {
+      "id": "event_5_7",
+      "character": 4,
+      "year": 1943.0,
+      "title": "細雪",
+      "type": "work",
+      "description": "「中央公論」、のち「婦人公論」に発表。"
+    },
+    {
+      "id": "event_5_8",
+      "character": 4,
+      "year": 1949.83333,
+      "title": "少将滋幹の母",
+      "type": "work",
+      "description": "毎日新聞に発表。"
+    },
+    {
+      "id": "event_5_9",
+      "character": 4,
+      "year": 1956.0,
+      "title": "鍵",
+      "type": "work",
+      "description": "「中央公論」に発表。"
+    },
+    {
+      "id": "event_5_10",
+      "character": 4,
+      "year": 1961.83333,
+      "title": "瘋癲老人日記",
+      "type": "work",
+      "description": "「中央公論」に発表。"
+    },
+    {
+      "id": "event_6_0",
       "character": 5,
-      "year": 1874,
-      "title": "西洋偉人言行録"
+      "year": 1919.41667,
+      "title": "ちよ",
+      "type": "work",
+      "description": "一高文芸部の機関誌『校友会雑誌』に発表。"
     },
     {
+      "id": "event_6_1",
       "character": 5,
-      "year": 1883,
-      "title": "経国美談 前編"
+      "year": 1921.25,
+      "title": "招魂祭一景",
+      "type": "work",
+      "description": "第6次『新思潮』第2号に発表。"
     },
     {
+      "id": "event_6_2",
       "character": 5,
-      "year": 1884,
-      "title": "経国美談 後編"
+      "year": 1925.58333,
+      "title": "十六歳の日記",
+      "type": "work",
+      "description": "「十七歳の日記」として『文藝春秋』に発表、のち改題。"
     },
     {
+      "id": "event_6_3",
       "character": 5,
-      "year": 1890,
-      "title": "浮城物語"
+      "year": 1926.0,
+      "title": "伊豆の踊子",
+      "type": "work",
+      "description": "『文藝時代』に「伊豆の踊子」「続伊豆の踊子」を分載。"
     },
     {
+      "id": "event_6_4",
+      "character": 5,
+      "year": 1926.0,
+      "title": "感情装飾",
+      "type": "work",
+      "description": "金星堂より刊行。"
+    },
+    {
+      "id": "event_6_5",
+      "character": 5,
+      "year": 1929.91667,
+      "title": "浅草紅団",
+      "type": "work",
+      "description": "『東京朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_6_6",
+      "character": 5,
+      "year": 1931.0,
+      "title": "水晶幻想",
+      "type": "work",
+      "description": "『改造』に発表。"
+    },
+    {
+      "id": "event_6_7",
+      "character": 5,
+      "year": 1932.08333,
+      "title": "抒情歌",
+      "type": "work",
+      "description": "『中央公論』に発表。"
+    },
+    {
+      "id": "event_6_8",
+      "character": 5,
+      "year": 1933.5,
+      "title": "禽獣",
+      "type": "work",
+      "description": "『改造』に発表。"
+    },
+    {
+      "id": "event_6_9",
+      "character": 5,
+      "year": 1935.0,
+      "title": "雪国",
+      "type": "work",
+      "description": "「夕景色の鏡」「白い朝の鏡」から断続的掲載開始。"
+    },
+    {
+      "id": "event_6_10",
+      "character": 5,
+      "year": 1937.41667,
+      "title": "雪国",
+      "type": "work",
+      "description": "書き下ろし部を加え創元社より刊行。"
+    },
+    {
+      "id": "event_6_11",
+      "character": 5,
+      "year": 1947.75,
+      "title": "雪国",
+      "type": "work",
+      "description": "「続雪国」を発表し完結。"
+    },
+    {
+      "id": "event_6_12",
+      "character": 5,
+      "year": 1942.58333,
+      "title": "名人",
+      "type": "work",
+      "description": "季刊雑誌『八雲』に発表開始。"
+    },
+    {
+      "id": "event_6_13",
+      "character": 5,
+      "year": 1946.5,
+      "title": "生命の樹",
+      "type": "work",
+      "description": "『婦人文庫』に発表。"
+    },
+    {
+      "id": "event_6_14",
+      "character": 5,
+      "year": 1949.33333,
+      "title": "千羽鶴",
+      "type": "work",
+      "description": "各章の断続的発表を開始。"
+    },
+    {
+      "id": "event_6_15",
+      "character": 5,
+      "year": 1949.66667,
+      "title": "山の音",
+      "type": "work",
+      "description": "各章の断続的発表を開始。"
+    },
+    {
+      "id": "event_6_16",
+      "character": 5,
+      "year": 1952.08333,
+      "title": "千羽鶴",
+      "type": "work",
+      "description": "筑摩書房より単行本刊行。"
+    },
+    {
+      "id": "event_6_17",
+      "character": 5,
+      "year": 1954.25,
+      "title": "山の音",
+      "type": "work",
+      "description": "筑摩書房より単行本刊行。"
+    },
+    {
+      "id": "event_6_18",
+      "character": 5,
+      "year": 1954.0,
+      "title": "みづうみ",
+      "type": "work",
+      "description": "『新潮』に連載開始。"
+    },
+    {
+      "id": "event_6_19",
+      "character": 5,
+      "year": 1960.0,
+      "title": "眠れる美女",
+      "type": "work",
+      "description": "『新潮』に連載開始。"
+    },
+    {
+      "id": "event_6_20",
+      "character": 5,
+      "year": 1961.75,
+      "title": "古都",
+      "type": "work",
+      "description": "『朝日新聞』に連載開始。"
+    },
+    {
+      "id": "event_6_21",
+      "character": 5,
+      "year": 1963.58333,
+      "title": "片腕",
+      "type": "work",
+      "description": "『新潮』に連載開始。"
+    },
+    {
+      "id": "event_6_22",
+      "character": 5,
+      "year": 1964.41667,
+      "title": "たんぽぽ",
+      "type": "work",
+      "description": "『新潮』に断続的連載開始、未完。"
+    },
+    {
+      "id": "event_6_23",
+      "character": 5,
+      "year": 1971.83333,
+      "title": "隅田川",
+      "type": "work",
+      "description": "『新潮』に発表した最後の小説。"
+    },
+    {
+      "id": "event_7_0",
       "character": 6,
-      "year": 1876,
-      "title": "末広重恭転獄新話"
+      "year": 1921.91667,
+      "title": "雪渡り",
+      "type": "work",
+      "description": "雑誌『愛国婦人』に掲載。"
     },
     {
+      "id": "event_7_1",
       "character": 6,
-      "year": 1886,
-      "title": "雪中梅"
+      "year": 1924.30055,
+      "title": "心象スケツチ 春と修羅",
+      "type": "work",
+      "description": "1000部を自費出版。"
     },
     {
+      "id": "event_7_2",
       "character": 6,
-      "year": 1887,
-      "title": "花間鶯"
+      "year": 1924.9153,
+      "title": "イーハトヴ童話 注文の多い料理店",
+      "type": "work",
+      "description": "出版社「光原社」の名義で刊行。"
+    },
+    {
+      "id": "event_7_3",
+      "character": 6,
+      "year": 1931.83333,
+      "title": "雨ニモマケズ",
+      "type": "work",
+      "description": "手帳に書く。"
+    },
+    {
+      "id": "event_7_4",
+      "character": 6,
+      "year": 1932.16667,
+      "title": "グスコーブドリの伝記",
+      "type": "work",
+      "description": "『児童文学』第二冊に発表。"
+    },
+    {
+      "id": "event_8_0",
+      "character": 7,
+      "year": 1923.25,
+      "title": "二銭銅貨",
+      "type": "work",
+      "description": "『新青年』に掲載され、作家デビューした。"
+    },
+    {
+      "id": "event_8_1",
+      "character": 7,
+      "year": 1925.0,
+      "title": "D坂の殺人事件",
+      "type": "work",
+      "description": "『新青年』に発表。"
+    },
+    {
+      "id": "event_8_2",
+      "character": 7,
+      "year": 1925.08333,
+      "title": "心理試験",
+      "type": "work",
+      "description": "『新青年』に発表。"
+    },
+    {
+      "id": "event_8_3",
+      "character": 7,
+      "year": 1925.75,
+      "title": "人間椅子",
+      "type": "work",
+      "description": "『苦楽』に発表。"
+    },
+    {
+      "id": "event_8_4",
+      "character": 7,
+      "year": 1926.75,
+      "title": "パノラマ島奇談",
+      "type": "work",
+      "description": "『新青年』に連載。"
+    },
+    {
+      "id": "event_8_5",
+      "character": 7,
+      "year": 1928.58333,
+      "title": "陰獣",
+      "type": "work",
+      "description": "『新青年』に発表。"
+    },
+    {
+      "id": "event_8_6",
+      "character": 7,
+      "year": 1929.0,
+      "title": "孤島の鬼",
+      "type": "work",
+      "description": "『朝日』に連載。"
+    },
+    {
+      "id": "event_8_7",
+      "character": 7,
+      "year": 1929.58333,
+      "title": "蜘蛛男",
+      "type": "work",
+      "description": "『講談倶楽部』に連載。"
+    },
+    {
+      "id": "event_8_8",
+      "character": 7,
+      "year": 1934.0,
+      "title": "黒蜥蜴",
+      "type": "work",
+      "description": "『日の出』に連載。"
+    },
+    {
+      "id": "event_8_9",
+      "character": 7,
+      "year": 1936.91667,
+      "title": "怪人二十面相",
+      "type": "work",
+      "description": "大日本雄辯會講談社から刊行。"
+    },
+    {
+      "id": "event_8_10",
+      "character": 7,
+      "year": 1951.0,
+      "title": "幻影城",
+      "type": "work",
+      "description": "岩谷書店から評論集として上梓。"
+    },
+    {
+      "id": "event_8_11",
+      "character": 7,
+      "year": 1961.0,
+      "title": "探偵小説四十年",
+      "type": "work",
+      "description": "桃源社から刊行された自伝的回想録。"
+    },
+    {
+      "id": "event_9_0",
+      "character": 8,
+      "year": 1979.55616,
+      "title": "風の歌を聴け",
+      "type": "work",
+      "description": "講談社より出版。"
+    },
+    {
+      "id": "event_9_1",
+      "character": 8,
+      "year": 1980.45902,
+      "title": "1973年のピンボール",
+      "type": "work",
+      "description": "講談社より出版。"
+    },
+    {
+      "id": "event_9_2",
+      "character": 8,
+      "year": 1982.78082,
+      "title": "羊をめぐる冒険",
+      "type": "work",
+      "description": "講談社より出版。"
+    },
+    {
+      "id": "event_9_3",
+      "character": 8,
+      "year": 1985.45205,
+      "title": "世界の終りとハードボイルド・ワンダーランド",
+      "type": "work",
+      "description": "新潮社より出版。"
+    },
+    {
+      "id": "event_9_4",
+      "character": 8,
+      "year": 1987.67397,
+      "title": "ノルウェイの森",
+      "type": "work",
+      "description": "講談社より上下二分冊で刊行。"
+    },
+    {
+      "id": "event_9_5",
+      "character": 8,
+      "year": 1988.78142,
+      "title": "ダンス・ダンス・ダンス",
+      "type": "work",
+      "description": "講談社より上下二分冊で刊行。"
+    },
+    {
+      "id": "event_9_6",
+      "character": 8,
+      "year": 1992.75956,
+      "title": "国境の南",
+      "type": "work",
+      "description": "国境の南、太陽の西。講談社より出版。"
+    },
+    {
+      "id": "event_9_7",
+      "character": 8,
+      "year": 1994.27671,
+      "title": "ねじまき鳥クロニクル",
+      "type": "work",
+      "description": "第1部・第2部を刊行。"
+    },
+    {
+      "id": "event_9_8",
+      "character": 8,
+      "year": 1995.64658,
+      "title": "ねじまき鳥クロニクル",
+      "type": "work",
+      "description": "第3部を刊行。"
+    },
+    {
+      "id": "event_9_9",
+      "character": 8,
+      "year": 1999.29863,
+      "title": "スプートニクの恋人",
+      "type": "work",
+      "description": "講談社より出版。"
+    },
+    {
+      "id": "event_9_10",
+      "character": 8,
+      "year": 2002.69041,
+      "title": "海辺のカフカ",
+      "type": "work",
+      "description": "新潮社より上下二分冊で刊行。"
+    },
+    {
+      "id": "event_9_11",
+      "character": 8,
+      "year": 2004.68306,
+      "title": "アフターダーク",
+      "type": "work",
+      "description": "講談社より出版。"
+    },
+    {
+      "id": "event_9_12",
+      "character": 8,
+      "year": 2009.40822,
+      "title": "1Q84",
+      "type": "work",
+      "description": "BOOK 1およびBOOK 2を刊行。"
+    },
+    {
+      "id": "event_9_13",
+      "character": 8,
+      "year": 2010.28767,
+      "title": "1Q84",
+      "type": "work",
+      "description": "BOOK 3を刊行。"
+    },
+    {
+      "id": "event_9_14",
+      "character": 8,
+      "year": 2013.27671,
+      "title": "色彩を持たない多崎つくると",
+      "type": "work",
+      "description": "色彩を持たない多崎つくると、彼の巡礼の年。文藝春秋より出版。"
+    },
+    {
+      "id": "event_9_15",
+      "character": 8,
+      "year": 2014.29315,
+      "title": "女のいない男たち",
+      "type": "work",
+      "description": "短編集を発表。"
+    },
+    {
+      "id": "event_9_16",
+      "character": 8,
+      "year": 2017.14795,
+      "title": "騎士団長殺し",
+      "type": "work",
+      "description": "第1部・第2部を刊行。"
+    },
+    {
+      "id": "event_9_17",
+      "character": 8,
+      "year": 2020.54372,
+      "title": "一人称単数",
+      "type": "work",
+      "description": "短編集を発表。"
+    },
+    {
+      "id": "event_9_18",
+      "character": 8,
+      "year": 2023.27945,
+      "title": "街とその不確かな壁",
+      "type": "work",
+      "description": "新潮社より出版。"
+    },
+    {
+      "id": "event_9_19",
+      "character": 8,
+      "year": 2026.50137,
+      "title": "夏帆 The Tale of KAHO",
+      "type": "work",
+      "description": "新潮社より出版。"
+    },
+    {
+      "id": "event_10_0",
+      "character": 9,
+      "year": 1938.16667,
+      "title": "酸模（すかんぽう）――秋彦の幼き思ひ出",
+      "type": "work",
+      "description": "『輔仁会雑誌』に発表。"
+    },
+    {
+      "id": "event_10_1",
+      "character": 9,
+      "year": 1941.66667,
+      "title": "花ざかりの森",
+      "type": "work",
+      "description": "『文藝文化』に発表。"
+    },
+    {
+      "id": "event_10_2",
+      "character": 9,
+      "year": 1944.75,
+      "title": "花ざかりの森",
+      "type": "work",
+      "description": "七丈書院より刊行。"
+    },
+    {
+      "id": "event_10_3",
+      "character": 9,
+      "year": 1946.41667,
+      "title": "煙草",
+      "type": "work",
+      "description": "『人間』に発表。"
+    },
+    {
+      "id": "event_10_4",
+      "character": 9,
+      "year": 1946.83333,
+      "title": "岬にての物語",
+      "type": "work",
+      "description": "『群像』に発表。"
+    },
+    {
+      "id": "event_10_5",
+      "character": 9,
+      "year": 1948.83333,
+      "title": "盗賊",
+      "type": "work",
+      "description": "真光社より刊行。"
+    },
+    {
+      "id": "event_10_6",
+      "character": 9,
+      "year": 1949.50685,
+      "title": "仮面の告白",
+      "type": "work",
+      "description": "河出書房より刊行。"
+    },
+    {
+      "id": "event_10_7",
+      "character": 9,
+      "year": 1950.49315,
+      "title": "愛の渇き",
+      "type": "work",
+      "description": "新潮社より刊行。"
+    },
+    {
+      "id": "event_10_8",
+      "character": 9,
+      "year": 1951.85753,
+      "title": "禁色 第一部",
+      "type": "work",
+      "description": "新潮社より刊行。"
+    },
+    {
+      "id": "event_10_9",
+      "character": 9,
+      "year": 1952.75956,
+      "title": "アポロの杯",
+      "type": "work",
+      "description": "朝日新聞社より刊行。"
+    },
+    {
+      "id": "event_10_10",
+      "character": 9,
+      "year": 1953.74521,
+      "title": "秘楽 禁色第二部",
+      "type": "work",
+      "description": "刊行され、『禁色』が完結。"
+    },
+    {
+      "id": "event_10_11",
+      "character": 9,
+      "year": 1954.43836,
+      "title": "潮騒",
+      "type": "work",
+      "description": "新潮社から出版。"
+    },
+    {
+      "id": "event_10_12",
+      "character": 9,
+      "year": 1956.25,
+      "title": "近代能楽集",
+      "type": "work",
+      "description": "新潮社より刊行。"
+    },
+    {
+      "id": "event_10_13",
+      "character": 9,
+      "year": 1956.75,
+      "title": "金閣寺",
+      "type": "work",
+      "description": "新潮社から刊行。"
+    },
+    {
+      "id": "event_10_14",
+      "character": 9,
+      "year": 1956.83333,
+      "title": "鹿鳴館",
+      "type": "work",
+      "description": "文学座により初演。"
+    },
+    {
+      "id": "event_10_15",
+      "character": 9,
+      "year": 1959.71781,
+      "title": "鏡子の家",
+      "type": "work",
+      "description": "刊行。"
+    },
+    {
+      "id": "event_10_16",
+      "character": 9,
+      "year": 1961.0,
+      "title": "憂国",
+      "type": "work",
+      "description": "『小説中央公論』に発表。"
+    },
+    {
+      "id": "event_10_17",
+      "character": 9,
+      "year": 1962.0,
+      "title": "美しい星",
+      "type": "work",
+      "description": "『新潮』に連載。"
+    },
+    {
+      "id": "event_10_18",
+      "character": 9,
+      "year": 1963.66667,
+      "title": "午後の曳航",
+      "type": "work",
+      "description": "講談社より刊行。"
+    },
+    {
+      "id": "event_10_19",
+      "character": 9,
+      "year": 1964.0,
+      "title": "絹と明察",
+      "type": "work",
+      "description": "『群像』に連載。"
+    },
+    {
+      "id": "event_10_20",
+      "character": 9,
+      "year": 1965.83333,
+      "title": "サド侯爵夫人",
+      "type": "work",
+      "description": "劇団NLTにより初演。"
+    },
+    {
+      "id": "event_10_21",
+      "character": 9,
+      "year": 1965.66667,
+      "title": "春の雪",
+      "type": "work",
+      "description": "『新潮』に連載。"
+    },
+    {
+      "id": "event_10_22",
+      "character": 9,
+      "year": 1966.41667,
+      "title": "英霊の聲",
+      "type": "work",
+      "description": "『文藝』に発表。"
+    },
+    {
+      "id": "event_10_23",
+      "character": 9,
+      "year": 1967.08333,
+      "title": "奔馬",
+      "type": "work",
+      "description": "『新潮』に連載。"
+    },
+    {
+      "id": "event_10_24",
+      "character": 9,
+      "year": 1967.66667,
+      "title": "葉隠入門",
+      "type": "work",
+      "description": "光文社より刊行。"
+    },
+    {
+      "id": "event_10_25",
+      "character": 9,
+      "year": 1968.66667,
+      "title": "暁の寺",
+      "type": "work",
+      "description": "『新潮』に連載。"
+    },
+    {
+      "id": "event_10_26",
+      "character": 9,
+      "year": 1969.0,
+      "title": "春の雪",
+      "type": "work",
+      "description": "新潮社から刊行。"
+    },
+    {
+      "id": "event_10_27",
+      "character": 9,
+      "year": 1969.08333,
+      "title": "奔馬",
+      "type": "work",
+      "description": "新潮社から刊行。"
+    },
+    {
+      "id": "event_10_28",
+      "character": 9,
+      "year": 1970.5,
+      "title": "天人五衰",
+      "type": "work",
+      "description": "『新潮』に連載。"
     }
   ],
   "locationTree": {
@@ -1029,207 +8110,858 @@
       {
         "id": 14,
         "children": []
+      },
+      {
+        "id": 15,
+        "children": []
+      },
+      {
+        "id": 16,
+        "children": []
+      },
+      {
+        "id": 17,
+        "children": []
+      },
+      {
+        "id": 18,
+        "children": []
+      },
+      {
+        "id": 19,
+        "children": []
+      },
+      {
+        "id": 20,
+        "children": []
+      },
+      {
+        "id": 21,
+        "children": []
+      },
+      {
+        "id": 22,
+        "children": []
+      },
+      {
+        "id": 23,
+        "children": []
+      },
+      {
+        "id": 24,
+        "children": []
+      },
+      {
+        "id": 25,
+        "children": []
+      },
+      {
+        "id": 26,
+        "children": []
+      },
+      {
+        "id": 27,
+        "children": []
+      },
+      {
+        "id": 28,
+        "children": []
+      },
+      {
+        "id": 29,
+        "children": []
+      },
+      {
+        "id": 30,
+        "children": []
+      },
+      {
+        "id": 31,
+        "children": []
+      },
+      {
+        "id": 32,
+        "children": []
+      },
+      {
+        "id": 33,
+        "children": []
+      },
+      {
+        "id": 34,
+        "children": []
+      },
+      {
+        "id": 35,
+        "children": []
+      },
+      {
+        "id": 36,
+        "children": []
+      },
+      {
+        "id": 37,
+        "children": []
+      },
+      {
+        "id": 38,
+        "children": []
+      },
+      {
+        "id": 39,
+        "children": []
+      },
+      {
+        "id": 40,
+        "children": []
+      },
+      {
+        "id": 41,
+        "children": []
+      },
+      {
+        "id": 42,
+        "children": []
+      },
+      {
+        "id": 43,
+        "children": []
+      },
+      {
+        "id": 44,
+        "children": []
+      },
+      {
+        "id": 45,
+        "children": []
+      },
+      {
+        "id": 46,
+        "children": []
+      },
+      {
+        "id": 47,
+        "children": []
+      },
+      {
+        "id": 48,
+        "children": []
+      },
+      {
+        "id": 49,
+        "children": []
+      },
+      {
+        "id": 50,
+        "children": []
+      },
+      {
+        "id": 51,
+        "children": []
+      },
+      {
+        "id": 52,
+        "children": []
+      },
+      {
+        "id": 53,
+        "children": []
+      },
+      {
+        "id": 54,
+        "children": []
+      },
+      {
+        "id": 55,
+        "children": []
+      },
+      {
+        "id": 56,
+        "children": []
+      },
+      {
+        "id": 57,
+        "children": []
+      },
+      {
+        "id": 58,
+        "children": []
+      },
+      {
+        "id": 59,
+        "children": []
+      },
+      {
+        "id": 60,
+        "children": []
+      },
+      {
+        "id": 61,
+        "children": []
+      },
+      {
+        "id": 62,
+        "children": []
+      },
+      {
+        "id": 63,
+        "children": []
+      },
+      {
+        "id": 64,
+        "children": []
+      },
+      {
+        "id": 65,
+        "children": []
+      },
+      {
+        "id": 66,
+        "children": []
+      },
+      {
+        "id": 67,
+        "children": []
+      },
+      {
+        "id": 68,
+        "children": []
+      },
+      {
+        "id": 69,
+        "children": []
+      },
+      {
+        "id": 70,
+        "children": []
+      },
+      {
+        "id": 71,
+        "children": []
+      },
+      {
+        "id": 72,
+        "children": []
+      },
+      {
+        "id": 73,
+        "children": []
+      },
+      {
+        "id": 74,
+        "children": []
+      },
+      {
+        "id": 75,
+        "children": []
       }
     ]
   },
   "sources": [
-    "https://ja.wikipedia.org/wiki/日本の近現代文学史",
-    "https://ja.wikipedia.org/wiki/福澤諭吉",
-    "https://ja.wikipedia.org/wiki/坪内逍遥",
-    "https://ja.wikipedia.org/wiki/中江兆民",
-    "https://ja.wikipedia.org/wiki/中村正直",
-    "https://ja.wikipedia.org/wiki/川島忠之助",
-    "https://ja.wikipedia.org/wiki/矢野龍渓",
-    "https://ja.wikipedia.org/wiki/末広鉄腸"
+    "https://ja.wikipedia.org/wiki/%E5%A4%8F%E7%9B%AE%E6%BC%B1%E7%9F%B3",
+    "https://ja.wikipedia.org/wiki/%E5%A4%8F%E7%9B%AE%E6%BC%B1%E7%9F%B3%E3%81%AE%E5%A6%BB",
+    "https://ja.wikipedia.org/wiki/%E6%84%9A%E9%99%80%E4%BB%8F%E5%BA%B5",
+    "https://ja.wikipedia.org/wiki/%E5%A4%8F%E7%9B%AE%E6%BC%B1%E7%9F%B3%E5%86%85%E5%9D%AA%E4%BA%95%E6%97%A7%E5%B1%85",
+    "https://ja.wikipedia.org/wiki/%E6%96%B0%E5%AE%BF%E5%8C%BA%E7%AB%8B%E6%BC%B1%E7%9F%B3%E5%B1%B1%E6%88%BF%E8%A8%98%E5%BF%B5%E9%A4%A8",
+    "https://ja.wikipedia.org/wiki/%E6%A3%AE%E9%B7%97%E5%A4%96",
+    "https://ja.wikipedia.org/wiki/%E5%86%85%E7%94%B0%E9%AD%AF%E5%BA%B5",
+    "https://ja.wikipedia.org/wiki/%E6%96%87%E4%BA%AC%E5%8C%BA%E7%AB%8B%E6%A3%AE%E9%B7%97%E5%A4%96%E8%A8%98%E5%BF%B5%E9%A4%A8",
+    "https://ja.wikipedia.org/wiki/%E8%8A%A5%E5%B7%9D%E9%BE%8D%E4%B9%8B%E4%BB%8B",
+    "https://ja.wikipedia.org/wiki/%E6%BC%B1%E7%9F%B3%E5%B1%B1%E6%88%BF%E3%81%AE%E5%86%AC",
+    "https://ja.wikipedia.org/wiki/%E5%A4%AA%E5%AE%B0%E6%B2%BB",
+    "https://ja.wikipedia.org/wiki/%E5%A4%AA%E5%AE%B0%E6%B2%BB%E8%A8%98%E5%BF%B5%E9%A4%A8_%E3%80%8C%E6%96%9C%E9%99%BD%E9%A4%A8%E3%80%8D",
+    "https://ja.wikipedia.org/wiki/%E8%B0%B7%E5%B4%8E%E6%BD%A4%E4%B8%80%E9%83%8E",
+    "https://ja.wikipedia.org/wiki/%E5%80%9A%E6%9D%BE%E5%BA%B5",
+    "https://ja.wikipedia.org/wiki/%E5%AF%8C%E7%94%B0%E7%A0%95%E8%8A%B1%E6%97%A7%E5%B1%85",
+    "https://ja.wikipedia.org/wiki/%E8%8A%A6%E5%B1%8B%E5%B8%82%E8%B0%B7%E5%B4%8E%E6%BD%A4%E4%B8%80%E9%83%8E%E8%A8%98%E5%BF%B5%E9%A4%A8",
+    "https://ja.wikipedia.org/wiki/%E5%B7%9D%E7%AB%AF%E5%BA%B7%E6%88%90",
+    "https://ja.wikipedia.org/wiki/%E5%B9%BB%E4%BD%8F%E5%BA%B5",
+    "https://ja.wikipedia.org/wiki/%E5%AE%AE%E6%B2%A2%E8%B3%A2%E6%B2%BB",
+    "https://ja.wikipedia.org/wiki/%E5%AE%AE%E6%B2%A2%E8%B3%A2%E6%B2%BB%E3%81%AE%E9%A3%9F%E5%8D%93",
+    "https://ja.wikipedia.org/wiki/%E6%B1%9F%E6%88%B8%E5%B7%9D%E4%B9%B1%E6%AD%A9",
+    "https://ja.wikipedia.org/wiki/%E6%B1%9F%E6%88%B8%E5%B7%9D%E4%B9%B1%E6%AD%A9%E3%81%AE%E7%BE%8E%E5%A5%B3%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA",
+    "https://ja.wikipedia.org/wiki/%E6%B1%9F%E6%88%B8%E5%B7%9D%E4%B9%B1%E6%AD%A9%E3%81%AE%E9%99%B0%E7%8D%A3",
+    "https://ja.wikipedia.org/wiki/%E6%9D%91%E4%B8%8A%E6%98%A5%E6%A8%B9",
+    "https://ja.wikipedia.org/wiki/%E4%B8%89%E5%B3%B6%E7%94%B1%E7%B4%80%E5%A4%AB",
+    "https://ja.wikipedia.org/wiki/%E6%98%8E%E6%B2%BB%E8%A8%98%E5%BF%B5%E9%A4%A8"
   ],
-  "locationEvidence": [
-    {
-      "character": 7,
-      "year": 1864.25683,
-      "location": 71,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "江戸市ヶ谷合羽坂の尾張藩上屋敷に生まれた（異説あり"
-    },
-    {
-      "character": 7,
-      "year": 1868.83333,
-      "location": 73,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "祖母とともに名古屋に移る"
-    },
-    {
-      "character": 7,
-      "year": 1871.58333,
-      "location": 74,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "名古屋藩学校に入学"
-    },
-    {
-      "character": 7,
-      "year": 1872.75,
-      "location": 76,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "麹町区飯田町に住む"
-    },
-    {
-      "character": 7,
-      "year": 1875.33333,
-      "location": 79,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "松江に移る"
-    },
-    {
-      "character": 7,
-      "year": 1878.16667,
-      "location": 2,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "東京に再び移る"
-    },
-    {
-      "character": 7,
-      "year": 1881.33333,
-      "location": 86,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "東京外国語学校（現東京外国語大学）露語科に進学"
-    },
-    {
-      "character": 7,
-      "year": 1902,
-      "location": 83,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "ロシア滞在中にエスペラントを学び"
-    },
-    {
-      "character": 7,
-      "year": 1902.33333,
-      "location": 81,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "大陸に渡りハルビンで徳永商会相談役となる"
-    },
-    {
-      "character": 7,
-      "year": 1902.66667,
-      "location": 82,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "かつての級友川島浪速を頼り北京の京師警務学堂提調代理となる"
-    },
-    {
-      "character": 7,
-      "year": 1903.5,
-      "location": 0,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "上職を辞して帰国"
-    },
-    {
-      "character": 7,
-      "year": 1908.41667,
-      "location": 85,
-      "source": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E8%91%89%E4%BA%AD%E5%9B%9B%E8%BF%B7",
-      "evidence": "ロシアのペテルブルクへ派遣される"
-    },
-    {
-      "character": 8,
-      "year": 1883.66667,
-      "location": 6,
-      "source": "https://ja.wikipedia.org/wiki/%E5%B0%BE%E5%B4%8E%E7%B4%85%E8%91%89",
-      "evidence": "東京大学予備門に入学"
-    }
-  ],
-  "granularity": "都道府県",
-  "secondarySessions": [
-    {
-      "character": 4,
-      "location": 11,
-      "startYear": 1875,
-      "endYear": 1880,
-      "sourceLocation": 12
-    },
-    {
-      "character": 5,
-      "location": 1,
-      "startYear": 1875,
-      "endYear": 1880,
-      "sourceLocation": 32
-    },
-    {
-      "character": 6,
-      "location": 9,
-      "startYear": 1888.32,
-      "endYear": 1890,
-      "sourceLocation": 2
-    },
-    {
-      "character": 6,
-      "location": 9,
-      "startYear": 1895,
-      "endYear": 1896,
-      "sourceLocation": 2
-    }
-  ],
+  "locationEvidence": [],
+  "granularity": "都道府県・主要都市",
   "timeValues": [
     1830,
-    1832.47814,
     1835,
-    1836,
     1840,
     1845,
-    1847,
-    1848,
-    1849,
     1850,
-    1851,
-    1853,
-    1854,
     1855,
-    1859.47123,
     1860,
-    1864.25683,
+    1862.12877,
     1865,
-    1866.82,
-    1868.08333,
-    1868.5,
-    1868.83333,
+    1867.10685,
+    1868.0,
+    1868.10685,
+    1868.95082,
+    1869.11233,
     1870,
-    1871.58333,
-    1872.75,
+    1871.13425,
+    1872.10656,
+    1872.1093,
+    1872.51093,
+    1872.67213,
+    1872.67487,
+    1872.83333,
+    1873.0,
+    1873.83333,
+    1874.0,
     1875,
-    1875.33333,
-    1878.16667,
+    1876.0,
+    1877.0,
+    1878.0,
+    1878.75,
     1880,
-    1881.33333,
-    1883.08493,
+    1881.0,
+    1881.5,
+    1881.50411,
+    1881.95616,
+    1882.0,
+    1882.33333,
     1883.66667,
+    1884.0,
+    1884.64481,
+    1884.66667,
+    1884.75,
+    1884.77596,
+    1884.89071,
     1885,
-    1886,
-    1888.32,
-    1888.37,
-    1889.17,
+    1885.77534,
+    1886.16667,
+    1886.17808,
+    1886.18082,
+    1886.5,
+    1886.5589,
+    1887.0,
+    1887.28493,
+    1887.28767,
+    1887.33333,
+    1887.53699,
+    1887.53973,
+    1887.73151,
+    1887.73699,
+    1887.73973,
+    1887.75,
+    1888.16667,
+    1888.5,
+    1888.5082,
+    1888.57377,
+    1888.66667,
+    1888.68579,
+    1888.83333,
+    1889.33333,
+    1889.58333,
+    1889.66666,
     1890,
-    1891.43014,
+    1890.5,
+    1890.66667,
+    1890.75,
+    1891.5,
+    1891.58333,
+    1892.0,
+    1892.33333,
+    1892.51639,
+    1892.52186,
+    1892.52459,
+    1892.58333,
+    1892.60656,
+    1892.66667,
+    1893.5,
+    1893.75,
+    1893.83333,
+    1894.0,
+    1894.65753,
+    1894.80274,
+    1894.91667,
     1895,
-    1896,
+    1895.25,
+    1895.33333,
+    1895.39178,
+    1895.58333,
+    1895.66667,
+    1895.75616,
+    1896.0,
+    1896.25,
+    1896.65301,
+    1896.66667,
+    1897.0,
+    1897.25,
+    1897.53699,
+    1897.66667,
+    1898.0,
+    1898.16667,
+    1898.56164,
+    1898.75,
+    1898.87397,
+    1898.87945,
+    1899.0,
+    1899.08333,
+    1899.44932,
+    1899.46301,
+    1899.66027,
+    1899.66849,
     1900,
-    1901,
-    1902,
-    1902.167,
-    1902.33333,
-    1902.66667,
-    1903,
-    1903.5,
+    1900.25,
+    1900.66667,
+    1900.69041,
+    1900.81644,
+    1901.0,
+    1902.0,
+    1902.16667,
+    1902.23014,
+    1902.92603,
+    1903.0,
+    1903.16667,
+    1903.16712,
+    1903.25,
+    1904.0,
+    1904.08333,
     1905,
-    1908.41667,
-    1908.5,
-    1909.35342,
+    1906.0,
+    1906.25,
+    1906.91667,
+    1907.0,
+    1907.08333,
+    1907.66667,
+    1907.75,
+    1908.0,
+    1909.0,
+    1909.16667,
+    1909.25,
+    1909.46301,
+    1909.75,
+    1909.83333,
     1910,
+    1910.08333,
+    1910.41667,
+    1910.58333,
+    1910.66667,
+    1910.75,
+    1911.5,
+    1911.58333,
+    1911.66666,
+    1912.0,
+    1912.25,
+    1913.0,
+    1913.08333,
+    1913.25,
+    1914.0,
+    1914.16667,
+    1914.25,
+    1914.39726,
+    1914.58333,
     1915,
+    1915.16667,
+    1915.25,
+    1915.83333,
+    1915.91666,
+    1916.0,
+    1916.25,
+    1916.28142,
+    1916.91667,
+    1917.16667,
+    1917.21644,
+    1917.66667,
+    1917.83333,
+    1917.91667,
+    1918.0,
+    1918.2,
+    1918.8274,
+    1918.83333,
+    1918.84932,
+    1918.91666,
+    1918.98356,
+    1919.0,
+    1919.16667,
+    1919.16712,
+    1919.19178,
+    1919.33333,
+    1919.41666,
+    1919.66667,
+    1919.78904,
+    1919.79178,
     1920,
+    1920.38251,
+    1920.5,
+    1920.66667,
+    1920.78962,
+    1920.79236,
+    1920.83333,
+    1921.0,
+    1921.06301,
+    1921.16667,
+    1921.25,
+    1921.33333,
+    1921.41667,
+    1921.58333,
+    1921.70685,
+    1921.76712,
+    1921.76986,
+    1921.78904,
+    1921.79018,
+    1921.79178,
+    1921.81644,
+    1921.81918,
+    1921.92055,
+    1922.0,
+    1922.25,
+    1922.33333,
+    1922.41667,
+    1922.53699,
+    1922.53973,
+    1923.0,
+    1923.25,
+    1923.5,
+    1923.58333,
+    1923.66575,
+    1923.66667,
+    1923.66849,
+    1923.73699,
+    1923.91667,
+    1924.0,
+    1924.16667,
+    1924.53825,
+    1924.54099,
+    1924.66667,
+    1924.73699,
+    1924.89344,
+    1924.89618,
     1925,
+    1925.03562,
+    1925.53699,
+    1925.53973,
+    1926.0,
+    1926.24384,
+    1926.25,
+    1926.75,
+    1926.91781,
+    1926.92055,
+    1926.96164,
+    1926.96438,
+    1927.0,
+    1927.25,
+    1927.25753,
+    1927.26849,
+    1927.91667,
+    1928.33333,
+    1928.41666,
+    1928.41667,
+    1928.5,
+    1928.60656,
+    1928.6093,
+    1928.75,
+    1929.0,
+    1929.70959,
+    1929.93973,
     1930,
-    1931,
+    1930.08333,
+    1930.16667,
+    1930.25,
+    1930.90685,
+    1930.90959,
+    1931.0,
+    1931.13973,
+    1931.25,
+    1931.33333,
+    1931.41666,
+    1931.71507,
+    1931.71781,
+    1931.73973,
+    1931.83333,
+    1932.0,
+    1932.08333,
+    1932.25,
+    1932.83333,
+    1932.91666,
+    1932.91667,
+    1933.0,
+    1933.16667,
+    1933.33333,
+    1933.41666,
+    1933.5,
+    1933.53699,
+    1933.53973,
+    1933.58333,
+    1933.72055,
+    1933.83333,
+    1933.91666,
+    1934.0,
+    1934.16667,
+    1934.41667,
+    1934.5,
+    1934.83333,
+    1934.91666,
     1935,
-    1935.1589,
-    1938,
+    1935.20822,
+    1935.21096,
+    1935.25,
+    1935.33333,
+    1935.41666,
+    1935.41667,
+    1935.58333,
+    1935.74521,
+    1935.83333,
+    1935.91666,
+    1935.92603,
+    1936.0,
+    1936.13661,
+    1936.13935,
+    1936.33333,
+    1936.41666,
+    1936.58333,
+    1936.66666,
+    1936.78142,
+    1936.83333,
+    1936.86339,
+    1936.91666,
+    1937.0,
+    1937.16667,
+    1937.23014,
+    1937.23288,
+    1937.25,
+    1937.33333,
+    1937.41667,
+    1937.46849,
+    1937.58333,
+    1937.66666,
+    1937.83333,
+    1937.91667,
+    1937.92603,
+    1937.92877,
+    1938.33333,
+    1938.41666,
+    1939.01918,
+    1939.66575,
     1940,
-    1945
+    1940.08333,
+    1940.16666,
+    1941.0,
+    1941.25,
+    1941.33333,
+    1941.41666,
+    1941.41667,
+    1941.5,
+    1941.66667,
+    1941.89863,
+    1942.22466,
+    1942.25,
+    1942.75,
+    1942.83333,
+    1943.19178,
+    1943.27511,
+    1943.83333,
+    1944.0,
+    1944.37158,
+    1944.37432,
+    1944.65027,
+    1944.65301,
+    1944.68852,
+    1944.74863,
+    1945,
+    1945.02466,
+    1945.09315,
+    1945.09863,
+    1945.10959,
+    1945.11233,
+    1945.18356,
+    1945.1863,
+    1945.24932,
+    1945.25,
+    1945.32877,
+    1945.33333,
+    1945.33973,
+    1945.39726,
+    1945.44384,
+    1945.45205,
+    1945.5,
+    1945.60548,
+    1945.66667,
+    1946.0,
+    1946.07123,
+    1946.07397,
+    1946.75,
+    1946.86849,
+    1946.95068,
+    1946.95342,
+    1947.08333,
+    1947.13973,
+    1947.1726,
+    1947.43562,
+    1947.43836,
+    1947.90685,
+    1947.97808,
+    1948.0,
+    1948.72404,
+    1949.0,
+    1949.03,
+    1949.03014,
+    1949.75,
+    1949.83333,
+    1949.91666,
+    1950,
+    1950.25,
+    1950.33333,
+    1950.5,
+    1950.58082,
+    1950.58333,
+    1951.0,
+    1951.98082,
+    1952.16667,
+    1952.25,
+    1952.35519,
+    1952.75,
+    1952.83333,
+    1953.16667,
+    1953.25,
+    1953.64932,
+    1953.66667,
+    1954.0,
+    1954.75,
+    1954.83333,
+    1955,
+    1955.83333,
+    1955.91666,
+    1956.0,
+    1956.53825,
+    1956.54099,
+    1956.56557,
+    1956.56831,
+    1957.21918,
+    1957.33333,
+    1957.5,
+    1957.87123,
+    1958.0,
+    1958.08333,
+    1958.41667,
+    1958.5,
+    1958.83333,
+    1959.0,
+    1959.08333,
+    1959.25,
+    1959.35342,
+    1959.5,
+    1959.58333,
+    1960,
+    1960.16393,
+    1960.19126,
+    1960.33333,
+    1960.58333,
+    1960.66666,
+    1960.83333,
+    1961.0,
+    1961.05205,
+    1961.66667,
+    1961.75,
+    1961.91667,
+    1962.0,
+    1962.08333,
+    1962.16666,
+    1963.0,
+    1963.32877,
+    1963.33151,
+    1963.58333,
+    1963.66666,
+    1964.0,
+    1964.41667,
+    1964.58333,
+    1964.66666,
+    1965,
+    1965.15342,
+    1965.16667,
+    1965.23675,
+    1965.25,
+    1965.56986,
+    1965.57534,
+    1965.66667,
+    1965.83333,
+    1966.0,
+    1966.16667,
+    1966.41667,
+    1966.5,
+    1966.58333,
+    1966.64932,
+    1966.65206,
+    1966.66666,
+    1967.0,
+    1967.29589,
+    1967.4,
+    1967.49863,
+    1967.51507,
+    1967.73151,
+    1967.75,
+    1967.91667,
+    1967.94247,
+    1968.0,
+    1968.16393,
+    1968.2459,
+    1968.80328,
+    1968.80602,
+    1968.92077,
+    1969.0041,
+    1969.16667,
+    1969.41667,
+    1969.5,
+    1969.66667,
+    1969.75,
+    1969.80274,
+    1969.80548,
+    1970,
+    1970.12055,
+    1970.33333,
+    1970.36164,
+    1970.41666,
+    1970.41667,
+    1970.44497,
+    1970.45205,
+    1970.46301,
+    1970.49863,
+    1970.5,
+    1970.58333,
+    1970.66666,
+    1970.89589,
+    1970.89863,
+    1971.0,
+    1971.75,
+    1972.01639,
+    1972.05464,
+    1972.05738,
+    1972.28962,
+    1974.0,
+    1975,
+    1977.0,
+    1978.24658,
+    1978.24932,
+    1980,
+    1981.0,
+    1982.0,
+    1983.5,
+    1983.58333,
+    1985,
+    1986.75,
+    1990,
+    1991.0,
+    1992.0,
+    1993.0,
+    1995,
+    1995.33333,
+    2000,
+    2005,
+    2009.12329,
+    2009.12603,
+    2010,
+    2015,
+    2015.90685,
+    2015.90959,
+    2020,
+    2025,
+    2026.87,
+    2030
   ]
 }
