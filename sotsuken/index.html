@@ -94,7 +94,7 @@
         <button data-v="proposed">提案手法</button><button data-v="storyflow">StoryFlow</button><button data-v="lanes">入れ子の層（試作）</button>
       </div>
       <div class="seg" id="viewSeg"><span>並べ方</span>
-        <button data-m="scales">3つの粒度を横に</button><button data-m="ab">α = 0 と α = 1 を左右に</button>
+        <button data-m="scales">3つの粒度を横に</button><button data-m="ab">選んだ手法と StoryFlow を左右に</button>
       </div>
       <div class="seg" id="cmpSeg"><span>比較</span>
         <button data-c="">なし</button><button data-c="0,1">市区町村 × 都道府県</button><button data-c="1,2">都道府県 × 地方</button><button data-c="0,2">市区町村 × 地方</button>
@@ -109,7 +109,7 @@
     <p class="note"><b>入れ子の層（試作）</b>は、場所ごとに縦の区間を1つ決め、全時刻でその区間を使う。市区町村の区間は、その場所にいちばん多く人がいた時刻の人数が入る高さにする。都道府県の区間は、属する市区町村の区間をまとめた範囲で、地方の区間は、属する都道府県の区間をまとめた範囲である。そのため、粒度を地方・都道府県・市区町村のどれにしても、同じ場所が同じ高さに来る。場所の順番と、線の並び順は StoryFlow と同じである。線の高さは、その場所の区間の中で、場所を移っていない線ができるだけ動かないように決める（線形計画）。背景帯は、場所の区間の高さで描く。α は使わない。</p>
     <div id="msg">レイアウトを読み込み中…</div>
     <div id="figs"></div>
-    <p class="note">並べ方を「α = 0 と α = 1 を左右に」にすると、粒度ごとに、左に提案手法の α = 0、右に α = 1（StoryFlow と同じ配置）の図が並ぶ。このとき、α のスライダーと手法の選択は図に効かない。3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
+    <p class="note">並べ方を「選んだ手法と StoryFlow を左右に」にすると、粒度ごとに、左に「手法」で選んだ手法の図、右に StoryFlow の図が並ぶ。提案手法を選んでいるときは、左の図が α のスライダーに従う。3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -365,13 +365,15 @@
       }
       function verLabel(alpha) { return VER_NAME[ver] + (ver !== "proposed" ? "" : "、α = " + alpha.toFixed(2)); } // StoryFlow has no α
       var VIEW = "scales"; // "scales": the three scales side by side; "ab": per scale, α = 0 on the left and α = 1 on the right
-      function showAB() {
-        var A = runAll(0, "proposed"), B = runAll(1, "proposed"), narrow = window.matchMedia("(max-width: 900px)").matches, cols = narrow ? 1 : 2;
+      function showAB(alpha) { // per scale: the chosen method on the left, StoryFlow (the baseline) on the right
+        var left = ver === "storyflow" ? "proposed" : ver; // with StoryFlow chosen there is nothing to compare, so show the proposed method
+        var A = runAll(alpha, left), B = runAll(1, "storyflow"), narrow = window.matchMedia("(max-width: 900px)").matches, cols = narrow ? 1 : 2;
+        var la = VER_NAME[left] + (left === "proposed" ? "（α = " + alpha.toFixed(2) + "）" : "");
         var width = Math.floor(((byId("figs").clientWidth || 900) - 20 * (cols - 1)) / cols), o = [];
         byId("figs").style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
         A.forEach(function (a, i) {
-          [[a, "α = 0（提案手法）"], [B[i], "α = 1（StoryFlow）"]].forEach(function (q) {
-            o.push('<div class="fig"><h3>' + esc(q[0].name) + "　" + q[1] + '</h3><div class="scroll">' + draw(q[0], width) + '</div><p class="cap">' + esc(q[0].name) + "の粒度、" + q[1] + "、線の交差 " + q[0].data.crossings + " 回</p></div>");
+          [[a, la], [B[i], "StoryFlow"]].forEach(function (q) {
+            o.push('<div class="fig"><h3>' + esc(q[0].name) + "　" + esc(q[1]) + '</h3><div class="scroll">' + draw(q[0], width) + '</div><p class="cap">' + esc(q[0].name) + "の粒度、" + esc(q[1]) + "、線の交差 " + q[0].data.crossings + " 回</p></div>");
           });
         });
         byId("figs").innerHTML = o.join("");
@@ -381,7 +383,7 @@
         var cols = window.matchMedia("(max-width: 900px)").matches ? 1 : (c ? 2 : 3); // side by side; one column on narrow screens
         var width = Math.floor(((byId("figs").clientWidth || 900) - 20 * (cols - 1)) / cols);
         byId("figs").style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
-        if (VIEW === "ab") showAB();
+        if (VIEW === "ab") showAB(alpha);
         else byId("figs").innerHTML = res.map(function (r, i) {
           if (c && CMP.indexOf(i) < 0) return "";
           return '<div class="fig">' + (c ? cmpHead(c, r.name) : "") + '<h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + verLabel(alpha) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
