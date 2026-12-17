@@ -6,6 +6,7 @@
 //   (repo root) python3 -m http.server 8765 &
 //   cd sotsuken && NODE_PATH=<dir with playwright> node precompute.js   # writes sotsuken/layouts.json
 // Run from this folder alone (engine and lib/ beside it): FIXED=engine_fixed.html node precompute.js
+// Other data: DATA=mixed OUT=layouts_mixed.json reads dataset/<scale>_sessions_mixed.json (made by gen_dataset.py).
 // α on the page is the slide's α: S(t) = (1−α)·K(cand, R) + α·K(cand, H). The engine's consistencyWeight
 // runs the other way (larger = follow the reference order), so the engine gets consistencyWeight = 1 − α.
 const { chromium } = require('playwright');
@@ -18,11 +19,12 @@ const fs = require('fs');
   await p.waitForFunction(() => typeof annotateDataset === 'function' && typeof ensureOSQPReady === 'function', null, { timeout: 120000 });
   p.on('console', m => { if (m.type() === 'warning' && /^PROGRESS/.test(m.text())) console.log(m.text()); });
   const FIXED = process.env.FIXED || 'sotsuken/engine_fixed.html';
-  const compute = async () => p.evaluate(async () => {
+  const DATA = process.env.DATA || 'alpha_demo', OUT = process.env.OUT || 'layouts.json';
+  const compute = async () => p.evaluate(async (DATA) => {
     await new Promise(r => ensureOSQPReady(r));
     const keys = ['municipality', 'prefecture', 'region'];
     const data = {};
-    for (const k of keys) data[k] = await (await fetch('dataset/' + k + '_sessions_alpha_demo.json')).json();
+    for (const k of keys) data[k] = await (await fetch('dataset/' + k + '_sessions_' + DATA + '.json')).json();
     const base0 = jQuery.extend(true, {}, options);
     const log = console.log; console.log = () => { };
     function run(json, cw, override) {
@@ -58,7 +60,7 @@ const fs = require('fs');
     const tradeoff = [pair(data.municipality, data.prefecture), pair(data.prefecture, data.region)];
     console.log = log;
     return { layouts, tradeoff };
-  });
+  }, DATA);
   const thesis = await compute();
   // swap in the fixed engine: its main script, minus the UI start-up, redefines the same globals
   await p.evaluate(async (path) => {
@@ -70,7 +72,7 @@ const fs = require('fs');
   }, FIXED);
   const fixed = await compute();
   const out = { note: 'thesis engine index_region_alpha_demo.html (gh-pages 2026-06-18) and engine_fixed.html (fix_alignment.py); alpha = slide alpha, consistencyWeight = 1 - alpha', versions: { fixed, thesis } };
-  fs.writeFileSync('layouts.json', JSON.stringify(out));
-  console.log('wrote layouts.json', fs.statSync('layouts.json').size, 'bytes');
+  fs.writeFileSync(OUT, JSON.stringify(out));
+  console.log('wrote', OUT, fs.statSync(OUT).size, 'bytes');
   await b.close();
 })();

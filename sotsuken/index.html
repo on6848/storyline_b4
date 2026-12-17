@@ -66,7 +66,8 @@
   <header class="band">
     <div class="rule"></div>
     <h1>卒業研究のStoryline（再現）</h1>
-    <p class="lead">卒業論文で使ったレイアウトエンジンとデータで描いた、<b>市区町村・都道府県・地方</b>の3つの粒度のStoryline（論文の図5.2〜5.4）と、α のトレードオフ（図6.1・6.2）を表示する。<b>重み α</b>を動かすと、3枚の図と、粒度を切り替えたときの線の並びの変化率が切り替わる。</p>
+    <p class="lead">卒業論文で使ったレイアウトエンジンで描いた、<b>市区町村・都道府県・地方</b>の3つの粒度のStoryline（論文の図5.2〜5.4）と、α のトレードオフ（図6.1・6.2）を表示する。<b>重み α</b>を動かすと、3枚の図と、粒度を切り替えたときの線の並びの変化率が切り替わる。</p>
+    <p class="note"><b>粒度で並びが崩れる例</b>（既定）：5つの地方・8つの都道府県・13の市区町村を、10人が8時刻のあいだ移動する合成データである（gen_dataset.py が作る）。地方をまたぐ移動が多いため、各粒度で交差数を減らすと、粒度ごとに線の上下の順序が大きく変わる。α = 1.0 では、時刻1の人物の順序が3枚の図でそれぞれ異なる。α = 0.0 では、隣の粒度の順序を参照するため、3枚の図で順序がほぼ揃う（図4・図5の配置変化率は、市区町村×都道府県で 0.15 → 0.00、都道府県×地方で 0.47 → 0.01）。候補を40個作り、α = 0 と 1 で並びの変化率の差が大きく、交差数が多すぎないものを選んだ。<b>卒論のデータ</b>は、論文の図と数値を再現するデータである。</p>
   </header>
 
   <section class="band" style="padding-top:0">
@@ -75,6 +76,9 @@
         <label for="alpha">重み α</label>
         <input type="range" id="alpha" min="0" max="1" step="0.05" value="0">
         <output id="alphaVal" for="alpha">0.00</output>
+      </div>
+      <div class="seg" id="dataSeg"><span>データ</span>
+        <button data-d="mixed">粒度で並びが崩れる例</button><button data-d="thesis">卒論のデータ</button>
       </div>
       <div class="seg" id="verSeg"><span>版</span>
         <button data-v="fixed">直した版</button><button data-v="thesis">卒研のまま</button>
@@ -116,9 +120,9 @@
   <script>
     {
       var SCALES = [
-        { key: "municipality", name: "市区町村", path: "dataset/municipality_sessions_alpha_demo.json" },
-        { key: "prefecture", name: "都道府県", path: "dataset/prefecture_sessions_alpha_demo.json" },
-        { key: "region", name: "地方", path: "dataset/region_sessions_alpha_demo.json" }
+        { key: "municipality", name: "市区町村" },
+        { key: "prefecture", name: "都道府県" },
+        { key: "region", name: "地方" }
       ];
       var PALETTE = ["#1F2328", "#3B7DD8", "#C9A800", "#9C5A2A", "#C8641E", "#2A9D8F", "#7A5CC2", "#9AA0A6", "#1F4E79", "#B3261E"];
       var DIN_PX = 20; // px between lines of one session, as in the maker
@@ -305,13 +309,22 @@
       byId("presets").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setAlpha(+b.dataset.a); }; });
       new ResizeObserver(function () { if (last !== null) { showFigs(last); } }).observe(byId("figs"));
 
-      Promise.all(SCALES.map(function (sc) { return fetch(sc.path).then(function (r) { return r.json(); }).then(function (j) { data[sc.key] = j; }); })
-        .concat([fetch("layouts.json").then(function (r) { if (!r.ok) throw new Error("layouts.json がない（precompute.js で作る）"); return r.json(); }).then(function (j) { L = j; })]))
-        .then(function () {
+      // mixed: synthetic data made by gen_dataset.py (seed 21); thesis: the 卒研 demo data
+      var DATA = { mixed: { file: "mixed", layouts: "layouts_mixed.json" }, thesis: { file: "alpha_demo", layouts: "layouts.json" } }, cache = {};
+      function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " がない"); return r.json(); }); }
+      function setData(name) {
+        byId("dataSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.d === name)); });
+        var D = DATA[name];
+        cache[name] = cache[name] || Promise.all(SCALES.map(function (sc) { return getJSON("dataset/" + sc.key + "_sessions_" + D.file + ".json"); }).concat([getJSON(D.layouts)]));
+        cache[name].then(function (r) {
+          SCALES.forEach(function (sc, i) { data[sc.key] = r[i]; });
+          L = r[3];
           byId("msg").hidden = true;
-          setVer("fixed");
-        })
-        .catch(fail);
+          setVer(ver);
+        }).catch(fail);
+      }
+      byId("dataSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setData(b.dataset.d); }; });
+      setData("mixed");
     }
   </script>
 </body>
