@@ -9,3 +9,9 @@ crop_*.png
 real-data/
 # local secrets (Gemini API key) loaded by the editor server
 .env
+# LaTeX build artifacts
+report/*.aux
+report/*.blg
+report/*.log
+report/*.out
+report/*.synctex.gz

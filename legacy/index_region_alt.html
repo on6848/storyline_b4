@@ -3,15 +3,15 @@
 
 <head lang="en">
   <meta charset="UTF-8">
-  <title>StoryFlow: Tracking the Evolution of Stories</title>
-  <link rel="stylesheet" type="text/css" href="lib/jquery-ui-themes-1.11.4/themes/flick/jquery-ui.min.css" />
-  <link rel="stylesheet" type="text/css" href="lib/jquery.sumoselect/sumoselect.css" />
+  <title>StoryFlow: Region Scale (Alt)</title>
+  <link rel="stylesheet" type="text/css" href="../lib/jquery-ui-themes-1.11.4/themes/flick/jquery-ui.min.css" />
+  <link rel="stylesheet" type="text/css" href="../lib/jquery.sumoselect/sumoselect.css" />
 
-  <script type="text/javascript" src="lib/d3.v3.js"></script>
-  <script type="text/javascript" src="lib/jquery-ui-1.11.4/external/jquery/jquery.js"></script>
-  <script type="text/javascript" src="lib/jquery-ui-1.11.4/jquery-ui.min.js"></script>
-  <script type="text/javascript" src="lib/jquery.sumoselect/jquery.sumoselect.js"></script>
-  <script type="text/javascript" src="lib/osqp/osqp.js"></script>
+  <script type="text/javascript" src="../lib/d3.v3.js"></script>
+  <script type="text/javascript" src="../lib/jquery-ui-1.11.4/external/jquery/jquery.js"></script>
+  <script type="text/javascript" src="../lib/jquery-ui-1.11.4/jquery-ui.min.js"></script>
+  <script type="text/javascript" src="../lib/jquery.sumoselect/jquery.sumoselect.js"></script>
+  <script type="text/javascript" src="../lib/osqp/osqp.js"></script>
 
   <style>
     body {
@@ -64,6 +64,15 @@
       fill: #666;
     }
 
+    .timeGrid path {
+      display: none;
+    }
+
+    .timeGrid line {
+      stroke: #eee;
+    }
+
+
     #comparisons table {
       width: 100%;
       border-collapse: collapse;
@@ -115,8 +124,9 @@
       <tr>
         <td>
           <select name="dataset" id="dataset">
-            <option value="dataset/municipality_sessions.json">市区町村セッション</option>
-            <option value="dataset/prefecture_sessions.json">都道府県セッション</option>
+            <option value="../dataset/municipality_sessions_alt.json">市区町村セッション（別）</option>
+            <option value="../dataset/prefecture_sessions_alt.json">都道府県セッション（別）</option>
+            <option value="../dataset/region_sessions_alt.json">地方セッション（別）</option>
           </select>
         </td>
         <td>
@@ -145,13 +155,10 @@
         </td>
         <td style="padding-left:12px; font-size:12px;">
           <label>
-            配置一貫性維持率
+            配置一貫性重み
             <input type="range" id="consistencyWeight" min="0" max="1" step="0.05" value="0" />
             <span id="consistencyWeightVal">0.00</span>
           </label>
-        </td>
-        <td style="padding-left:12px; font-size:12px; color:#444;">
-          Shift+クリックで直線化を切替
         </td>
         <td style="padding-left:12px; font-size:12px;">
           <a href="index_extra.html">交差多めの別ページ</a>
@@ -170,7 +177,8 @@
       <thead>
         <tr>
           <th>比較ペア</th>
-          <th>Kendall(平均)</th>
+          <th>配置変化率(Kendall平均)</th>
+          <th>交差数合計(2レイアウト)</th>
           <th>重なりフレーム数</th>
         </tr>
       </thead>
@@ -178,10 +186,16 @@
     </table>
   </div>
 
-  <div id="tradeoff" class="panel">
-    <h3>トレードオフ（配置一貫性維持率 vs 指標）</h3>
-    <div class="meta">横軸: 配置一貫性維持率 / 縦軸: 交差数(平均)・Kendall(平均)</div>
-    <svg id="tradeoffChart"></svg>
+  <div id="tradeoff01" class="panel">
+    <h3>トレードオフ（市区町村 vs 都道府県）</h3>
+    <div class="meta">横軸: 配置一貫性重み / 縦軸: 交差数(正規化)・配置変化率(Kendall平均)</div>
+    <svg id="tradeoffChart01"></svg>
+  </div>
+
+  <div id="tradeoff12" class="panel">
+    <h3>トレードオフ（都道府県 vs 地方）</h3>
+    <div class="meta">横軸: 配置一貫性重み / 縦軸: 交差数(正規化)・配置変化率(Kendall平均)</div>
+    <svg id="tradeoffChart12"></svg>
   </div>
 
   <div id="canvases"></div>
@@ -191,7 +205,15 @@
     var osqpModulePromise = null;
 
     var options = {
-      svg: { height: 700, width: 3000, topPadding: 55 },
+      svg: {
+        height: 700,
+        width: 3000,
+        topPadding: 55,
+        autoHeight: true,
+        minHeight: 480,
+        maxHeight: 1400,
+        rowHeight: 36
+      },
       animation: { transitionDuration: 700 },
       characters: {
         interpolation: "monotone",
@@ -204,8 +226,7 @@
         highlightStrokeWidth: 8,
         highlightDuration: 300,
         nonHighlightedOpacity: 0.2,
-        toKeep: null,
-        straightenIds: []
+        toKeep: null
       },
       locations: {
         interpolation: "monotone",
@@ -221,7 +242,7 @@
           enabled: true,
           opacity: 0.28,
           padding: 16,
-          paddingStep: 10
+          paddingStep: 0
         }
       },
       algorithm: {
@@ -370,6 +391,12 @@
           var aData = a.data;
           var bData = b.data;
 
+          var cA = (aData && aData.d3 && aData.d3.metrics && typeof aData.d3.metrics.crossingsTotal === "number")
+            ? aData.d3.metrics.crossingsTotal : null;
+          var cB = (bData && bData.d3 && bData.d3.metrics && typeof bData.d3.metrics.crossingsTotal === "number")
+            ? bData.d3.metrics.crossingsTotal : null;
+          var crossingsTotal = (cA !== null && cB !== null) ? (cA + cB) : null;
+
           var start = Math.max(aData.d3.timeStart, bData.d3.timeStart);
           var end = Math.min(aData.d3.timeEnd, bData.d3.timeEnd);
 
@@ -393,6 +420,7 @@
             aName: a.name,
             bName: b.name,
             kendallAvg: count ? (sum / count) : null,
+            crossingsTotal: crossingsTotal,
             overlap: count
           });
         }
@@ -408,8 +436,10 @@
       sel.enter().append("tr");
       sel.html(function (d) {
         var kText = (d.kendallAvg === null) ? "-" : d.kendallAvg.toFixed(3);
+        var cText = (d.crossingsTotal === null || d.crossingsTotal === undefined) ? "-" : d.crossingsTotal;
         return "<td>" + d.aName + " × " + d.bName + "</td>" +
           "<td>" + kText + "</td>" +
+          "<td>" + cText + "</td>" +
           "<td>" + d.overlap + "</td>";
       });
       sel.exit().remove();
@@ -420,55 +450,92 @@
     function renderTradeoffChart() {
       var datasets = getDatasetListFromSelect();
       var weights = [0, 0.2, 0.4, 0.6, 0.8, 1.0];
-      var results = new Array(datasets.length);
-      var remaining = datasets.length;
-
-      if (remaining === 0) {
-        d3.select("#tradeoffChart").html("");
+      if (datasets.length < 2) {
+        d3.select("#tradeoffChart01").html("");
+        d3.select("#tradeoffChart12").html("");
         return;
       }
 
-      datasets.forEach(function (dsInfo, idx) {
+      function loadDataset(dsInfo, cb) {
         d3.json(dsInfo.path, function (error, json) {
           if (error) {
             console.error(error);
-            remaining--;
-            if (remaining === 0) drawTradeoffChart(results);
+            cb(error);
             return;
           }
-
-          var series = [];
-          weights.forEach(function (w) {
-            var local = jQuery.extend(true, {}, json);
-            var localOptions = jQuery.extend(true, {}, options);
-            localOptions.characters.toKeep = null;
-            localOptions.algorithm.consistencyWeight = w;
-
-            if (localOptions.bundle && localOptions.bundle.enabled) {
-              localOptions.algorithm.din = 0;
-            }
-
-            var annotated = annotateDataset(local, localOptions);
-            var metrics = annotated && annotated.d3 ? annotated.d3.metrics : null;
-            if (metrics) {
-              series.push({
-                w: w,
-                crossingsAvg: metrics.crossingsAvg,
-                kendallAvg: metrics.kendallAvg,
-                data: annotated
-              });
-            }
-          });
-
-          results[idx] = { name: dsInfo.name, series: series };
-          remaining--;
-          if (remaining === 0) drawTradeoffChart(results);
+          cb(null, json);
         });
-      });
+      }
+
+      function buildSeries(json, baseOrderOverride) {
+        var series = [];
+        weights.forEach(function (w) {
+          var local = jQuery.extend(true, {}, json);
+          var localOptions = jQuery.extend(true, {}, options);
+          localOptions.characters.toKeep = null;
+          localOptions.algorithm.consistencyWeight = w;
+          localOptions.algorithm.baseOrderOverride = baseOrderOverride || null;
+          if (localOptions.bundle && localOptions.bundle.enabled) {
+            localOptions.algorithm.din = 0;
+          }
+
+          var annotated = annotateDataset(local, localOptions);
+          var metrics = annotated && annotated.d3 ? annotated.d3.metrics : null;
+          if (metrics) {
+            series.push({
+              w: w,
+              crossingsAvg: metrics.crossingsAvg,
+              kendallAvg: metrics.kendallAvg,
+              data: annotated
+            });
+          }
+        });
+        return series;
+      }
+
+      function renderPair(idxA, idxB, svgId) {
+        loadDataset(datasets[idxA], function (errA, jsonA) {
+          if (errA) {
+            drawTradeoffChartTo([], svgId);
+            return;
+          }
+          loadDataset(datasets[idxB], function (errB, jsonB) {
+            if (errB) {
+              drawTradeoffChartTo([], svgId);
+              return;
+            }
+            
+          // Build base order from dataset 1 (w=0) and reuse for both datasets.
+          var seedSeries = buildSeries(jsonA, null);
+          var baseOrders = [];
+          if (seedSeries.length > 0 && seedSeries[0].data && seedSeries[0].data.d3) {
+            baseOrders = seedSeries[0].data.d3.time.map(function (m) {
+              return (m.d3 && m.d3.baseOrder) ? m.d3.baseOrder.slice() : null;
+            });
+          }
+
+          var seriesA = buildSeries(jsonA, baseOrders);
+          var seriesB = buildSeries(jsonB, baseOrders);
+
+            var results = [
+              { name: datasets[idxA].name, series: seriesA },
+              { name: datasets[idxB].name, series: seriesB }
+            ];
+            drawTradeoffChartTo(results, svgId);
+          });
+        });
+      }
+
+      renderPair(0, 1, "#tradeoffChart01");
+      if (datasets.length >= 3) {
+        renderPair(1, 2, "#tradeoffChart12");
+      } else {
+        d3.select("#tradeoffChart12").html("");
+      }
     }
 
-    function drawTradeoffChart(results) {
-      var svg = d3.select("#tradeoffChart");
+    function drawTradeoffChartTo(results, svgId) {
+      var svg = d3.select(svgId);
       svg.html("");
 
       var valid = results.filter(function (r) { return r && r.series && r.series.length > 0; });
@@ -499,8 +566,9 @@
         }
 
         var kAvg = count ? (sum / count) : 0;
-        var cAvg = (a.crossingsAvg + b.crossingsAvg) / 2;
-        paired.push({ w: a.w, crossingsAvg: cAvg, kendallAvg: kAvg });
+        var cTotal = (a.data.d3 && a.data.d3.metrics ? a.data.d3.metrics.crossingsTotal : 0) +
+          (b.data.d3 && b.data.d3.metrics ? b.data.d3.metrics.crossingsTotal : 0);
+        paired.push({ w: a.w, crossingsTotal: cTotal, kendallAvg: kAvg });
       }
 
       if (paired.length === 0) return;
@@ -513,11 +581,14 @@
 
       svg.attr("width", width).attr("height", height);
 
-      var maxCross = d3.max(paired, function (d) { return d.crossingsAvg; }) || 1;
+      var maxCross = d3.max(paired, function (d) { return d.crossingsTotal; }) || 1;
+      paired.forEach(function (d) {
+        d.crossingsNorm = maxCross ? (d.crossingsTotal / maxCross) : 0;
+      });
 
       var x = d3.scale.linear().domain([0, 1]).range([0, innerW]);
-      var yCross = d3.scale.linear().domain([0, maxCross]).range([innerH, 0]);
       var yKen = d3.scale.linear().domain([0, 1]).range([innerH, 0]);
+      var yCross = yKen;
 
       var g = svg.append("g")
         .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
@@ -542,7 +613,7 @@
 
       var lineCross = d3.svg.line()
         .x(function (d) { return x(d.w); })
-        .y(function (d) { return yCross(d.crossingsAvg); });
+        .y(function (d) { return yCross(d.crossingsNorm); });
 
       var lineKen = d3.svg.line()
         .x(function (d) { return x(d.w); })
@@ -570,7 +641,7 @@
       legend.append("text")
         .attr("x", 20).attr("y", 3)
         .style("font-size", "10px")
-        .text("crossings (avg of 2 datasets)");
+        .text("crossings (normalized)");
 
       legend.append("line")
         .attr("x1", 180).attr("x2", 196)
@@ -678,11 +749,6 @@
 
     function drawStoryFlow(dataset, options, svg, idPrefix) {
       idPrefix = idPrefix || "";
-      function isStraightenedId(cid) {
-        return options.characters.straightenIds &&
-          options.characters.straightenIds.indexOf(cid) !== -1;
-      }
-
 
       var characterColors = dataset.characters.length <= 10 ? d3.scale.category10() : d3.scale.category20();
       var locationColors = dataset.locations.length <= 10 ? d3.scale.category10() : d3.scale.category20();
@@ -707,20 +773,9 @@
         return;
       }
 
-      var verticalScale = d3.scale.linear()
-        .domain([0, maxCharacters])
-        .range([options.svg.topPadding, options.svg.height - 10]);
-
-      var horizontalScale = d3.scale.linear()
-        .domain([0, dataset.d3.time.length])
-        .range([0, options.svg.width]);
-
-      // =========================
-      // QP y -> screen y transform
-      // =========================
+      var axisPadding = 32;
       var hasAnyQP = dataset.d3.time.some(function (tm) { return tm.d3 && tm.d3.y; });
-
-      var yA = 1.0, yB = 0.0; // y_screen = yA*y_qp + yB
+      var qpRange = null;
 
       if (hasAnyQP) {
         var minY = Infinity, maxY = -Infinity;
@@ -729,7 +784,6 @@
           var tm = dataset.d3.time[t0];
           if (!tm.d3 || !tm.d3.y) continue;
 
-          // このフレームに出てる人物だけで min/max（描画と一致）
           for (var k0 = 0; k0 < tm.sortedCharacters.length; k0++) {
             var cid0 = tm.sortedCharacters[k0];
             var y0 = tm.d3.y[cid0];
@@ -738,6 +792,78 @@
             if (y0 > maxY) maxY = y0;
           }
         }
+
+        if (isFinite(minY) && isFinite(maxY)) {
+          qpRange = { minY: minY, maxY: maxY, span: maxY - minY };
+        }
+      }
+
+      if (options.svg && options.svg.autoHeight) {
+        var rowHeight = (typeof options.svg.rowHeight === "number") ? options.svg.rowHeight
+          : (options.algorithm && typeof options.algorithm.din === "number") ? options.algorithm.din : 24;
+        var baseHeight = options.svg.topPadding + axisPadding + rowHeight * Math.max(1, maxCharacters);
+        var targetHeight = baseHeight;
+
+        if (qpRange) {
+          var qpHeight = options.svg.topPadding + axisPadding + qpRange.span;
+          if (qpHeight > targetHeight) targetHeight = qpHeight;
+        }
+
+        var minHeight = (typeof options.svg.minHeight === "number") ? options.svg.minHeight : 0;
+        var maxHeight = (typeof options.svg.maxHeight === "number") ? options.svg.maxHeight : 0;
+
+        if (minHeight && targetHeight < minHeight) targetHeight = minHeight;
+        if (maxHeight && targetHeight > maxHeight) targetHeight = maxHeight;
+
+        options.svg.height = Math.ceil(targetHeight);
+        svg.attr("height", options.svg.height);
+      }
+      var axisY = options.svg.height - 16;
+      var plotHeight = axisY - options.svg.topPadding;
+
+      var verticalScale = d3.scale.linear()
+        .domain([0, maxCharacters])
+        .range([options.svg.topPadding, options.svg.height - axisPadding]);
+
+      var horizontalScale = d3.scale.linear()
+        .domain([0, dataset.d3.time.length])
+        .range([0, options.svg.width]);
+
+      var timeTicks = d3.range(0, dataset.d3.time.length + 1);
+      var timeAxis = d3.svg.axis()
+        .scale(horizontalScale)
+        .orient("bottom")
+        .tickValues(timeTicks)
+        .tickFormat(function (d) {
+          return dataset.d3.timeStart + d;
+        });
+
+      var timeGrid = d3.svg.axis()
+        .scale(horizontalScale)
+        .orient("bottom")
+        .tickValues(timeTicks)
+        .tickSize(-plotHeight, 0)
+        .tickFormat("");
+
+      svg.selectAll(".timeAxis").remove();
+      svg.selectAll(".timeGrid").remove();
+      svg.append("g")
+        .attr("class", "axis timeGrid")
+        .attr("transform", "translate(0," + axisY + ")")
+        .call(timeGrid);
+      svg.append("g")
+        .attr("class", "axis timeAxis")
+        .attr("transform", "translate(0," + axisY + ")")
+        .call(timeAxis);
+
+      // =========================
+      // QP y -> screen y transform
+      // =========================
+      var yA = 1.0, yB = 0.0; // y_screen = yA*y_qp + yB
+
+      if (hasAnyQP && qpRange) {
+        var minY = qpRange.minY;
+        var maxY = qpRange.maxY;
 
         if (isFinite(minY) && isFinite(maxY)) {
           var top = options.svg.topPadding;
@@ -934,12 +1060,54 @@
         function buildHierarchyBands(ds) {
           var bandState = {};
           var timeStart = (ds.d3 && typeof ds.d3.timeStart === "number") ? ds.d3.timeStart : 0;
+          var sessionDepthTarget = null;
+
+          if (ds && ds.locationTree && ds.sessions) {
+            var depthById = {};
+            (function indexDepth(node, depth) {
+              if (!node) return;
+              if (typeof node.id === "number") depthById[node.id] = depth;
+              var kids = node.children || [];
+              for (var i = 0; i < kids.length; i++) {
+                indexDepth(kids[i], depth + 1);
+              }
+            })(ds.locationTree, -1);
+
+            var depthCounts = {};
+            for (var sIdx = 0; sIdx < ds.sessions.length; sIdx++) {
+              var sess = ds.sessions[sIdx];
+              var d = depthById[sess.location];
+              if (d === undefined) continue;
+              depthCounts[d] = (depthCounts[d] || 0) + 1;
+            }
+
+            var bestDepth = null;
+            var bestCount = -1;
+            for (var key in depthCounts) {
+              if (!depthCounts.hasOwnProperty(key)) continue;
+              var count = depthCounts[key];
+              var depth = parseInt(key, 10);
+              if (bestDepth === null || count > bestCount || (count === bestCount && depth < bestDepth)) {
+                bestDepth = depth;
+                bestCount = count;
+              }
+            }
+            sessionDepthTarget = bestDepth;
+          }
 
           function getState(key, depth, topKey, nodeType) {
             if (!bandState[key]) {
               bandState[key] = { key: key, depth: depth, topKey: topKey, nodeType: nodeType, segments: [], current: null };
             }
             return bandState[key];
+          }
+
+          function hasSessionChild(node) {
+            if (!node || !node.children) return false;
+            for (var i = 0; i < node.children.length; i++) {
+              if (node.children[i] && node.children[i].type === "session") return true;
+            }
+            return false;
           }
 
           function collectBounds(node, parentKey, depth, topKey, bounds, moment) {
@@ -975,7 +1143,9 @@
               }
             }
 
-            if (node.type === "location" && cnt > 0) {
+            var directSession = hasSessionChild(node);
+            if (node.type === "location" && cnt > 0 && directSession &&
+              (sessionDepthTarget === null || depth === sessionDepthTarget)) {
               bounds[key] = { min: minY, max: maxY, depth: depth, topKey: nextTopKey, nodeType: node.type };
             }
 
@@ -1215,9 +1385,6 @@
           .attr("fill", "none")
           .attr("stroke", function (d) { return d.d3.color; })
           .attr("stroke-width", options.characters.strokeWidth)
-          .attr("stroke-dasharray", function (d) {
-            return isStraightenedId(d.id) ? "4,3" : null;
-          })
           .style('opacity', 1.0);
       }
 
@@ -1226,14 +1393,6 @@
         setCharacterLinesAttributes(lines.transition().duration(options.animation.transitionDuration));
         setCharacterLinesAttributes(lines.enter().append("path"))
           .on("click", function (d) {
-            if (d3.event && d3.event.shiftKey) {
-              var idx = options.characters.straightenIds.indexOf(d.id);
-              if (idx === -1) options.characters.straightenIds.push(d.id);
-              else options.characters.straightenIds.splice(idx, 1);
-              renderAllDatasets();
-              d3.event.stopPropagation();
-              return;
-            }
 
             toggleCharacterHighlight(d);
 
@@ -1324,6 +1483,24 @@
       function deepClone(obj) {
         return jQuery.extend(true, {}, obj);
       }
+
+      function buildLocationPathMap(root) {
+        var map = {};
+
+        function dfs(node, path) {
+          if (!node) return;
+          if (typeof node.id === "number") map[node.id] = path.slice();
+          var kids = node.children || [];
+          for (var i = 0; i < kids.length; i++) {
+            dfs(kids[i], path.concat([i]));
+          }
+        }
+
+        dfs(root, []);
+        return map;
+      }
+
+      var locationPathMap = dataset.locationTree ? buildLocationPathMap(dataset.locationTree) : null;
 
       // locationTree の各ノードに parent を付け、id→node の辞書を作る
       function indexLocationTree(root) {
@@ -1468,17 +1645,34 @@
         return rank;
       }
 
+      function buildBaseRank(baseOrder) {
+        var rank = {};
+        if (!baseOrder) return rank;
+        for (var i = 0; i < baseOrder.length; ++i) {
+          rank[baseOrder[i]] = i + 1;
+        }
+        return rank;
+      }
+
       // node.weight を bottom-up で計算
       // entity: ref rank (無ければ大きい値)
       // session: children平均
       // location/root: children平均（※location自体は固定順なので、重みは主に親側集約用）
-      function computeWeightsBottomUp(node, refRank, fallbackWeight, prevWeightByChar, options) {
+      function computeWeightsBottomUp(node, refRank, baseRank, consistencyWeight, fallbackWeight, prevWeightByChar, options) {
         if (!node) return fallbackWeight;
+
+        function blendRank(refVal, baseVal) {
+          if (refVal === undefined && baseVal === undefined) return fallbackWeight;
+          if (refVal === undefined) return baseVal;
+          if (baseVal === undefined) return refVal;
+          var w = (typeof consistencyWeight === "number") ? consistencyWeight : 0.0;
+          return (1.0 - w) * refVal + w * baseVal;
+        }
 
         if (node.type === "entity") {
           // 参照にあればそれを使う
-          if (refRank[node.id] !== undefined) {
-            node.weight = refRank[node.id];
+          if (refRank[node.id] !== undefined || baseRank[node.id] !== undefined) {
+            node.weight = blendRank(refRank[node.id], baseRank[node.id]);
             return node.weight;
           }
 
@@ -1508,7 +1702,7 @@
         var sum = 0;
         var cnt = 0;
         for (var i = 0; i < children.length; ++i) {
-          sum += computeWeightsBottomUp(children[i], refRank, fallbackWeight, prevWeightByChar, options);
+          sum += computeWeightsBottomUp(children[i], refRank, baseRank, consistencyWeight, fallbackWeight, prevWeightByChar, options);
           cnt++;
         }
 
@@ -1735,6 +1929,164 @@
         node.children = locTreeKids.concat(otherKids);
       }
 
+      function hasDirectSessionChild(node) {
+        if (!node || !node.children) return false;
+        for (var i = 0; i < node.children.length; i++) {
+          if (node.children[i] && node.children[i].type === "session") return true;
+        }
+        return false;
+      }
+
+      function collectActiveLocationInfo(root) {
+        var seen = {};
+        var ordered = [];
+
+        function walk(node) {
+          if (!node) return;
+          if (node.type === "location" && hasDirectSessionChild(node)) {
+            var id = node.id;
+            if (seen[id] !== true) {
+              seen[id] = true;
+              ordered.push(id);
+            }
+          }
+          if (node.children) node.children.forEach(walk);
+        }
+
+        walk(root);
+
+        var ids = [];
+        for (var k in seen) {
+          if (seen.hasOwnProperty(k)) ids.push(parseInt(k, 10));
+        }
+        ids.sort(function (a, b) { return a - b; });
+
+        return { ids: ids, order: ordered };
+      }
+
+      function buildLocRankFromOrder(order) {
+        var rank = {};
+        for (var i = 0; i < order.length; i++) rank[order[i]] = i;
+        return rank;
+      }
+
+      function collectEntitiesInOrderWithLocRank(node, out, locRank) {
+        if (!node) return;
+        if (node.type === "entity") {
+          out.push(node.id);
+          return;
+        }
+        if (!node.children) return;
+
+        var isLocTreeNode = (node.type === "root" || node.type === "locGroup" || node.type === "location");
+        var kids = node.children;
+        if (!isLocTreeNode) {
+          for (var i = 0; i < kids.length; i++) {
+            collectEntitiesInOrderWithLocRank(kids[i], out, locRank);
+          }
+          return;
+        }
+
+        var locTreeKids = [];
+        var otherKids = [];
+        for (var k = 0; k < kids.length; k++) {
+          var ch = kids[k];
+          if (ch && (ch.type === "locGroup" || ch.type === "location")) locTreeKids.push(ch);
+          else otherKids.push(ch);
+        }
+
+        if (locTreeKids.length > 1 && locRank) {
+          var fallback = 1e18;
+          locTreeKids.sort(function (a, b) {
+            var ra = minLocRankInSubtree(a, locRank, fallback);
+            var rb = minLocRankInSubtree(b, locRank, fallback);
+            if (ra !== rb) return ra - rb;
+            var na = (a.name || "") + ":" + (a.id || "");
+            var nb = (b.name || "") + ":" + (b.id || "");
+            return na < nb ? -1 : (na > nb ? 1 : 0);
+          });
+        }
+
+        var orderedKids = locTreeKids.concat(otherKids);
+        for (var j = 0; j < orderedKids.length; j++) {
+          collectEntitiesInOrderWithLocRank(orderedKids[j], out, locRank);
+        }
+      }
+
+      function findBestLocRankByScore(root, referenceSortedCharacters, alpha, maxPermute) {
+        if (!root) return null;
+
+        var info = collectActiveLocationInfo(root);
+        var activeLocIds = info.ids;
+        if (activeLocIds.length <= 1) {
+          return activeLocIds.length ? buildLocRankFromOrder(activeLocIds) : null;
+        }
+
+        var w = (typeof alpha === "number") ? alpha : 0.0;
+        if (w < 0) w = 0;
+        if (w > 1) w = 1;
+
+        var targetOrder = orderLocationIdsByTree(activeLocIds, locationPathMap);
+
+        function scoreForOrder(order) {
+          var locRank = buildLocRankFromOrder(order);
+          var currentOrder = [];
+          collectEntitiesInOrderWithLocRank(root, currentOrder, locRank);
+
+          var crossNorm = 0;
+          if (referenceSortedCharacters && referenceSortedCharacters.length > 1 && currentOrder.length > 1) {
+            var kdCross = kendallDistance(referenceSortedCharacters, currentOrder);
+            crossNorm = kdCross.normalized;
+          }
+
+          var stableNorm = 0;
+          if (targetOrder && targetOrder.length > 1) {
+            var kdStable = kendallDistance(order, targetOrder);
+            stableNorm = kdStable.normalized;
+          }
+
+          return (1.0 - w) * crossNorm + w * stableNorm;
+        }
+
+        var bestOrder = targetOrder.slice();
+        var bestScore = scoreForOrder(bestOrder);
+        var limit = (typeof maxPermute === "number") ? maxPermute : 7;
+
+        function consider(order) {
+          var s = scoreForOrder(order);
+          if (s < bestScore) {
+            bestScore = s;
+            bestOrder = order.slice();
+          }
+        }
+
+        if (activeLocIds.length > limit) {
+          if (info.order && info.order.length) consider(info.order);
+          consider(activeLocIds);
+          return buildLocRankFromOrder(bestOrder);
+        }
+
+        var perm = new Array(activeLocIds.length);
+        var usedPerm = new Array(activeLocIds.length);
+
+        function backtrack(depth) {
+          if (depth === activeLocIds.length) {
+            consider(perm);
+            return;
+          }
+          for (var p = 0; p < activeLocIds.length; p++) {
+            if (usedPerm[p]) continue;
+            usedPerm[p] = true;
+            perm[depth] = activeLocIds[p];
+            backtrack(depth + 1);
+            usedPerm[p] = false;
+          }
+        }
+
+        backtrack(0);
+        return buildLocRankFromOrder(bestOrder);
+      }
+
 
       // 参照フレームを使って moment.relationshipRoot を並べ替え、moment.sortedCharacters/locations を更新
       function sortMomentByRelationshipTree(moment, referenceSortedCharacters, options) {
@@ -1744,18 +2096,29 @@
         // 参照順位
         var refRank = buildRefRank(referenceSortedCharacters);
         var fallbackWeight = referenceSortedCharacters.length + 9999;
+        var baseRank = buildBaseRank(moment.d3 ? moment.d3.baseOrder : null);
+        var consistencyWeight = (options.algorithm && typeof options.algorithm.consistencyWeight === "number")
+          ? options.algorithm.consistencyWeight
+          : 0.0;
 
         // ★追加：前回の重み（この moment 自身が持つ）
         var prevWeightByChar = (moment.d3 && moment.d3.weightByChar) ? moment.d3.weightByChar : {};
 
-        computeWeightsBottomUp(moment.relationshipRoot, refRank, fallbackWeight, prevWeightByChar, options);
+        computeWeightsBottomUp(moment.relationshipRoot, refRank, baseRank, consistencyWeight, fallbackWeight, prevWeightByChar, options);
 
-        // 1) locationTree順固定（論文の location ordering 結果）
-        var locRank = (moment.d3 && moment.d3.locRank) ? moment.d3.locRank : null;
-        applyFixedLocationOrder(moment.relationshipRoot, locRank);
-
-        // 2) 追加：barycenter による level-by-level bottom-up sort
+        // 1) barycenter による level-by-level bottom-up sort
         barycenterSortBottomUp(moment.relationshipRoot);
+
+        // 2) locationTree順固定（αに応じて交差最小化↔安定をブレンド）
+        var locRank = findBestLocRankByScore(moment.relationshipRoot, referenceSortedCharacters, consistencyWeight, 7);
+        if (!locRank) {
+          locRank = (moment.d3 && moment.d3.locRank) ? moment.d3.locRank : null;
+        }
+        if (locRank) {
+          if (!moment.d3) moment.d3 = {};
+          moment.d3.locRank = locRank;
+        }
+        applyFixedLocationOrder(moment.relationshipRoot, locRank);
 
         // 3) （ここで sortNonLocationNodesBottomUp は不要になる）
         // sortNonLocationNodesBottomUp(moment.relationshipRoot);  // ←消してOK
@@ -1825,6 +2188,25 @@
       // -----------------------------
       // Location ordering (5.2 part-1): greedy insertion
       // -----------------------------
+
+      function orderLocationIdsByTree(locIds, pathMap) {
+        if (!pathMap) return locIds.slice();
+        var ids = locIds.slice();
+        ids.sort(function (a, b) {
+          var pa = pathMap[a];
+          var pb = pathMap[b];
+          if (!pa && !pb) return a - b;
+          if (!pa) return 1;
+          if (!pb) return -1;
+          var len = Math.min(pa.length, pb.length);
+          for (var i = 0; i < len; i++) {
+            if (pa[i] !== pb[i]) return pa[i] - pb[i];
+          }
+          if (pa.length !== pb.length) return pa.length - pb.length;
+          return a - b;
+        });
+        return ids;
+      }
 
       // time t と t+1 の「character -> location」を作る（その時刻に active な session を優先）
       // 1人が複数セッションに入るデータは無い前提（あなたの仕様）
@@ -1930,6 +2312,55 @@
         return placed;
       }
 
+      function blendLocationOrder(greedyOrder, treeOrder, alpha) {
+        if (!isFinite(alpha) || alpha <= 0) return greedyOrder.slice();
+        if (alpha >= 1) return treeOrder.slice();
+
+        var rankGreedy = {};
+        var rankTree = {};
+        for (var i = 0; i < greedyOrder.length; i++) rankGreedy[greedyOrder[i]] = i;
+        for (var j = 0; j < treeOrder.length; j++) rankTree[treeOrder[j]] = j;
+
+        var ids = greedyOrder.slice();
+        ids.sort(function (a, b) {
+          var rgA = (rankGreedy[a] !== undefined) ? rankGreedy[a] : 1e9;
+          var rgB = (rankGreedy[b] !== undefined) ? rankGreedy[b] : 1e9;
+          var rtA = (rankTree[a] !== undefined) ? rankTree[a] : 1e9;
+          var rtB = (rankTree[b] !== undefined) ? rankTree[b] : 1e9;
+
+          var scoreA = (1 - alpha) * rgA + alpha * rtA;
+          var scoreB = (1 - alpha) * rgB + alpha * rtB;
+          if (scoreA !== scoreB) return scoreA - scoreB;
+          if (rtA !== rtB) return rtA - rtB;
+          if (rgA !== rgB) return rgA - rgB;
+          return a - b;
+        });
+        return ids;
+      }
+
+      function orderLocIdsByRank(activeLocIds, locRank) {
+        var ids = activeLocIds.slice();
+        ids.sort(function (a, b) {
+          var ra = (locRank && locRank[a] !== undefined) ? locRank[a] : 1e18;
+          var rb = (locRank && locRank[b] !== undefined) ? locRank[b] : 1e18;
+          if (ra !== rb) return ra - rb;
+          return a - b;
+        });
+        return ids;
+      }
+
+      function computeLocationOrder(activeLocIds, dataset, time, nextTime, alpha, relationshipRoot, referenceSortedCharacters) {
+        if (relationshipRoot && referenceSortedCharacters && referenceSortedCharacters.length > 0) {
+          var bestRank = findBestLocRankByScore(relationshipRoot, referenceSortedCharacters, alpha, 7);
+          if (bestRank) {
+            return orderLocIdsByRank(activeLocIds, bestRank);
+          }
+        }
+
+        if (locationPathMap) return orderLocationIdsByTree(activeLocIds, locationPathMap);
+        return greedyOrderLocations(activeLocIds, dataset, time, nextTime);
+      }
+
       // moment.locations を「locOrderIds（上→下）」の順に並べ替える
       function reorderMomentLocationsById(moment, locOrderIds) {
         var newArr = [];
@@ -2012,11 +2443,17 @@
             if (moment.locations[lid] !== undefined) activeLocIds.push(lid);
           }
 
-          var orderedLocIds = greedyOrderLocations(
+          var consistencyWeight = (options.algorithm && typeof options.algorithm.consistencyWeight === "number")
+            ? options.algorithm.consistencyWeight
+            : 0.0;
+          var orderedLocIds = computeLocationOrder(
             activeLocIds,
             dataset,
             timeIndex,
-            (nextTimeIndex !== null ? nextTimeIndex : null)
+            (nextTimeIndex !== null ? nextTimeIndex : null),
+            consistencyWeight,
+            null,
+            null
           );
 
           reorderMomentLocationsById(moment, orderedLocIds);
@@ -2098,7 +2535,20 @@
           if (moment.locations[lid] !== undefined) activeLocIds.push(lid);
         }
 
-        var orderedLocIds = greedyOrderLocations(activeLocIds, dataset, time, nextTime);
+        var consistencyWeight = (options.algorithm && typeof options.algorithm.consistencyWeight === "number")
+          ? options.algorithm.consistencyWeight
+          : 0.0;
+        var prevMoment = (dataset.d3.time.length > 0) ? dataset.d3.time[dataset.d3.time.length - 1] : null;
+        var prevSorted = (prevMoment && prevMoment.sortedCharacters) ? prevMoment.sortedCharacters : null;
+        var orderedLocIds = computeLocationOrder(
+          activeLocIds,
+          dataset,
+          time,
+          nextTime,
+          consistencyWeight,
+          moment.relationshipRoot,
+          prevSorted
+        );
 
         reorderRelationshipTreeLocationsByOrder(moment.relationshipRoot, orderedLocIds);
         rebuildMomentLocationsFromTree(moment);
@@ -2128,6 +2578,15 @@
 
         // デバッグ用（増えてるか確認）
         // console.log("[annotate] pushed time=", time, "frames now=", dataset.d3.time.length);
+      }
+
+      if (options.algorithm && options.algorithm.baseOrderOverride) {
+        var bo = options.algorithm.baseOrderOverride;
+        for (var tbo = 0; tbo < dataset.d3.time.length; tbo++) {
+          if (bo && bo[tbo]) {
+            dataset.d3.time[tbo].d3.baseOrder = bo[tbo].slice();
+          }
+        }
       }
 
       function computeRealizationMatrix(referenceMoment, currentMoment) {
@@ -2689,20 +3148,6 @@
           }
         }
 
-        // Straighten constraints: y(cid,t+1) - y(cid,t) = 0 for selected ids
-        var straightIds = (options.characters && options.characters.straightenIds) || [];
-        if (straightIds.length > 0) {
-          for (var si = 0; si < straightIds.length; si++) {
-            var scid = straightIds[si];
-            addRow(
-              [varIx.idx(scid, t2 + 1), varIx.idx(scid, t2)],
-              [1, -1],
-              0,
-              0
-            );
-          }
-        }
-
         // (5c) din in-session: y(next,t) - y(prev,t) = din
         // (5d) dout between sessions: y(lower,t)-y(upper,t) >= dout on boundaries
         for (var t3 = 0; t3 < nTimes; t3++) {
@@ -2796,24 +3241,6 @@
           for (var s = 0; s < segs.length; s++) {
             var cid = segs[s].cid;
             x[varIx.idx(cid, t2 + 1)] = x[varIx.idx(cid, t2)];
-          }
-        }
-
-        // enforce straightened ids in init by copying first valid y forward
-        var straightIds = (options.characters && options.characters.straightenIds) || [];
-        if (straightIds.length > 0) {
-          for (var si = 0; si < straightIds.length; si++) {
-            var scid = straightIds[si];
-            var base = null;
-            for (var t3 = 0; t3 < nTimes; t3++) {
-              var v = x[varIx.idx(scid, t3)];
-              if (isFinite(v)) { base = v; break; }
-            }
-            if (base != null) {
-              for (var t4 = 0; t4 < nTimes; t4++) {
-                x[varIx.idx(scid, t4)] = base;
-              }
-            }
           }
         }
 

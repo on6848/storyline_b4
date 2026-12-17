@@ -50,7 +50,8 @@ python3 -m http.server 8000
 3. ブラウザで以下にアクセスする
 
 - `http://localhost:8000/index_region_alpha_demo.html`
-- `http://localhost:8000/index.html`
+- `http://localhost:8000/storyline_maker.html`（Storyline可視化メーカー）
+- `http://localhost:8000/legacy/index.html`（卒業研究のときの基本デモ）
 
 > 直接 `file://` で開くと、ブラウザのセキュリティ制限によりデータの読み込みが失敗する場合があります。HTTPサーバーを使うのが推奨です。
 
@@ -79,35 +80,42 @@ python3 -m http.server 8000
 - 中央のキャンバス領域
   - ストーリーラインの線やラベルを時間軸に沿って配置し、データの変化とレイアウトの違いを直感的に示します
 
-## 含まれるファイル
+## フォルダの構成
 
-- `index.html` - 基本的なStoryFlowデモ
-- `index_region.html` - 地方スケールのStoryFlowレイアウト
-- `index_region_alpha_demo.html` - スケール間比較とトレードオフを示すαデモ
-- `index_region_alt.html` - 地方レイアウトの別バリエーション
-- `index_tradeoff.html` - パラメータによる交差数・安定性のトレードオフ検証
-- `index_tradeoff_strong.html` - 強調したトレードオフ検証デモ
-- `index_extra.html` - 交差を多く含む別ページ
-- `dataset/` - 利用した元データと変換済みデータ
-- `lib/` - 可視化用ライブラリ/コード
-- `osqp/` - 最適化ライブラリ関連
-- `a.json` - 追加のデータまたは設定ファイル
+| 場所 | 中身 |
+|---|---|
+| `index_region_alpha_demo.html` | 描画エンジン。`storyline_*.html` の元になるテンプレート |
+| `storyline_maker.html` | Storyline可視化メーカー（自分でデータセットを作って描く） |
+| `editor.html` | 文豪データのエディタ（`editor.sh` / `editor.bat` でローカルサーバーごと起動） |
+| `storyline_drilldown.html` | 場所の粒度を切り替えるドリルダウン表示（`drilldown.bat` で起動） |
+| `storyline_{continent,country,region,prefecture,city,district,facility,subfacility}.html` | 粒度ごとの表示。`scripts/build_bungo_granularity.py` が生成する |
+| `dataset/` | 元データと変換済みデータ。`dataset/samples/` は小さい試験用データ |
+| `lib/` | D3.js、jQuery UI、OSQP（wasm）と、並べ方・派生データの JS |
+| `scripts/` | ローカルサーバー、データ生成、抽出（LLM）のスクリプトと、その試験（`test_*`） |
+| `report/` | 卒業論文（`paper.pdf`、`report.tex`）、発表資料、図、調査メモ |
+| `research_notes/` | 修士の研究のための調査ノート |
+| `legacy/` | 卒業研究のときの実験ページ（下の「各デモの目的」）と、2025-03-08 のバックアップ |
+| `osqp/`, `emsdk/` | OSQP を wasm にビルドするための外部リポジトリ（サブモジュール） |
+
+使っているページは、ローカルサーバーと生成スクリプトがルートに置かれていることを前提にしているため、ルートに残している。
 
 ## 各デモの目的
 
-- `index.html`
+`index_region_alpha_demo.html` 以外のページは `legacy/` にある。
+
+- `legacy/index.html`
   - StoryFlowの基本的な可視化を確認するための標準デモ
-- `index_region.html`
+- `legacy/index_region.html`
   - 地方規模のレイアウト手法を検証するデモ
 - `index_region_alpha_demo.html`
   - 複数階層での比較とトレードオフ分析を目的としたα版デモ
-- `index_region_alt.html`
+- `legacy/index_region_alt.html`
   - 同じ地方データに対する別構成のレイアウトバリエーション
-- `index_tradeoff.html`
+- `legacy/index_tradeoff.html`
   - 目的関数の重みやパラメータ変更が交差数・安定性に与える影響を可視化するページ
-- `index_tradeoff_strong.html`
+- `legacy/index_tradeoff_strong.html`
   - より明確にパラメータトレードオフを示す強調版デモ
-- `index_extra.html`
+- `legacy/index_extra.html`
   - 交差の多いレイアウトを比較し、可視化手法の制約を確認するための別ページ
 
 ## 参考資料
@@ -119,7 +127,7 @@ python3 -m http.server 8000
 
 このリポジトリは、可視化手法の実装例として研究成果や発表資料に利用できます。論文やレポートに組み込む際は、オリジナルのStoryFlow論文とデータの出典を明示してください。
 
-- 本研究の成果は `paper.pdf` にまとめられています。
+- 本研究の成果は `report/paper.pdf` にまとめられています。
 
 ## ライセンス
 
