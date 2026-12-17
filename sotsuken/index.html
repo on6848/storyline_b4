@@ -76,6 +76,9 @@
         <input type="range" id="alpha" min="0" max="1" step="0.05" value="0">
         <output id="alphaVal" for="alpha">0.00</output>
       </div>
+      <div class="seg" id="verSeg"><span>版</span>
+        <button data-v="fixed">直した版</button><button data-v="thesis">卒研のまま</button>
+      </div>
       <div class="seg" id="presets"><span>論文の図5.3の値</span>
         <button data-a="0">0.0</button><button data-a="0.3">0.3</button><button data-a="0.4">0.4</button><button data-a="0.5">0.5</button><button data-a="0.75">0.75</button><button data-a="1">1.0</button>
       </div>
@@ -83,6 +86,7 @@
     <div class="ends"><span>← 参照順序 R を優先</span><span>階層順序 H を優先 →</span></div>
     <p class="note">α は、各時刻で線の並び順の候補を選ぶ式 S(t) = (1 − α)·K(候補, R) + α·K(候補, H) の重みである（卒研発表スライドの式）。ここで K は2つの並び順の Kendall 距離、R は隣の粒度のレイアウトから得た参照順序、H は場所の階層（location tree）から得た階層順序である。S(t) が最小の候補を採用するため、α = 0 では隣の粒度の並びに最も近い候補が選ばれ、α = 1 では階層に最も沿った候補が選ばれる。</p>
     <p class="warn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 21h20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>卒研のエンジンのコードでは、重み（consistencyWeight）がスライドの式と逆向きで、大きいほど参照順序に従う。このページはエンジンを変えずに consistencyWeight = 1 − α として渡し、α の向きをスライドの式に合わせた。参照順序 R の作り方と、階層とのずれの測り方は、コードとスライドの式で異なったままである。</p>
+    <p class="note"><b>直した版</b>：卒研のエンジンでは、線の高さを決める2次計画問題（StoryFlow の compaction）が、どの条件でも制約を満たす解のない問題になっている。隣の時刻で対応づいた線を同じ高さにする等式の制約が、セッション内の間隔（din）・セッション間の間隔（dout）・並び順の制約と矛盾するためである。解けないとき、エンジンは反復解法（ADMM）の近似解を使い、その近似解が等式の制約を破るので、同じセッションの中で線が上下にずれる。直した版は、対応づけをセッションの組ごとに1つずつ足し、解ける場合だけ残す（1枚あたり3〜13本の対応づけを外す）。残した対応づけでは線の高さが厳密に等しくなる。直したのは線の高さだけで、各時刻の並び順は変わらない。そのため、交差数と並びの変化率（表1・図4・図5）は2つの版で同じである。<b>卒研のまま</b>の版は、エンジンが出した高さをそのまま描く。</p>
     <div id="msg">卒研のエンジンで計算したレイアウトを読み込み中…</div>
     <div id="figs"></div>
     <p class="note">線にカーソルを合わせると、その人物だけが残る。背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり（北海道は青、関東は緑、関西は橙）、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
@@ -101,7 +105,7 @@
       <div class="chart"><h3>都道府県 × 地方（論文の図6.2）</h3><svg id="chart12" role="img" aria-label="都道府県と地方の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap12"></p></div>
     </div>
     <p class="note">卒研のデモの「Plot Tradeoff」と同じ計算（横軸の α はスライドの式の α）。α を 0 から 1.0 まで 0.2 刻みで変え、細かいほうの粒度を consistencyWeight = 0（スライドの α = 1）で配置したときの初期の並び順（baseOrder）を2つの粒度の両方に与えて描き直す。交差数は2枚の合計を6つの α の中の最大値で割った値、配置変化率は同じ時刻の2枚の並び順の Kendall 距離の平均。紺の縦線が、いま上の図に使っている α。</p>
-    <p class="note">※ 卒業論文の6.3・6.4節の値は、横軸を 1 − α に読み替えるとこのグラフと一致する。例えば都道府県 × 地方では、論文の α = 0.0（交差数 約0.40・配置一貫性指標 約0.50）がこのグラフの α = 1.0（0.39・0.50）に、論文の α = 0.4（約0.78・約0.08）がこのグラフの α = 0.6（0.79・0.08）に当たる。論文の6章は、コードの consistencyWeight を α として図示したと考えられる。</p>
+    <p class="note">※ 卒業論文の6.3・6.4節の値は、横軸を 1 − α に読み替えると、このグラフと一致する（2つの版で同じ値）。例えば都道府県 × 地方では、論文の α = 0.0（交差数 約0.40・配置一貫性指標 約0.50）がこのグラフの α = 1.0（0.39・0.50）に、論文の α = 0.4（約0.78・約0.08）がこのグラフの α = 0.6（0.79・0.08）に当たる。論文の6章は、コードの consistencyWeight を α として図示したと考えられる。</p>
   </section>
 
   <footer class="band">
@@ -121,7 +125,8 @@
       var byId = function (id) { return document.getElementById(id); };
       var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
       var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-      var data = {}, L = null, last = null, DIN = 36; // DIN: the engine's din (QP units between lines of a session)
+      var data = {}, L = null, last = null, DIN = 36, ver = "fixed";
+      var VER_NAME = { fixed: "直した版", thesis: "卒研のまま" }; // DIN: the engine's din (QP units between lines of a session)
 
       // Same as the engine's computeCrossScaleComparisons: per time, normalised Kendall distance of the two orders
       function kendall(oa, ob) {
@@ -136,7 +141,7 @@
         return { aName: an, bName: bn, kendallAvg: cnt ? sum / cnt : null, crossingsTotal: a.crossings + b.crossings, overlap: cnt };
       }
       function runAll(alpha) {
-        var set = L.layouts[alpha.toFixed(2)];
+        var set = L.versions[ver].layouts[alpha.toFixed(2)];
         return SCALES.map(function (sc) { return { name: sc.name, ds: data[sc.key], data: set[sc.key] }; });
       }
       function metrics(res) {
@@ -247,9 +252,9 @@
       function showFigs(alpha) {
         var res = runAll(alpha), m = metrics(res), width = byId("figs").clientWidth || 900;
         byId("figs").innerHTML = res.map(function (r, i) {
-          return '<div class="fig"><h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（α = " + alpha.toFixed(2) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
+          return '<div class="fig"><h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + VER_NAME[ver] + "、α = " + alpha.toFixed(2) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
         }).join("");
-        byId("cmp").innerHTML = "<caption>表1　隣り合う粒度の図どうしの比較（α = " + alpha.toFixed(2) + "）</caption><thead><tr><th>比べた2枚</th><th>並びの変化率</th><th>2枚の交差数の合計</th><th>比べた時刻の数</th></tr></thead><tbody>" +
+        byId("cmp").innerHTML = "<caption>表1　隣り合う粒度の図どうしの比較（" + VER_NAME[ver] + "、α = " + alpha.toFixed(2) + "）</caption><thead><tr><th>比べた2枚</th><th>並びの変化率</th><th>2枚の交差数の合計</th><th>比べた時刻の数</th></tr></thead><tbody>" +
           m.rows.map(function (r) { return "<tr><td>" + esc(r.aName) + " × " + esc(r.bName) + '</td><td class="n">' + (r.kendallAvg === null ? "—" : r.kendallAvg.toFixed(3)) + '</td><td class="n">' + r.crossingsTotal + '</td><td class="n">' + r.overlap + "</td></tr>"; }).join("") + "</tbody>";
         last = alpha; drawCharts();
       }
@@ -278,7 +283,7 @@
         [["01", "図4", "市区町村と都道府県"], ["12", "図5", "都道府県と地方"]].forEach(function (q, i) {
           var p = pairs[i], a = p[0], m = p.reduce(function (b, x) { return x.k < b.k ? x : b; }, p[0]);
           lineChart(byId("chart" + q[0]), p);
-          byId("cap" + q[0]).textContent = q[1] + "　" + q[2] + "：α = 0 では交差数 " + a.c.toFixed(2) + "・配置変化率 " + a.k.toFixed(2) + "。配置変化率は α = " + m.a.toFixed(1) + " で最小の " + m.k.toFixed(2) + "（そのときの交差数 " + m.c.toFixed(2) + "）。";
+          byId("cap" + q[0]).textContent = q[1] + "　" + q[2] + "（" + VER_NAME[ver] + "）：α = 0 では交差数 " + a.c.toFixed(2) + "・配置変化率 " + a.k.toFixed(2) + "。配置変化率は α = " + m.a.toFixed(1) + " で最小の " + m.k.toFixed(2) + "（そのときの交差数 " + m.c.toFixed(2) + "）。";
         });
       }
 
@@ -289,6 +294,13 @@
         clearTimeout(timer); timer = setTimeout(function () { try { showFigs(+v); } catch (e) { fail(e); } }, 60);
       }
       function fail(e) { console.error(e); byId("msg").hidden = false; byId("msg").className = "err"; byId("msg").textContent = "描画できなかった：" + e.message; }
+      function setVer(v) {
+        ver = v;
+        byId("verSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
+        pairs = L.versions[v].tradeoff.map(function (p) { return p.map(function (q) { return { a: q.alpha, c: q.c, k: q.k }; }); });
+        setAlpha(last === null ? 0 : last);
+      }
+      byId("verSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setVer(b.dataset.v); }; });
       byId("alpha").addEventListener("input", function (e) { setAlpha(+e.target.value); });
       byId("presets").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setAlpha(+b.dataset.a); }; });
       new ResizeObserver(function () { if (last !== null) { showFigs(last); } }).observe(byId("figs"));
@@ -297,8 +309,7 @@
         .concat([fetch("layouts.json").then(function (r) { if (!r.ok) throw new Error("layouts.json がない（precompute.js で作る）"); return r.json(); }).then(function (j) { L = j; })]))
         .then(function () {
           byId("msg").hidden = true;
-          pairs = L.tradeoff.map(function (p) { return p.map(function (q) { return { a: q.alpha, c: q.c, k: q.k }; }); });
-          setAlpha(0);
+          setVer("fixed");
         })
         .catch(fail);
     }

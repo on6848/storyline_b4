@@ -1,8 +1,11 @@
 // Runs the thesis engine (index_region_alpha_demo.html, unchanged) once for every condition the page shows
 // and writes layouts.json. One layout takes 1–3 s (OSQP falls back to ADMM), too slow to run on each slider move.
+// Two versions: "thesis" = the engine as published; "fixed" = engine_fixed.html (made by fix_alignment.py), whose
+// script replaces the engine's functions in the same page before the second run.
 // The engine page and its lib/ and dataset/ sit at the root of the storyline_b4 gh-pages branch:
 //   (repo root) python3 -m http.server 8765 &
 //   cd sotsuken && NODE_PATH=<dir with playwright> node precompute.js   # writes sotsuken/layouts.json
+// Run from this folder alone (engine and lib/ beside it): FIXED=engine_fixed.html node precompute.js
 // α on the page is the slide's α: S(t) = (1−α)·K(cand, R) + α·K(cand, H). The engine's consistencyWeight
 // runs the other way (larger = follow the reference order), so the engine gets consistencyWeight = 1 − α.
 const { chromium } = require('playwright');
@@ -14,7 +17,8 @@ const fs = require('fs');
   await p.goto('http://localhost:8765/index_region_alpha_demo.html', { waitUntil: 'commit' });
   await p.waitForFunction(() => typeof annotateDataset === 'function' && typeof ensureOSQPReady === 'function', null, { timeout: 120000 });
   p.on('console', m => { if (m.type() === 'warning' && /^PROGRESS/.test(m.text())) console.log(m.text()); });
-  const out = await p.evaluate(async () => {
+  const FIXED = process.env.FIXED || 'sotsuken/engine_fixed.html';
+  const compute = async () => p.evaluate(async () => {
     await new Promise(r => ensureOSQPReady(r));
     const keys = ['municipality', 'prefecture', 'region'];
     const data = {};
@@ -53,8 +57,19 @@ const fs = require('fs');
     }
     const tradeoff = [pair(data.municipality, data.prefecture), pair(data.prefecture, data.region)];
     console.log = log;
-    return { note: 'thesis engine index_region_alpha_demo.html (gh-pages 2026-06-18); alpha = slide alpha, consistencyWeight = 1 - alpha', layouts, tradeoff };
+    return { layouts, tradeoff };
   });
+  const thesis = await compute();
+  // swap in the fixed engine: its main script, minus the UI start-up, redefines the same globals
+  await p.evaluate(async (path) => {
+    const html = await (await fetch(path)).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const src = Array.from(doc.querySelectorAll('script:not([src])')).sort((a, b) => b.textContent.length - a.textContent.length)[0].textContent;
+    const a = src.indexOf('$(document).ready('), b = src.indexOf('function ensureOSQPReady');
+    const s = document.createElement('script'); s.textContent = src.slice(0, a) + src.slice(b); document.body.append(s);
+  }, FIXED);
+  const fixed = await compute();
+  const out = { note: 'thesis engine index_region_alpha_demo.html (gh-pages 2026-06-18) and engine_fixed.html (fix_alignment.py); alpha = slide alpha, consistencyWeight = 1 - alpha', versions: { fixed, thesis } };
   fs.writeFileSync('layouts.json', JSON.stringify(out));
   console.log('wrote layouts.json', fs.statSync('layouts.json').size, 'bytes');
   await b.close();
