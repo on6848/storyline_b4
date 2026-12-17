@@ -93,7 +93,7 @@
         <button data-d="mixed">合成データ 1</button><button data-d="mixed2">合成データ 2</button><button data-d="thesis">3地方のデータ</button>
       </div>
       <div class="seg" id="verSeg"><span>手法</span>
-        <button data-v="proposed_x">提案手法（交差最小）</button><button data-v="proposed">提案手法（地理維持）</button><button data-v="tv">提案手法（区間の時間変化）</button><button data-v="storyflow">StoryFlow</button><button data-v="swap">時刻ごとの場所の入れ替え</button>
+        <button data-v="proposed_x">提案手法（区間固定）</button><button data-v="proposed">提案手法（地理維持）</button><button data-v="tv">提案手法（時間変化）</button><button data-v="storyflow">StoryFlow</button><button data-v="swap">時刻ごとの場所の入れ替え</button>
       </div>
       <div class="seg" id="viewSeg"><span>並べ方</span>
         <button data-m="scales">3つの粒度を横に</button><button data-m="ab">選んだ手法と StoryFlow を左右に</button>
@@ -101,7 +101,7 @@
       <div class="seg" id="cmpSeg"><span>比較</span>
         <button data-c="">なし</button><button data-c="0,1">市区町村 × 都道府県</button><button data-c="1,2">都道府県 × 地方</button><button data-c="0,2">市区町村 × 地方</button>
       </div>
-      <div class="seg" id="lamSeg"><span>λ（区間の時間変化）</span>
+      <div class="seg" id="lamSeg"><span>λ（時間変化）</span>
         <button data-l="10000">10000</button><button data-l="30">30</button><button data-l="10">10</button><button data-l="3">3</button>
       </div>
       <div class="seg" id="presets"><span>α の値</span>
@@ -111,25 +111,25 @@
     <div class="ends"><span><b>← 時刻ごとの場所の入れ替え</b>（α = 0：交差を減らす）</span><span>（α = 1：場所の順番を保つ）<b>StoryFlow →</b></span></div>
     <div class="explain">
       <h3>5つの手法の違い</h3>
-      <img src="figures/explain_methods_proposed.png" width="812" style="max-width:100%;height:auto" alt="提案手法の3つの版（交差最小・地理維持・区間の時間変化）の違いを3列で比べた図">
+      <img src="figures/explain_methods_proposed.png" width="812" style="max-width:100%;height:auto" alt="提案手法の3つの版（区間固定・地理維持・時間変化）の違いを3列で比べた図">
       <img src="figures/explain_methods_base.png" width="697" style="max-width:100%;height:auto" alt="比較の手法（StoryFlow・時刻ごとの場所の入れ替え）の違いを2列で比べた図">
       <ul>
         <li>提案手法（地理維持）の地方の順は、北海道・東北・関東・中部・関西・中国・四国・九州。都道府県は都道府県コードの順。</li>
         <li>StoryFlow は Liu ほか（2013）の5章の手順と値に従う（storyflow_paper.py）。場所の順番は人数の多い場所から置き、線は重心法（最大20往復）、重み付き LCS、2次計画（d_in = 線幅の3倍、d_out = 線幅の9倍以上）で決める。</li>
         <li>時刻ごとの場所の入れ替えは、候補の並べ方ごとに S(t) = (1 − α)·K(候補, R) + α·K(候補, H) を計算し、最小の候補を採る。R は隣の時刻の線の並び順、H は StoryFlow の場所の順番。α のスライダーはこの手法のみに効く。</li>
       </ul>
-      <h3>提案手法（区間の時間変化）のしくみ</h3>
-      <img src="figures/explain_tv.png" width="1017" style="max-width:100%;height:auto" alt="区間の時間変化の手順の図：区間を時刻ごとの変数にし、全粒度で共通にし、変化に罰則 λ をかけ、区間は区分的に一定になり、λ で高さと安定を調整する">
+      <h3>提案手法（時間変化）のしくみ</h3>
+      <img src="figures/explain_tv.png" width="1017" style="max-width:100%;height:auto" alt="時間変化の手順の図：区間を時刻ごとの変数にし、全粒度で共通にし、変化に罰則 λ をかけ、区間は区分的に一定になり、λ で高さと安定を調整する">
       <ul>
         <li>1つの混合整数計画で解く。目的は、留まる線の上下の動き（重み 1000）、各粒度の図の高さ（30）、区間の上端と下端の時刻の間の変化量の合計（λ）の和。変化量は絶対値（L1）なので、区間は少数の時刻のみで変わる。</li>
         <li>区間は粒度ではなく場所に属する。どの時刻でも、同じ場所は3つの粒度で同じ高さにある。同じ時刻に人がいない場所どうしは、余白を取らない。</li>
-        <li>場所の中の線の上下も変数にし、各粒度の交差数は提案手法（交差最小）と同じ最小値に固定する。</li>
+        <li>場所の中の線の上下も変数にし、各粒度の交差数は提案手法（区間固定）と同じ最小値に固定する。</li>
         <li>λ = 10000 では区間は全時刻で固定される。λ を小さくするほど、区間が変わる回数が増え、図は低くなる（下の図）。</li>
       </ul>
       <img src="figures/tv_pareto.png" width="585" style="max-width:100%;height:auto" alt="区間が変わる回数を横軸、図の高さを縦軸にした折れ線グラフ。3つのデータそれぞれで、λ を小さくすると区間の変化が増え高さが下がる。点線は区間固定、破線は高さの下限。">
       <ul>
-        <li>図の高さは3つの粒度の合計。点線は提案手法（交差最小）、破線は各時刻を独立に詰めた場合の下限。</li>
-        <li>合成データ 2 では、λ = 10 で区間を26回変え、高さは提案手法（交差最小）の56%（1236px）。留まる線は動かない。</li>
+        <li>図の高さは3つの粒度の合計。点線は提案手法（区間固定）、破線は各時刻を独立に詰めた場合の下限。</li>
+        <li>合成データ 2 では、λ = 10 で区間を26回変え、高さは提案手法（区間固定）の56%（1236px）。留まる線は動かない。</li>
       </ul>
       <h3>提案手法のしくみ</h3>
       <img src="figures/explain_proposed.png" width="1017" style="max-width:100%;height:auto" alt="提案手法の手順の図：場所ごとの固定区間、親の区間は子を含む、線形計画、整数計画、粒度を変えても同じ高さ">
@@ -164,7 +164,7 @@
         <li>ずれの量は、場所の上下の順番のみをそろえて粒度ごとに詰めた場合に、帯の中心が粒度の間で動いた距離（線の間隔の本数）。</li>
       </ul>
     </div>
-    <!--TABLE--><div class="scroll"><table><caption>表0　手法ごとの交差数と図の高さ（高さは、最も上の線から最も下の線までの縦の長さ。線の間隔 d_in を 20 px として換算）</caption><thead><tr><th>データ</th><th>手法</th><th>市区町村<br>交差</th><th>市区町村<br>高さ px</th><th>都道府県<br>交差</th><th>都道府県<br>高さ px</th><th>地方<br>交差</th><th>地方<br>高さ px</th></tr></thead><tbody><tr><td rowspan=6>3地方のデータ</td><td>提案手法（交差最小）</td><td class="n">60</td><td class="n">364</td><td class="n">54</td><td class="n">336</td><td class="n">46</td><td class="n">292</td></tr><tr><td>提案手法（地理維持）</td><td class="n">71</td><td class="n">344</td><td class="n">65</td><td class="n">336</td><td class="n">49</td><td class="n">336</td></tr><tr><td>提案手法（区間の時間変化、λ = 10000）</td><td class="n">60</td><td class="n">364</td><td class="n">54</td><td class="n">312</td><td class="n">46</td><td class="n">232</td></tr><tr><td>提案手法（区間の時間変化、λ = 10）</td><td class="n">60</td><td class="n">324</td><td class="n">54</td><td class="n">292</td><td class="n">46</td><td class="n">232</td></tr><tr><td>StoryFlow</td><td class="n">64</td><td class="n">720</td><td class="n">54</td><td class="n">560</td><td class="n">46</td><td class="n">540</td></tr><tr><td>時刻ごとの場所の入れ替え（α = 0）</td><td class="n">15</td><td class="n">620</td><td class="n">10</td><td class="n">380</td><td class="n">7</td><td class="n">280</td></tr><tr><td rowspan=6>合成データ 1</td><td>提案手法（交差最小）</td><td class="n">67</td><td class="n">684</td><td class="n">64</td><td class="n">680</td><td class="n">57</td><td class="n">548</td></tr><tr><td>提案手法（地理維持）</td><td class="n">117</td><td class="n">684</td><td class="n">115</td><td class="n">636</td><td class="n">103</td><td class="n">636</td></tr><tr><td>提案手法（区間の時間変化、λ = 10000）</td><td class="n">67</td><td class="n">530</td><td class="n">64</td><td class="n">526</td><td class="n">57</td><td class="n">434</td></tr><tr><td>提案手法（区間の時間変化、λ = 10）</td><td class="n">67</td><td class="n">482</td><td class="n">64</td><td class="n">448</td><td class="n">57</td><td class="n">390</td></tr><tr><td>StoryFlow</td><td class="n">69</td><td class="n">700</td><td class="n">64</td><td class="n">600</td><td class="n">57</td><td class="n">520</td></tr><tr><td>時刻ごとの場所の入れ替え（α = 0）</td><td class="n">54</td><td class="n">720</td><td class="n">52</td><td class="n">760</td><td class="n">42</td><td class="n">560</td></tr><tr><td rowspan=6>合成データ 2</td><td>提案手法（交差最小）</td><td class="n">74</td><td class="n">826</td><td class="n">72</td><td class="n">758</td><td class="n">56</td><td class="n">622</td></tr><tr><td>提案手法（地理維持）</td><td class="n">85</td><td class="n">810</td><td class="n">83</td><td class="n">742</td><td class="n">59</td><td class="n">606</td></tr><tr><td>提案手法（区間の時間変化、λ = 10000）</td><td class="n">74</td><td class="n">628</td><td class="n">72</td><td class="n">560</td><td class="n">56</td><td class="n">498</td></tr><tr><td>提案手法（区間の時間変化、λ = 10）</td><td class="n">74</td><td class="n">420</td><td class="n">72</td><td class="n">412</td><td class="n">56</td><td class="n">404</td></tr><tr><td>StoryFlow</td><td class="n">85</td><td class="n">1060</td><td class="n">73</td><td class="n">720</td><td class="n">57</td><td class="n">500</td></tr><tr><td>時刻ごとの場所の入れ替え（α = 0）</td><td class="n">60</td><td class="n">740</td><td class="n">52</td><td class="n">640</td><td class="n">49</td><td class="n">500</td></tr></tbody></table></div><!--/TABLE-->
+    <!--TABLE--><div class="scroll"><table><caption>表0　手法ごとの交差数と図の高さ（高さは、最も上の線から最も下の線までの縦の長さ。線の間隔 d_in を 20 px として換算）</caption><thead><tr><th>データ</th><th>手法</th><th>市区町村<br>交差</th><th>市区町村<br>高さ px</th><th>都道府県<br>交差</th><th>都道府県<br>高さ px</th><th>地方<br>交差</th><th>地方<br>高さ px</th></tr></thead><tbody><tr><td rowspan=6>3地方のデータ</td><td>提案手法（区間固定）</td><td class="n">60</td><td class="n">364</td><td class="n">54</td><td class="n">336</td><td class="n">46</td><td class="n">292</td></tr><tr><td>提案手法（地理維持）</td><td class="n">71</td><td class="n">344</td><td class="n">65</td><td class="n">336</td><td class="n">49</td><td class="n">336</td></tr><tr><td>提案手法（時間変化、λ = 10000）</td><td class="n">60</td><td class="n">364</td><td class="n">54</td><td class="n">312</td><td class="n">46</td><td class="n">232</td></tr><tr><td>提案手法（時間変化、λ = 10）</td><td class="n">60</td><td class="n">324</td><td class="n">54</td><td class="n">292</td><td class="n">46</td><td class="n">232</td></tr><tr><td>StoryFlow</td><td class="n">64</td><td class="n">720</td><td class="n">54</td><td class="n">560</td><td class="n">46</td><td class="n">540</td></tr><tr><td>時刻ごとの場所の入れ替え（α = 0）</td><td class="n">15</td><td class="n">620</td><td class="n">10</td><td class="n">380</td><td class="n">7</td><td class="n">280</td></tr><tr><td rowspan=6>合成データ 1</td><td>提案手法（区間固定）</td><td class="n">67</td><td class="n">684</td><td class="n">64</td><td class="n">680</td><td class="n">57</td><td class="n">548</td></tr><tr><td>提案手法（地理維持）</td><td class="n">117</td><td class="n">684</td><td class="n">115</td><td class="n">636</td><td class="n">103</td><td class="n">636</td></tr><tr><td>提案手法（時間変化、λ = 10000）</td><td class="n">67</td><td class="n">530</td><td class="n">64</td><td class="n">526</td><td class="n">57</td><td class="n">434</td></tr><tr><td>提案手法（時間変化、λ = 10）</td><td class="n">67</td><td class="n">482</td><td class="n">64</td><td class="n">448</td><td class="n">57</td><td class="n">390</td></tr><tr><td>StoryFlow</td><td class="n">69</td><td class="n">700</td><td class="n">64</td><td class="n">600</td><td class="n">57</td><td class="n">520</td></tr><tr><td>時刻ごとの場所の入れ替え（α = 0）</td><td class="n">54</td><td class="n">720</td><td class="n">52</td><td class="n">760</td><td class="n">42</td><td class="n">560</td></tr><tr><td rowspan=6>合成データ 2</td><td>提案手法（区間固定）</td><td class="n">74</td><td class="n">826</td><td class="n">72</td><td class="n">758</td><td class="n">56</td><td class="n">622</td></tr><tr><td>提案手法（地理維持）</td><td class="n">85</td><td class="n">810</td><td class="n">83</td><td class="n">742</td><td class="n">59</td><td class="n">606</td></tr><tr><td>提案手法（時間変化、λ = 10000）</td><td class="n">74</td><td class="n">628</td><td class="n">72</td><td class="n">560</td><td class="n">56</td><td class="n">498</td></tr><tr><td>提案手法（時間変化、λ = 10）</td><td class="n">74</td><td class="n">420</td><td class="n">72</td><td class="n">412</td><td class="n">56</td><td class="n">404</td></tr><tr><td>StoryFlow</td><td class="n">85</td><td class="n">1060</td><td class="n">73</td><td class="n">720</td><td class="n">57</td><td class="n">500</td></tr><tr><td>時刻ごとの場所の入れ替え（α = 0）</td><td class="n">60</td><td class="n">740</td><td class="n">52</td><td class="n">640</td><td class="n">49</td><td class="n">500</td></tr></tbody></table></div><!--/TABLE-->
     <div id="msg">レイアウトを読み込み中…</div>
     <div id="figs"></div>
     <p class="note">並べ方を「選んだ手法と StoryFlow を左右に」にすると、粒度ごとに、左に「手法」で選んだ手法の図、右に StoryFlow の図が並ぶ。時刻ごとの場所の入れ替えを選んでいるときは、左の図が α のスライダーに従う。3枚の図は、同じ時刻が同じ横位置に、同じ縦の縮尺で並ぶ。横軸の数字は時刻である。線にカーソルを合わせると、その人物だけが残る。背景帯は、選択した粒度で同じ場所にいる人物のまとまり（セッション）を表す。帯の色相は地方ごとに決めてあり、都道府県と市区町村の帯は、属する地方の色相の中で色味と明るさを変えている。3枚とも同じ人物を同じ色で描いている。</p>
@@ -217,7 +217,7 @@
       var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
       var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
       var data = {}, L = null, last = null, DIN = 36, ver = "proposed_x", LAM = "10";
-      var VER_NAME = { proposed: "提案手法・地理維持", proposed_x: "提案手法・交差最小", tv: "提案手法・区間の時間変化", storyflow: "StoryFlow", swap: "時刻ごとの場所の入れ替え" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
+      var VER_NAME = { proposed: "提案手法・地理維持", proposed_x: "提案手法・区間固定", tv: "提案手法・時間変化", storyflow: "StoryFlow", swap: "時刻ごとの場所の入れ替え" }; // DIN: d_in in storyflow_paper.py (QP units between lines of a session)
 
       // per time, the normalised Kendall distance of the two orders
       function kendall(oa, ob) {
