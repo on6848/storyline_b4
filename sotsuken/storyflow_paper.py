@@ -1,0 +1,273 @@
+"""StoryFlow (Liu et al. 2013, TVCG 19(12)) rebuilt from section 5 of the paper, plus the 卒研 weight α.
+
+    .venv/bin/python storyflow_paper.py            # self-check
+    from storyflow_paper import layout             # layout(dataset, alpha=1.0, base_orders=None)
+
+Input: the 卒研 dataset format {characters, locations, sessions:[{location, members, start, end}], locationTree}.
+Output: {timeStart, crossings, wiggles, qp, locOrder, time:[{order:[char ids top to bottom], y:{char: y}}]}.
+
+What the paper fixes (5.1-5.4) is followed as written:
+  5.2  location nodes: greedy, under one parent the node with the most entities first, each next node at the
+       position with the fewest crossings against the placed ones, ties to the top. The order holds for all frames.
+  5.2  sessions and entities: barycenter sweeps forth and back, at most 20 round trips, until the crossing
+       number is stable. Entity weight = its order in the reference frame, session weight = the mean.
+  5.3  session alignment: weighted LCS with sim = straight + α_align(1 − |i/m − j/n|), α_align = 0.1.
+  5.4  QP: min Σ(y_ij − y_i,j+1)² + β Σ y_ij², β = 1, with (5a)-(5d), d_in = 3 LineWidth, d_out = 9 LineWidth.
+What the paper leaves open is filled as in knowledge/notes/dec-storyflow-unspecified-fill.md and
+f-storyflow-paper-reimpl-runs.md (marked FILL below).
+
+The 卒研 weight (slide formula S = (1−α)·K(cand, R) + α·K(cand, H)): cw = 1 − α is the pull towards the
+hierarchy order H. At α = 1 (cw = 0) every step is the paper's. For cw > 0:
+  - location nodes: the insertion score is (1−cw)·crossings/maxCrossings + cw·Kendall(order, location tree order)
+  - entity weight: (1−cw)·order in the reference frame + cw·order in H (the frame's initial order, or base_orders)
+  - stop: when (1−cw)·crossings + cw·ΣKendall(order, H) is stable
+"""
+import itertools
+
+LINE_WIDTH = 12          # d_in = 36 as in the 卒研 engine, so the page's scale is unchanged
+D_IN, D_OUT = 3 * LINE_WIDTH, 9 * LINE_WIDTH
+BETA, ALPHA_ALIGN, MAX_ROUND_TRIPS = 1.0, 0.1, 20
+
+
+# ---------- 5.1 relationship tree ----------
+def frames_of(ds):
+    t0 = min(s["start"] for s in ds["sessions"]); t1 = max(s["end"] for s in ds["sessions"])
+    return t0, [[i for i, s in enumerate(ds["sessions"]) if s["start"] <= t < s["end"]] for t in range(t0, t1)]
+
+
+def tree_index(tree):
+    """children ids per node id, and for every location id its path of ancestors from the top."""
+    kids, path = {}, {}
+    def walk(n, p):
+        kids[n["id"]] = [c["id"] for c in n.get("children", [])]
+        for c in n.get("children", []):
+            path[c["id"]] = p + [c["id"]]; walk(c, p + [c["id"]])
+    walk(tree, [])
+    return kids, path
+
+
+# ---------- 5.2 part 1: location nodes ----------
+def order_locations(ds, frames, cw):
+    """rank[loc id] = position among its siblings (0 = top), one order for all frames."""
+    kids, path = tree_index(ds["locationTree"])
+    where = []  # per frame: char -> path of its session's location
+    for f in frames:
+        w = {}
+        for si in f:
+            for c in ds["sessions"][si]["members"]:
+                w[c] = path[ds["sessions"][si]["location"]]
+        where.append(w)
+    rank = {}
+    for parent, ch in kids.items():
+        if len(ch) < 2:
+            for i, c in enumerate(ch): rank[c] = i
+            continue
+        depth = len(path[ch[0]]) - 1
+        sib = [{c: (p[depth] if len(p) > depth and p[depth] in ch else None) for c, p in w.items()} for w in where]
+        size = {c: sum(1 for w in sib for v in w.values() if v == c) for c in ch}
+        trans = []  # (sibling of a at t, at t+1, sibling of b at t, at t+1) for every pair of lines in both frames
+        for a, b in zip(sib, sib[1:]):
+            both = [c for c in a if a[c] is not None and b.get(c) is not None]
+            trans += [(a[x], b[x], a[y], b[y]) for x, y in itertools.combinations(both, 2)]
+        def crossings(order):
+            pos = {c: i for i, c in enumerate(order)}
+            return sum(1 for a0, a1, b0, b1 in trans
+                       if a0 in pos and a1 in pos and b0 in pos and b1 in pos
+                       and (pos[a0] - pos[b0]) * (pos[a1] - pos[b1]) < 0)
+        tree_pos = {c: i for i, c in enumerate(ch)}
+        def off_tree(order):
+            return sum(1 for x, y in itertools.combinations(order, 2) if tree_pos[x] > tree_pos[y])
+        max_x, max_k = max(1, len(trans)), max(1, len(ch) * (len(ch) - 1) // 2)
+        placed = []
+        for c in sorted(ch, key=lambda c: -size[c]):  # most entities first; FILL: ties keep the tree order
+            best = None
+            for p in range(len(placed) + 1):
+                cand = placed[:p] + [c] + placed[p:]
+                s = (1 - cw) * crossings(cand) / max_x + cw * off_tree(cand) / max_k
+                if best is None or s < best[0] - 1e-12: best = (s, cand)  # ties: the top position
+            placed = best[1]
+        for i, c in enumerate(placed): rank[c] = i
+    return rank, path
+
+
+# ---------- 5.2 part 2: sessions and entities ----------
+def sort_keep_unweighted(items, weight):
+    """Stable sort by weight; items without a weight keep their slot (FILL: Gansner 1993)."""
+    slots = [i for i, x in enumerate(items) if weight(x) is not None]
+    out = list(items)
+    for i, x in zip(slots, sorted((items[i] for i in slots), key=weight)): out[i] = x
+    return out
+
+
+def frame_order(ds, f, loc_key, prev, weight_of):
+    """Order of one frame: locations fixed (loc_key), sessions in a location and entities in a session by weight.
+    prev: the frame's current order (ties and unweighted items keep it)."""
+    cur = {c: i for i, c in enumerate(prev)}
+    by_loc = {}
+    for si in f: by_loc.setdefault(ds["sessions"][si]["location"], []).append(si)
+    out = []
+    for loc in sorted(by_loc, key=loc_key):
+        sess = []
+        for si in by_loc[loc]:
+            mem = sorted(ds["sessions"][si]["members"], key=lambda c: cur[c])
+            mem = sort_keep_unweighted(mem, weight_of)
+            ws = [weight_of(c) for c in mem if weight_of(c) is not None]
+            sess.append((mem, sum(ws) / len(ws) if ws else None, min(cur[c] for c in mem)))
+        sess.sort(key=lambda s: s[2])
+        sess = sort_keep_unweighted(sess, lambda s: s[1])
+        for mem, _, _ in sess: out += mem
+    return out
+
+
+def crossings_between(a, b):
+    pb = {c: i for i, c in enumerate(b)}
+    com = [c for c in a if c in pb]
+    return sum(1 for i in range(len(com)) for j in range(i + 1, len(com)) if pb[com[i]] > pb[com[j]])
+
+
+def order_frames(ds, frames, rank, path, cw, base_orders):
+    loc_key = lambda loc: [rank[p] for p in path[loc]]
+    char_ix = {c["id"]: i for i, c in enumerate(ds["characters"])}
+    # FILL: the first ordering is the input order of the characters, within the hierarchy
+    orders = []
+    for f in frames:
+        chars = sorted((c for si in f for c in ds["sessions"][si]["members"]), key=lambda c: char_ix[c])
+        orders.append(frame_order(ds, f, loc_key, chars, lambda c: char_ix[c]))
+    base = [list(b) if b else list(o) for o, b in zip(orders, base_orders or [None] * len(orders))]
+    base_rank = [{c: i + 1 for i, c in enumerate(b)} for b in base]
+
+    def step(t, ref):
+        rr = {c: i + 1 for i, c in enumerate(orders[ref])}
+        def w(c):
+            r, b = rr.get(c), base_rank[t].get(c)
+            if cw == 0 or b is None: return r
+            if r is None: return b
+            return (1 - cw) * r + cw * b
+        orders[t] = frame_order(ds, frames[t], loc_key, orders[t], w)
+
+    def score():
+        x = sum(crossings_between(a, b) for a, b in zip(orders, orders[1:]))
+        k = sum(crossings_between(b, o) for b, o in zip(base, orders))
+        return x, (1 - cw) * x + cw * k
+
+    last, trips = None, 0
+    for trips in range(1, MAX_ROUND_TRIPS + 1):
+        for t in range(1, len(frames)): step(t, t - 1)
+        for t in range(len(frames) - 2, -1, -1): step(t, t + 1)
+        s = score()[1]
+        if last is not None and s == last: break  # the crossing number is stable
+        last = s
+    return orders, score()[0], trips, base
+
+
+# ---------- 5.3 alignment ----------
+def sessions_in_order(ds, f, order):
+    pos = {c: i for i, c in enumerate(order)}
+    ss = [sorted(ds["sessions"][si]["members"], key=lambda c: pos[c]) for si in f]
+    return sorted(ss, key=lambda m: pos[m[0]])
+
+
+def straight(l, r):
+    """The lines of l and r made straight by moving the session once: the largest group with one offset.
+    FILL: ties take the smaller |offset|, then the smaller offset."""
+    off = {}
+    for i, c in enumerate(l):
+        if c in r: off.setdefault(i - r.index(c), []).append(c)
+    if not off: return []
+    return off[min(off, key=lambda d: (-len(off[d]), abs(d), d))]
+
+
+def align(L, R):
+    """Weighted LCS over the two session sequences; returns the lines to keep at the same height."""
+    m, n = len(L), len(R)
+    M = [[0.0] * (n + 1) for _ in range(m + 1)]
+    sim = [[len(straight(L[i], R[j])) + ALPHA_ALIGN * (1 - abs((i + 1) / m - (j + 1) / n)) for j in range(n)] for i in range(m)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            M[i][j] = max(M[i - 1][j - 1] + sim[i - 1][j - 1], M[i - 1][j], M[i][j - 1])
+    i, j, lines = m, n, []
+    while i > 0 and j > 0:  # FILL: trace back diagonal, then up, then left
+        if M[i][j] == M[i - 1][j - 1] + sim[i - 1][j - 1]:
+            lines += straight(L[i - 1], R[j - 1]); i -= 1; j -= 1
+        elif M[i][j] == M[i - 1][j]: i -= 1
+        else: j -= 1
+    return lines
+
+
+# ---------- 5.4 compaction ----------
+def compact(ds, frames, orders):
+    import numpy as np, osqp
+    from scipy import sparse
+    ix = {}
+    for t, o in enumerate(orders):
+        for c in o: ix[(c, t)] = len(ix)
+    n = len(ix)
+    P = np.zeros((n, n)); rows, lo, hi = [], [], []
+    def con(coef, l, u):
+        r = np.zeros(n)
+        for k, v in coef: r[k] = v
+        rows.append(r); lo.append(l); hi.append(u)
+    for i in range(n): P[i, i] += 2 * BETA                      # β Σ y²
+    aligned = 0
+    for t, o in enumerate(orders):
+        sess_of = {c: si for si in frames[t] for c in ds["sessions"][si]["members"]}
+        for a, b in zip(o, o[1:]):                               # (5a) with (5c) or (5d); y grows downwards
+            same = sess_of[a] == sess_of[b]
+            con([(ix[(b, t)], 1), (ix[(a, t)], -1)], D_IN if same else D_OUT, D_IN if same else np.inf)
+        if t + 1 < len(orders):
+            for c in o:                                          # wiggle: lines in both frames (FILL)
+                if (c, t + 1) in ix:
+                    i, j = ix[(c, t)], ix[(c, t + 1)]
+                    P[i, i] += 2; P[j, j] += 2; P[i, j] -= 2; P[j, i] -= 2
+            for c in align(sessions_in_order(ds, frames[t], o), sessions_in_order(ds, frames[t + 1], orders[t + 1])):
+                con([(ix[(c, t)], 1), (ix[(c, t + 1)], -1)], 0, 0); aligned += 1   # (5b)
+    A = sparse.csc_matrix(np.array(rows)) if rows else sparse.csc_matrix((0, n))
+    s = osqp.OSQP()
+    s.setup(sparse.csc_matrix(np.triu(P)), np.zeros(n), A, np.array(lo), np.array(hi), verbose=False,
+            eps_abs=1e-8, eps_rel=1e-8, max_iter=200000, polishing=True)
+    res = s.solve()
+    y = res.x
+    viol = float(max(0, (np.array(lo) - A @ y).max(), (A @ y - np.array(hi)).max())) if rows else 0.0
+    ys = [{c: float(y[ix[(c, t)]]) for c in o} for t, o in enumerate(orders)]
+    return ys, {"status": res.info.status, "violation": viol, "aligned": aligned}
+
+
+def layout(ds, alpha=1.0, base_orders=None, solve=True):
+    cw = 1 - alpha
+    t0, frames = frames_of(ds)
+    rank, path = order_locations(ds, frames, cw)
+    orders, x, trips, base = order_frames(ds, frames, rank, path, cw, base_orders)
+    ys, qp = compact(ds, frames, orders) if solve else ([None] * len(orders), None)
+    wig = sum(1 for a, b in zip(ys, ys[1:]) for c in a if c in b and abs(a[c] - b[c]) > 1e-3) if solve else None
+    return {"timeStart": t0, "crossings": x, "wiggles": wig, "roundTrips": trips, "qp": qp, "locRank": rank,
+            "baseOrders": base, "time": [{"order": o, "y": y} for o, y in zip(orders, ys)]}
+
+
+def demo():
+    # Fig. 5 of the paper: reference frame a b | c d (two sessions); the current frame starts as d c | b a
+    # in sessions B = {c, d}, A = {a, b}. After sorting: no crossings.
+    tree = {"id": "root", "children": [{"id": 0, "children": []}]}
+    ds = {"characters": [{"id": i} for i in range(4)], "locations": [{"id": 0}], "locationTree": tree,
+          "sessions": [{"location": 0, "members": [0, 1], "start": 0, "end": 2}, {"location": 0, "members": [3, 2], "start": 0, "end": 2}]}
+    r = layout(ds)
+    assert r["crossings"] == 0 and r["qp"]["status"] == "solved" and r["qp"]["violation"] < 1e-6, r
+    y = r["time"][0]["y"]
+    assert abs(y[1] - y[0] - D_IN) < 1e-5 and abs(y[2] - y[1] - D_OUT) < 1e-5, y   # (5c), (5d) tight
+    assert r["wiggles"] == 0
+    # straight: sessions [A, B, C] and [A, C] share one offset for A only (C has offset 1): 1 line, not 2
+    assert straight([0, 1, 2], [0, 2]) == [0]
+    assert straight([0, 1, 2], [1, 2]) == [1, 2]
+    # Fig. 4 of the paper: under one parent the largest location first, then the fewest crossings
+    tree = {"id": "root", "children": [{"id": i, "children": []} for i in range(3)]}
+    ds = {"characters": [{"id": i} for i in range(4)], "locations": [{"id": i} for i in range(3)], "locationTree": tree,
+          "sessions": [{"location": 0, "members": [0, 1], "start": 0, "end": 1}, {"location": 2, "members": [2], "start": 0, "end": 1},
+                       {"location": 1, "members": [3], "start": 0, "end": 1},
+                       {"location": 0, "members": [0], "start": 1, "end": 2}, {"location": 2, "members": [1, 2, 3], "start": 1, "end": 2}]}
+    r = layout(ds)
+    assert r["qp"]["status"] == "solved"
+    assert layout(ds, alpha=0)["locRank"] == {0: 0, 1: 1, 2: 2}   # α = 0: the location tree order
+    print("ok")
+
+
+if __name__ == "__main__":
+    demo()
