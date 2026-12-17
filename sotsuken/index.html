@@ -44,6 +44,9 @@
     .fig svg:has(.ln:hover) .ln:not(:hover) { opacity: .18; }
     .ln { transition: opacity .15s; }
     .cap { font-size: 15px; margin: 4px 0 0; }
+    .cmphead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border: 2px solid var(--navy); border-radius: 6px; padding: 8px 14px; margin: 0 0 10px; max-width: 62em; }
+    .cmphead .badge { background: var(--accent); color: #fff; font-weight: 700; border-radius: 999px; padding: 2px 14px; }
+    .cmphead .key { font-size: 14px; color: var(--sub); display: inline-flex; align-items: center; gap: 6px; }
     .warn { color: var(--accent); font-size: 14px; margin: 10px 0 0; max-width: 62em; display: flex; gap: 6px; align-items: flex-start; }
     .warn svg { flex: none; margin-top: 3px; }
     #msg { font-size: 18px; color: var(--sub); padding: 32px 0; }
@@ -83,6 +86,9 @@
       </div>
       <div class="seg" id="verSeg"><span>版</span>
         <button data-v="fixed">直した版</button><button data-v="thesis">卒研のまま</button>
+      </div>
+      <div class="seg" id="cmpSeg"><span>比較</span>
+        <button data-c="">なし</button><button data-c="0,1">市区町村 × 都道府県</button><button data-c="1,2">都道府県 × 地方</button><button data-c="0,2">市区町村 × 地方</button>
       </div>
       <div class="seg" id="presets"><span>論文の図5.3の値</span>
         <button data-a="0">0.0</button><button data-a="0.3">0.3</button><button data-a="0.4">0.4</button><button data-a="0.5">0.5</button><button data-a="0.75">0.75</button><button data-a="1">1.0</button>
@@ -215,6 +221,13 @@
             '<text x="' + (X(f.t) - 8) + '" y="' + (f.y + 6) + '" text-anchor="end" font-size="17" font-weight="500" fill="var(--ink)">' + name + "</text><title>" + name + "</title></g>");
         });
         out = out.concat(names);
+        (r.ann || []).forEach(function (q) {
+          var i = q.t - t0, ys = q.members.map(function (c) { return Y[i] && Y[i][c]; }).filter(function (v) { return v !== undefined; });
+          if (!ys.length) return;
+          var y0 = Math.min.apply(null, ys) - pad - 3, y1 = Math.max.apply(null, ys) + pad + 3;
+          out.push('<rect x="' + (X(i) + 1) + '" y="' + y0 + '" width="' + (W - 2) + '" height="' + (y1 - y0) + '" rx="4" fill="none" stroke="var(--accent)" stroke-width="3"/>' +
+            '<text x="' + (X(i) + W - 4) + '" y="' + (y0 - 4) + '" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent)">' + esc(q.label) + "</text>");
+        });
         var ay = H - 56, x1 = X(n);
         out.push('<path d="M' + gutter + " " + ay + "H" + (x1 + 8) + '" stroke="var(--sub)" stroke-width="3"/><path d="M' + (x1 + 4) + " " + (ay - 8) + "L" + (x1 + 20) + " " + ay + "L" + (x1 + 4) + " " + (ay + 8) + 'Z" fill="var(--sub)"/>');
         for (var i2 = 0; i2 < n; i2++) {
@@ -254,10 +267,57 @@
         return d;
       }
 
+      // ---- comparison mode: the places of the coarser figure, in top-to-bottom order, in both figures ----
+      var CMP = null; // [finer, coarser] indices into SCALES, or null
+      function placeSeq(r, t, grp) { // grp: person -> place (of the coarser figure) at time t
+        var m = r.data.time[t - r.data.timeStart]; if (!m) return null;
+        var y = {}, seq = [], span = {};
+        m.order.forEach(function (c, j) { y[c] = m.y && isFinite(m.y[c]) ? m.y[c] : j; });
+        Object.keys(grp).filter(function (c) { return y[c] !== undefined; }).sort(function (p, q) { return y[p] - y[q]; }).forEach(function (c) {
+          var g = grp[c]; if (seq[seq.length - 1] !== g) seq.push(g); (span[g] = span[g] || []).push(+c);
+        });
+        return { seq: seq, span: span };
+      }
+      function lcs(a, b) { // the places kept in the same relative order; the others are the ones that moved
+        var L2 = a.map(function () { return b.map(function () { return 0; }).concat([0]); }).concat([b.map(function () { return 0; }).concat([0])]);
+        for (var i = a.length - 1; i >= 0; i--) for (var j = b.length - 1; j >= 0; j--) L2[i][j] = a[i] === b[j] ? L2[i + 1][j + 1] + 1 : Math.max(L2[i + 1][j], L2[i][j + 1]);
+        var keep = new Set(), x = 0, z = 0;
+        while (x < a.length && z < b.length) { if (a[x] === b[z]) { keep.add(a[x]); x++; z++; } else if (L2[x + 1][z] >= L2[x][z + 1]) x++; else z++; }
+        return keep;
+      }
+      function annotate(res) {
+        res.forEach(function (r) { r.ann = null; });
+        if (!CMP) return null;
+        var A = res[CMP[0]], B = res[CMP[1]], name = {}, bad = 0, moved = 0, n = 0;
+        B.ds.locations.forEach(function (l) { name[l.id] = l.name; });
+        A.ann = []; B.ann = [];
+        for (var t = B.data.timeStart; t < B.data.timeStart + B.data.time.length; t++) {
+          var grp = {};
+          B.ds.sessions.forEach(function (s) { if (s.start <= t && t < s.end) s.members.forEach(function (c) { grp[c] = s.location; }); });
+          var sa = placeSeq(A, t, grp), sb = placeSeq(B, t, grp);
+          if (!sa || !sb) continue;
+          n++;
+          var keep = lcs(sa.seq, sb.seq), any = false;
+          sa.seq.forEach(function (g, ra) {
+            if (keep.has(g)) return;
+            var rb = sb.seq.indexOf(g); any = true; moved++;
+            A.ann.push({ t: t, members: sa.span[g], label: name[g] + " " + (ra + 1) + "→" + (rb + 1) });
+            B.ann.push({ t: t, members: sb.span[g], label: name[g] + " " + (rb + 1) + "→" + (ra + 1) });
+          });
+          if (any) bad++;
+        }
+        return { a: A.name, b: B.name, bad: bad, n: n, moved: moved };
+      }
+      function cmpHead(c, r) {
+        var other = r === c.a ? c.b : c.a;
+        return '<div class="cmphead"><b>' + esc(r) + 'の図（' + esc(other) + 'の図と比較）</b><span class="badge">' + esc(c.b) + 'の順番が違う時刻 ' + c.bad + ' / ' + c.n + '</span>' +
+          '<span class="key"><svg width="26" height="16" aria-hidden="true"><rect x="2" y="2" width="22" height="12" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>' + esc(other) + 'の図と上からの順番が違う' + esc(c.b) + '。数字は上から何番目か（この図 → ' + esc(other) + 'の図）</span></div>';
+      }
       function showFigs(alpha) {
-        var res = runAll(alpha), m = metrics(res), width = byId("figs").clientWidth || 900;
+        var res = runAll(alpha), m = metrics(res), width = byId("figs").clientWidth || 900, c = annotate(res);
         byId("figs").innerHTML = res.map(function (r, i) {
-          return '<div class="fig"><h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + VER_NAME[ver] + "、α = " + alpha.toFixed(2) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
+          if (c && CMP.indexOf(i) < 0) return "";
+          return '<div class="fig">' + (c ? cmpHead(c, r.name) : "") + '<h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（" + VER_NAME[ver] + "、α = " + alpha.toFixed(2) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
         }).join("");
         byId("cmp").innerHTML = "<caption>表1　隣り合う粒度の図どうしの比較（" + VER_NAME[ver] + "、α = " + alpha.toFixed(2) + "）</caption><thead><tr><th>比べた2枚</th><th>並びの変化率</th><th>2枚の交差数の合計</th><th>比べた時刻の数</th></tr></thead><tbody>" +
           m.rows.map(function (r) { return "<tr><td>" + esc(r.aName) + " × " + esc(r.bName) + '</td><td class="n">' + (r.kendallAvg === null ? "—" : r.kendallAvg.toFixed(3)) + '</td><td class="n">' + r.crossingsTotal + '</td><td class="n">' + r.overlap + "</td></tr>"; }).join("") + "</tbody>";
@@ -308,6 +368,13 @@
       byId("verSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setVer(b.dataset.v); }; });
       byId("alpha").addEventListener("input", function (e) { setAlpha(+e.target.value); });
       byId("presets").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setAlpha(+b.dataset.a); }; });
+      function setCmp(v) {
+        CMP = v ? v.split(",").map(Number) : null;
+        byId("cmpSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.c === v)); });
+        if (last !== null) showFigs(last);
+      }
+      byId("cmpSeg").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setCmp(b.dataset.c); }; });
+      setCmp("");
       new ResizeObserver(function () { if (last !== null) { showFigs(last); } }).observe(byId("figs"));
 
       // mixed: synthetic data made by gen_dataset.py (seed 21); thesis: the 卒研 demo data
