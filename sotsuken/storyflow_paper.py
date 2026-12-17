@@ -265,7 +265,9 @@ def layout(ds, alpha=None, solve=True):
 
 
 # ---------- nested lanes: every location keeps one y interval, at every time and every granularity ----------
-LANE_GAP = [2.5 * D_IN, 2.0 * D_IN, 1.5 * D_IN]   # least gap between sibling lanes by depth (地方, 都道府県, 市区町村): room for the bands
+LANE_GAP = [3.5 * D_IN, 3.0 * D_IN, 2.0 * D_IN]   # least gap between sibling lanes by depth (地方, 都道府県, 市区町村). On the page a
+# band reaches 11px past its lane and its outline 4px more (30px per gap), and d_in = 20px: 2 d_in leaves 10px between
+# two cities' bands, 3 d_in 30px between prefectures, 3.5 d_in 40px between regions
 W_STAY, W_HEIGHT, W_LANE, W_MOVE = 1000.0, 30.0, 30.0, 1.0   # keep unmoved lines level, then keep the figure low and every lane
                                                           # as narrow as its lines allow, then shorten the moves
 
