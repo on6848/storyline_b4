@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>卒業研究のStoryline（再現）</title>
+  <meta name="claude:search" content="学部研究のStoryline可視化を、研究で使ったレイアウトエンジンとデータで描いた結果を見るページ。重みαをスライダーで動かすと、市区町村・都道府県・地方の3つの粒度の図と、粒度間の並びの変化率・交差数が切り替わる。αとトレードオフの折れ線グラフも載せる。Storyline可視化メーカーと同じ白地と紺の見た目。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Look: Storyline可視化メーカー (on6848.github.io/storyline_b4/maker/).
+       Layout: the thesis engine as published with the 卒研 demo (index_region_alpha_demo.html, gh-pages 2026-06-18), unchanged. -->
+  <style>
+    :root { --bg: #FFFFFF; --ink: #1F2328; --navy: #1F4E79; --accent: #C8641E; --sub: #4A515A; --rule: #8A929C; --band: #D5DAE0; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; overflow-x: clip; }
+    .band { padding: clamp(24px, 4vw, 48px) max(5vw, 16px); }
+    .rule { width: 120px; height: 6px; background: var(--navy); margin-bottom: 20px; }
+    h1 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.25; margin: 0 0 10px; }
+    .lead { font-size: 18px; margin: 0; max-width: 62em; }
+    b { color: var(--navy); }
+    h2 { font-size: 26px; line-height: 1.3; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+    h3 { font-size: 18px; color: var(--navy); margin: 0 0 4px; }
+    .note { color: var(--sub); font-size: 14px; margin: 6px 0 0; max-width: 62em; }
+    .views { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; margin-bottom: 16px; }
+    .seg { display: inline-flex; align-items: center; }
+    .seg > span { margin-right: 10px; font-weight: 700; }
+    .seg button { border-radius: 0; margin-left: -1px; }
+    .seg button:first-of-type { border-radius: 3px 0 0 3px; }
+    .seg button:last-of-type { border-radius: 0 3px 3px 0; }
+    .seg button[aria-pressed=true] { background: var(--navy); color: #fff; }
+    button { font: inherit; font-size: 15px; padding: 5px 14px; border: 1px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); cursor: pointer; min-height: 36px; }
+    button:hover { background: #EAF0F6; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .alpha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .alpha label { font-weight: 700; }
+    .alpha input[type=range] { width: min(360px, 70vw); accent-color: var(--navy); height: 32px; }
+    .alpha output { font-size: 20px; font-weight: 700; color: var(--navy); min-width: 3.2em; font-variant-numeric: tabular-nums; }
+    .ends { display: flex; justify-content: space-between; width: min(360px, 70vw); font-size: 13px; color: var(--sub); margin-left: calc(2.2em + 12px); }
+    .fig { margin-bottom: 28px; }
+    .fig .scroll { overflow-x: auto; }
+    .fig svg { display: block; }
+    .fig svg text { font-family: inherit; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .fig svg:has(.ln:hover) .ln:not(:hover) { opacity: .18; }
+    .ln { transition: opacity .15s; }
+    .cap { font-size: 15px; margin: 4px 0 0; }
+    .warn { color: var(--accent); font-size: 14px; margin: 10px 0 0; max-width: 62em; display: flex; gap: 6px; align-items: flex-start; }
+    .warn svg { flex: none; margin-top: 3px; }
+    #msg { font-size: 18px; color: var(--sub); padding: 32px 0; }
+    #msg.err { color: #B3261E; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; margin-top: 4px; }
+    caption { text-align: center; font-size: 15px; padding-bottom: 6px; }
+    th, td { padding: 6px 12px; text-align: left; white-space: nowrap; }
+    thead th { font-size: 13px; color: var(--sub); font-weight: 500; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; }
+    .chart svg { display: block; width: 100%; height: 260px; }
+    .chart svg text { font-family: inherit; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: var(--sub); font-size: 14px; padding-top: 0; }
+    footer a { color: var(--navy); }
+  </style>
+</head>
+
+<body>
+  <header class="band">
+    <div class="rule"></div>
+    <h1>卒業研究のStoryline（再現）</h1>
+    <p class="lead">卒業論文で使ったレイアウトエンジンとデータで描いた、<b>市区町村・都道府県・地方</b>の3つの粒度のStoryline（論文の図5.2〜5.4）と、α のトレードオフ（図6.1・6.2）を表示する。<b>重み α</b>を動かすと、3枚の図と、粒度を切り替えたときの線の並びの変化率が切り替わる。</p>
+  </header>
+
+  <section class="band" style="padding-top:0">
+    <div class="views">
+      <div class="alpha">
+        <label for="alpha">重み α</label>
+        <input type="range" id="alpha" min="0" max="1" step="0.05" value="0">
+        <output id="alphaVal" for="alpha">0.00</output>
+      </div>
+      <div class="seg" id="presets"><span>論文の図5.3の値</span>
+        <button data-a="0">0.0</button><button data-a="0.3">0.3</button><button data-a="0.4">0.4</button><button data-a="0.5">0.5</button><button data-a="0.75">0.75</button><button data-a="1">1.0</button>
+      </div>
+    </div>
+    <div class="ends"><span>← 参照順序 R を優先</span><span>階層順序 H を優先 →</span></div>
+    <p class="note">α は、各時刻で線の並び順の候補を選ぶ式 S(t) = (1 − α)·K(候補, R) + α·K(候補, H) の重みである（卒研発表スライドの式）。ここで K は2つの並び順の Kendall 距離、R は隣の粒度のレイアウトから得た参照順序、H は場所の階層（location tree）から得た階層順序である。S(t) が最小の候補を採用するため、α = 0 では隣の粒度の並びに最も近い候補が選ばれ、α = 1 では階層に最も沿った候補が選ばれる。</p>
+    <p class="warn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 21h20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>卒研のエンジンのコードでは、重み（consistencyWeight）がスライドの式と逆向きで、大きいほど参照順序に従う。このページはエンジンを変えずに consistencyWeight = 1 − α として渡し、α の向きをスライドの式に合わせた。参照順序 R の作り方と、階層とのずれの測り方は、コードとスライドの式で異なったままである。</p>
+    <div id="msg">卒研のエンジンで計算したレイアウトを読み込み中…</div>
+    <div id="figs"></div>
+    <p class="note">線にカーソルを合わせると、その人物だけが残る。灰色の背景帯は、その粒度で同じ場所にいる人物のまとまり（セッション）を表す。3枚とも同じ人物を同じ色で描いている。</p>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <h2>粒度を切り替えたときの並びの変化</h2>
+    <div class="scroll"><table id="cmp"></table></div>
+    <p class="note">並びの変化率は、同じ時刻の2枚の図で人物の上下の順序が入れ替わっている人物の組の割合（正規化した Kendall 距離）を、全時刻で平均した値。0 なら2枚の並びは同じで、1 なら完全に逆順。</p>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <h2>α を変えたときのトレードオフ</h2>
+    <div class="cols">
+      <div class="chart"><h3>市区町村 × 都道府県（論文の図6.1）</h3><svg id="chart01" role="img" aria-label="市区町村と都道府県の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap01"></p></div>
+      <div class="chart"><h3>都道府県 × 地方（論文の図6.2）</h3><svg id="chart12" role="img" aria-label="都道府県と地方の、α と交差数・配置変化率の折れ線グラフ"></svg><p class="cap" id="cap12"></p></div>
+    </div>
+    <p class="note">卒研のデモの「Plot Tradeoff」と同じ計算（横軸の α はスライドの式の α）。α を 0 から 1.0 まで 0.2 刻みで変え、細かいほうの粒度を consistencyWeight = 0（スライドの α = 1）で配置したときの初期の並び順（baseOrder）を2つの粒度の両方に与えて描き直す。交差数は2枚の合計を6つの α の中の最大値で割った値、配置変化率は同じ時刻の2枚の並び順の Kendall 距離の平均。紺の縦線が、いま上の図に使っている α。</p>
+    <p class="note">※ 卒業論文の6.3・6.4節の値は、横軸を 1 − α に読み替えるとこのグラフと一致する。例えば都道府県 × 地方では、論文の α = 0.0（交差数 約0.40・配置一貫性指標 約0.50）がこのグラフの α = 1.0（0.39・0.50）に、論文の α = 0.4（約0.78・約0.08）がこのグラフの α = 0.6（0.79・0.08）に当たる。論文の6章は、コードの consistencyWeight を α として図示したと考えられる。</p>
+  </section>
+
+  <footer class="band">
+    <span>複数粒度の空間スケールを持つStoryline可視化のためのレイアウト一貫性向上手法（学部研究）</span>
+    <span><a href="https://on6848.github.io/storyline_b4/index_region_alpha_demo.html">元の研究デモ</a>　<a href="https://on6848.github.io/storyline_b4/maker/">Storyline可視化メーカー</a></span>
+  </footer>
+
+  <script>
+    {
+      var SCALES = [
+        { key: "municipality", name: "市区町村", path: "dataset/municipality_sessions_alpha_demo.json" },
+        { key: "prefecture", name: "都道府県", path: "dataset/prefecture_sessions_alpha_demo.json" },
+        { key: "region", name: "地方", path: "dataset/region_sessions_alpha_demo.json" }
+      ];
+      var PALETTE = ["#1F2328", "#3B7DD8", "#C9A800", "#9C5A2A", "#C8641E", "#2A9D8F", "#7A5CC2", "#9AA0A6", "#1F4E79", "#B3261E"];
+      var DIN_PX = 20; // px between lines of one session, as in the maker
+      var byId = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+      var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+      var data = {}, L = null, last = null, DIN = 36; // DIN: the engine's din (QP units between lines of a session)
+
+      // Same as the engine's computeCrossScaleComparisons: per time, normalised Kendall distance of the two orders
+      function kendall(oa, ob) {
+        var rb = {}; ob.forEach(function (c, i) { rb[c] = i; });
+        var com = oa.filter(function (c) { return rb[c] !== undefined; }), n = com.length, d = 0;
+        for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) if (rb[com[i]] > rb[com[j]]) d++;
+        return n < 2 ? null : d / (n * (n - 1) / 2);
+      }
+      function compare(a, b, an, bn) {
+        var s0 = Math.max(a.timeStart, b.timeStart), e = Math.min(a.timeStart + a.time.length, b.timeStart + b.time.length), sum = 0, cnt = 0;
+        for (var t = s0; t < e; t++) { var k = kendall(a.time[t - a.timeStart].order, b.time[t - b.timeStart].order); if (k !== null) { sum += k; cnt++; } }
+        return { aName: an, bName: bn, kendallAvg: cnt ? sum / cnt : null, crossingsTotal: a.crossings + b.crossings, overlap: cnt };
+      }
+      function runAll(alpha) {
+        var set = L.layouts[alpha.toFixed(2)];
+        return SCALES.map(function (sc) { return { name: sc.name, ds: data[sc.key], data: set[sc.key] }; });
+      }
+      function metrics(res) {
+        return { rows: [compare(res[0].data, res[1].data, res[0].name, res[1].name), compare(res[1].data, res[2].data, res[1].name, res[2].name)], cross: res.map(function (r) { return r.data.crossings; }) };
+      }
+
+      // ---- drawing: the maker's look (bands, thick lines, names at the left, time axis with an arrow) ----
+      function draw(r, width) {
+        var ds = r.ds, a = r.data, t0 = a.timeStart, n = a.time.length;
+        var locName = {}; ds.locations.forEach(function (l) { locName[l.id] = l.name; });
+        var groups = [], k = DIN_PX / DIN, lo = Infinity, hi = -Infinity;
+        for (var i = 0; i < n; i++) {
+          var g = new Map(), t = t0 + i;
+          ds.sessions.forEach(function (s) { if (s.start <= t && t < s.end) g.set(s.location, (g.get(s.location) || []).concat(s.members)); });
+          groups.push(g);
+        }
+        var yRaw = a.time.map(function (m, i) {
+          var y = {};
+          m.order.forEach(function (c, j) { y[c] = m.y && isFinite(m.y[c]) ? m.y[c] : j * DIN; });
+          groups[i].forEach(function (mem) { mem.forEach(function (c) { if (y[c] !== undefined) { lo = Math.min(lo, y[c]); hi = Math.max(hi, y[c]); } }); });
+          return y;
+        });
+        var gutter = 60, W = Math.max(84, Math.floor((width - gutter - 60) / n)), top = 40;
+        var X = function (i) { return gutter + i * W; }, gap = Math.min(16, W * 0.22), pad = 11, out = [], names = [];
+        var Y = yRaw.map(function (y) { var o = {}; Object.keys(y).forEach(function (c) { o[c] = top + (y[c] - lo) * k; }); return o; });
+        var H = top + (hi - lo) * k + 96;
+        // bands: per place, runs of adjacent lines; joined to the same place's run in the previous frame
+        var runs = [];
+        groups.forEach(function (g, i) {
+          var yy = Y[i], lines = [];
+          g.forEach(function (mem) { mem.forEach(function (c) { if (yy[c] !== undefined) lines.push(c); }); });
+          lines.sort(function (p, q) { return yy[p] - yy[q]; });
+          g.forEach(function (mem, m) {
+            var inside = new Set(mem), run = [];
+            var emit = function () {
+              if (!run.length) return;
+              var seg = { t: i, top: Math.min.apply(null, run) - pad, bot: Math.max.apply(null, run) + pad };
+              var R = runs.find(function (R) { return R.m === m && R.ext !== i && R.segs[R.segs.length - 1].t === i - 1; });
+              if (R) { R.segs.push(seg); R.ext = i; } else runs.push({ m: m, segs: [seg], ext: i });
+              run = [];
+            };
+            lines.forEach(function (c) { if (inside.has(c)) run.push(yy[c]); else emit(); });
+            emit();
+          });
+        });
+        runs.forEach(function (R) {
+          var X0 = function (s) { return X(s.t) + 3; }, X1 = function (s) { return X(s.t) + W - 3; };
+          var d = edge(R.segs, "top", X0, X1, gap), back = edge(R.segs.slice().reverse(), "bot", X1, X0, gap);
+          out.push('<path d="' + d + back.replace(/^M/, "L") + 'Z" fill="var(--band)" stroke="var(--band)" stroke-width="8" stroke-linejoin="round"/>');
+          names.push('<text x="' + (X0(R.segs[0]) + 2) + '" y="' + (R.segs[0].top - 4) + '" font-size="14" fill="var(--sub)">' + esc(locName[R.m]) + "</text>"); // drawn over the lines
+        });
+        ds.characters.forEach(function (c, ci) {
+          var segs = [];
+          groups.forEach(function (g, i) { var on = false; g.forEach(function (mem) { if (mem.indexOf(c.id) >= 0) on = true; }); if (on && Y[i][c.id] !== undefined) segs.push({ t: i, y: Y[i][c.id] }); });
+          if (!segs.length) return;
+          var d = "";
+          segs.forEach(function (s, j) {
+            var p = segs[j - 1], q = segs[j + 1], joinIn = p && p.t === s.t - 1, joinOut = q && q.t === s.t + 1, bx = X(s.t);
+            if (!joinIn) d += "M" + (bx + (p ? 2 : 0)).toFixed(1) + " " + s.y.toFixed(1);
+            else d += "C" + bx.toFixed(1) + " " + p.y.toFixed(1) + " " + bx.toFixed(1) + " " + s.y.toFixed(1) + " " + (bx + gap).toFixed(1) + " " + s.y.toFixed(1);
+            d += "H" + (bx + W - (joinOut ? gap : 2)).toFixed(1);
+          });
+          var col = PALETTE[ci % PALETTE.length], name = esc(c.name), f = segs[0];
+          out.push('<g class="ln"><path d="' + d + '" stroke="' + col + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+            '<text x="' + (X(f.t) - 8) + '" y="' + (f.y + 6) + '" text-anchor="end" font-size="17" font-weight="500" fill="var(--ink)">' + name + "</text><title>" + name + "</title></g>");
+        });
+        out = out.concat(names);
+        var ay = H - 56, x1 = X(n);
+        out.push('<path d="M' + gutter + " " + ay + "H" + (x1 + 8) + '" stroke="var(--sub)" stroke-width="3"/><path d="M' + (x1 + 4) + " " + (ay - 8) + "L" + (x1 + 20) + " " + ay + "L" + (x1 + 4) + " " + (ay + 8) + 'Z" fill="var(--sub)"/>');
+        for (var i2 = 0; i2 < n; i2++) {
+          if (i2 > 0) out.push('<path d="M' + X(i2) + " " + (ay - 6) + "V" + (ay + 6) + '" stroke="var(--sub)" stroke-width="2"/>');
+          out.push('<text x="' + (X(i2) + W / 2) + '" y="' + (ay + 24) + '" text-anchor="middle" font-size="15" fill="var(--ink)">時刻 ' + (t0 + i2 + 1) + "</text>");
+        }
+        out.push('<text x="' + (x1 + 22) + '" y="' + (ay - 12) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">時間</text>');
+        return '<svg width="' + (x1 + 30) + '" height="' + Math.ceil(H) + '" role="img" aria-label="' + esc(r.name) + 'の粒度のStoryline">' + out.join("") + "</svg>";
+      }
+      // one edge of a band: flat over each frame, S-curve between frames (from the maker)
+      function edge(segs, key, A, B, gap) {
+        var d = "";
+        segs.forEach(function (s, i) {
+          var p = segs[i - 1];
+          if (!p) d += "M" + A(s).toFixed(1) + " " + s[key].toFixed(1);
+          else { var bx = A(s), dir = Math.sign(A(s) - B(p)) || 1; d += "L" + (bx - dir * gap).toFixed(1) + " " + p[key].toFixed(1) + "C" + bx.toFixed(1) + " " + p[key].toFixed(1) + " " + bx.toFixed(1) + " " + s[key].toFixed(1) + " " + (bx + dir * gap).toFixed(1) + " " + s[key].toFixed(1); }
+          d += "L" + B(s).toFixed(1) + " " + s[key].toFixed(1);
+        });
+        return d;
+      }
+
+      function showFigs(alpha) {
+        var res = runAll(alpha), m = metrics(res), width = byId("figs").clientWidth || 900;
+        byId("figs").innerHTML = res.map(function (r, i) {
+          return '<div class="fig"><h3>' + esc(r.name) + '</h3><div class="scroll">' + draw(r, width) + '</div><p class="cap">図' + (i + 1) + "　" + esc(r.name) + "の粒度のStoryline（α = " + alpha.toFixed(2) + "、線の交差 " + m.cross[i] + " 回）</p></div>";
+        }).join("");
+        byId("cmp").innerHTML = "<caption>表1　隣り合う粒度の図どうしの比較（α = " + alpha.toFixed(2) + "）</caption><thead><tr><th>比べた2枚</th><th>並びの変化率</th><th>2枚の交差数の合計</th><th>比べた時刻の数</th></tr></thead><tbody>" +
+          m.rows.map(function (r) { return "<tr><td>" + esc(r.aName) + " × " + esc(r.bName) + '</td><td class="n">' + (r.kendallAvg === null ? "—" : r.kendallAvg.toFixed(3)) + '</td><td class="n">' + r.crossingsTotal + '</td><td class="n">' + r.overlap + "</td></tr>"; }).join("") + "</tbody>";
+        last = alpha; drawCharts();
+      }
+
+      // ---- trade-off: computed by precompute.js as the thesis demo's renderTradeoffChart ----
+      var WEIGHTS = [0, 0.2, 0.4, 0.6, 0.8, 1.0], pairs = null;
+      function lineChart(svg, pts) {
+        var w = svg.clientWidth || 420, h = 260, L = 44, R = 132, T = 16, B = 44;
+        var x = function (a) { return L + a * (w - L - R); }, y = function (v) { return T + (1 - v) * (h - T - B); };
+        var o = [];
+        [0, 0.5, 1].forEach(function (v) { o.push('<path d="M' + L + " " + y(v) + "H" + (w - R) + '" stroke="#E6E9ED"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="13" fill="var(--sub)">' + v.toFixed(1) + "</text>"); });
+        WEIGHTS.forEach(function (a) { o.push('<text x="' + x(a) + '" y="' + (h - B + 20) + '" text-anchor="middle" font-size="13" fill="var(--sub)">' + a.toFixed(1) + "</text>"); });
+        o.push('<text x="' + (w - R) + '" y="' + (h - 4) + '" text-anchor="end" font-size="13" fill="var(--sub)">α →</text>');
+        if (last !== null) o.push('<path d="M' + x(last) + " " + T + "V" + (h - B) + '" stroke="var(--navy)" stroke-width="2"/>');
+        [["c", "var(--ink)", "交差数（正規化）"], ["k", "var(--accent)", "配置変化率"]].forEach(function (s) {
+          o.push('<polyline points="' + pts.map(function (p) { return x(p.a).toFixed(1) + "," + y(p[s[0]]).toFixed(1); }).join(" ") + '" fill="none" stroke="' + s[1] + '" stroke-width="3"/>');
+          pts.forEach(function (p) { o.push('<circle cx="' + x(p.a) + '" cy="' + y(p[s[0]]) + '" r="4" fill="' + s[1] + '"><title>α = ' + p.a.toFixed(1) + "　" + s[2] + " " + p[s[0]].toFixed(3) + "</title></circle>"); });
+          var e = pts[pts.length - 1];
+          o.push('<text x="' + (x(1) + 8) + '" y="' + (y(e[s[0]]) + 5) + '" font-size="14" font-weight="700" fill="' + s[1] + '">' + s[2] + "</text>");
+        });
+        svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+        svg.innerHTML = o.join("");
+      }
+      function drawCharts() {
+        if (!pairs) return;
+        [["01", "図4", "市区町村と都道府県"], ["12", "図5", "都道府県と地方"]].forEach(function (q, i) {
+          var p = pairs[i], a = p[0], m = p.reduce(function (b, x) { return x.k < b.k ? x : b; }, p[0]);
+          lineChart(byId("chart" + q[0]), p);
+          byId("cap" + q[0]).textContent = q[1] + "　" + q[2] + "：α = 0 では交差数 " + a.c.toFixed(2) + "・配置変化率 " + a.k.toFixed(2) + "。配置変化率は α = " + m.a.toFixed(1) + " で最小の " + m.k.toFixed(2) + "（そのときの交差数 " + m.c.toFixed(2) + "）。";
+        });
+      }
+
+      var timer;
+      function setAlpha(v) {
+        byId("alpha").value = v; byId("alphaVal").textContent = (+v).toFixed(2);
+        byId("presets").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(Math.abs(+b.dataset.a - v) < 1e-9)); });
+        clearTimeout(timer); timer = setTimeout(function () { try { showFigs(+v); } catch (e) { fail(e); } }, 60);
+      }
+      function fail(e) { console.error(e); byId("msg").hidden = false; byId("msg").className = "err"; byId("msg").textContent = "描画できなかった：" + e.message; }
+      byId("alpha").addEventListener("input", function (e) { setAlpha(+e.target.value); });
+      byId("presets").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setAlpha(+b.dataset.a); }; });
+      new ResizeObserver(function () { if (last !== null) { showFigs(last); } }).observe(byId("figs"));
+
+      Promise.all(SCALES.map(function (sc) { return fetch(sc.path).then(function (r) { return r.json(); }).then(function (j) { data[sc.key] = j; }); })
+        .concat([fetch("layouts.json").then(function (r) { if (!r.ok) throw new Error("layouts.json がない（precompute.js で作る）"); return r.json(); }).then(function (j) { L = j; })]))
+        .then(function () {
+          byId("msg").hidden = true;
+          pairs = L.tradeoff.map(function (p) { return p.map(function (q) { return { a: q.alpha, c: q.c, k: q.k }; }); });
+          setAlpha(0);
+        })
+        .catch(fail);
+    }
+  </script>
+</body>
+
+</html>
