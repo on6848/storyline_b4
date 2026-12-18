@@ -107,7 +107,7 @@
       <li><b>地名</b>：市区町村・都道府県・地方。<b>縦幅</b>：最も上の線から最も下の線までの y 方向の長さ（線の間隔を 20px として換算）。</li>
       <li><b>提案手法（区間固定）</b>：地名ごとに y 座標の区間を 1 つ決め、全時刻・全粒度で共通にする。</li>
       <li><b>粒度ごとの区間</b>：区間は全時刻で共通だが、粒度ごとに決める。地名の上下の順序は 3 粒度で同じ。区間の縦幅は、その粒度で同時にいる人数の最大に合わせる。同じ地名の y 座標は、粒度によって変わる。</li>
-      <li><b>縦幅の倍率</b>：ある手法の縦幅が、StoryFlow の縦幅の何倍かを表す値（その手法の縦幅 ÷ StoryFlow の縦幅）。1 より大きいと、その手法の縦幅は StoryFlow より大きい。1 より小さいと、StoryFlow より小さい。</li>
+      <li><b>図の縦幅の比較</b>：2 つの手法の図の縦幅を比べる値。「A 対 B」は、B の縦幅を 1 としたときの A の縦幅（A ÷ B）である。1 より大きいと A の図のほうが縦に大きく、1 より小さいと A の図のほうが小さい。</li>
       <li><b>区間固定の下界</b>：区間固定の配置では、これより縦幅を小さくできないと証明した値（交差数や線の上下移動を問わない）。制限時間内に証明が終わらなかったデータは「未証明」と表示する。</li>
     </ul>
     <div class="tiles" id="tiles"></div>
@@ -128,11 +128,11 @@
       <li><b>共通の制約</b>：区間が全時刻で共通の 2 手法は、各地名に最大人数の分の線を全時刻で確保する。B 市の区間は 3 人分だが、時刻 1 にいるのは 1 人である。</li>
     </ul>
     <h2 id="s-trend"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2"><path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.6" fill="#1F4E79"/><circle cx="12" cy="10" r="1.6" fill="#1F4E79"/><circle cx="17" cy="7" r="1.6" fill="#1F4E79"/></svg>傾向：どのデータで縦幅の差が大きいか</h2>
-    <div class="scroll"><svg id="strip" width="760" height="326"></svg></div>
-    <p class="note" style="margin:0 0 10px">図1　粒度ごとの縦幅の倍率（その手法の縦幅が StoryFlow の縦幅の何倍か）。上の 3 行は提案手法（区間固定）、下の 3 行は粒度ごとの区間。点は 1 つのデータ、縦の太線は中央値。破線（1）より右は、StoryFlow より縦幅が大きい。</p>
+    <div class="scroll"><svg id="strip" width="760" height="350"></svg></div>
+    <p class="note" style="margin:0 0 10px">図1　粒度ごとの図の縦幅の比較（StoryFlow の縦幅を 1 としたときの、その手法の縦幅）。上の 3 行は提案手法（区間固定）、下の 3 行は粒度ごとの区間。点は 1 つのデータ、縦の太線は中央値。破線は 1（StoryFlow と同じ縦幅）。破線より右の橙の領域は StoryFlow より縦幅が大きく、左は小さい。各行の左右の数は、その側にあるデータの数。</p>
     <ul class="note" style="font-size:15px;color:var(--ink);margin-bottom:16px">
-      <li><b>市区町村の図は、提案手法の縦幅が小さい。</b>73 データ中 68 データで StoryFlow より小さい（縦幅の倍率の中央値 0.78 倍）。</li>
-      <li><b>地方の図は、提案手法の縦幅が大きい。</b>73 データ中 48 データで StoryFlow より大きい（縦幅の倍率の中央値 1.09 倍）。使う都道府県の数が多いほど、縦幅の倍率が大きい（相関係数 0.53）。</li>
+      <li><b>市区町村の図は、提案手法の縦幅が小さい。</b>73 データ中 68 データで StoryFlow より小さい（StoryFlow を 1 とした値の中央値 0.78）。</li>
+      <li><b>地方の図は、提案手法の縦幅が大きい。</b>73 データ中 48 データで StoryFlow より大きい（StoryFlow を 1 とした値の中央値 1.09）。使う都道府県の数が多いほど、この値が大きい（相関係数 0.53）。</li>
       <li><b>提案手法の縦幅は、確保する線の本数でほぼ決まる。</b>「確保する線の本数」は、市区町村ごとの同時にいる人数の最大を、全部の市区町村について足した数である。中央値は人数の 2.4 倍。縦幅の合計は、この本数と地名の数の 1 次式で 98% 説明できる。</li>
       <li><b>地方の図にも、市区町村の分の線を確保している。</b>地方の図に必要な線は人数の 1.75 倍（中央値）だが、区間が全粒度で共通なので 2.4 倍の分を確保する。</li>
       <li><b>区間固定の定義の中には、縮める余地がほぼない。</b>提案手法の縦幅は、区間固定の下界の 1.05 倍（中央値）である。</li>
@@ -145,12 +145,12 @@
     <h3 id="s-scatter" style="font-size:18px;margin-top:8px">散布図：データの特徴と縦幅の関係</h3>
     <div class="pick"><label>縦軸<select id="ysel"></select></label><label>横軸<select id="xsel"></select></label></div>
     <div class="scroll"><svg id="scatter" width="760" height="380"></svg></div>
-    <p class="note">点は 1 つのデータ。点を押すと、下の「図の比較」にそのデータを表示する。橙の点は表示中のデータ。</p>
+    <p class="note">点は 1 つのデータ。縦軸が図の縦幅の比較のとき、破線は 1（2 つの図の縦幅が同じ）を表す。破線より上の橙の領域の点は、比べる相手より縦幅が大きい（括弧の数はデータの数）。点を押すと、下の「図の比較」にそのデータを表示する。黒い縁の大きい点は表示中のデータ。</p>
   </section>
 
   <section class="band" id="s-list">
     <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>データの一覧</h2>
-    <p class="note" style="margin-bottom:8px">列の見出しを押すと並べ替える。行を押すと、下にそのデータの図を表示する。縦幅は 3 粒度の合計（px）。棒は縦幅の倍率（StoryFlow の何倍か）で、1 倍を超える行（StoryFlow より縦幅が大きい）は橙。</p>
+    <p class="note" style="margin-bottom:8px">列の見出しを押すと並べ替える。行を押すと、下にそのデータの図を表示する。縦幅は 3 粒度の合計（px）。棒は図の縦幅の比較の値（StoryFlow を 1 とした値）で、1 を超える行（StoryFlow より縦幅が大きい）は橙。</p>
     <div class="scroll" id="list"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>
 
@@ -172,20 +172,20 @@
     var D, cur = 0, order = [], xk = "slotsPer", yk = "ratio", sortk = "ratio", sortdir = -1;
     var sum = function (d, m) { return K.reduce(function (a, k) { return a + d.scales[k[0]][m].height; }, 0); };
     var FEAT = { // derived per dataset
-      ratio: ["区間固定の縦幅は StoryFlow の何倍か（3 粒度の合計）", function (d) { return d.hp / d.hs; }],
-      ratioG: ["粒度ごとの区間の縦幅は StoryFlow の何倍か（3 粒度の合計）", function (d) { return d.hg / d.hs; }],
-      gOverP: ["粒度ごとの区間の縦幅は区間固定の何倍か（3 粒度の合計）", function (d) { return d.hg / d.hp; }],
-      gReg: ["地方の図：粒度ごとの区間の縦幅は StoryFlow の何倍か", function (d) { return d.scales.region.pg.height / d.scales.region.sf.height; }],
-      gPref: ["都道府県の図：粒度ごとの区間の縦幅は StoryFlow の何倍か", function (d) { return d.scales.prefecture.pg.height / d.scales.prefecture.sf.height; }],
-      gCity: ["市区町村の図：粒度ごとの区間の縦幅は StoryFlow の何倍か", function (d) { return d.scales.municipality.pg.height / d.scales.municipality.sf.height; }],
+      ratio: ["図の縦幅の比較：区間固定 対 StoryFlow（3 粒度の合計）", function (d) { return d.hp / d.hs; }],
+      ratioG: ["図の縦幅の比較：粒度ごとの区間 対 StoryFlow（3 粒度の合計）", function (d) { return d.hg / d.hs; }],
+      gOverP: ["図の縦幅の比較：粒度ごとの区間 対 区間固定（3 粒度の合計）", function (d) { return d.hg / d.hp; }],
+      gReg: ["図の縦幅の比較：粒度ごとの区間 対 StoryFlow（地方の図）", function (d) { return d.scales.region.pg.height / d.scales.region.sf.height; }],
+      gPref: ["図の縦幅の比較：粒度ごとの区間 対 StoryFlow（都道府県の図）", function (d) { return d.scales.prefecture.pg.height / d.scales.prefecture.sf.height; }],
+      gCity: ["図の縦幅の比較：粒度ごとの区間 対 StoryFlow（市区町村の図）", function (d) { return d.scales.municipality.pg.height / d.scales.municipality.sf.height; }],
       hg: ["粒度ごとの区間の縦幅の合計 px", function (d) { return d.hg; }],
       shift: ["粒度間の地名の中心のずれ（最大）px", function (d) { return d.shift[0]; }],
       hp: ["提案手法（区間固定）の縦幅の合計 px", function (d) { return d.hp; }],
       hs: ["StoryFlow の縦幅の合計 px", function (d) { return d.hs; }],
-      overBound: ["区間固定の縦幅は下界の何倍か", function (d) { return d.bound_status ? NaN : d.hp / d.bound; }],
-      rCity: ["市区町村の図：区間固定の縦幅は StoryFlow の何倍か", function (d) { return d.scales.municipality.px.height / d.scales.municipality.sf.height; }],
-      rPref: ["都道府県の図：区間固定の縦幅は StoryFlow の何倍か", function (d) { return d.scales.prefecture.px.height / d.scales.prefecture.sf.height; }],
-      rReg: ["地方の図：区間固定の縦幅は StoryFlow の何倍か", function (d) { return d.scales.region.px.height / d.scales.region.sf.height; }],
+      overBound: ["図の縦幅の比較：区間固定 対 下界", function (d) { return d.bound_status ? NaN : d.hp / d.bound; }],
+      rCity: ["図の縦幅の比較：区間固定 対 StoryFlow（市区町村の図）", function (d) { return d.scales.municipality.px.height / d.scales.municipality.sf.height; }],
+      rPref: ["図の縦幅の比較：区間固定 対 StoryFlow（都道府県の図）", function (d) { return d.scales.prefecture.px.height / d.scales.prefecture.sf.height; }],
+      rReg: ["図の縦幅の比較：区間固定 対 StoryFlow（地方の図）", function (d) { return d.scales.region.px.height / d.scales.region.sf.height; }],
       slotsPer: ["確保する線の本数 ÷ 人数（市区町村）", function (d) { return d.feat.slots / d.feat.people; }],
       cities: ["使う市区町村の数", function (d) { return d.feat.cities; }],
       prefs: ["使う都道府県の数", function (d) { return d.feat.prefs; }],
@@ -216,9 +216,13 @@
         s.appendChild(el("text", { x: L - 8, y: Y(vy) + 4, "text-anchor": "end", "font-size": 12, fill: "#4A515A" }, fmt(vy)));
         s.appendChild(el("text", { x: X(vx), y: H - B + 18, "text-anchor": "middle", "font-size": 12, fill: "#4A515A" }, fmt(vx)));
       }
-      if (one) {
-        s.appendChild(el("line", { x1: L, x2: W - R, y1: Y(1), y2: Y(1), stroke: "#1F2328", "stroke-dasharray": "5 4" }));
-        s.appendChild(el("text", { x: W - R, y: Y(1) - 5, "text-anchor": "end", "font-size": 12, fill: "#1F2328" }, yk === "overBound" ? "1：下界に一致" : "1：2 つの手法の縦幅が同じ"));
+      if (one) {   // the threshold 1: above it the figure is taller than the base (StoryFlow, the fixed intervals or the bound)
+        var base = yk === "overBound" ? "下界" : yk === "gOverP" ? "区間固定" : "StoryFlow", up = ys.filter(function (v) { return v > 1 + 1e-9; }).length;
+        s.appendChild(el("rect", { x: L, y: T, width: W - L - R, height: Math.max(0, Y(1) - T), fill: "#C8641E", opacity: .08 }));
+        s.appendChild(el("line", { x1: L, x2: W - R, y1: Y(1), y2: Y(1), stroke: "#1F2328", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+        var lab = { x: W - R - 4, "text-anchor": "end", "font-size": 12, "font-weight": 700, "paint-order": "stroke", stroke: "#fff", "stroke-width": 3 };
+        lab.y = Y(1) - 6; lab.fill = "#C8641E"; s.appendChild(el("text", lab, "↑ " + base + " より大きい（" + up + "）"));
+        lab.y = Y(1) + 16; lab.fill = "#1F4E79"; s.appendChild(el("text", lab, yk === "overBound" ? "1：下界に一致" : "↓ " + base + " より小さい（" + (ys.length - up) + "）"));
       }
       s.appendChild(el("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 13, "font-weight": 700 }, FEAT[xk][0]));
       s.appendChild(el("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", "font-size": 13, "font-weight": 700, transform: "rotate(-90 14 " + (T + H - B) / 2 + ")" }, FEAT[yk][0]));
@@ -231,7 +235,8 @@
         s.appendChild(el("text", { x: L + 8, y: T + 12, "font-size": 13, fill: "#1F4E79", "font-weight": 700 }, "相関係数 r = " + (sxy / Math.sqrt(sxx * syy)).toFixed(2) + "（" + n + " データ）"));
       }
       I.forEach(function (di, i) {
-        var d = D[di], c = el("circle", { cx: X(xs[i]), cy: Y(ys[i]), r: di === cur ? 7 : 4.5, fill: di === cur ? "#C8641E" : "#1F4E79", opacity: di === cur ? 1 : .55, "class": "pt" });
+        var d = D[di], c = el("circle", { cx: X(xs[i]), cy: Y(ys[i]), r: di === cur ? 7 : 4.5, fill: di === cur || (one && ys[i] > 1 + 1e-9) ? "#C8641E" : "#1F4E79", opacity: di === cur ? 1 : .55, "class": "pt" });
+        if (di === cur) c.setAttribute("stroke", "#1F2328");
         c.appendChild(el("title", {}, nm(d) + "\n" + FEAT[xk][0] + "：" + fmt(xs[i]) + "\n" + FEAT[yk][0] + "：" + fmt(ys[i])));
         c.onclick = function () { show(di, true); }; s.appendChild(c);
       });
@@ -239,31 +244,38 @@
     }
 
     function strip() {   // per scale, the ratio of every dataset on one axis
-      var s = document.getElementById("strip"); s.innerHTML = ""; var L = 110, R = 20, W = fitW(s), rows = [["rCity", "市区町村"], ["rPref", "都道府県"], ["rReg", "地方"], ["gCity", "市区町村"], ["gPref", "都道府県"], ["gReg", "地方"]];
+      var s = document.getElementById("strip"); s.innerHTML = ""; var g = el("g", { transform: "translate(0,24)" }); s.appendChild(g); var L = 110, R = 20, W = fitW(s), rows = [["rCity", "市区町村"], ["rPref", "都道府県"], ["rReg", "地方"], ["gCity", "市区町村"], ["gPref", "都道府県"], ["gReg", "地方"]];
       var all = []; rows.forEach(function (r) { D.forEach(function (d) { all.push(FEAT[r[0]][1](d)); }); });
       var x0 = Math.min.apply(0, all) - .05, x1 = Math.max.apply(0, all) + .05, X = function (v) { return L + (v - x0) / (x1 - x0) * (W - L - R); };
       for (var v = Math.ceil(x0 * 5) / 5; v <= x1; v += .2) {
-        s.appendChild(el("line", { x1: X(v), x2: X(v), y1: 10, y2: 286, stroke: "#D5DAE0" }));
-        s.appendChild(el("text", { x: X(v), y: 302, "text-anchor": "middle", "font-size": 12, fill: "#4A515A" }, v.toFixed(1)));
+        g.appendChild(el("line", { x1: X(v), x2: X(v), y1: 10, y2: 286, stroke: "#D5DAE0" }));
+        g.appendChild(el("text", { x: X(v), y: 302, "text-anchor": "middle", "font-size": 12, fill: "#4A515A" }, v.toFixed(1)));
       }
-      s.appendChild(el("line", { x1: X(1), x2: X(1), y1: 6, y2: 288, stroke: "#1F2328", "stroke-dasharray": "5 4" }));
-      s.appendChild(el("text", { x: (L + W - R) / 2, y: 320, "text-anchor": "middle", "font-size": 13, "font-weight": 700 }, "縦幅は StoryFlow の何倍か（縦幅の倍率）"));
-      [["提案手法（区間固定）", 18], ["粒度ごとの区間", 168]].forEach(function (h) { s.appendChild(el("text", { x: 4, y: h[1], "font-size": 13, "font-weight": 700, fill: "#1F4E79" }, h[0])); });
+      // the threshold 1: to its right a figure is taller than StoryFlow's
+      g.appendChild(el("rect", { x: X(1), y: 6, width: W - R - X(1), height: 282, fill: "#C8641E", opacity: .08 }));
+      g.appendChild(el("line", { x1: X(1), x2: X(1), y1: -6, y2: 288, stroke: "#1F2328", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+      g.appendChild(el("text", { x: X(1) - 6, y: -10, "text-anchor": "end", "font-size": 12, "font-weight": 700, fill: "#1F4E79" }, "← StoryFlow より小さい"));
+      g.appendChild(el("text", { x: X(1) + 6, y: -10, "font-size": 12, "font-weight": 700, fill: "#C8641E" }, "StoryFlow より大きい →"));
+      g.appendChild(el("text", { x: (L + W - R) / 2, y: 320, "text-anchor": "middle", "font-size": 13, "font-weight": 700 }, "図の縦幅の比較（StoryFlow の縦幅を 1 とした値）"));
+      [["提案手法（区間固定）", 18], ["粒度ごとの区間", 168]].forEach(function (h) { g.appendChild(el("text", { x: 4, y: h[1], "font-size": 13, "font-weight": 700, fill: "#1F4E79" }, h[0])); });
       rows.forEach(function (r, j) {
         var y = 44 + j * 40 + (j > 2 ? 30 : 0), vs = D.map(FEAT[r[0]][1]), med = vs.slice().sort(function (a, b) { return a - b; })[vs.length >> 1];
-        s.appendChild(el("text", { x: L - 10, y: y + 5, "text-anchor": "end", "font-size": 14, "font-weight": 700 }, r[1]));
+        g.appendChild(el("text", { x: L - 10, y: y + 5, "text-anchor": "end", "font-size": 14, "font-weight": 700 }, r[1]));
         vs.forEach(function (v, i) {
           var c = el("circle", { cx: X(v), cy: y + ((i * 7) % 15) - 7, r: i === cur ? 6 : 3.5, fill: i === cur ? "#C8641E" : (v > 1 ? "#C8641E" : "#1F4E79"), opacity: i === cur ? 1 : .45, "class": "pt" });
           if (i === cur) c.setAttribute("stroke", "#1F2328");
-          c.appendChild(el("title", {}, nm(D[i]) + "：" + v.toFixed(2))); c.onclick = function () { show(i, true); }; s.appendChild(c);
+          c.appendChild(el("title", {}, nm(D[i]) + "：" + v.toFixed(2))); c.onclick = function () { show(i, true); }; g.appendChild(c);
         });
-        s.appendChild(el("line", { x1: X(med), x2: X(med), y1: y - 14, y2: y + 14, stroke: "#1F2328", "stroke-width": 3 }));
-        s.appendChild(el("text", { x: X(med) + 6, y: y - 9, "font-size": 12, "font-weight": 700, "paint-order": "stroke", stroke: "#fff", "stroke-width": 3 }, "中央値 " + med.toFixed(2)));
+        g.appendChild(el("line", { x1: X(med), x2: X(med), y1: y - 14, y2: y + 14, stroke: "#1F2328", "stroke-width": 3 }));
+        g.appendChild(el("text", { x: X(med) + 6, y: y - 9, "font-size": 12, "font-weight": 700, "paint-order": "stroke", stroke: "#fff", "stroke-width": 3 }, "中央値 " + med.toFixed(2)));
+        var big = vs.filter(function (v) { return v > 1; }).length, halo = { "font-size": 12, "font-weight": 700, "paint-order": "stroke", stroke: "#fff", "stroke-width": 3 };
+        halo.x = L + 2; halo.y = y - 12; halo.fill = "#1F4E79"; g.appendChild(el("text", halo, (vs.length - big) + " データ"));
+        halo.x = W - R - 2; halo["text-anchor"] = "end"; halo.fill = "#C8641E"; g.appendChild(el("text", halo, big + " データ"));
       });
     }
 
     var COLS = [["name", "データ", function (d) { return nm(d); }], ["people", "人数"], ["frames", "時刻"], ["cities", "市区町村"], ["slotsPer", "確保する線 ÷ 人数"],
-                ["hs", "StoryFlow"], ["hp", "区間固定"], ["hg", "粒度ごとの区間"], ["bound", "区間固定の下界", function (d) { return d.bound_status ? Infinity : d.bound; }], ["ratio", "区間固定は StoryFlow の何倍"], ["ratioG", "粒度ごとは StoryFlow の何倍"], ["shift", "地名の中心のずれ 最大"],
+                ["hs", "StoryFlow"], ["hp", "区間固定"], ["hg", "粒度ごとの区間"], ["bound", "区間固定の下界", function (d) { return d.bound_status ? Infinity : d.bound; }], ["ratio", "縦幅の比較 区間固定 対 StoryFlow"], ["ratioG", "縦幅の比較 粒度ごと 対 StoryFlow"], ["shift", "地名の中心のずれ 最大"],
                 ["xs", "交差 StoryFlow", function (d) { return d.xs; }], ["xp", "交差 提案", function (d) { return d.xp; }]];
     function val(c, d) { return c[2] ? c[2](d) : FEAT[c[0]][1](d); }
     function table() {
@@ -359,7 +371,7 @@
       D = j; D.forEach(function (d) { d.hs = sum(d, "sf"); d.hp = sum(d, "px"); d.hg = sum(d, "pg"); d.xs = K.reduce(function (a, k) { return a + d.scales[k[0]].sf.crossings; }, 0); d.xp = K.reduce(function (a, k) { return a + d.scales[k[0]].px.crossings; }, 0); });
       var r = D.map(function (d) { return d.hp / d.hs; }).sort(function (a, b) { return a - b; }), less = r.filter(function (v) { return v < 1; }).length;
       var ob = D.filter(function (d) { return !d.bound_status; }).map(function (d) { return d.hp / d.bound; }).sort(function (a, b) { return a - b; });
-      [[D.length, "データの数"], [less + " / " + D.length, "区間固定の縦幅が StoryFlow より小さいデータ"], [D.filter(function (d) { return d.hg < d.hs; }).length + " / " + D.length, "粒度ごとの区間の縦幅が StoryFlow より小さいデータ"], [r[r.length >> 1].toFixed(2), "区間固定の縦幅は StoryFlow の何倍か（中央値・3 粒度の合計）"], [ob[ob.length >> 1].toFixed(2), "区間固定の縦幅は下界の何倍か（中央値。下界を証明できた " + ob.length + " データ）"]].forEach(function (t) {
+      [[D.length, "データの数"], [less + " / " + D.length, "区間固定の縦幅が StoryFlow より小さいデータ"], [D.filter(function (d) { return d.hg < d.hs; }).length + " / " + D.length, "粒度ごとの区間の縦幅が StoryFlow より小さいデータ"], [r[r.length >> 1].toFixed(2), "図の縦幅の比較：区間固定 対 StoryFlow（中央値・3 粒度の合計。StoryFlow を 1 とした値）"], [ob[ob.length >> 1].toFixed(2), "図の縦幅の比較：区間固定 対 下界（中央値。下界を 1 とした値。下界を証明できた " + ob.length + " データ）"]].forEach(function (t) {
         var e = document.createElement("div"); e.className = "tile"; e.innerHTML = '<div class="v">' + t[0] + '</div><div class="l">' + t[1] + "</div>"; document.getElementById("tiles").appendChild(e);
       });
       buttons("ysel", ["ratio", "rReg", "ratioG", "gReg", "gOverP", "shift", "hp", "hg", "hs", "overBound"], function () { return yk; }, function (k) { yk = k; });
