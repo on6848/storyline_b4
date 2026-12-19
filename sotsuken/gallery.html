@@ -154,12 +154,13 @@
       <li><b>条件として必ず守らせると、交差数が増える。</b>「同じ並び順（必ず守る）」は、交差数が 183 から 186、wiggle が 60px になる。「同じ y 座標（必ず守る）」は、交差数が 186.5、wiggle が 480px になり、縦幅は 72 データ中 47 データで増え、1 データは解がない。下の「図の比較」で「戻ってきた人の条件」を選ぶと、4 つの図を見比べられる。</li>
         </ul>
     <h3 style="font-size:18px;margin-top:4px">再訪時の y 座標のずれにかける重みの比較</h3>
-    <img src="figures/revisit_weights.png?v=20261219-w" alt="再訪時の y 座標のずれにかける重み（0、30、100、300、1000）ごとの 4 つの棒グラフ。再訪時の y 座標のずれの中央値は 1080、460、460、400、180px。wiggle の中央値は 20、20、20、20、180px。wiggle が増えたデータの数は 0、0、2、19、70。縦幅が増えたデータの数は 0、4、19、37、32。" style="max-width:100%;width:760px;height:auto;display:block">
-    <p class="note" style="margin:0 0 10px">図2　再訪時の y 座標のずれにかける重みを変えたときの結果（区間固定、交差数は最小に固定、73 データ）。重み 0 は条件なし、重み 30 は縦幅と同じ重み、重み 1000 は wiggle と同じ重みである。下の「図の比較」の「同じ y 座標を優先」の図は、重み 1000 の配置である。</p>
+    <img src="figures/revisit_weights.png?v=20261219-w9" alt="再訪時の y 座標のずれにかける重み（0、1、3、10、20、30、100、300、1000）ごとの 4 つの棒グラフ。再訪時の y 座標のずれの中央値は 1080、700、520、480、472、460、460、400、180px。全部の線の上下移動の増加の中央値は 0、80、380、540、540、540、540、680、600px。wiggle が増えたデータの数は 0、0、0、0、0、0、2、19、70。縦幅が増えたデータの数は 0、0、0、0、1、4、19、37、32。" style="max-width:100%;width:820px;height:auto;display:block">
+    <p class="note" style="margin:0 0 10px">図2　再訪時の y 座標のずれにかける重みを変えたときの結果（区間固定、交差数は最小に固定、73 データ）。重み 0 は条件なしである。他の量の重みは、地名を移る線の移動が 1、縦幅が 30、wiggle が 1000 である。下の「図の比較」の「重みを動かす」で、重みごとの配置を見られる。「同じ y 座標を優先」の図は、重み 1000 の配置である。</p>
     <ul class="note" style="font-size:15px;color:var(--ink);margin-bottom:16px">
-      <li><b>重み 30 では、wiggle を増やさずに、再訪時の y 座標のずれが半分以下になる。</b>ずれの中央値は 1080px から 460px になる。wiggle は 73 データ全部で変わらない。縦幅が増えるのは 4 データ（最大 40px）である。</li>
-      <li><b>重みを 100 に上げても、ずれはほぼ減らない。</b>ずれの平均は 549px から 534px になるだけで、縦幅が増えるデータは 4 から 19 に増える。</li>
-      <li><b>重み 300 以上では、留まる人の線が動く。</b>wiggle が増えるデータは、重み 300 で 19、重み 1000 で 70 である。460px より大きくずれを減らすには、wiggle を増やすしかない。</li>
+      <li><b>重み 1〜10 では、wiggle も縦幅も変えずに、再訪時の y 座標のずれが減る。</b>ずれの中央値は、条件なしの 1080px から、重み 1 で 700px、重み 3 で 520px、重み 10 で 480px になる。wiggle と縦幅は 73 データ全部で変わらない。その代わり、地名を移る線を含む全部の線の上下移動が増える（増加の中央値は 80px、380px、540px）。</li>
+      <li><b>重み 20〜30 では、ずれはほぼ減らず、縦幅が増えるデータが出る。</b>ずれの中央値は 472px と 460px である。縦幅が増えるデータは 1 と 4 である。</li>
+      <li><b>重み 100 以上では、留まる人の線が動く。</b>wiggle が増えるデータは、重み 100 で 2、重み 300 で 19、重み 1000 で 70 である。460px より大きくずれを減らすには、wiggle を増やすしかない。</li>
+      <li><b>既定の重みは決めていない。</b>重みは、再訪時の y 座標のずれと、全部の線の上下移動のどちらを優先するかで決まる。</li>
 </ul>
     <h3 id="s-scatter" style="font-size:18px;margin-top:8px">散布図：データの特徴と縦幅の関係</h3>
     <div class="pick"><label>縦軸<select id="ysel"></select></label><label>横軸<select id="xsel"></select></label></div>
@@ -396,8 +397,8 @@
       document.getElementById("wctl").hidden = vset !== "w";
       if (vset === "w" && !WD) {   // the layouts of every weight are loaded when this view is first opened
         box.textContent = "読み込み中";
-        fetch("revisit_weights.json?v=20261219-w1").then(function (r) { if (!r.ok) throw new Error("revisit_weights.json がない"); return r.json(); })
-          .then(function (j) { WD = j; j.weights.unshift("0"); wi = Math.max(0, j.weights.indexOf("30")); wsetup(); show(cur, false); }).catch(function (e) { box.textContent = "読み込めなかった：" + e.message; });
+        fetch("revisit_weights.json?v=20261219-w9").then(function (r) { if (!r.ok) throw new Error("revisit_weights.json がない"); return r.json(); })
+          .then(function (j) { WD = j; j.weights.unshift("0"); wi = Math.max(0, j.weights.indexOf("10")); wsetup(); show(cur, false); }).catch(function (e) { box.textContent = "読み込めなかった：" + e.message; });
         return;
       }
       if (vset === "w") { K.forEach(function (k) { d.scales[k[0]].wsel = wi ? WD.data[i][WD.weights[wi]][k[0]] : d.scales[k[0]].px; }); wstat(d); }
@@ -427,7 +428,7 @@
       r.oninput = function () { wi = +r.value; show(cur, false); };
     }
     function wstat(d) {   // the dataset's totals over the three scales, weight 0 against the weight shown
-      var w = WD.weights[wi], note = { "0": "条件なし", "30": "縦幅と同じ重み", "1000": "wiggle と同じ重み" }[w];
+      var w = WD.weights[wi], note = { "0": "条件なし", "1": "地名を移る線の移動と同じ重み", "30": "縦幅と同じ重み", "1000": "wiggle と同じ重み" }[w];
       document.getElementById("wval").textContent = w + (note ? "（" + note + "）" : "");
       var tot = function (key, sel) { return K.reduce(function (a, k) { var s = d.scales[k[0]]; return a + (sel ? s.wsel : s.px)[key]; }, 0); };
       document.getElementById("wstat").innerHTML = [["再訪時の y 座標のずれ", "ret", "px"], ["wiggle", "stay", "px"], ["縦幅", "height", "px"], ["交差数", "crossings", ""], ["全部の線の上下移動", "travel", "px"]].map(function (q) {
