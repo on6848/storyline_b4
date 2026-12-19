@@ -47,7 +47,7 @@
     tbody tr.sel { background: #FBE9DC; }
     .bar { display: inline-block; height: 10px; background: var(--navy); vertical-align: middle; margin-right: 6px; }
     .bar.over { background: var(--accent); }
-    #cmp { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 20px; align-items: start; }
+    #cmp { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 20px; align-items: end; }
     @media (max-width: 1100px) { #cmp { gap: 6px 8px; } }
     .fig.mini { cursor: pointer; border: 2px solid transparent; border-radius: 4px; padding: 2px; } .fig.mini .cap { font-size: 12px; line-height: 1.35; } .fig.mini .cap b { font-size: 15px; }
     .fig.mini.on { border-color: var(--accent); } .fig.zoom { grid-column: 1 / -1; border-top: 2px solid var(--accent); padding-top: 6px; margin-bottom: 14px; }
@@ -108,8 +108,9 @@
       <li><b>提案手法（区間固定）</b>：地名ごとに y 座標の区間を 1 つ決め、全時刻・全粒度で共通にする。</li>
       <li><b>粒度ごとの区間</b>：区間は全時刻で共通だが、粒度ごとに決める。地名の上下の順序は 3 粒度で同じ。区間の縦幅は、その粒度で同時にいる人数の最大に合わせる。同じ地名の y 座標は、粒度によって変わる。</li>
       <li><b>地名の間の隙間</b>：提案手法では、隣の地名との間に、同じ都道府県の市区町村どうしで 24px、同じ地方の都道府県どうしで 34px、地方どうしで 54px の隙間を取る。</li>
+      <li><b>wiggle</b>：同じ地名に留まっている人の線が、隣り合う時刻の間で上下に動くこと。このページでは、動いた距離の合計（px）で表す。地名を移る人の線の動きは含まない。0px が理想である。</li>
       <li><b>図の縦幅の比較</b>：2 つの手法の図の縦幅を比べる値。「A 対 B」は、B の縦幅を 1 としたときの A の縦幅（A ÷ B）である。1 より大きいと A の図のほうが縦に大きく、1 より小さいと A の図のほうが小さい。</li>
-      <li><b>区間固定の下界</b>：区間固定の配置では、これより縦幅を小さくできないと証明した値（交差数や線の上下移動を問わない）。制限時間内に証明が終わらなかったデータは「未証明」と表示する。</li>
+      <li><b>区間固定の下界</b>：区間固定の配置では、これより縦幅を小さくできないと証明した値（交差数や wiggle を問わない）。制限時間内に証明が終わらなかったデータは「未証明」と表示する。</li>
     </ul>
     <div class="tiles" id="tiles"></div>
     <p id="msg"></p>
@@ -139,10 +140,11 @@
       <li><b>区間固定の定義の中には、縮める余地がほぼない。</b>提案手法の縦幅は、区間固定の下界の 1.05 倍（中央値）である。</li>
 <li><b>区間を粒度ごとに決めると、粗い粒度の図が縮む（実測）。</b>区間固定に対して、地方の図が 83%、都道府県の図が 92%、市区町村の図が 100%、合計が 92%（中央値）。73 データ中 69 データで、合計が StoryFlow より小さい。StoryFlow の縦幅を上限の条件に入れた配置で、3 粒度の図が全部 StoryFlow 以下になるのは 61 データ（区間固定では 26 データ）。交差数は区間固定と同じ。</li>
       <li><b>その代わり、同じ地名の y 座標が粒度によって変わる。</b>区間の中心のずれは、データごとの最大値の中央値が 95px、最大 294px（都道府県が多い木）。地名の上下の順序は 3 粒度で同じである。</li>
-      <li><b>StoryFlow の縦幅の中に、区間固定の配置を収められないデータが 4 割ある。</b>3 粒度の図をそれぞれ StoryFlow の縦幅以下にする条件を足して判定した（交差数と線の上下移動は問わない）。収まるのは 73 データ中 41 データ。31 データは、収まらないことを証明できた。1 データは制限時間内に判定できなかった。</li>
-      <li><b>区間を粒度ごとに決めても、61 データが上限である。</b>粒度ごとに単独で、区間固定の縦幅の下界を求めた（交差数と線の上下移動は問わない）。残りの 12 データは、どれかの粒度で下界が StoryFlow の縦幅を超える。区間が全時刻で共通である限り、この 12 データは StoryFlow の縦幅に収まらない。</li>
-      <li><b>区間を時刻によって変えると、この 12 データも StoryFlow の縦幅に収まる。</b>提案手法（時間変化）に、3 粒度の図の縦幅を StoryFlow 以下にする条件を足して配置した（区間は全粒度で共通、区間の変化の罰則 λ = 100）。12 データ全部で解があり、交差数は最小のままである。縦幅の合計は StoryFlow の 0.83 倍（中央値）。その代わり、人がいる地名の区間が時刻の間で動く（中央値 11.5 回、3〜42 回）。留まる線の上下移動は、6 データで 0px、最大 200px（3 粒度の合計）。</li>
-      <li><b>地名に戻ってきた人を、前と同じ並び順に置く条件は、少ない代償で入れられる。</b>区間固定に条件を足して測った（3 粒度の合計、73 データの中央値）。「同じ並び順」は、交差数が 183 から 186、留まる線の上下移動が 20px から 60px に増え、縦幅は 55 データで変わらない。「同じ y 座標」は、交差数が 186.5、留まる線の上下移動が 480px に増え、縦幅は 72 データ中 47 データで増える。1 データは解がない。下の「図の比較」で「戻ってきた人の条件」を選ぶと、3 つの図を見比べられる。</li>
+      <li><b>StoryFlow の縦幅の中に、区間固定の配置を収められないデータが 4 割ある。</b>3 粒度の図をそれぞれ StoryFlow の縦幅以下にする条件を足して判定した（交差数と wiggle は問わない）。収まるのは 73 データ中 41 データ。31 データは、収まらないことを証明できた。1 データは制限時間内に判定できなかった。</li>
+      <li><b>区間を粒度ごとに決めても、61 データが上限である。</b>粒度ごとに単独で、区間固定の縦幅の下界を求めた（交差数と wiggle は問わない）。残りの 12 データは、どれかの粒度で下界が StoryFlow の縦幅を超える。区間が全時刻で共通である限り、この 12 データは StoryFlow の縦幅に収まらない。</li>
+      <li><b>区間を時刻によって変えると、この 12 データも StoryFlow の縦幅に収まる。</b>提案手法（時間変化）に、3 粒度の図の縦幅を StoryFlow 以下にする条件を足して配置した（区間は全粒度で共通、区間の変化の罰則 λ = 100）。12 データ全部で解があり、交差数は最小のままである。縦幅の合計は StoryFlow の 0.83 倍（中央値）。その代わり、人がいる地名の区間が時刻の間で動く（中央値 11.5 回、3〜42 回）。wiggle は、6 データで 0px、最大 200px（3 粒度の合計）。</li>
+      <li><b>交差数を最小に保ったまま、戻ってきた人を前の y 座標の近くに置ける。</b>区間固定に、戻った人の y 座標のずれを減らす項を足した（「同じ y 座標を優先」。3 粒度の合計、73 データの中央値）。戻る人の y 座標のずれの合計は 1080px から 180px に減り、前と違う y 座標に戻る回数は 33 回から 8 回に減る（戻りは 63 回）。交差数は 73 データ全部で変わらない。その代わり、wiggle が 20px から 180px に増える。縦幅は 30 データで同じ、32 データで増え、11 データで減る。</li>
+      <li><b>条件として必ず守らせると、交差数が増える。</b>「同じ並び順（必ず守る）」は、交差数が 183 から 186、wiggle が 60px になる。「同じ y 座標（必ず守る）」は、交差数が 186.5、wiggle が 480px になり、縦幅は 72 データ中 47 データで増え、1 データは解がない。下の「図の比較」で「戻ってきた人の条件」を選ぶと、4 つの図を見比べられる。</li>
     </ul>
     <h3 id="s-scatter" style="font-size:18px;margin-top:8px">散布図：データの特徴と縦幅の関係</h3>
     <div class="pick"><label>縦軸<select id="ysel"></select></label><label>横軸<select id="xsel"></select></label></div>
@@ -162,17 +164,17 @@
     <p class="name" id="dname"></p>
     <div class="seg" id="vbtn"><span>並べる図</span></div>
     <div class="seg" id="kbtn"><span>粒度</span></div>
-    <p class="note" id="rnote" hidden style="margin:0 0 8px;color:var(--ink)"><b>戻ってきた人の条件</b>：提案手法（区間固定）に、地名に戻ってきた人の位置の条件を足した 3 つの図。<b>同じ並び順</b>は、再び一緒にいる 2 人の上下の順序を前と同じにする。<b>同じ y 座標</b>は、戻った人の線を、離れる直前と同じ y 座標に置く。点線は、人が地名を離れた位置と戻った位置を結ぶ。青の水平な点線は同じ y 座標に戻った人、橙の斜めの点線は違う y 座標に戻った人である。</p>
+    <p class="note" id="rnote" hidden style="margin:0 0 8px;color:var(--ink)"><b>戻ってきた人の条件</b>：提案手法（区間固定）と、地名に戻ってきた人の位置の扱いを足した 3 つの図を並べる（計 4 つ）。図の説明の「戻る人の y 座標のずれ」は、戻った位置と離れた位置の y 座標の差の合計である。<b>同じ並び順（必ず守る）</b>は、再び一緒にいる 2 人の上下の順序を前と同じにする。<b>同じ y 座標を優先</b>は、交差数を最小に保ったまま、戻った人の線を離れる直前の y 座標にできるだけ近づける。<b>同じ y 座標（必ず守る）</b>は、戻った人の線を離れる直前と同じ y 座標に必ず置く（交差数が増えることがある）。点線は、人が地名を離れた位置と戻った位置を結ぶ。青の水平な点線は同じ y 座標に戻った人、橙の斜めの点線は違う y 座標に戻った人である。</p>
     <div><span class="key"><i style="background:#4E79A7;opacity:.3"></i>帯の色は地方ごと</span><span class="key"><i style="border:1px dashed #8A929C"></i>破線の枠：その地名の区間（人がいない時刻も確保している）</span><span class="key">線を押すと、同じ人物の線を全部の図で強調する（もう一度押すと戻る）</span></div>
-    <p class="note" style="margin:2px 0 10px">3 つの手法の図は同じ縮尺である。図の縦の長さをそのまま比べられる。</p>
+    <p class="note" style="margin:2px 0 10px">横に並ぶ図は同じ縮尺である。図の縦の長さをそのまま比べられる。</p>
     <p class="note" id="minihint" hidden style="margin:0 0 8px;color:var(--ink)"><b>図を押すと、その図を地名つきで下に拡大する。</b>もう一度押すと閉じる。</p>
     <div id="cmp"></div>
   </section>
 
   <script>
     var K = [["municipality", "市区町村", 2], ["prefecture", "都道府県", 1], ["region", "地方", 0]];
-    var MN = { sf: "StoryFlow", px: "提案手法（区間固定）", pg: "粒度ごとの区間" }, MS = { sf: "StoryFlow", px: "区間固定", pg: "粒度ごと", ro: "同じ並び順", ry: "同じ y 座標" }, zoom = null, vset = "m";   // vset: "m" three methods, "r" the three conditions on people who come back
-    var MR = { px: "条件なし（区間固定）", ro: "同じ並び順", ry: "同じ y 座標" };   // zoom: [scale, method] of the small figure opened below its row
+    var MN = { sf: "StoryFlow", px: "提案手法（区間固定）", pg: "粒度ごとの区間" }, MS = { sf: "StoryFlow", px: "区間固定", pg: "粒度ごと", ro: "同じ並び順", ry: "同じ y（必ず）", rs: "同じ y（優先）" }, zoom = null, vset = "m";   // vset: "m" three methods, "r" the three conditions on people who come back
+    var MR = { px: "条件なし（区間固定）", ro: "同じ並び順（必ず守る）", rs: "同じ y 座標を優先（交差数は最小のまま）", ry: "同じ y 座標（必ず守る）" };   // zoom: [scale, method] of the small figure opened below its row
     var HUE = ["#4E79A7", "#F28E2B", "#59A14F", "#B07AA1", "#9C755F", "#76B7B2"];
     var D, cur = 0, order = [], xk = "slotsPer", yk = "ratio", sortk = "ratio", sortdir = -1;
     var sum = function (d, m) { return K.reduce(function (a, k) { return a + d.scales[k[0]][m].height; }, 0); };
@@ -314,8 +316,8 @@
       var wrap = document.createElement("div"); wrap.className = "fig";
       var cap = document.createElement("p"); cap.className = "cap";
       var title = vset === "r" ? MR[m] : MN[m], short = vset === "r" && m === "px" ? "条件なし" : MS[m];
-      cap.innerHTML = mini ? short + "<br><b>" + a.height + "px</b><br>交差 " + a.crossings + (vset === "r" && a.stay != null ? "<br>留まる線 " + a.stay + "px" : "")
-        : title + "・" + k[1] + "　縦幅 <b>" + a.height + "px</b>　交差 " + a.crossings + (vset === "r" && a.stay != null ? "　留まる線の上下移動 <b>" + a.stay + "px</b>" : "") + "　線の上下移動 " + a.travel + "px";
+      cap.innerHTML = mini ? short + "<br><b>" + a.height + "px</b><br>交差 " + a.crossings + (vset === "r" && a.stay != null ? "<br>wiggle " + a.stay + "px" : "") + (vset === "r" && a.ret != null ? "<br>戻りのずれ " + a.ret + "px" : "")
+        : title + "・" + k[1] + "　縦幅 <b>" + a.height + "px</b>　交差 " + a.crossings + (vset === "r" && a.stay != null ? "　wiggle <b>" + a.stay + "px</b>" : "") + (vset === "r" && a.ret != null ? "　戻る人の y 座標のずれ <b>" + a.ret + "px</b>" : "") + "　全部の線の上下移動 " + a.travel + "px";
       if (mini) wrap.className = "fig mini";
       wrap.appendChild(cap);
       var sv = el("svg", { width: W, height: Hh }), scr = document.createElement("div"); scr.className = "scroll"; scr.appendChild(sv); wrap.appendChild(scr);
@@ -367,9 +369,9 @@
     function show(i, scroll) {
       cur = i; var d = D[i], box = document.getElementById("cmp"); box.innerHTML = "";
       document.getElementById("dname").textContent = nm(d) + "（" + d.feat.people + " 人・" + d.feat.frames + " 時刻・市区町村 " + d.feat.cities + "）　縦幅の合計：StoryFlow " + d.hs + "px、区間固定 " + d.hp + "px、粒度ごとの区間 " + d.hg + "px（地名の中心のずれ 最大 " + d.shift[0] + "px）、区間固定の下界 " + (d.bound_status ? "未証明" : d.bound + "px");
-      var gap = window.innerWidth <= 1100 ? 8 : 20, avail = (box.clientWidth - 2 * gap) / 3, mini = avail < 64 + 22 * d.feat.frames;
+      var ms = vset === "r" ? ["px", "ro", "rs", "ry"] : ["sf", "px", "pg"]; box.style.gridTemplateColumns = "repeat(" + ms.length + ", 1fr)";
+      var gap = window.innerWidth <= 1100 ? 8 : 20, avail = (box.clientWidth - (ms.length - 1) * gap) / ms.length, mini = avail < 64 + 22 * d.feat.frames;
       document.getElementById("minihint").hidden = !mini;
-      var ms = vset === "r" ? ["px", "ro", "ry"] : ["sf", "px", "pg"];
       document.getElementById("rnote").hidden = vset !== "r";
       K.forEach(function (k, ki) {
         if (kf >= 0 && kf !== ki) return;
