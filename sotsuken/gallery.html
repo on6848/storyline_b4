@@ -150,17 +150,17 @@
       <li><b>StoryFlow の縦幅の中に、区間固定の配置を収められないデータが 4 割ある。</b>3 粒度の図をそれぞれ StoryFlow の縦幅以下にする条件を足して判定した（交差数と wiggle は問わない）。収まるのは 73 データ中 41 データ。31 データは、収まらないことを証明できた。1 データは制限時間内に判定できなかった。</li>
       <li><b>区間を粒度ごとに決めても、61 データが上限である。</b>粒度ごとに単独で、区間固定の縦幅の下界を求めた（交差数と wiggle は問わない）。残りの 12 データは、どれかの粒度で下界が StoryFlow の縦幅を超える。区間が全時刻で共通である限り、この 12 データは StoryFlow の縦幅に収まらない。</li>
       <li><b>区間を時刻によって変えると、この 12 データも StoryFlow の縦幅に収まる。</b>提案手法（時間変化）に、3 粒度の図の縦幅を StoryFlow 以下にする条件を足して配置した（区間は全粒度で共通、区間の変化の罰則 λ = 100）。12 データ全部で解があり、交差数は最小のままである。縦幅の合計は StoryFlow の 0.83 倍（中央値）。その代わり、人がいる地名の区間が時刻の間で動く（中央値 11.5 回、3〜42 回）。wiggle は、6 データで 0px、最大 200px（3 粒度の合計）。</li>
-      <li><b>交差数を最小に保ったまま、戻ってきた人を前の y 座標の近くに置ける。</b>区間固定に、戻った人の y 座標のずれを減らす項を足した（「同じ y 座標を優先」。3 粒度の合計、73 データの中央値）。再訪時の y 座標のずれの合計は 1080px から 180px に減り、前と違う y 座標に戻る回数は 33 回から 8 回に減る（戻りは 63 回）。交差数は 73 データ全部で変わらない。その代わり、wiggle が 20px から 180px に増える。縦幅は 30 データで同じ、32 データで増え、11 データで減る。</li>
+      <li><b>交差数を最小に保ったまま、戻ってきた人を前の y 座標の近くに置ける。</b>区間固定に、戻った人の y 座標のずれを減らす項を足した（その項の重みが 1000 の場合。3 粒度の合計、73 データの中央値）。再訪時の y 座標のずれの合計は 1080px から 180px に減り、前と違う y 座標に戻る回数は 33 回から 8 回に減る（戻りは 63 回）。交差数は 73 データ全部で変わらない。その代わり、wiggle が 20px から 180px に増える。縦幅は 30 データで同じ、32 データで増え、11 データで減る。</li>
       <li><b>条件として必ず守らせると、交差数が増える。</b>「同じ並び順（必ず守る）」は、交差数が 183 から 186、wiggle が 60px になる。「同じ y 座標（必ず守る）」は、交差数が 186.5、wiggle が 480px になり、縦幅は 72 データ中 47 データで増え、1 データは解がない。下の「図の比較」で「戻ってきた人の条件」を選ぶと、4 つの図を見比べられる。</li>
         </ul>
     <h3 style="font-size:18px;margin-top:4px">再訪時の y 座標のずれにかける重みの比較</h3>
     <img src="figures/revisit_weights.png?v=20261219-w9" alt="再訪時の y 座標のずれにかける重み（0、1、3、10、20、30、100、300、1000）ごとの 4 つの棒グラフ。再訪時の y 座標のずれの中央値は 1080、700、520、480、472、460、460、400、180px。全部の線の上下移動の増加の中央値は 0、80、380、540、540、540、540、680、600px。wiggle が増えたデータの数は 0、0、0、0、0、0、2、19、70。縦幅が増えたデータの数は 0、0、0、0、1、4、19、37、32。" style="max-width:100%;width:820px;height:auto;display:block">
-    <p class="note" style="margin:0 0 10px">図2　再訪時の y 座標のずれにかける重みを変えたときの結果（区間固定、交差数は最小に固定、73 データ）。重み 0 は条件なしである。他の量の重みは、地名を移る線の移動が 1、縦幅が 30、wiggle が 1000 である。下の「図の比較」の「重みを動かす」で、重みごとの配置を見られる。「同じ y 座標を優先」の図は、重み 1000 の配置である。</p>
+    <p class="note" style="margin:0 0 10px">図2　再訪時の y 座標のずれにかける重みを変えたときの結果（区間固定、交差数は最小に固定、73 データ）。重み 0 は条件なしである。他の量の重みは、地名を移る線の移動が 1、縦幅が 30、wiggle が 1000 である。下の「図の比較」の「重みを動かす」で、重みごとの配置を見られる。提案手法（区間固定）の既定は、重み 10 である。</p>
     <ul class="note" style="font-size:15px;color:var(--ink);margin-bottom:16px">
       <li><b>重み 1〜10 では、wiggle も縦幅も変えずに、再訪時の y 座標のずれが減る。</b>ずれの中央値は、条件なしの 1080px から、重み 1 で 700px、重み 3 で 520px、重み 10 で 480px になる。wiggle と縦幅は 73 データ全部で変わらない。その代わり、地名を移る線を含む全部の線の上下移動が増える（増加の中央値は 80px、380px、540px）。</li>
       <li><b>重み 20〜30 では、ずれはほぼ減らず、縦幅が増えるデータが出る。</b>ずれの中央値は 472px と 460px である。縦幅が増えるデータは 1 と 4 である。</li>
       <li><b>重み 100 以上では、留まる人の線が動く。</b>wiggle が増えるデータは、重み 100 で 2、重み 300 で 19、重み 1000 で 70 である。460px より大きくずれを減らすには、wiggle を増やすしかない。</li>
-      <li><b>既定の重みは決めていない。</b>重みは、再訪時の y 座標のずれと、全部の線の上下移動のどちらを優先するかで決まる。</li>
+      <li><b>既定の重みは 10 にした。</b>10 は、試した重みのうち、wiggle と縦幅が 73 データ全部で変わらない最大の値である。このページの提案手法（区間固定）の図と数値は、重み 10 の配置である。交差数、縦幅、wiggle は、条件なしと同じである。</li>
 </ul>
     <h3 id="s-scatter" style="font-size:18px;margin-top:8px">散布図：データの特徴と縦幅の関係</h3>
     <div class="pick"><label>縦軸<select id="ysel"></select></label><label>横軸<select id="xsel"></select></label></div>
@@ -187,7 +187,7 @@
       <p class="note" id="wdesc" style="margin:6px 0 0;color:var(--ink)">左の図は重み 0（条件なし）、右の図は選んだ重みの配置である。<b style="color:var(--accent)">橙の線</b>は、重み 0 のときと y 座標が違う人の線。点線は、人が地名を離れた位置と戻った位置を結ぶ（青の水平な点線は同じ y 座標に戻った人、橙の斜めの点線は違う y 座標に戻った人）。交差数は、どの重みでも最小に固定している。</p>
       <div id="wstat"></div>
     </div>
-    <p class="note" id="rnote" hidden style="margin:0 0 8px;color:var(--ink)"><b>戻ってきた人の条件</b>：提案手法（区間固定）と、地名に戻ってきた人の位置の扱いを足した 3 つの図を並べる（計 4 つ）。<b>同じ並び順（必ず守る）</b>は、再び一緒にいる 2 人の上下の順序を前と同じにする。<b>同じ y 座標を優先</b>は、交差数を最小に保ったまま、戻った人の線を離れる直前の y 座標にできるだけ近づける。<b>同じ y 座標（必ず守る）</b>は、戻った人の線を離れる直前と同じ y 座標に必ず置く（交差数が増えることがある）。点線は、人が地名を離れた位置と戻った位置を結ぶ。青の水平な点線は同じ y 座標に戻った人、橙の斜めの点線は違う y 座標に戻った人である。</p>
+    <p class="note" id="rnote" hidden style="margin:0 0 8px;color:var(--ink)"><b>戻ってきた人の条件</b>：地名に戻ってきた人の位置の扱いが違う 4 つの図を並べる。<b>条件なし</b>は、再訪時の y 座標のずれを目的に入れない。<b>既定（重み 10）</b>は、提案手法（区間固定）の配置で、交差数・wiggle・縦幅を変えずに、戻った人の線を離れる直前の y 座標に近づける。<b>同じ並び順（必ず守る）</b>は、再び一緒にいる 2 人の上下の順序を前と同じにする。<b>同じ y 座標（必ず守る）</b>は、戻った人の線を離れる直前と同じ y 座標に必ず置く（交差数が増えることがある）。点線は、人が地名を離れた位置と戻った位置を結ぶ。青の水平な点線は同じ y 座標に戻った人、橙の斜めの点線は違う y 座標に戻った人である。</p>
     <div><span class="key"><i style="background:#4E79A7;opacity:.3"></i>帯の色は地方ごと</span><span class="key"><i style="border:1px dashed #8A929C"></i>破線の枠：その地名の区間（人がいない時刻も確保している）</span><span class="key">線を押すと、同じ人物の線を全部の図で強調する（もう一度押すと戻る）</span></div>
     <p class="note" style="margin:2px 0 10px">横に並ぶ図は同じ縮尺である。図の縦の長さをそのまま比べられる。</p>
     <p class="note" id="minihint" hidden style="margin:0 0 8px;color:var(--ink)"><b>図を押すと、その図を地名つきで下に拡大する。</b>もう一度押すと閉じる。</p>
@@ -197,7 +197,7 @@
   <script>
     var K = [["municipality", "市区町村", 2], ["prefecture", "都道府県", 1], ["region", "地方", 0]];
     var MN = { sf: "StoryFlow", px: "提案手法（区間固定）", pg: "粒度ごとの区間" }, MS = { sf: "StoryFlow", px: "区間固定", pg: "粒度ごと", ro: "同じ並び順", ry: "同じ y（必ず）", rs: "同じ y（優先）" }, zoom = null, vset = "m", WD = null, wi = 0;   // vset: "m" three methods, "r" the three conditions on people who come back
-    var MR = { px: "条件なし（区間固定）", ro: "同じ並び順（必ず守る）", rs: "同じ y 座標を優先（交差数は最小のまま）", ry: "同じ y 座標（必ず守る）" };   // zoom: [scale, method] of the small figure opened below its row
+    var MR = { p0: "条件なし（重み 0）", px: "既定（重み 10）", ro: "同じ並び順（必ず守る）", rs: "同じ y 座標を優先（交差数は最小のまま）", ry: "同じ y 座標（必ず守る）" };   // zoom: [scale, method] of the small figure opened below its row
     var HUE = ["#4E79A7", "#F28E2B", "#59A14F", "#B07AA1", "#9C755F", "#76B7B2"];
     var D, cur = 0, order = [], xk = "slotsPer", yk = "ratio", sortk = "ratio", sortdir = -1;
     var sum = function (d, m) { return K.reduce(function (a, k) { return a + d.scales[k[0]][m].height; }, 0); };
@@ -338,8 +338,8 @@
       var col = function (l) { return HUE[regs.indexOf(String(d.region[l])) % HUE.length]; };
       var wrap = document.createElement("div"); wrap.className = "fig";
       var cap = document.createElement("p"); cap.className = "cap";
-      var wlab = WD ? "重み " + WD.weights[wi] : "", title = vset === "r" ? MR[m] : vset === "w" ? (m === "px" ? "重み 0（条件なし）" : wlab) : MN[m];
-      var short = vset === "r" && m === "px" ? "条件なし" : vset === "w" ? (m === "px" ? "重み 0" : wlab) : MS[m];
+      var wlab = WD ? "重み " + WD.weights[wi] : "", title = vset === "r" ? MR[m] : vset === "w" ? (m === "p0" ? "重み 0（条件なし）" : wlab) : MN[m];
+      var short = vset === "r" && m === "p0" ? "条件なし" : vset === "r" && m === "px" ? "既定" : vset === "w" ? (m === "p0" ? "重み 0" : wlab) : MS[m];
       cap.innerHTML = mini ? short + "<br><b>" + a.height + "px</b><br>交差 " + a.crossings + (vset !== "m" && a.stay != null ? "<br>wiggle " + a.stay + "px" : "") + (vset !== "m" && a.ret != null ? "<br>再訪のずれ " + a.ret + "px" : "")
         : title + "・" + k[1] + "　縦幅 <b>" + a.height + "px</b>　交差 " + a.crossings + (vset !== "m" && a.stay != null ? "　wiggle <b>" + a.stay + "px</b>" : "") + (vset !== "m" && a.ret != null ? "　再訪時の y 座標のずれ <b>" + a.ret + "px</b>" : "") + "　全部の線の上下移動 " + a.travel + "px";
       if (mini) wrap.className = "fig mini";
@@ -401,15 +401,15 @@
           .then(function (j) { WD = j; j.weights.unshift("0"); wi = Math.max(0, j.weights.indexOf("10")); wsetup(); show(cur, false); }).catch(function (e) { box.textContent = "読み込めなかった：" + e.message; });
         return;
       }
-      if (vset === "w") { K.forEach(function (k) { d.scales[k[0]].wsel = wi ? WD.data[i][WD.weights[wi]][k[0]] : d.scales[k[0]].px; }); wstat(d); }
-      var ms = vset === "r" ? ["px", "ro", "rs", "ry"] : vset === "w" ? ["px", "wsel"] : ["sf", "px", "pg"]; box.style.gridTemplateColumns = "repeat(" + ms.length + ", 1fr)";
+      if (vset === "w") { K.forEach(function (k) { d.scales[k[0]].wsel = wi ? WD.data[i][WD.weights[wi]][k[0]] : d.scales[k[0]].p0; }); wstat(d); }
+      var ms = vset === "r" ? ["p0", "px", "ro", "ry"] : vset === "w" ? ["p0", "wsel"] : ["sf", "px", "pg"]; box.style.gridTemplateColumns = "repeat(" + ms.length + ", 1fr)";
       var gap = window.innerWidth <= 1100 ? 8 : 20, avail = (box.clientWidth - (ms.length - 1) * gap) / ms.length, mini = avail < 64 + 22 * d.feat.frames;
       document.getElementById("minihint").hidden = !mini;
       document.getElementById("rnote").hidden = vset !== "r";
       K.forEach(function (k, ki) {
         if (kf >= 0 && kf !== ki) return;
         var sc = d.scales[k[0]]; CHG = {};
-        if (vset === "w") sc.px.y.forEach(function (f, t) { Object.keys(f).forEach(function (c) { if (Math.abs(f[c] - sc.wsel.y[t][c]) > .5) CHG[c] = 1; }); });
+        if (vset === "w") sc.p0.y.forEach(function (f, t) { Object.keys(f).forEach(function (c) { if (Math.abs(f[c] - sc.wsel.y[t][c]) > .5) CHG[c] = 1; }); });
         var hmax = Math.max.apply(0, ms.map(function (m) { return sc[m] ? sc[m].height : 0; }));   // side by side at one scale, so the heights can be compared
         ms.forEach(function (m) {
           if (!sc[m]) { var none = document.createElement("p"); none.className = "cap"; none.textContent = MR[m] + "・" + k[1] + "：" + (m === "ry" && sc.ro ? "解なし（条件を同時に満たす配置がない）" : "未計算"); box.appendChild(none); return; }
@@ -428,9 +428,9 @@
       r.oninput = function () { wi = +r.value; show(cur, false); };
     }
     function wstat(d) {   // the dataset's totals over the three scales, weight 0 against the weight shown
-      var w = WD.weights[wi], note = { "0": "条件なし", "1": "地名を移る線の移動と同じ重み", "30": "縦幅と同じ重み", "1000": "wiggle と同じ重み" }[w];
+      var w = WD.weights[wi], note = { "0": "条件なし", "1": "地名を移る線の移動と同じ重み", "10": "既定", "30": "縦幅と同じ重み", "1000": "wiggle と同じ重み" }[w];
       document.getElementById("wval").textContent = w + (note ? "（" + note + "）" : "");
-      var tot = function (key, sel) { return K.reduce(function (a, k) { var s = d.scales[k[0]]; return a + (sel ? s.wsel : s.px)[key]; }, 0); };
+      var tot = function (key, sel) { return K.reduce(function (a, k) { var s = d.scales[k[0]]; return a + (sel ? s.wsel : s.p0)[key]; }, 0); };
       document.getElementById("wstat").innerHTML = [["再訪時の y 座標のずれ", "ret", "px"], ["wiggle", "stay", "px"], ["縦幅", "height", "px"], ["交差数", "crossings", ""], ["全部の線の上下移動", "travel", "px"]].map(function (q) {
         var a = tot(q[1], false), b = tot(q[1], true), cls = b > a ? "up" : b < a ? "dn" : "";
         return "<div>" + q[0] + "<br>" + a + q[2] + " → <b class=\"" + cls + "\">" + b + q[2] + "</b>" + (b === a ? "（同じ）" : "（" + (b > a ? "+" : "−") + Math.abs(b - a) + "）") + "</div>";
@@ -438,7 +438,7 @@
     }
     function step(k) { var p = order.indexOf(cur); show(order[(p + k + order.length) % order.length], false); }
 
-    fetch("gallery.json?v=20261219-34b").then(function (r) { if (!r.ok) throw new Error("gallery.json がない"); return r.json(); }).then(function (j) {
+    fetch("gallery.json?v=20261219-w10").then(function (r) { if (!r.ok) throw new Error("gallery.json がない"); return r.json(); }).then(function (j) {
       D = j; D.forEach(function (d) { d.hs = sum(d, "sf"); d.hp = sum(d, "px"); d.hg = sum(d, "pg"); d.xs = K.reduce(function (a, k) { return a + d.scales[k[0]].sf.crossings; }, 0); d.xp = K.reduce(function (a, k) { return a + d.scales[k[0]].px.crossings; }, 0); });
       var r = D.map(function (d) { return d.hp / d.hs; }).sort(function (a, b) { return a - b; }), less = r.filter(function (v) { return v < 1; }).length;
       var ob = D.filter(function (d) { return !d.bound_status; }).map(function (d) { return d.hp / d.bound; }).sort(function (a, b) { return a - b; });
