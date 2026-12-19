@@ -129,7 +129,7 @@
         <li>地名の中の線の上下も変数にし、各粒度の交差数は提案手法（区間固定）と同じ最小値に固定する。</li>
         <li>λ = 10000 では区間は全時刻で固定される。λ を小さくするほど、区間が変わる回数が増え、図の縦幅は縮む（下の図）。</li>
       </ul>
-      <img src="figures/tv_pareto.png" width="585" style="max-width:100%;height:auto" alt="区間が変わる回数を横軸、図の縦幅を縦軸にした折れ線グラフ。3つのデータそれぞれで、λ を小さくすると区間の変化が増え、図の縦幅が縮む。点線は区間固定、破線は縦幅の下限。">
+      <img src="figures/tv_pareto.png?v=20261219-34b" width="585" style="max-width:100%;height:auto" alt="区間が変わる回数を横軸、図の縦幅を縦軸にした折れ線グラフ。3つのデータそれぞれで、λ を小さくすると区間の変化が増え、図の縦幅が縮む。点線は区間固定、破線は縦幅の下限。">
       <ul>
         <li>図の縦幅は3つの粒度の合計。点線は提案手法（区間固定）、破線は各時刻を独立に詰めた場合の下限。</li>
         <li>合成データ 2 では、λ = 10 で区間を31回変え、図の縦幅は提案手法（区間固定）の66%（1392px）。λ = 3 では53回変え、54%（1142px）。</li>
@@ -527,7 +527,8 @@
 
       // mixed: synthetic data made by gen_dataset.py (seed 13); thesis: the 3-region data
       var DATA = { mixed: { file: "mixed", layouts: "layouts_mixed.json" }, mixed2: { file: "mixed2", layouts: "layouts_mixed2.json" }, thesis: { file: "alpha_demo", layouts: "layouts.json" } }, cache = {};
-      function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " がない"); return r.json(); }); }
+      var DATA_VERSION = "20261219-34b";   // changed whenever the data files change, so a browser never pairs this page with older cached data
+      function getJSON(u) { return fetch(u + "?v=" + DATA_VERSION).then(function (r) { if (!r.ok) throw new Error(u + " がない"); return r.json(); }); }
       function setData(name) {
         byId("dataSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.d === name)); });
         var D = DATA[name];

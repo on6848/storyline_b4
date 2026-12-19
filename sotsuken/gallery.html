@@ -389,7 +389,7 @@
     }
     function step(k) { var p = order.indexOf(cur); show(order[(p + k + order.length) % order.length], false); }
 
-    fetch("gallery.json").then(function (r) { if (!r.ok) throw new Error("gallery.json がない"); return r.json(); }).then(function (j) {
+    fetch("gallery.json?v=20261219-34b").then(function (r) { if (!r.ok) throw new Error("gallery.json がない"); return r.json(); }).then(function (j) {
       D = j; D.forEach(function (d) { d.hs = sum(d, "sf"); d.hp = sum(d, "px"); d.hg = sum(d, "pg"); d.xs = K.reduce(function (a, k) { return a + d.scales[k[0]].sf.crossings; }, 0); d.xp = K.reduce(function (a, k) { return a + d.scales[k[0]].px.crossings; }, 0); });
       var r = D.map(function (d) { return d.hp / d.hs; }).sort(function (a, b) { return a - b; }), less = r.filter(function (v) { return v < 1; }).length;
       var ob = D.filter(function (d) { return !d.bound_status; }).map(function (d) { return d.hp / d.bound; }).sort(function (a, b) { return a - b; });
