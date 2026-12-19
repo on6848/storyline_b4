@@ -1,126 +1,73 @@
-# storyline-b4
+# storyline_b4
 
-## 概要
+複数の粒度（地方・都道府県・市区町村）で同じ人の移動を描く Storyline について、粒度を切り替えても場所の位置が変わらない配置を研究するリポジトリである。
 
-`storyline-b4`は、論文「[StoryFlow: Tracking the Evolution of Stories](http://research.microsoft.com/en-us/um/people/yangliu/publication/storyflow.pdf)」で提案されたストーリーライン可視化アルゴリズムをベースに、[D3.js](http://d3js.org/)で再実装・改変したリポジトリです。
+## 公開ページ
 
-本研究では、StoryFlowのレイアウト生成手法を一部改変し、既存手法の構造を維持しながら新しいレイアウト作成プロセスを検証しています。
+| ページ | 内容 |
+|---|---|
+| [本編](https://on6848.github.io/storyline_b4/sotsuken/) | 提案手法の説明と、3 つのデータの図 |
+| [比較ページ](https://on6848.github.io/storyline_b4/sotsuken/gallery.html) | 合成データ 73 個について、各手法の図と数値を並べる |
+| [スライド](https://on6848.github.io/storyline_b4/sotsuken/slides/) | 課題、先行研究、提案手法、結果のまとめ（1920×1080） |
 
-このリポジトリには、元となる `storyflow-d3` のコードを改変した部分が含まれています。オリジナルの `storyflow-d3` に起源を持つコードについては、元作者の権利が残る場合があります。
+## Storyline とは
 
-## 研究概要
+Storyline は、人を 1 本の線にして時間に沿って左から右へ描き、同じ場所で交流している人の線を隣り合わせて描く図である。人どうしの関係は、y 座標の値ではなく、線どうしの近さで表す。
 
-本研究では、物語の登場人物やセッションの時間的変化を示すストーリーライン可視化に対して、StoryFlowを基礎にしつつレイアウト生成手法を改良しました。入力データの階層構造を反映するために、セッションや位置の階層を動的関係木として生成し、離散的順序付けと連続二次最適化を組み合わせるハイブリッド手法を提案します。これにより、線の交差や揺れ、揺れ距離、不要な余白を抑えながら階層情報を維持した高速レイアウトを実現します。さらに階層構造を利用したLOD描画により数千本規模のエンティティ線を扱い、追加・削除、ドラッグ、直線化、バンドリングといったリアルタイム操作を支援します。複雑な物語の進化を直感的に追跡できる可視化を目指した研究です。
+![Storyline の模式図。人 A〜D の線が時刻 1→2 から 3→4 まで左から右へ走り、同じ session の線は間隔 d_in で隣り合い、違う session の線は d_out 以上離れる。B の上下の動き（wiggle）と、B と C の交差を示す](docs/img/storyline.png)
 
-## 目的
+*図 1　Storyline の模式図。破線の枠は session（同じ場所で一緒にいる人の集まり）、背景の色は場所を表す。*
 
-- StoryFlowアルゴリズムの理解と再現
-- D3.jsを用いたインタラクティブな可視化の実装
-- 研究発表・論文補助資料としての利用
+- **設計原則**（Ogawa と Ma 2010、Tanahashi と Ma 2012）
+  1. 一緒にいる人の線は隣り合わせる。
+  2. 一緒にいない人の線は隣り合わせない。
+  3. 線は、他の線と合流するか分かれるときだけ上下に動く。
+- **StoryFlow の約束**（Liu ほか 2013）：同じ session の線の間隔を d_in、違う session の線の間隔を d_out 以上にする。場所は背景の帯で表し、場所の階層（location tree）は帯の包含で表す。
+- **配置の良さの指標**：交差数、wiggle（線の上下の動きの回数と距離）、余白。
 
-## 特徴
+## 課題：粒度を切り替えると、同じ場所の y 座標が変わる
 
-- D3.jsベースのストーリーライン可視化
-- Tanahashi氏公開のストーリーデータをJSONに変換して利用
-- 複数のデモHTMLファイルを含み、異なる可視化パラメータやレイアウトを確認可能
+location tree は、粗い粒度の場所ほど親ノード、細かい粒度の場所ほど子ノードに持つ木構造である（例：国 → 地方 → 都道府県 → 市区町村 → 施設）。同じ移動をこの木の段ごとの粒度で描くと、StoryFlow は粒度ごとに別々に配置する。そのため、同じ地方の線の y 座標が、粒度を切り替えるたびに変わる。
 
-## 公開デモ
+![StoryFlow による市区町村・都道府県・地方の 3 つの図。図の間の色の帯は、同じ地方の線が占める上下の範囲を結び、帯が傾いて重なる](docs/img/problem.png)
 
-- 実際のデモページ: https://on6848.github.io/storyline_b4/index_region_alpha_demo.html
+*図 2　StoryFlow による 3 つの粒度の図（10 人・8 時刻）。図の間の色の帯が傾いて重なるのは、同じ地方の位置が粒度で変わるためである。*
 
-このリンクを開くと `index_region_alpha_demo.html` が実行され、実際の可視化アプリケーションを体験できます
+y 座標を場所ごとに固定する既存手法（Arendt と Pirrung 2017）でも、粒度ごとに別々に配置するため、粒度を変えると場所の上下の順番が入れ替わる。また、過去にいた場所に戻ってきた人の y 座標が、前にいたときと変わる。
 
-## 動作確認方法
+## 提案手法：場所ごとの入れ子の区間を、全時刻・全粒度で固定する
 
-### 公開ページで見る
+- location tree の各場所に、y 軸上の区間を 1 つ割り当てる。親ノードの区間は、子ノードの区間を全て含む。
+- どの時刻、どの粒度の図でも、その場所の線を同じ区間の中に置く。そのため、粒度を切り替えても場所の位置が変わらない。
+- 場所と線の上下の順番は整数計画で決め、3 つの粒度の交差数の合計を最小にする。y 座標は線形計画で決め、wiggle、縦幅、過去にいた場所に戻ってきた人の y 座標のずれの順に小さくする。
+- 線の間隔（d_in、d_out）は StoryFlow と同じ値を使い、提案する部分以外は既存手法にそろえる。
 
-1. `https://on6848.github.io/storyline_b4/index_region_alpha_demo.html` を開きます
-2. `index_region_alpha_demo.html` のインタラクティブな画面で、データ切り替えやパラメータ調整を体験します
+結果の図と数値は、公開ページを参照のこと。
 
-### ローカルで見る
-
-1. リポジトリをクローンまたはダウンロードする
-2. ターミナルでリポジトリのルートに移動する
+## ローカルで見る
 
 ```bash
-cd storyflow-d3
+git clone https://github.com/on6848/storyline_b4.git
+cd storyline_b4
+git checkout gh-pages
 python3 -m http.server 8000
+# ブラウザで http://localhost:8000/sotsuken/ を開く
 ```
 
-3. ブラウザで以下にアクセスする
+`file://` で直接開くと、ブラウザの制限によりデータの読み込みに失敗する場合がある。
 
-- `http://localhost:8000/index_region_alpha_demo.html`
-- `http://localhost:8000/index.html`
+## ブランチの構成
 
-> 直接 `file://` で開くと、ブラウザのセキュリティ制限によりデータの読み込みが失敗する場合があります。HTTPサーバーを使うのが推奨です。
+- `main`：D3.js による Storyline の描画のコード。StoryFlow を D3.js で実装した storyflow-d3 のコードを元に改変したものである（下の「権利」を参照）。
+- `gh-pages`：公開ページ。`sotsuken/` に本編、比較ページ、スライドがある。
 
-## `index_region_alpha_demo.html` の操作方法
+## 参考文献
 
-- `データセット` ドロップダウン
-  - `市区町村セッション（αデモ）` / `都道府県セッション（αデモ）` / `地方セッション（αデモ）` を選択し、異なる階層での配置を確認します
-- `interpolation` ドロップダウン
-  - 線の補間方法を変更できます（Linear / Step / Basis / Bundle / Cardinal / Monotone など）
-- `Redraw All` ボタン
-  - 現在の設定に応じて全体レイアウトを再描画します
-- `Plot Tradeoff` ボタン
-  - 現在のパラメータで交差数と配置安定性のトレードオフを解析して表示します
-- `LOD バンドリング` チェックボックス
-  - レベルオブディティールによるバンドリングを有効にして、重なりを抑えた描画を試せます
-- `配置一貫性重み` スライダー
-  - レイアウトの時間的一貫性をどれだけ重視するかを調整します。値を大きくするほど、前後ステップ間の配置変化が抑えられます
+- S. Liu, Y. Wu, E. Wei, M. Liu, and Y. Liu, "StoryFlow: Tracking the evolution of stories," *IEEE Trans. Vis. Comput. Graph.*, vol. 19, no. 12, pp. 2436–2445, 2013.
+- M. Ogawa and K.-L. Ma, "Software evolution storylines," in *Proc. ACM SOFTVIS*, 2010, pp. 35–42.
+- Y. Tanahashi and K.-L. Ma, "Design considerations for optimizing storyline visualizations," *IEEE Trans. Vis. Comput. Graph.*, vol. 18, no. 12, pp. 2679–2688, 2012.
+- D. Arendt and M. Pirrung, "The 'y' of it matters, even for storyline visualization," in *Proc. IEEE VAST*, 2017, pp. 81–91.
 
-## `index_region_alpha_demo.html` が描画する内容
+## 権利
 
-- 上部コントロールでデータセットと補間方法を選択できます
-- `スケール間比較` パネル
-  - 同一時刻における順位差（Kendall距離）を計算し、都市・県・地方のレイアウト差を比較します
-- `トレードオフ` パネル
-  - `配置一貫性重み` を変化させたときの、交差数と配置変化率の関係を可視化します
-- 中央のキャンバス領域
-  - ストーリーラインの線やラベルを時間軸に沿って配置し、データの変化とレイアウトの違いを直感的に示します
-
-## 含まれるファイル
-
-- `index.html` - 基本的なStoryFlowデモ
-- `index_region.html` - 地方スケールのStoryFlowレイアウト
-- `index_region_alpha_demo.html` - スケール間比較とトレードオフを示すαデモ
-- `index_region_alt.html` - 地方レイアウトの別バリエーション
-- `index_tradeoff.html` - パラメータによる交差数・安定性のトレードオフ検証
-- `index_tradeoff_strong.html` - 強調したトレードオフ検証デモ
-- `index_extra.html` - 交差を多く含む別ページ
-- `dataset/` - 利用した元データと変換済みデータ
-- `lib/` - 可視化用ライブラリ/コード
-- `osqp/` - 最適化ライブラリ関連
-- `a.json` - 追加のデータまたは設定ファイル
-
-## 各デモの目的
-
-- `index.html`
-  - StoryFlowの基本的な可視化を確認するための標準デモ
-- `index_region.html`
-  - 地方規模のレイアウト手法を検証するデモ
-- `index_region_alpha_demo.html`
-  - 複数階層での比較とトレードオフ分析を目的としたα版デモ
-- `index_region_alt.html`
-  - 同じ地方データに対する別構成のレイアウトバリエーション
-- `index_tradeoff.html`
-  - 目的関数の重みやパラメータ変更が交差数・安定性に与える影響を可視化するページ
-- `index_tradeoff_strong.html`
-  - より明確にパラメータトレードオフを示す強調版デモ
-- `index_extra.html`
-  - 交差の多いレイアウトを比較し、可視化手法の制約を確認するための別ページ
-
-## 参考資料
-
-- `StoryFlow: Tracking the Evolution of Stories` by Y. Liu, J. Heer, M. Agrawala
-- Yuzuru Tanahashi氏のストーリーラインデータ: http://vis.cs.ucdavis.edu/~tanahashi/
-
-## 研究・発表用途
-
-このリポジトリは、可視化手法の実装例として研究成果や発表資料に利用できます。論文やレポートに組み込む際は、オリジナルのStoryFlow論文とデータの出典を明示してください。
-
-- 本研究の成果は `paper.pdf` にまとめられています。
-
-## ライセンス
-
-このリポジトリ自体は `LICENSE` ファイルの条件に従います。オリジナルのStoryFlow論文や外部データの利用についても、各出典元のライセンス条件を確認してください。
+このリポジトリは `LICENSE`（GNU GPL v3）の条件に従う。元にした storyflow-d3 のコードに由来する部分には、元の作者の権利が残る。StoryFlow の論文と外部のデータを使うときは、それぞれの出典を明示すること。
