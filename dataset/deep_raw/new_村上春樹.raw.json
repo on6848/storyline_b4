@@ -1,0 +1,947 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "村上春樹",
+   "birth": "1949年1月12日",
+   "death": null
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1949年1月12日",
+    "end": "まもなく",
+    "place": "京都府京都市伏見区",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1949年、京都府京都市伏見区に出生する。"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "まもなく",
+    "end": "1961年頃",
+    "place": "兵庫県西宮市の夙川",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "まもなく兵庫県西宮市の夙川に転居。"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "1961年頃",
+    "end": "1968年頃",
+    "place": "芦屋市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "兵庫県西宮市・芦屋市育ち。"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "和敬塾",
+    "start": "1968年",
+    "end": "1971年頃",
+    "place": "和敬塾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1968年（19歳）早稲田大学第一文学部に入学。和敬塾に入寮。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "妻の家への間借り",
+    "start": "1971年10月頃",
+    "end": "1974年頃",
+    "place": "文京区",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "一時文京区で寝具店を営む妻の家に間借りする。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1974年頃",
+    "end": "1982年頃",
+    "place": "東京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大学在学中の1974年、国分寺駅南口にあるビルの地下でジャズ喫茶を開店。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1982年頃",
+    "end": "1986年10月",
+    "place": "船橋市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "当時船橋市に住んでいた村上は"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1986年10月",
+    "end": "1990年1月",
+    "place": "ヨーロッパ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1986年10月、ヨーロッパに移住（主な滞在先はギリシャ、イタリア、英国）。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1986年10月",
+    "end": "1990年1月",
+    "place": "ギリシャ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "主な滞在先はギリシャ、イタリア、英国"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1986年10月",
+    "end": "1990年1月",
+    "place": "イタリア",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "主な滞在先はギリシャ、イタリア、英国"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1986年10月",
+    "end": "1990年1月",
+    "place": "英国",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "主な滞在先はギリシャ、イタリア、英国"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1990年1月",
+    "end": "1991年1月",
+    "place": "日本",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1990年（41歳）1月、ヨーロッパ滞在より、帰国。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1991年1月",
+    "end": "1993年頃",
+    "place": "ニュージャージー州",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ニュージャージー州プリンストン大学の客員研究員として招聘され渡米する。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1993年頃",
+    "end": "1995年5月",
+    "place": "米国",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1993年（44歳）タフツ大学に移籍。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1995年5月",
+    "end": null,
+    "place": "日本",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1995年（46歳）5月、4年間にわたる米国滞在を終え帰国。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "別荘",
+    "start": "1995年頃",
+    "end": null,
+    "place": "ハワイ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "年間のうち数ヶ月間をハワイの別荘で過ごすと言われている。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "西宮市立浜脇小学校",
+    "start": "1955年",
+    "end": "1961年頃",
+    "place": "西宮市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1955年に西宮市立浜脇小学校入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "西宮市立香櫨園小学校",
+    "start": "1961年頃",
+    "end": "1961年",
+    "place": "西宮市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "西宮市立香櫨園小学校卒業。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "芦屋市立精道中学校",
+    "start": "1961年頃",
+    "end": "1964年",
+    "place": "芦屋市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "芦屋市立精道中学校卒業。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "兵庫県立神戸高等学校",
+    "start": "1964年",
+    "end": "1967年",
+    "place": "兵庫県",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1964年に兵庫県立神戸高等学校に進学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "早稲田大学第一文学部演劇専修",
+    "start": "1968年",
+    "end": "1975年",
+    "place": "早稲田大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1968年に早稲田大学第一文学部に入学、演劇専修へ進む。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "レコード屋",
+    "start": "1968年頃",
+    "end": "1971年頃",
+    "place": "新宿",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "新宿でレコード屋のアルバイトなどをしながら"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "水道橋スウィング",
+    "start": "1970年代初め",
+    "end": "1974年頃",
+    "place": "東京都千代田区水道橋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京都千代田区水道橋にあったジャズ喫茶「水道橋スウィング」の従業員となった。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "ピーター・キャット",
+    "start": "1974年",
+    "end": "1977年",
+    "place": "国分寺駅南口",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1974年、国分寺駅南口にあるビルの地下でジャズ喫茶「ピーター・キャット」を開店"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "ピーター・キャット",
+    "start": "1977年",
+    "end": "1981年",
+    "place": "千駄ヶ谷",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1977年、「ピーター・キャット」を千駄ヶ谷に移す。"
+   },
+   {
+    "category": "employment",
+    "subtype": "研究",
+    "name": "プリンストン大学",
+    "start": "1991年1月",
+    "end": "1992年頃",
+    "place": "ニュージャージー州",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "プリンストン大学の客員研究員として招聘され渡米する。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "プリンストン大学",
+    "start": "1992年",
+    "end": "1993年頃",
+    "place": "ニュージャージー州",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "客員講師として大学院で週にひとコマのセミナーを1年間担当。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "タフツ大学",
+    "start": "1993年",
+    "end": "1995年5月",
+    "place": "タフツ大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1993年（44歳）タフツ大学に移籍。"
+   },
+   {
+    "category": "employment",
+    "subtype": "研究",
+    "name": "ハーバード大学",
+    "start": "2005年",
+    "end": null,
+    "place": "ハーバード大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2005年（56歳）ハーバード大学よりvisiting scholarとして招聘される。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "歌舞伎町東映",
+    "start": "1968年頃",
+    "end": "1974年頃",
+    "place": "歌舞伎町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "歌舞伎町東映でほとんど毎週ヤクザ映画を観た。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "明治神宮野球場",
+    "start": "1978年4月1日",
+    "end": "1978年4月1日",
+    "place": "明治神宮野球場",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1978年4月1日、明治神宮野球場でプロ野球開幕戦を観戦中に小説を書くことを思い立つ。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "マラソン",
+    "start": "1983年7月",
+    "end": "1983年7月",
+    "place": "アテネからマラトンまで",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1983年7月、アテネからマラトンまでを一人で走る。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "エルサレム賞授賞式",
+    "start": "2009年2月15日",
+    "end": "2009年2月15日",
+    "place": "エルサレム",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "村上は2月15日、エルサレムで行われた授賞式に出席し記念講演を行う。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "ただようまなびや 文学の学校",
+    "start": "2015年11月28日",
+    "end": "2015年11月29日",
+    "place": "郡山市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "2015年11月28日〜29日に郡山市で行われた「ただようまなびや 文学の学校」にゲスト出演"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": null,
+    "start": "2026年頃",
+    "end": "2026年頃",
+    "place": "病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "深刻な疾病で1カ月入院し、回復した後に執筆した。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "風の歌を聴け",
+    "date": "1979年7月23日",
+    "description": "講談社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "1973年のピンボール",
+    "date": "1980年6月17日",
+    "description": "講談社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "羊をめぐる冒険",
+    "date": "1982年10月13日",
+    "description": "講談社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "世界の終りとハードボイルド・ワンダーランド",
+    "date": "1985年6月15日",
+    "description": "新潮社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "ノルウェイの森",
+    "date": "1987年9月4日",
+    "description": "講談社より上下二分冊で刊行。"
+   },
+   {
+    "type": "work",
+    "title": "ダンス・ダンス・ダンス",
+    "date": "1988年10月13日",
+    "description": "講談社より上下二分冊で刊行。"
+   },
+   {
+    "type": "work",
+    "title": "国境の南、太陽の西",
+    "date": "1992年10月5日",
+    "description": "講談社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "ねじまき鳥クロニクル",
+    "date": "1994年4月12日",
+    "description": "第1部・第2部を刊行。"
+   },
+   {
+    "type": "work",
+    "title": "ねじまき鳥クロニクル",
+    "date": "1995年8月25日",
+    "description": "第3部を刊行。"
+   },
+   {
+    "type": "work",
+    "title": "スプートニクの恋人",
+    "date": "1999年4月20日",
+    "description": "講談社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "海辺のカフカ",
+    "date": "2002年9月10日",
+    "description": "新潮社より上下二分冊で刊行。"
+   },
+   {
+    "type": "work",
+    "title": "アフターダーク",
+    "date": "2004年9月7日",
+    "description": "講談社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "1Q84",
+    "date": "2009年5月30日",
+    "description": "BOOK 1およびBOOK 2を刊行。"
+   },
+   {
+    "type": "work",
+    "title": "1Q84",
+    "date": "2010年4月16日",
+    "description": "BOOK 3を刊行。"
+   },
+   {
+    "type": "work",
+    "title": "色彩を持たない多崎つくると、彼の巡礼の年",
+    "date": "2013年4月12日",
+    "description": "文藝春秋より出版。"
+   },
+   {
+    "type": "work",
+    "title": "女のいない男たち",
+    "date": "2014年4月18日",
+    "description": "短編集を発表。"
+   },
+   {
+    "type": "work",
+    "title": "騎士団長殺し",
+    "date": "2017年2月24日",
+    "description": "第1部・第2部を刊行。"
+   },
+   {
+    "type": "work",
+    "title": "一人称単数",
+    "date": "2020年7月18日",
+    "description": "短編集を発表。"
+   },
+   {
+    "type": "work",
+    "title": "街とその不確かな壁",
+    "date": "2023年4月13日",
+    "description": "新潮社より出版。"
+   },
+   {
+    "type": "work",
+    "title": "夏帆 The Tale of KAHO",
+    "date": "2026年7月3日",
+    "description": "新潮社より出版。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本国 京都府 京都市伏見区",
+    "modernAddress": "京都府京都市伏見区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市伏見区"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 1,
+    "historicalAddress": "日本国 兵庫県 西宮市 浜脇町 西宮市立浜脇小学校",
+    "modernAddress": "兵庫県西宮市浜脇町5-48",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "西宮市",
+     "浜脇町",
+     "西宮市立浜脇小学校"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 2,
+    "historicalAddress": "日本国 兵庫県 芦屋市",
+    "modernAddress": "兵庫県芦屋市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "芦屋市"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 3,
+    "historicalAddress": "日本国 兵庫県 西宮市 中浜町 西宮市立香櫨園小学校",
+    "modernAddress": "兵庫県西宮市中浜町3-32",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "西宮市",
+     "中浜町",
+     "西宮市立香櫨園小学校"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 4,
+    "historicalAddress": "日本国 兵庫県 芦屋市 南宮町 芦屋市立精道中学校",
+    "modernAddress": "兵庫県芦屋市南宮町9-7",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "芦屋市",
+     "南宮町",
+     "芦屋市立精道中学校"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 5,
+    "historicalAddress": "日本国 兵庫県 神戸市灘区 城の下通一丁目 兵庫県立神戸高等学校",
+    "modernAddress": "兵庫県神戸市灘区城の下通1丁目5-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市灘区",
+     "城の下通一丁目",
+     "兵庫県立神戸高等学校"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 6,
+    "historicalAddress": "日本国 東京都 文京区 目白台一丁目 和敬塾",
+    "modernAddress": "東京都文京区目白台1丁目21-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "目白台一丁目",
+     "和敬塾"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 7,
+    "historicalAddress": "日本国 東京都 新宿区 戸山町 早稲田大学第一文学部演劇専修",
+    "modernAddress": "東京都新宿区戸山1丁目24-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "戸山一丁目",
+     "早稲田大学戸山キャンパス"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 8,
+    "historicalAddress": "日本国 東京都 新宿区 新宿 レコード屋",
+    "modernAddress": "東京都新宿区新宿3丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "新宿三丁目",
+     "レコード屋"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 9,
+    "historicalAddress": "日本国 東京都 新宿区 歌舞伎町 歌舞伎町東映",
+    "modernAddress": "東京都新宿区歌舞伎町1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "歌舞伎町一丁目",
+     "歌舞伎町東映跡"
+    ],
+    "confidence": 0.48
+   },
+   {
+    "i": 10,
+    "historicalAddress": "日本国 東京都 千代田区 三崎町 水道橋スウィング",
+    "modernAddress": "東京都千代田区神田三崎町2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田三崎町二丁目",
+     "水道橋スウィング跡"
+    ],
+    "confidence": 0.42
+   },
+   {
+    "i": 11,
+    "historicalAddress": "日本国 東京都 文京区 妻の実家",
+    "modernAddress": "東京都文京区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "妻の実家"
+    ],
+    "confidence": 0.38
+   },
+   {
+    "i": 12,
+    "historicalAddress": "日本国 東京都",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 13,
+    "historicalAddress": "日本国 東京都 国分寺市 南町二丁目 ピーター・キャット",
+    "modernAddress": "東京都国分寺市南町2丁目16-20",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "国分寺市",
+     "南町二丁目",
+     "ピーター・キャット国分寺店跡"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 14,
+    "historicalAddress": "日本国 東京都 渋谷区 千駄ヶ谷二丁目 ピーター・キャット",
+    "modernAddress": "東京都渋谷区千駄ヶ谷2丁目39-3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "渋谷区",
+     "千駄ヶ谷二丁目",
+     "ピーター・キャット千駄ヶ谷店跡"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 15,
+    "historicalAddress": "日本国 東京都 新宿区 霞ヶ丘町 明治神宮野球場",
+    "modernAddress": "東京都新宿区霞ヶ丘町3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "霞ヶ丘町",
+     "明治神宮野球場"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 16,
+    "historicalAddress": "日本国 千葉県 船橋市",
+    "modernAddress": "千葉県船橋市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "千葉県",
+     "船橋市"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 17,
+    "historicalAddress": "ギリシャ共和国 アッティカ県 アテネ マラトン間",
+    "modernAddress": "Marathon, Attica, Greece",
+    "modernPath": [
+     "ヨーロッパ",
+     "ギリシャ",
+     "アッティカ地方",
+     "マラトン市",
+     "マラトン",
+     "マラソン到着地点"
+    ],
+    "confidence": 0.71
+   },
+   {
+    "i": 18,
+    "historicalAddress": "ヨーロッパ",
+    "modernAddress": "Europe",
+    "modernPath": [
+     "ヨーロッパ"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 19,
+    "historicalAddress": "ギリシャ共和国",
+    "modernAddress": "Greece",
+    "modernPath": [
+     "ヨーロッパ",
+     "ギリシャ"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 20,
+    "historicalAddress": "イタリア共和国",
+    "modernAddress": "Italy",
+    "modernPath": [
+     "ヨーロッパ",
+     "イタリア"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 21,
+    "historicalAddress": "英国",
+    "modernAddress": "United Kingdom",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 22,
+    "historicalAddress": "日本国",
+    "modernAddress": "日本",
+    "modernPath": [
+     "アジア",
+     "日本"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 23,
+    "historicalAddress": "アメリカ合衆国 ニュージャージー州",
+    "modernAddress": "New Jersey, United States",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "ニュージャージー州"
+    ],
+    "confidence": 0.85
+   },
+   {
+    "i": 24,
+    "historicalAddress": "アメリカ合衆国 ニュージャージー州 プリンストン・バラ プリンストン大学",
+    "modernAddress": "1 Nassau Hall, Princeton, New Jersey, United States",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "ニュージャージー州",
+     "プリンストン",
+     "プリンストン大学地区",
+     "プリンストン大学"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 25,
+    "historicalAddress": "アメリカ合衆国 ニュージャージー州 プリンストン・バラ プリンストン大学",
+    "modernAddress": "1 Nassau Hall, Princeton, New Jersey, United States",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "ニュージャージー州",
+     "プリンストン",
+     "プリンストン大学地区",
+     "プリンストン大学"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 26,
+    "historicalAddress": "アメリカ合衆国",
+    "modernAddress": "United States",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 27,
+    "historicalAddress": "アメリカ合衆国 マサチューセッツ州 メドフォード市 タフツ大学",
+    "modernAddress": "419 Boston Avenue, Medford, Massachusetts, United States",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "マサチューセッツ州",
+     "メドフォード市",
+     "メドフォード・サマービルキャンパス",
+     "タフツ大学"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 28,
+    "historicalAddress": "アメリカ合衆国 ハワイ州 別荘",
+    "modernAddress": "Hawaii, United States",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "ハワイ州",
+     "別荘"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 29,
+    "historicalAddress": "日本国",
+    "modernAddress": "日本",
+    "modernPath": [
+     "アジア",
+     "日本"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 30,
+    "historicalAddress": "アメリカ合衆国 マサチューセッツ州 ケンブリッジ市 ハーバード大学",
+    "modernAddress": "Harvard University, Cambridge, Massachusetts, United States",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "マサチューセッツ州",
+     "ケンブリッジ市",
+     "ハーバード・スクエア地区",
+     "ハーバード大学"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 31,
+    "historicalAddress": "イスラエル国 エルサレム地区 エルサレム 国際会議センター",
+    "modernAddress": "1 Shazar Boulevard, Jerusalem, Israel",
+    "modernPath": [
+     "アジア",
+     "イスラエル",
+     "エルサレム地区",
+     "エルサレム",
+     "ギヴァト・ラム",
+     "エルサレム国際会議センター"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 32,
+    "historicalAddress": "日本国 福島県 郡山市 駅前二丁目 郡山市民プラザ",
+    "modernAddress": "福島県郡山市駅前2丁目11-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "福島県",
+     "郡山市",
+     "駅前二丁目",
+     "郡山市民プラザ"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 33,
+    "historicalAddress": "病院",
+    "modernAddress": "病院",
+    "modernPath": [],
+    "confidence": 0.05
+   }
+  ]
+ }
+}

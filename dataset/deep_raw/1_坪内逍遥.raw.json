@@ -1,0 +1,328 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "坪内逍遥",
+   "birth": "1859年6月22日（安政6年5月22日）",
+   "death": "1935年（昭和10年）2月28日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1859年6月22日（安政6年5月22日）",
+    "end": "明治維新",
+    "place": "美濃国加茂郡太田宿",
+    "modernNote": "岐阜県美濃加茂市",
+    "source": "S1",
+    "quote": "美濃国加茂郡太田宿（現・岐阜県美濃加茂市）で、江戸幕末期に生まれた。"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "明治維新",
+    "end": "1876年頃",
+    "place": "上笹島村",
+    "modernNote": "中村区名駅三丁目",
+    "source": "S1",
+    "quote": "名古屋の上笹島村（現在の中村区名駅三丁目）に転居し、11歳から18歳までを過ごす。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "愛知外国語学校",
+    "start": null,
+    "end": "1876年（明治9年）",
+    "place": "愛知外国語学校",
+    "modernNote": "愛知県立旭丘高等学校",
+    "source": "S1",
+    "quote": "愛知外国語学校（現・愛知県立旭丘高等学校）時代に岐阜県の選抜生となり1876年（明治9年）に開成学校入学"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1876年（明治9年）",
+    "end": "1927年頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1876年（明治9年）に開成学校入学、東京大学予備門…を経て、東京大学文学部政治科を1883年（明治16年）に卒業"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "開成学校",
+    "start": "1876年（明治9年）",
+    "end": null,
+    "place": "開成学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1876年（明治9年）に開成学校入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京大学予備門",
+    "start": null,
+    "end": null,
+    "place": "東京大学予備門",
+    "modernNote": "後の第一高等学校",
+    "source": "S1",
+    "quote": "東京大学予備門（後の第一高等学校）を経て"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京大学文学部政治科",
+    "start": null,
+    "end": "1883年（明治16年）",
+    "place": "東京大学文学部政治科",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京大学文学部政治科を1883年（明治16年）に卒業し文学士となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京専門学校（後の早稲田大学）",
+    "start": "1883年頃",
+    "end": "1927年（昭和2年）12月末",
+    "place": "東京専門学校",
+    "modernNote": "早稲田大学",
+    "source": "S1",
+    "quote": "東京専門学校の講師となり、後に早大教授となっている。…1927年12月末…教壇から退いた。"
+   },
+   {
+    "category": "employment",
+    "subtype": "嘱託",
+    "name": null,
+    "start": "1922年（大正11年）",
+    "end": null,
+    "place": "有楽座",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1922年（大正11年）には有楽座で児童劇の公演が行われることとなり指導にあたった。"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "双柿舎",
+    "start": "1927年頃",
+    "end": "1935年（昭和10年）2月28日",
+    "place": "静岡県熱海市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "晩年は静岡県熱海市に建てた双柿舎に移り住み…双柿舎にて死去。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "春風情話",
+    "date": "1880年（明治13年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "泰西活劇 春窓綺話",
+    "date": "1884年（明治17年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "該撒奇談 自由太刀余波鋭鋒",
+    "date": "1884年（明治17年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "小説神髄",
+    "date": "1885年",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "当世書生気質",
+    "date": "1885年",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "細君",
+    "date": "1889年（明治22年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "早稲田文学（創刊）",
+    "date": "1891年（明治24年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "桐一葉",
+    "date": "1894年",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "役の行者",
+    "date": "1913年（大正2年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "女魔神",
+    "date": "1916年（大正5年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "役の行者（出版）",
+    "date": "1917年",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "行者と女魔",
+    "date": "1922年（大正11年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "神変大菩薩伝",
+    "date": "1932年（昭和7年）",
+    "description": null
+   },
+   {
+    "type": "work",
+    "title": "新修シェークスピア全集",
+    "date": "1933年-1935年",
+    "description": null
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本 美濃国 加茂郡 太田宿",
+    "modernAddress": "岐阜県美濃加茂市太田本町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岐阜県",
+     "美濃加茂市",
+     "太田本町",
+     "坪内逍遥誕生地"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 137.018936,
+     "lat": 35.438087,
+     "label": "岐阜県美濃加茂市太田本町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 139.691727,
+     "lat": 35.689503,
+     "label": "東京都",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 東京府 神田一ツ橋",
+    "modernAddress": "東京都千代田区一ツ橋2-1-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "開成学校（旧東京大学予備門）跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.758148,
+     "lat": 35.692333,
+     "label": "東京都千代田区一ツ橋二丁目１番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 東京府 南豊島郡 戸塚村 早稲田",
+    "modernAddress": "東京都新宿区西早稲田1-6-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "西早稲田",
+     "早稲田大学"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.719025,
+     "lat": 35.708836,
+     "label": "東京都新宿区西早稲田一丁目６番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 有楽町",
+    "modernAddress": "東京都千代田区有楽町1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "有楽町",
+     "有楽座跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.759552,
+     "lat": 35.674088,
+     "label": "東京都千代田区有楽町一丁目１番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 熱海町 水口",
+    "modernAddress": "静岡県熱海市水口町11-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "水口町",
+     "双柿舎"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.067032,
+     "lat": 35.094921,
+     "label": "静岡県熱海市水口町１１番１号",
+     "source": "gsi"
+    }
+   }
+  ]
+ }
+}

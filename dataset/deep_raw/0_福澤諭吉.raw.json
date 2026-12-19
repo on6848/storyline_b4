@@ -1,0 +1,1050 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "福澤諭吉",
+   "birth": "天保5年12月12日〈1835年1月10日〉",
+   "death": "明治34年2月3日〈1901年2月3日〉"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "中津藩蔵屋敷",
+    "start": "天保5年12月12日〈1835年1月10日〉",
+    "end": "天保6年（1836年）",
+    "place": "大坂堂島新地五丁目",
+    "modernNote": "大阪府大阪市福島区福島一丁目",
+    "source": "S1",
+    "quote": "大坂堂島新地五丁目にあった豊前国中津藩の蔵屋敷に赴任中に…生まれる"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "天保6年（1836年）",
+    "end": "嘉永7年2月（安政元年、1854年）",
+    "place": "中津",
+    "modernNote": "大分県中津市",
+    "source": "S1",
+    "quote": "父の死去により…大坂から帰藩し、中津（現：大分県中津市）で過ごす"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "服部五郎兵衛塾",
+    "start": "1839年頃",
+    "end": null,
+    "place": "中津",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5歳ごろから藩士・服部五郎兵衛に漢学と一刀流の手解きを受け始める"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "晩香堂（野本真城・白石照山塾）",
+    "start": "嘉永5年頃（1852年頃）",
+    "end": "嘉永7年2月（安政元年、1854年）",
+    "place": "中津",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "18歳になると…野本真城、白石照山の塾・晩香堂へ通い始める"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿",
+    "name": "光永寺",
+    "start": "嘉永7年2月（安政元年、1854年）",
+    "end": "1854年頃",
+    "place": "長崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "長崎市の光永寺に寄宿し、現在は石碑が残されている"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "山本物次郎宅",
+    "start": "1854年頃",
+    "end": "安政2年（1855年）",
+    "place": "長崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "長崎奉行配下の役人で砲術家の山本物次郎宅に居候し"
+   },
+   {
+    "category": "education",
+    "subtype": "聴講",
+    "name": "オランダ通詞のもと",
+    "start": "嘉永7年2月（安政元年、1854年）",
+    "end": "安政2年（1855年）",
+    "place": "長崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "オランダ通詞の元へ通ってオランダ語を学んだ"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "中津藩蔵屋敷",
+    "start": "安政2年（1855年）",
+    "end": "安政2年（1855年）頃",
+    "place": "大坂",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大坂の中津藩蔵屋敷に居候しながら…適塾で学ぶこととなった"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": null,
+    "start": "安政2年（1855年）頃",
+    "end": "安政3年（1856年）",
+    "place": "中津",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "内藤数馬から処置を施され、体力が回復する。そして一時中津へ帰国する"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "適塾（緒方洪庵塾）",
+    "start": "安政2年旧暦3月9日（1855年4月25日）",
+    "end": "安政5年（1858年）",
+    "place": "大坂",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "蘭学者・緒方洪庵の「適塾」で学ぶこととなった（旧暦3月9日（4月25日））"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "適塾",
+    "start": "安政3年（1856年）",
+    "end": "安政5年（1858年）",
+    "place": "大坂",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "適塾の食客（住み込み学生）として学ぶこととなる"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "安政6年（1859年）",
+    "end": "安政6年（1859年）",
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜に諭吉は出かけることにした。自分の身につけたオランダ語が…試してみるため"
+   },
+   {
+    "category": "education",
+    "subtype": "聴講",
+    "name": "蕃書調所",
+    "start": "安政6年（1859年）",
+    "end": "安政6年（1859年）",
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "蕃書調所へ入所したが…持ち出し禁止だったために1日で退所している"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "奥平家中屋敷",
+    "start": "安政5年（1858年）",
+    "end": "慶応4年（1868年）頃",
+    "place": "築地鉄砲洲",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "築地鉄砲洲にあった奥平家の中屋敷に住み込み、そこで蘭学を教えた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "一小家塾（のち慶應義塾）",
+    "start": "安政5年（1858年）",
+    "end": null,
+    "place": "江戸（築地鉄砲洲→新銭座→三田）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "江戸の中津藩邸に開かれていた蘭学塾の講師となるために…江戸へ出る"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "咸臨丸",
+    "start": "安政7年1月13日",
+    "end": "万延元年5月5日（1860年6月23日）",
+    "place": "品川→浦賀→サンフランシスコ→ハワイ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "咸臨丸はこの嵐により大きな被害を受け…サンフランシスコに到着する"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "安政7年2月26日（太陽暦3月17日）",
+    "end": null,
+    "place": "サンフランシスコ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ここで諭吉は3週間ほど過ごして、その後、修理が完了した咸臨丸に乗船"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "幕府外国方（御書翰掛・翻訳方）",
+    "start": "万延元年（1860年）",
+    "end": "元治元年10月（1864年）",
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "木村の推薦で中津藩に籍を置いたまま「幕府外国方」…に採用されることになった"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "文久遣欧使節",
+    "start": "文久元年12月23日",
+    "end": "文久2年12月11日",
+    "place": "品川→香港→スエズ→マルセイユ→パリ→ロンドン→ユトレヒト→プロイセン→ロシア→リスボン→品川",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "幕府使節団は英艦「オーディン号」に乗って品川を出港した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "文久2年1月6日",
+    "end": "文久2年1月12日",
+    "place": "香港",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "幕府使節団はここで6日間ほど滞在する"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "オテル・デュ・ルーブル",
+    "start": "文久2年3月9日",
+    "end": "文久2年3月下旬頃",
+    "place": "パリ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "幕府使節団は「オテル・デュ・ルーブル」というホテルに宿泊し…（滞在期間は20日ほど）"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "文久2年4月2日",
+    "end": "1862年頃",
+    "place": "ロンドン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "幕府使節団はドーバー海峡を越えてイギリスのロンドンに入った"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "文久2年8月23日",
+    "end": "文久2年9月3日",
+    "place": "リスボン",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "最後の訪問国のポルトガルのリスボンに文久2年8月23日、到着した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "外国奉行支配調役次席翻訳御用",
+    "start": "元治元年10月（1864年）",
+    "end": "慶応4年（1868年）6月",
+    "place": "江戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "幕府直参として150俵・15両を受けて御目見以上となり、「御旗本」となった"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "軍艦受取委員会",
+    "start": "慶応3年1月23日",
+    "end": "慶応3年6月27日（1867年7月28日）",
+    "place": "横浜→サンフランシスコ→ニューヨーク→フィラデルフィア→ワシントンD.C.",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "幕府使節団は郵便船「コロラド号」に乗って横浜港を出港する"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "有馬家中津屋敷",
+    "start": "慶応4年（1868年）頃",
+    "end": "明治4年（1871年）",
+    "place": "芝・新銭座",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "戊辰戦争後に、芝・新銭座の有馬家中津屋敷に慶應義塾の土地を用意したのも木村である"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "福澤諭吉邸",
+    "start": "明治4年（1871年）",
+    "end": "明治34年2月3日〈1901年2月3日〉",
+    "place": "三田",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治4年からここに慶應義塾を移転させて…諭吉は大学の敷地内に居を構えていた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務・嘱託",
+    "name": "時事新報",
+    "start": "明治15年（1882年）3月",
+    "end": null,
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治15年（1882年）3月から『時事新報』を発刊することになった"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "明治28年（1895年）",
+    "end": "明治30年（1897年）",
+    "place": "箱根",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "箱根、京都、大阪、広島、伊勢神宮、山陽方面へ旅行に出る"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "明治28年（1895年）",
+    "end": "明治30年（1897年）",
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "箱根、京都、大阪、広島、伊勢神宮、山陽方面へ旅行に出る"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "明治28年（1895年）",
+    "end": "明治30年（1897年）",
+    "place": "大阪",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "箱根、京都、大阪、広島、伊勢神宮、山陽方面へ旅行に出る"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "明治28年（1895年）",
+    "end": "明治30年（1897年）",
+    "place": "広島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "箱根、京都、大阪、広島、伊勢神宮、山陽方面へ旅行に出る"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "明治28年（1895年）",
+    "end": "明治30年（1897年）",
+    "place": "伊勢神宮",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "箱根、京都、大阪、広島、伊勢神宮、山陽方面へ旅行に出る"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "清見寺",
+    "start": "明治時代頃",
+    "end": null,
+    "place": "清水",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "諭吉は家族旅行で清水に遊びこの石碑の碑文を書いた男が榎本武揚と銘記され"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "増訂華英通語",
+    "date": "1860年",
+    "description": "諭吉が初めて出版した書物。"
+   },
+   {
+    "type": "work",
+    "title": "西洋旅案内",
+    "date": "慶応3年（1867年）",
+    "description": "謹慎期間中に書き上げた。"
+   },
+   {
+    "type": "work",
+    "title": "蘭学事始",
+    "date": "明治2年（1869年）",
+    "description": "杉田玄白の手記をまとめて刊行。"
+   },
+   {
+    "type": "work",
+    "title": "帳合之法",
+    "date": "1873年6月",
+    "description": "初編刊行。最初の簿記学の本。"
+   },
+   {
+    "type": "work",
+    "title": "学問のすゝめ",
+    "date": "1872年",
+    "description": "初版刊行。"
+   },
+   {
+    "type": "work",
+    "title": "民情一新",
+    "date": "1879年（明治12年）",
+    "description": "刊行。"
+   },
+   {
+    "type": "work",
+    "title": "時事新報",
+    "date": "明治15年（1882年）3月",
+    "description": "日刊新聞として創刊。"
+   },
+   {
+    "type": "work",
+    "title": "帝室論",
+    "date": "明治15年（1882年）",
+    "description": "刊行。"
+   },
+   {
+    "type": "work",
+    "title": "全国徴兵論",
+    "date": "1884年",
+    "description": "徴兵に関する見解をまとめ刊行。"
+   },
+   {
+    "type": "work",
+    "title": "日本婦人論",
+    "date": "1885年6月4日-6月12日",
+    "description": "『時事新報』に連載。後編は8月刊。"
+   },
+   {
+    "type": "work",
+    "title": "修身要領",
+    "date": "1899年（明治32年）8月8日",
+    "description": "完成。翌年2月24日三田演説会で発表。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "日本 摂津国 大坂 堂島新地五丁目",
+    "modernAddress": "大阪府大阪市福島区福島一丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市福島区",
+     "福島一丁目",
+     "中津藩蔵屋敷跡"
+    ],
+    "confidence": 0.7,
+    "geo": {
+     "lon": 135.489044,
+     "lat": 34.694656,
+     "label": "大阪府大阪市福島区福島一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 1,
+    "historicalAddress": "日本 豊前国 下毛郡 中津",
+    "modernAddress": "大分県中津市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "中津市"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 131.188339,
+     "lat": 33.598331,
+     "label": "大分県中津市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 2,
+    "historicalAddress": "日本 豊前国 下毛郡 中津",
+    "modernAddress": "大分県中津市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "中津市",
+     "服部五郎兵衛塾跡"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 131.188339,
+     "lat": 33.598331,
+     "label": "大分県中津市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 3,
+    "historicalAddress": "日本 豊前国 下毛郡 中津",
+    "modernAddress": "大分県中津市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "中津市",
+     "晩香堂（白石照山塾）跡"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 131.188339,
+     "lat": 33.598331,
+     "label": "大分県中津市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 4,
+    "historicalAddress": "日本 肥前国 長崎",
+    "modernAddress": "長崎県長崎市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長崎県",
+     "長崎市",
+     "山本物次郎宅跡"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 129.879807,
+     "lat": 32.749527,
+     "label": "長崎県長崎市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 5,
+    "historicalAddress": "日本 肥前国 長崎",
+    "modernAddress": "長崎県長崎市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長崎県",
+     "長崎市",
+     "光永寺"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 129.879807,
+     "lat": 32.749527,
+     "label": "長崎県長崎市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 6,
+    "historicalAddress": "日本 肥前国 長崎",
+    "modernAddress": "長崎県長崎市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長崎県",
+     "長崎市",
+     "オランダ通詞宅跡"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 129.879807,
+     "lat": 32.749527,
+     "label": "長崎県長崎市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 7,
+    "historicalAddress": "日本 摂津国 大坂 堂島新地五丁目",
+    "modernAddress": "大阪府大阪市福島区福島一丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市福島区",
+     "福島一丁目",
+     "中津藩蔵屋敷跡"
+    ],
+    "confidence": 0.7,
+    "geo": {
+     "lon": 135.489044,
+     "lat": 34.694656,
+     "label": "大阪府大阪市福島区福島一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 8,
+    "historicalAddress": "日本 豊前国 下毛郡 中津",
+    "modernAddress": "大分県中津市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "中津市"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 131.188339,
+     "lat": 33.598331,
+     "label": "大分県中津市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 9,
+    "historicalAddress": "日本 摂津国 大坂 瓦町一丁目",
+    "modernAddress": "大阪府大阪市中央区北浜3丁目3-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市中央区",
+     "北浜",
+     "適塾（緒方洪庵旧宅）"
+    ],
+    "confidence": 0.55,
+    "geo": {
+     "lon": 135.503159,
+     "lat": 34.69138,
+     "label": "大阪府大阪市中央区北浜三丁目３番８号",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 10,
+    "historicalAddress": "日本 摂津国 大坂 瓦町一丁目",
+    "modernAddress": "大阪府大阪市中央区北浜3丁目3-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市中央区",
+     "北浜",
+     "適塾（緒方洪庵旧宅）"
+    ],
+    "confidence": 0.55,
+    "geo": {
+     "lon": 135.503159,
+     "lat": 34.69138,
+     "label": "大阪府大阪市中央区北浜三丁目３番８号",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 11,
+    "historicalAddress": "日本 武蔵国 江戸 築地鉄砲洲",
+    "modernAddress": "東京都中央区明石町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "明石町",
+     "奥平家中屋敷跡（慶應義塾発祥の地）"
+    ],
+    "confidence": 0.7,
+    "geo": {
+     "lon": 139.777695,
+     "lat": 35.667004,
+     "label": "東京都中央区明石町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 12,
+    "historicalAddress": "日本 武蔵国 江戸 築地鉄砲洲",
+    "modernAddress": "東京都中央区明石町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "明石町",
+     "慶應義塾発祥の地"
+    ],
+    "confidence": 0.7,
+    "geo": {
+     "lon": 139.777695,
+     "lat": 35.667004,
+     "label": "東京都中央区明石町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 13,
+    "historicalAddress": "日本 武蔵国 久良岐郡 横浜",
+    "modernAddress": "神奈川県横浜市中区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.642227,
+     "lat": 35.444721,
+     "label": "神奈川県横浜市中区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 14,
+    "historicalAddress": "日本 武蔵国 江戸",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "蕃書調所跡"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 139.753616,
+     "lat": 35.69389,
+     "label": "東京都千代田区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 15,
+    "historicalAddress": "日本 武蔵国 江戸",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "幕府外国方役所跡"
+    ],
+    "confidence": 0.35,
+    "geo": {
+     "lon": 139.753616,
+     "lat": 35.69389,
+     "label": "東京都千代田区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 16,
+    "historicalAddress": "日本 武蔵国 江戸 品川沖（咸臨丸出航）",
+    "modernAddress": null,
+    "modernPath": [],
+    "confidence": 0.6,
+    "geo": null
+   },
+   {
+    "i": 17,
+    "historicalAddress": "アメリカ合衆国 カリフォルニア州 サンフランシスコ",
+    "modernAddress": "San Francisco, California, USA",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "カリフォルニア州",
+     "サンフランシスコ"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lat": 37.7879363,
+     "lon": -122.4075201,
+     "label": "San Francisco, California, United States",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 18,
+    "historicalAddress": "日本 武蔵国 江戸 品川沖（文久遣欧使節出航）",
+    "modernAddress": null,
+    "modernPath": [],
+    "confidence": 0.6,
+    "geo": null
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大英帝国 香港",
+    "modernAddress": "Hong Kong",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "香港"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lat": 22.2818333,
+     "lon": 114.1582831,
+     "label": "香港 Hong Kong, 中国",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 20,
+    "historicalAddress": "フランス帝国 パリ オテル・デュ・ルーブル",
+    "modernAddress": "Place André Malraux, 75001 Paris, France",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス",
+     "イル・ド・フランス地域圏",
+     "パリ",
+     "1区",
+     "オテル・デュ・ルーブル"
+    ],
+    "confidence": 0.7,
+    "geo": {
+     "lat": 48.8636181,
+     "lon": 2.3353282,
+     "label": "Place André Malraux, Quartier du Palais Royal, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 21,
+    "historicalAddress": "グレートブリテン及びアイルランド連合王国 ロンドン",
+    "modernAddress": "London, England, UK",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lat": 51.5074456,
+     "lon": -0.1277653,
+     "label": "Greater London, England, United Kingdom",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 22,
+    "historicalAddress": "ポルトガル王国 リスボン",
+    "modernAddress": "Lisbon, Portugal",
+    "modernPath": [
+     "ヨーロッパ",
+     "ポルトガル",
+     "リスボン県",
+     "リスボン"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lat": 38.7077507,
+     "lon": -9.1365919,
+     "label": "Lisboa, Portugal",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 23,
+    "historicalAddress": "日本 武蔵国 江戸",
+    "modernAddress": "東京都千代田区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "外国奉行所跡"
+    ],
+    "confidence": 0.35,
+    "geo": {
+     "lon": 139.753616,
+     "lat": 35.69389,
+     "label": "東京都千代田区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 24,
+    "historicalAddress": "日本 武蔵国 久良岐郡 横浜（軍艦受取委員会出航）",
+    "modernAddress": null,
+    "modernPath": [],
+    "confidence": 0.5,
+    "geo": null
+   },
+   {
+    "i": 25,
+    "historicalAddress": "日本 武蔵国 江戸 芝 新銭座",
+    "modernAddress": "東京都港区浜松町2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "浜松町",
+     "慶應義塾新銭座旧址（有馬家旧屋敷）"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.755981,
+     "lat": 35.654861,
+     "label": "東京都港区浜松町二丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 東京府 三田二丁目",
+    "modernAddress": "東京都港区三田2-15-45",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "三田",
+     "福澤諭吉旧居跡"
+    ],
+    "confidence": 0.65,
+    "geo": {
+     "lon": 139.742828,
+     "lat": 35.649147,
+     "label": "東京都港区三田二丁目１５番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 27,
+    "historicalAddress": "大日本帝国 東京府 芝区三田二丁目",
+    "modernAddress": "東京都港区三田2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "三田",
+     "時事新報社跡"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 139.741211,
+     "lat": 35.649891,
+     "label": "東京都港区三田二丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 28,
+    "historicalAddress": "大日本帝国 神奈川県 足柄下郡 箱根",
+    "modernAddress": "神奈川県足柄下郡箱根町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "足柄下郡箱根町"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.106949,
+     "lat": 35.232388,
+     "label": "神奈川県足柄下郡箱根町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 京都府 京都市",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 135.768112,
+     "lat": 35.011669,
+     "label": "京都府京都市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 大阪府 大阪市",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 135.502228,
+     "lat": 34.69389,
+     "label": "大阪府大阪市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 広島県 広島市",
+    "modernAddress": "広島県広島市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "広島県",
+     "広島市"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 132.455276,
+     "lat": 34.385277,
+     "label": "広島県広島市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 三重県 度会郡 宇治山田町 伊勢神宮",
+    "modernAddress": "三重県伊勢市宇治館町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "三重県",
+     "伊勢市",
+     "宇治館町",
+     "伊勢神宮内宮"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 136.762283,
+     "lat": 34.439827,
+     "label": "三重県伊勢市宇治館町",
+     "source": "gsi"
+    }
+   }
+  ]
+ }
+}

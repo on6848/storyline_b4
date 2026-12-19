@@ -1,0 +1,841 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "宮沢賢治",
+   "birth": "1896年8月27日",
+   "death": "1933年9月21日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "宮沢家",
+    "start": "1896年（明治29年）8月27日",
+    "end": "1926年（大正15年）4月",
+    "place": "岩手県稗貫郡里川口村川口町303番地",
+    "modernNote": "後の花巻町大字里川口第一二地割字川口町295番地、現・花巻市豊沢町4丁目11番地",
+    "source": "S1",
+    "quote": "岩手県稗貫郡里川口村川口町303番地…にて…長男として生まれる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "自彊（じきょう）寮",
+    "start": "1909年（明治42年）4月",
+    "end": "1913年（大正2年）",
+    "place": "盛岡",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "岩手県立盛岡中学校…に入学。寄宿舎「自彊（じきょう）寮」に入寮。"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "清養院",
+    "start": "1913年（大正2年）",
+    "end": "1914年（大正3年）3月",
+    "place": "盛岡市北山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "賢治は盛岡市北山の清養院に下宿する。"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "教浄寺",
+    "start": "1914年頃",
+    "end": "1915年（大正4年）4月頃",
+    "place": "盛岡市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "下宿先として、3ヶ月間、盛岡高等農林学校の入学の勉学に励んで合格した"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "自啓寮",
+    "start": "1915年（大正4年）4月",
+    "end": "1918年（大正7年）3月15日",
+    "place": "盛岡",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "盛岡高等農林学校…に首席で入学し、寄宿舎「自啓寮」に入寮。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "雲台館",
+    "start": "1918年（大正7年）12月26日",
+    "end": "1919年（大正8年）3月3日",
+    "place": "東京帝国大学医学部附属病院小石川分院の近く",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "病院の近くの旅館「雲台館」に泊まり、翌1919年…3月3日まで…看病する。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "小林六太郎家",
+    "start": "1921年（大正10年）1月24日頃",
+    "end": "1921年（大正10年）頃",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "父の知人の小林六太郎家に身を寄せる。"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": null,
+    "start": "1921年（大正10年）1月頃",
+    "end": "1921年（大正10年）8月もしくは9月",
+    "place": "本郷菊坂町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "本郷菊坂町に下宿し、東大赤門前の謄写版印刷所「文信社」に勤める。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "下根子桜の別宅",
+    "start": "1926年（大正15年）4月",
+    "end": "1928年（昭和3年）8月10日",
+    "place": "花巻町下根子桜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月、実家を出て、かつてトシが療養生活をしていた下根子桜の別宅に移り"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "実家",
+    "start": "1928年（昭和3年）8月10日",
+    "end": "1933年（昭和8年）9月21日",
+    "place": "花巻",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月10日、高熱で倒れ…以後、実家で病臥生活となる。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "花巻川口尋常小学校",
+    "start": "1903年（明治36年）",
+    "end": "1905年頃",
+    "place": "花巻川口",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1903年（明治36年）、花巻川口尋常小学校…に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "花城尋常小学校",
+    "start": "1905年頃",
+    "end": "1909年（明治42年）3月頃",
+    "place": "花巻",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "花巻川口尋常小学校（2年後に花城尋常小学校へ改名）に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "岩手県立盛岡中学校",
+    "start": "1909年（明治42年）4月",
+    "end": "1914年（大正3年）3月",
+    "place": "盛岡",
+    "modernNote": "現・盛岡第一高等学校",
+    "source": "S1",
+    "quote": "1909年（明治42年）4月、岩手県立盛岡中学校…に入学。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "盛岡高等農林学校",
+    "start": "1915年（大正4年）4月",
+    "end": "1918年（大正7年）3月15日",
+    "place": "盛岡",
+    "modernNote": "現・岩手大学農学部",
+    "source": "S1",
+    "quote": "1915年（大正4年）4月、盛岡高等農林学校…に首席で入学"
+   },
+   {
+    "category": "education",
+    "subtype": "研究",
+    "name": "盛岡高等農林学校",
+    "start": "1918年（大正7年）3月15日",
+    "end": "1920年（大正9年）5月20日",
+    "place": "盛岡",
+    "modernNote": "現・岩手大学農学部",
+    "source": "S1",
+    "quote": "盛岡高等農林学校を卒業。研究生として引き続き在籍"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "稗貫郡立稗貫農学校",
+    "start": "1921年（大正10年）12月3日",
+    "end": "1922年頃",
+    "place": "稗貫郡",
+    "modernNote": "現・岩手県立花巻農業高等学校",
+    "source": "S1",
+    "quote": "12月3日、稗貫郡立稗貫農学校…の教諭となる。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "岩手県立花巻農学校",
+    "start": "1922年頃",
+    "end": "1926年（大正15年）3月31日",
+    "place": "花巻",
+    "modernNote": "現・岩手県立花巻農業高等学校",
+    "source": "S1",
+    "quote": "翌年に岩手県立花巻農学校へ改称…3月31日、花巻農学校を依願退職。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "文信社",
+    "start": "1921年（大正10年）1月頃",
+    "end": "1921年（大正10年）8月もしくは9月",
+    "place": "東大赤門前",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東大赤門前の謄写版印刷所「文信社」に勤める。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東北砕石工場花巻出張所",
+    "start": "1931年（昭和6年）2月21日",
+    "end": "1931年（昭和6年）9月28日",
+    "place": "花巻",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東北砕石工場花巻出張所が開設…技師となった賢治は…東奔西走する。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "岩手病院",
+    "start": "1914年（大正3年）4月",
+    "end": "1914年（大正3年）5月末",
+    "place": "盛岡市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "盛岡市岩手病院に入院…5月末まで入院。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "東京帝国大学医学部附属病院小石川分院",
+    "start": "1918年（大正7年）12月26日",
+    "end": "1919年（大正8年）3月3日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "トシが東京帝国大学医学部附属病院小石川分院に入院…母のイチと上京。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1921年（大正10年）4月",
+    "end": "1921年（大正10年）4月",
+    "place": "伊勢、比叡山、奈良",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月、政次郎と伊勢、比叡山、奈良を旅する。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1923年（大正12年）7月",
+    "end": "1923年（大正12年）7月頃",
+    "place": "樺太",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1923年（大正12年）7月、農学校生徒の就職依頼で樺太を旅行。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "イギリス海岸",
+    "start": "1924年（大正13年）11月23日",
+    "end": "1924年（大正13年）11月23日",
+    "place": "花巻の北上川小船渡",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "花巻の北上川小船渡に…早坂一郎教授を案内…「イギリス海岸」と名付けていた。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1926年（大正15年）12月2日",
+    "end": "1926年（大正15年）年末",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "12月2日、上京。タイプライター、セロ、オルガン、エスペラント語を習い"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "高村光太郎宅",
+    "start": "1926年（大正15年）12月18日",
+    "end": "1926年（大正15年）12月18日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "18日、高村光太郎を訪ねている。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "伊藤七雄宅",
+    "start": "1928年（昭和3年）6月",
+    "end": "1928年（昭和3年）6月頃",
+    "place": "伊豆大島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1928年（昭和3年）6月…伊豆大島に住む伊藤七雄を訪問。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "花巻病院",
+    "start": "1928年（昭和3年）8月10日",
+    "end": "1928年（昭和3年）8月10日頃",
+    "place": "花巻",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月10日、高熱で倒れ、花巻病院で両側肺浸潤との診断を受ける。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "八幡館",
+    "start": "1931年（昭和6年）9月20日",
+    "end": "1931年（昭和6年）9月28日",
+    "place": "神田駿河台",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "翌20日、神田駿河台の旅館「八幡館」に泊まるが高熱で倒れ"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1931年（昭和6年）9月19日",
+    "end": "1931年（昭和6年）9月28日",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "9月19日…製品見本を鞄に詰めて上京する…翌日賢治は花巻に戻って"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "雪渡り",
+    "date": "1921年（大正10年）12月号と1922年（大正11年）1月号",
+    "description": "雑誌『愛国婦人』に掲載。"
+   },
+   {
+    "type": "work",
+    "title": "心象スケツチ 春と修羅",
+    "date": "1924年（大正13年）4月20日",
+    "description": "1000部を自費出版。"
+   },
+   {
+    "type": "work",
+    "title": "イーハトヴ童話 注文の多い料理店",
+    "date": "1924年（大正13年）12月1日",
+    "description": "出版社「光原社」の名義で刊行。"
+   },
+   {
+    "type": "work",
+    "title": "雨ニモマケズ",
+    "date": "1931年（昭和6年）11月",
+    "description": "手帳に書く。"
+   },
+   {
+    "type": "work",
+    "title": "グスコーブドリの伝記",
+    "date": "1932年（昭和7年）3月",
+    "description": "『児童文学』第二冊に発表。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 川口町303番地",
+    "modernAddress": "岩手県花巻市豊沢町4-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "豊沢町",
+     "宮沢賢治生家跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 花巻川口尋常高等小学校",
+    "modernAddress": "岩手県花巻市花城町9-30",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "花城町",
+     "花城小学校跡"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 花城尋常高等小学校",
+    "modernAddress": "岩手県花巻市花城町9-30",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "花城町",
+     "花城小学校跡"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 内丸 岩手県立盛岡中学校自彊寮",
+    "modernAddress": "岩手県盛岡市内丸",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "内丸",
+     "岩手県立盛岡中学校自彊寮跡"
+    ],
+    "confidence": 0.61
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 内丸 岩手県立盛岡中学校",
+    "modernAddress": "岩手県盛岡市内丸",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "内丸",
+     "岩手県立盛岡中学校旧校地"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 川口町303番地",
+    "modernAddress": "岩手県花巻市豊沢町4-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "豊沢町",
+     "宮沢賢治生家跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 北山 清養院",
+    "modernAddress": "岩手県盛岡市名須川町7-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "名須川町",
+     "清養院"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 北山 教浄寺",
+    "modernAddress": "岩手県盛岡市北山1-13-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "北山一丁目",
+     "教浄寺"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 内丸 私立岩手病院",
+    "modernAddress": "岩手県盛岡市内丸19-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "内丸",
+     "私立岩手病院跡"
+    ],
+    "confidence": 0.87
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 川口町303番地",
+    "modernAddress": "岩手県花巻市豊沢町4-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "豊沢町",
+     "宮沢賢治生家跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 上田 盛岡高等農林学校自啓寮",
+    "modernAddress": "岩手県盛岡市上田3-18-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "上田三丁目",
+     "旧盛岡高等農林学校自啓寮跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 上田 盛岡高等農林学校",
+    "modernAddress": "岩手県盛岡市上田3-18-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "上田三丁目",
+     "岩手大学農学部"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 岩手県 盛岡市 上田 盛岡高等農林学校",
+    "modernAddress": "岩手県盛岡市上田3-18-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "盛岡市",
+     "上田三丁目",
+     "岩手大学農学部"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 東京府 東京市 小石川区 雑司ヶ谷町 雲台館",
+    "modernAddress": "東京都文京区目白台3丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "目白台三丁目",
+     "雲台館跡"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 東京府 東京市 小石川区 雑司ヶ谷町120番地 東京帝国大学医学部附属医院分院",
+    "modernAddress": "東京都文京区目白台3-28-6",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "目白台三丁目",
+     "東京帝国大学医学部附属医院分院跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 川口町303番地",
+    "modernAddress": "岩手県花巻市豊沢町4-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "豊沢町",
+     "宮沢賢治生家跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 菊坂町75番地 稲垣方",
+    "modernAddress": "東京都文京区本郷4-35-5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷四丁目",
+     "宮沢賢治旧居跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 本郷 文信社",
+    "modernAddress": "東京都文京区本郷6-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷六丁目",
+     "文信社跡"
+    ],
+    "confidence": 0.93
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 東京府 東京市 小林六太郎家",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "小林六太郎家"
+    ],
+    "confidence": 0.25
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 三重県 宇治山田市 伊勢／滋賀県 比叡山／奈良県 奈良市",
+    "modernAddress": "三重県伊勢市宇治館町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "三重県",
+     "伊勢市",
+     "宇治館町",
+     "伊勢神宮"
+    ],
+    "confidence": 0.42
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 川口町303番地",
+    "modernAddress": "岩手県花巻市豊沢町4-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "豊沢町",
+     "宮沢賢治生家跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 稗貫郡立稗貫農学校",
+    "modernAddress": "岩手県花巻市花城町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "花城町",
+     "稗貫郡立稗貫農学校跡"
+    ],
+    "confidence": 0.76
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 岩手県立花巻農学校",
+    "modernAddress": "岩手県花巻市若葉町3丁目16",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "若葉町三丁目",
+     "ぎんどろ公園・岩手県立花巻農学校跡"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 樺太庁 樺太",
+    "modernAddress": "ロシア サハリン州",
+    "modernPath": [
+     "アジア",
+     "ロシア",
+     "サハリン州"
+    ],
+    "confidence": 0.48
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 下小舟渡 北上川西岸",
+    "modernAddress": "岩手県花巻市下小舟渡",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "下小舟渡",
+     "イギリス海岸"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 25,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 下根子桜 宮沢家別宅",
+    "modernAddress": "岩手県花巻市桜町4丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "桜町四丁目",
+     "羅須地人協会跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 27,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 駒込林町 高村光太郎宅",
+    "modernAddress": "東京都文京区千駄木5丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "千駄木五丁目",
+     "高村光太郎旧居跡"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 28,
+    "historicalAddress": "大日本帝国 東京府 大島島庁 伊豆大島 伊藤七雄宅",
+    "modernAddress": "東京都大島町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "大島町",
+     "伊豆大島",
+     "伊藤七雄宅"
+    ],
+    "confidence": 0.46
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 川口町 宮沢家",
+    "modernAddress": "岩手県花巻市豊沢町4-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "豊沢町",
+     "宮沢賢治生家跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻川口町 花巻病院",
+    "modernAddress": "岩手県花巻市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "花巻病院跡"
+    ],
+    "confidence": 0.38
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 岩手県 稗貫郡 花巻町 東北砕石工場花巻出張所",
+    "modernAddress": "岩手県花巻市豊沢町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岩手県",
+     "花巻市",
+     "豊沢町",
+     "東北砕石工場花巻出張所跡"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 33,
+    "historicalAddress": "大日本帝国 東京府 東京市 神田区 駿河台南甲賀町12番地 八幡館",
+    "modernAddress": "東京都千代田区神田駿河台1-4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田駿河台一丁目",
+     "八幡館跡"
+    ],
+    "confidence": 0.98
+   }
+  ]
+ }
+}

@@ -1,0 +1,2182 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "三島由紀夫",
+   "birth": "1925年1月14日",
+   "death": "1970年11月25日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "平岡家の借家",
+    "start": "1925年1月14日",
+    "end": "1933年3月",
+    "place": "東京市四谷区永住町2番地",
+    "modernNote": "現・東京都新宿区四谷四丁目22番",
+    "source": "S1",
+    "quote": "東京市四谷区永住町2番地において…長男として誕生。家は借家であった"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "平岡家",
+    "start": "1933年3月",
+    "end": "1933年8月",
+    "place": "四谷区西信濃町16番地",
+    "modernNote": "現・新宿区信濃町8番",
+    "source": "S1",
+    "quote": "3月に四谷区西信濃町16番地（現・新宿区信濃町8番）へ転居"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "祖父母との家",
+    "start": "1933年8月",
+    "end": "1937年4月",
+    "place": "四谷区西信濃町16番地の2、3軒先離れた家",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月に祖父母に伴い2、3軒先離れた家に転居。両親・妹弟と別居"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "平岡家",
+    "start": "1937年4月",
+    "end": "1950年8月1日",
+    "place": "渋谷区大山町15番地",
+    "modernNote": "現・渋谷区松濤二丁目4番8号",
+    "source": "S1",
+    "quote": "渋谷区大山町15番地…の借家で両親と妹・弟と暮らすようになった"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "平岡家",
+    "start": "1950年8月1日",
+    "end": "1959年5月10日",
+    "place": "目黒区緑ケ丘2323番地",
+    "modernNote": "現・緑が丘一丁目17-24",
+    "source": "S1",
+    "quote": "8月1日に目黒区緑ケ丘2323番地（現・緑が丘一丁目17-24）へ転居"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "三島邸",
+    "start": "1959年5月10日",
+    "end": "1970年11月25日",
+    "place": "大田区馬込東一丁目1333番地",
+    "modernNote": "現・南馬込四丁目32-8",
+    "source": "S1",
+    "quote": "5月10日に大田区馬込東一丁目1333番地…の新築の邸宅へ転居"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "学習院初等科",
+    "start": "1931年（昭和6年）4月",
+    "end": "1937年3月",
+    "place": "学習院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1931年（昭和6年）4月、公威は学習院初等科に入学した"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "学習院中等科",
+    "start": "1937年（昭和12年）4月",
+    "end": "1942年（昭和17年）3月24日",
+    "place": "学習院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "学習院中等科に進んだ4月…3月24日、席次2番で中等科を卒業"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "学習院高等科文科乙類（独語）",
+    "start": "1942年（昭和17年）4月",
+    "end": "1944年（昭和19年）9月9日",
+    "place": "学習院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月に学習院高等科文科乙類（独語）に進んだ"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京帝国大学法学部法律学科（独法）",
+    "start": "1944年（昭和19年）10月1日",
+    "end": "1947年（昭和22年）11月28日",
+    "place": "東京帝国大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月1日には東京帝国大学法学部法律学科（独法）に入学"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "中島飛行機小泉製作所総務部調査課",
+    "start": "1945年（昭和20年）1月10日",
+    "end": "1945年2月4日頃",
+    "place": "群馬県新田郡太田町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "群馬県新田郡太田町の中島飛行機小泉製作所に勤労動員"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "東矢島寮11寮35号室",
+    "start": "1945年（昭和20年）1月",
+    "end": "1945年2月4日頃",
+    "place": "群馬県新田郡太田町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東矢島寮11寮35号室に入寮"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "海軍高座工廠",
+    "start": "1945年（昭和20年）5月5日",
+    "end": "1945年（昭和20年）8月10日",
+    "place": "神奈川県高座郡大和",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月5日から…神奈川県高座郡大和の海軍高座工廠に勤労動員された"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "高座廠第五工員寄宿舎東大法学部第一中隊第二小隊",
+    "start": "1945年（昭和20年）5月",
+    "end": "1945年（昭和20年）8月10日",
+    "place": "神奈川県高座郡大和",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "高座廠第五工員寄宿舎東大法学部第一中隊第二小隊に入る"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "大蔵省銀行局国民貯蓄課",
+    "start": "1947年（昭和22年）12月24日",
+    "end": "1948年（昭和23年）9月22日",
+    "place": "四谷第三小学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "四谷第三小学校を仮庁舎としていた…銀行局国民貯蓄課に勤務"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1931年（昭和6年）5月",
+    "end": "1931年（昭和6年）5月",
+    "place": "千葉県の姉崎",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月に遠足で千葉県の姉崎に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1932年（昭和7年）11月",
+    "end": "1932年（昭和7年）11月",
+    "place": "茨城県の水戸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月に遠足で茨城県の水戸に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "上野動物園見学",
+    "start": "1932年（昭和7年）12月",
+    "end": "1932年（昭和7年）12月",
+    "place": "上野動物園",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "12月に上野動物園見学"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1933年（昭和8年）5月",
+    "end": "1933年（昭和8年）5月",
+    "place": "立川",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月に遠足で立川に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1933年（昭和8年）11月",
+    "end": "1933年（昭和8年）11月",
+    "place": "群馬県太田",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月に遠足で群馬県太田に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1934年（昭和9年）11月",
+    "end": "1934年（昭和9年）11月",
+    "place": "長瀞",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月に遠足で長瀞に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1935年（昭和10年）5月",
+    "end": "1935年（昭和10年）5月",
+    "place": "潮来、鹿島、香取",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同月に遠足で潮来、鹿島、香取に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1935年（昭和10年）11月",
+    "end": "1935年（昭和10年）11月",
+    "place": "日光",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月に遠足で日光に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1936年（昭和11年）5月",
+    "end": "1936年（昭和11年）5月",
+    "place": "伊勢、奈良、京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月に遠足で伊勢、奈良、京都に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "遠足",
+    "start": "1936年（昭和11年）11月",
+    "end": "1936年（昭和11年）11月",
+    "place": "奥多摩",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月に遠足で奥多摩に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "避暑",
+    "start": "1937年（昭和12年）8月",
+    "end": "1937年（昭和12年）8月",
+    "place": "千葉県鵜原海岸",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月に母と妹弟と千葉県鵜原海岸に避暑に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "野外演習",
+    "start": "1938年（昭和13年）5月",
+    "end": "1938年（昭和13年）5月",
+    "place": "千葉県の上総一宮",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "5月に野外演習で千葉県の上総一宮に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "修学旅行",
+    "start": "1941年（昭和16年）5月",
+    "end": "1941年（昭和16年）5月",
+    "place": "伊勢神宮、奈良、京都、舞鶴の海軍機関学校、天橋立、有馬温泉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "修学旅行で伊勢神宮、奈良、京都、舞鶴の海軍機関学校、天橋立、有馬温泉に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "野外演習",
+    "start": "1941年（昭和16年）6月",
+    "end": "1941年（昭和16年）6月",
+    "place": "群馬県相馬ヶ原",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月に野外演習で群馬県相馬ヶ原に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "徴兵検査",
+    "start": "1944年（昭和19年）5月16日",
+    "end": "1944年（昭和19年）5月16日",
+    "place": "兵庫県加古郡加古川町",
+    "modernNote": "現・加古川市",
+    "source": "S1",
+    "quote": "兵庫県加古郡加古川町…の加古川町公会堂で徴兵検査を受けた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "卒業旅行",
+    "start": "1944年（昭和19年）8月下旬",
+    "end": "1944年（昭和19年）8月下旬",
+    "place": "志賀高原",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月下旬に三谷信ら友人4人で志賀高原に卒業旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "好田光伊宅",
+    "start": "1945年（昭和20年）2月6日",
+    "end": "1945年（昭和20年）2月10日",
+    "place": "志方村",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "滞在先の志方村の知人の家（好田光伊宅）で手厚い看護を受けた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "高岡廠舎",
+    "start": "1945年（昭和20年）2月10日",
+    "end": "1945年（昭和20年）2月10日",
+    "place": "兵庫県富合村",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "兵庫県富合村の高岡廠舎で入隊検査"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "前橋陸軍士官学校慰問",
+    "start": "1945年（昭和20年）3月9日",
+    "end": "1945年（昭和20年）3月10日",
+    "place": "群馬県の前橋陸軍士官学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月9日から群馬県の前橋陸軍士官学校にいる三谷信を慰問"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "三谷邦子訪問",
+    "start": "1945年（昭和20年）6月12日",
+    "end": "1945年（昭和20年）6月中旬",
+    "place": "軽井沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月12日から数日間、軽井沢に疎開している恋人・三谷邦子に会いに行き"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "仮寓",
+    "name": "親戚の家",
+    "start": "1945年（昭和20年）8月10日",
+    "end": null,
+    "place": "豪徳寺",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "一家が疎開していた豪徳寺の親戚の家に帰宅"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "川端康成宅",
+    "start": "1946年（昭和21年）1月27日",
+    "end": "1946年（昭和21年）1月27日",
+    "place": "鎌倉二階堂",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "鎌倉二階堂に住む川端のもとを初めて訪れた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "清水家別宅",
+    "start": "1946年（昭和21年）12月14日",
+    "end": "1946年（昭和21年）12月14日",
+    "place": "練馬区豊玉中2-19",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "酒宴が開かれる練馬区豊玉中2-19の清水家の別宅にバスで赴いた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "取材旅行",
+    "start": "1949年（昭和24年）10月",
+    "end": "1949年（昭和24年）10月",
+    "place": "大阪府豊中市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月に大阪府豊中市へ取材旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "執筆",
+    "start": "1950年（昭和25年）7月",
+    "end": "1950年（昭和25年）7月",
+    "place": "箱根町強羅",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同月に執筆のため箱根町強羅に行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "初の世界旅行",
+    "start": "1951年（昭和26年）12月25日",
+    "end": "1952年（昭和27年）5月10日",
+    "place": "横浜港、ハワイ、サンフランシスコ、ロサンゼルス、ニューヨーク、フロリダ、マイアミ、サン・フアン、リオ・デ・ジャネイロ、サン・パウロ、ジュネーブ、パリ、ロンドン、アテネ、ローマ、羽田",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜港から…ハワイ…北米…南米…欧州…を巡る旅"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "仮寓",
+    "name": "ぼたんや",
+    "start": "1952年（昭和27年）3月",
+    "end": "1952年（昭和27年）3月",
+    "place": "パリ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "日本人経営の宿・ぼたんやに移り"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『潮騒』取材旅行",
+    "start": "1953年（昭和28年）3月",
+    "end": "1953年（昭和28年）3月",
+    "place": "神島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月に、鳥羽港から神島に赴いた三島は…取材し"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『潮騒』取材旅行",
+    "start": "1953年（昭和28年）8月末",
+    "end": "1953年（昭和28年）9月",
+    "place": "神島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月末から9月にも再度訪れ、台風や海女などについて取材した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "取材旅行",
+    "start": "1954年（昭和29年）10月",
+    "end": "1954年（昭和29年）10月",
+    "place": "須田貝ダムと奥只見ダム",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月に須田貝ダムと奥只見ダムへ取材旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "海上保安庁観閲式",
+    "start": "1955年（昭和30年）7月22日",
+    "end": "1955年（昭和30年）7月22日",
+    "place": "横浜港外",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "「宗谷」に乗り、横浜港外での海上保安庁の観閲式に出席"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『金閣寺』取材旅行",
+    "start": "1955年（昭和30年）11月",
+    "end": "1955年（昭和30年）11月",
+    "place": "金閣寺、南禅寺、東舞鶴",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同月に金閣寺、南禅寺、東舞鶴へ取材旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "熱海ホテル",
+    "start": "1956年（昭和31年）7月末",
+    "end": "1956年（昭和31年）7月末",
+    "place": "熱海ホテル",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "7月末の熱海ホテル滞在中に円盤観測に挑戦した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "避暑・執筆",
+    "start": "1956年（昭和31年）夏",
+    "end": "1956年（昭和31年）夏",
+    "place": "軽井沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "夏には軽井沢に出かけ、ホテルに泊まって原稿を書く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "渡米",
+    "start": "1957年（昭和32年）7月",
+    "end": "1957年（昭和32年）年末",
+    "place": "ニューヨーク",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "クノップ社に招かれて渡米…約半年間ニューヨークに…滞在"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "帰国途上",
+    "start": "1958年（昭和33年）1月",
+    "end": "1958年（昭和33年）1月",
+    "place": "マドリード、ローマ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1月にマドリード、ローマ経由で日本に帰国"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "新婚旅行",
+    "start": "1958年（昭和33年）6月",
+    "end": "1958年（昭和33年）6月",
+    "place": "箱根、熱海、京都、大阪、別府、博多",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同月に箱根、熱海、京都、大阪、別府、博多へ新婚旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "取材",
+    "start": "1959年（昭和34年）1月",
+    "end": "1959年（昭和34年）1月",
+    "place": "富士山麓の青木ヶ原樹海",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1月に富士山麓の青木ヶ原樹海へ取材旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "虎の門病院",
+    "start": "1960年（昭和35年）3月1日",
+    "end": "1960年（昭和35年）3月11日頃",
+    "place": "虎の門病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "エスカレーターに頭部を強打し、虎の門病院に10日間入院"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "取材旅行",
+    "start": "1960年（昭和35年）8月",
+    "end": "1960年（昭和35年）8月",
+    "place": "浜松航空自衛隊、浜名湖、西伊豆（安良里、田子）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月に浜松航空自衛隊、浜名湖、西伊豆（安良里、田子）へ取材旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "世界旅行",
+    "start": "1960年（昭和35年）11月",
+    "end": "1961年（昭和36年）1月20日",
+    "place": "ロサンゼルス、パリ、ロンドン、ローマ、香港",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "11月から夫人同伴で世界旅行に渡航…香港を最後に1月20日に日本に帰国"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "日本シンポジウム",
+    "start": "1961年（昭和36年）9月",
+    "end": "1961年（昭和36年）9月",
+    "place": "サンフランシスコ",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "サンフランシスコでの日本シンポジウムに出席"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "取材旅行",
+    "start": "1961年（昭和36年）12月",
+    "end": "1961年（昭和36年）12月",
+    "place": "金沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同月に金沢へ取材旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "取材旅行",
+    "start": "1963年（昭和38年）8月",
+    "end": "1963年（昭和38年）8月",
+    "place": "彦根、近江八景",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月に彦根、近江八景へ取材旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "家族旅行",
+    "start": "1964年（昭和39年）8月",
+    "end": "1964年（昭和39年）8月",
+    "place": "伊豆下田",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8月に伊豆下田へ家族旅行（以降、毎年恒例となる）"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『春の雪』取材旅行",
+    "start": "1965年（昭和40年）2月26日",
+    "end": "1965年（昭和40年）2月",
+    "place": "奈良の帯解、円照寺",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "奈良の帯解から円照寺を初めて訪ね"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "渡英",
+    "start": "1965年（昭和40年）3月",
+    "end": "1965年（昭和40年）3月",
+    "place": "イギリス",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "ブリティッシュ・カウンシルの招待で渡英"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "取材旅行",
+    "start": "1965年（昭和40年）9月",
+    "end": "1965年（昭和40年）11月",
+    "place": "アメリカ、ヨーロッパ、東南アジア、バンコク、カンボジア",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "夫人同伴でアメリカ、ヨーロッパ、東南アジアを旅行し…カンボジアにも遠征"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『奔馬』取材旅行",
+    "start": "1966年（昭和41年）6月",
+    "end": "1966年（昭和41年）6月",
+    "place": "奈良県の率川神社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "奈良県の率川神社の三枝祭（百合祭）を見学"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "参籠・滝行",
+    "start": "1966年（昭和41年）8月下旬",
+    "end": "1966年（昭和41年）8月下旬",
+    "place": "大神神社、三輪山三光の滝",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大神神社に赴き、三輪山三光の滝に打たれて座禅した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『奔馬』取材旅行",
+    "start": "1966年（昭和41年）8月",
+    "end": "1966年（昭和41年）8月",
+    "place": "広島県、江田島の海上自衛隊第一術科学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "広島県を訪れ…江田島の海上自衛隊第一術科学校を見学"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "神風連取材旅行",
+    "start": "1966年（昭和41年）8月",
+    "end": "1966年（昭和41年）8月",
+    "place": "熊本県、新開大神宮、桜山神社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "熊本県に到着…神風連のゆかりの地（新開大神宮、桜山神社など）を取材"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "自衛隊体験入隊",
+    "start": "1967年（昭和42年）4月19日",
+    "end": "1967年（昭和42年）5月27日",
+    "place": "自衛隊",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月19日から単身で本名の「平岡公威」で自衛隊体験入隊"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "自衛隊体験入隊",
+    "start": "1967年（昭和42年）7月2日",
+    "end": "1967年（昭和42年）7月8日頃",
+    "place": "自衛隊北海道北恵庭駐屯地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "7月2日から1週間…自衛隊北海道北恵庭駐屯地で体験入隊"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『暁の寺』取材旅行",
+    "start": "1967年（昭和42年）9月下旬",
+    "end": "1967年（昭和42年）10月",
+    "place": "インド、タイ、ラオス、ベナレス、カルカッタ、バンコク",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "インド、タイ、ラオスへ夫人同伴で旅行…単身でベナレスやカルカッタに赴いた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "第1回自衛隊体験入隊",
+    "start": "1968年（昭和43年）3月1日",
+    "end": "1968年（昭和43年）3月31日頃",
+    "place": "自衛隊富士学校滝ヶ原駐屯地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "3月1日から1か月間…自衛隊富士学校滝ヶ原駐屯地で第1回自衛隊体験入隊"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "新宿騒乱視察",
+    "start": "1968年（昭和43年）10月21日",
+    "end": "1968年（昭和43年）10月21日",
+    "place": "新宿",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月21日に国際反戦デーの新宿騒乱視察"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "映画『人斬り』撮影",
+    "start": "1969年（昭和44年）6月",
+    "end": "1969年（昭和44年）6月以降",
+    "place": "大映京都撮影所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月に大映京都撮影所で…映画『人斬り』の撮影"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "新宿デモ視察",
+    "start": "1969年（昭和44年）10月21日",
+    "end": "1969年（昭和44年）10月21日",
+    "place": "新宿",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "10月21日に国際反戦デーの新宿デモ視察"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『天人五衰』取材",
+    "start": "1970年（昭和45年）5月",
+    "end": "1970年（昭和45年）5月",
+    "place": "清水港、駿河湾",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第四巻の取材のため、三島は5月に清水港、駿河湾"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "『天人五衰』取材",
+    "start": "1970年（昭和45年）6月",
+    "end": "1970年（昭和45年）6月",
+    "place": "三保の松原",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "6月に三保の松原に赴いてタイトルを決定し"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "最後の家族旅行",
+    "start": "1970年（昭和45年）8月",
+    "end": "1970年（昭和45年）8月",
+    "place": "伊豆の下田市",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同年8月、家族と共に伊豆の下田市に旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "最後の会食",
+    "start": "1970年（昭和45年）11月24日午後6時頃",
+    "end": "1970年（昭和45年）11月24日午後8時頃",
+    "place": "新橋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "新橋の料亭「末げん」で鳥鍋料理を注文し、最後の会食をした"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "陸上自衛隊市ヶ谷駐屯地・東部方面総監部",
+    "start": "1970年（昭和45年）11月25日",
+    "end": "1970年（昭和45年）11月25日",
+    "place": "東京都新宿区市谷本村町1番地",
+    "modernNote": "現・市谷本村町5-1",
+    "source": "S1",
+    "quote": "陸上自衛隊市ヶ谷駐屯地内東部方面総監部の総監室を…訪れ"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "陸上自衛隊市ヶ谷駐屯地",
+    "start": "1970年（昭和45年）11月25日",
+    "end": "1970年（昭和45年）11月25日",
+    "place": "日本・東京都新宿区市谷本村町1番地",
+    "modernNote": "現：市谷本村町5-1",
+    "source": "S1",
+    "quote": "日本・東京都新宿区市谷本村町1番地…陸上自衛隊市ヶ谷駐屯地"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "酸模（すかんぽう）――秋彦の幼き思ひ出",
+    "date": "1938年3月",
+    "description": "『輔仁会雑誌』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "花ざかりの森",
+    "date": "1941年9月–12月",
+    "description": "『文藝文化』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "花ざかりの森",
+    "date": "1944年（昭和19年）10月",
+    "description": "七丈書院より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "煙草",
+    "date": "1946年6月",
+    "description": "『人間』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "岬にての物語",
+    "date": "1946年11月",
+    "description": "『群像』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "盗賊",
+    "date": "1948年（昭和23年）11月",
+    "description": "真光社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "仮面の告白",
+    "date": "1949年7月5日",
+    "description": "河出書房より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "愛の渇き",
+    "date": "1950年6月30日",
+    "description": "新潮社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "禁色 第一部",
+    "date": "1951年11月10日",
+    "description": "新潮社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "アポロの杯",
+    "date": "1952年10月5日",
+    "description": "朝日新聞社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "秘楽 禁色第二部",
+    "date": "1953年9月30日",
+    "description": "刊行され、『禁色』が完結。"
+   },
+   {
+    "type": "work",
+    "title": "潮騒",
+    "date": "1954年（昭和29年）6月10日",
+    "description": "新潮社から出版。"
+   },
+   {
+    "type": "work",
+    "title": "近代能楽集",
+    "date": "1956年（昭和31年）4月",
+    "description": "新潮社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "金閣寺",
+    "date": "1956年（昭和31年）10月",
+    "description": "新潮社から刊行。"
+   },
+   {
+    "type": "work",
+    "title": "鹿鳴館",
+    "date": "1956年（昭和31年）11月",
+    "description": "文学座により初演。"
+   },
+   {
+    "type": "work",
+    "title": "鏡子の家",
+    "date": "1959年（昭和34年）9月20日",
+    "description": "刊行。"
+   },
+   {
+    "type": "work",
+    "title": "憂国",
+    "date": "1961年（昭和36年）1月",
+    "description": "『小説中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "美しい星",
+    "date": "1962年（昭和37年）1月–11月",
+    "description": "『新潮』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "午後の曳航",
+    "date": "1963年（昭和38年）9月",
+    "description": "講談社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "絹と明察",
+    "date": "1964年（昭和39年）1月–10月",
+    "description": "『群像』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "サド侯爵夫人",
+    "date": "1965年（昭和40年）11月",
+    "description": "劇団NLTにより初演。"
+   },
+   {
+    "type": "work",
+    "title": "春の雪",
+    "date": "1965年（昭和40年）9月–1967年1月",
+    "description": "『新潮』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "英霊の聲",
+    "date": "1966年（昭和41年）6月",
+    "description": "『文藝』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "奔馬",
+    "date": "1967年（昭和42年）2月–1968年8月",
+    "description": "『新潮』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "葉隠入門",
+    "date": "1967年（昭和42年）9月",
+    "description": "光文社より刊行。"
+   },
+   {
+    "type": "work",
+    "title": "暁の寺",
+    "date": "1968年（昭和43年）9月–1970年4月",
+    "description": "『新潮』に連載。"
+   },
+   {
+    "type": "work",
+    "title": "春の雪",
+    "date": "1969年（昭和44年）1月",
+    "description": "新潮社から刊行。"
+   },
+   {
+    "type": "work",
+    "title": "奔馬",
+    "date": "1969年（昭和44年）2月",
+    "description": "新潮社から刊行。"
+   },
+   {
+    "type": "work",
+    "title": "天人五衰",
+    "date": "1970年（昭和45年）7月–翌年1月",
+    "description": "『新潮』に連載。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 東京府 東京市 四谷区 永住町2番地",
+    "modernAddress": "東京都新宿区四谷四丁目22",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "四谷四丁目",
+     "平岡家の借家"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 東京府 北豊島郡 高田町 学習院",
+    "modernAddress": "東京都豊島区目白一丁目5-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "豊島区",
+     "目白一丁目",
+     "学習院目白キャンパス"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 千葉県 市原郡 姉崎町",
+    "modernAddress": "千葉県市原市姉崎",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "千葉県",
+     "市原市",
+     "姉崎",
+     "遠足"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 茨城県 水戸市",
+    "modernAddress": "茨城県水戸市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "茨城県",
+     "水戸市",
+     "水戸",
+     "遠足"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 東京市 下谷区 上野公園 上野恩賜公園動物園",
+    "modernAddress": "東京都台東区上野公園9-83",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "上野公園",
+     "恩賜上野動物園"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 東京府 東京市 四谷区 西信濃町16番地",
+    "modernAddress": "東京都新宿区信濃町8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "信濃町",
+     "平岡家"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 東京府 北多摩郡 立川町",
+    "modernAddress": "東京都立川市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "立川市",
+     "立川",
+     "遠足"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 東京市 四谷区 西信濃町16番地付近",
+    "modernAddress": "東京都新宿区信濃町8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "信濃町",
+     "祖父母との家"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 群馬県 新田郡 太田町",
+    "modernAddress": "群馬県太田市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "太田市",
+     "太田",
+     "遠足"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 埼玉県 秩父郡 野上町 長瀞",
+    "modernAddress": "埼玉県秩父郡長瀞町長瀞",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "埼玉県",
+     "秩父郡長瀞町",
+     "長瀞",
+     "遠足"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 茨城県 行方郡 潮来町",
+    "modernAddress": "茨城県潮来市潮来",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "茨城県",
+     "潮来市",
+     "潮来",
+     "遠足"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 栃木県 上都賀郡 日光町",
+    "modernAddress": "栃木県日光市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "栃木県",
+     "日光市",
+     "日光",
+     "遠足"
+    ],
+    "confidence": 0.86
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 三重県 宇治山田市",
+    "modernAddress": "三重県伊勢市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "三重県",
+     "伊勢市",
+     "伊勢",
+     "遠足"
+    ],
+    "confidence": 0.66
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 東京府 西多摩郡 奥多摩地方",
+    "modernAddress": "東京都西多摩郡奥多摩町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "西多摩郡奥多摩町",
+     "奥多摩",
+     "遠足"
+    ],
+    "confidence": 0.73
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 東京府 東京市 渋谷区 大山町15番地",
+    "modernAddress": "東京都渋谷区松濤二丁目4-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "渋谷区",
+     "松濤二丁目",
+     "平岡家"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 東京府 東京市 豊島区 目白町一丁目 学習院",
+    "modernAddress": "東京都豊島区目白一丁目5-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "豊島区",
+     "目白一丁目",
+     "学習院目白キャンパス"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 千葉県 夷隅郡 興津町 鵜原",
+    "modernAddress": "千葉県勝浦市鵜原",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "千葉県",
+     "勝浦市",
+     "鵜原",
+     "鵜原海岸"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 千葉県 長生郡 一宮町",
+    "modernAddress": "千葉県長生郡一宮町一宮",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "千葉県",
+     "長生郡一宮町",
+     "一宮",
+     "野外演習"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 三重県 宇治山田市 伊勢神宮",
+    "modernAddress": "三重県伊勢市宇治館町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "三重県",
+     "伊勢市",
+     "宇治館町",
+     "伊勢神宮皇大神宮"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 群馬県 群馬郡 相馬村 相馬ヶ原",
+    "modernAddress": "群馬県北群馬郡榛東村新井1017-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "北群馬郡榛東村",
+     "新井",
+     "相馬原"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 東京府 東京市 豊島区 目白町一丁目 学習院",
+    "modernAddress": "東京都豊島区目白一丁目5-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "豊島区",
+     "目白一丁目",
+     "学習院目白キャンパス"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 兵庫県 加古郡 加古川町",
+    "modernAddress": "兵庫県加古川市加古川町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "加古川市",
+     "加古川町",
+     "徴兵検査地"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 長野県 下高井郡 志賀高原",
+    "modernAddress": "長野県下高井郡山ノ内町平穏 志賀高原",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "下高井郡山ノ内町",
+     "志賀高原",
+     "卒業旅行"
+    ],
+    "confidence": 0.85
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 東京都 本郷区 本富士町 東京帝国大学",
+    "modernAddress": "東京都文京区本郷七丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大日本帝国 群馬県 新田郡 太田町 東矢島寮11寮35号室",
+    "modernAddress": "群馬県太田市東矢島町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "太田市",
+     "東矢島町",
+     "東矢島寮"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 25,
+    "historicalAddress": "大日本帝国 群馬県 邑楽郡 小泉町 中島飛行機小泉製作所",
+    "modernAddress": "群馬県邑楽郡大泉町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "邑楽郡大泉町",
+     "小泉地区",
+     "中島飛行機小泉製作所跡"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 東京都 渋谷区 大山町15番地",
+    "modernAddress": "東京都渋谷区松濤二丁目4-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "渋谷区",
+     "松濤二丁目",
+     "平岡家"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 27,
+    "historicalAddress": "大日本帝国 兵庫県 印南郡 志方村",
+    "modernAddress": "兵庫県加古川市志方町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "加古川市",
+     "志方町",
+     "好田光伊宅"
+    ],
+    "confidence": 0.66
+   },
+   {
+    "i": 28,
+    "historicalAddress": "大日本帝国 兵庫県 加西郡 富合村 高岡廠舎",
+    "modernAddress": "兵庫県加西市高岡町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "加西市",
+     "高岡町",
+     "高岡廠舎跡"
+    ],
+    "confidence": 0.56
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 群馬県 群馬郡 相馬村 前橋陸軍予備士官学校",
+    "modernAddress": "群馬県北群馬郡榛東村新井",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "北群馬郡榛東村",
+     "新井",
+     "前橋陸軍予備士官学校跡"
+    ],
+    "confidence": 0.63
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 神奈川県 高座郡 大和町 高座廠第五工員寄宿舎",
+    "modernAddress": "神奈川県大和市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "大和市",
+     "大和地区",
+     "高座廠第五工員寄宿舎跡"
+    ],
+    "confidence": 0.48
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 神奈川県 高座郡 大和町 海軍高座工廠",
+    "modernAddress": "神奈川県大和市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "大和市",
+     "大和地区",
+     "海軍高座工廠跡"
+    ],
+    "confidence": 0.54
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 長野県 北佐久郡 軽井沢町",
+    "modernAddress": "長野県北佐久郡軽井沢町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "北佐久郡軽井沢町",
+     "軽井沢",
+     "三谷邦子宅"
+    ],
+    "confidence": 0.58
+   },
+   {
+    "i": 33,
+    "historicalAddress": "大日本帝国 東京都 世田谷区 豪徳寺",
+    "modernAddress": "東京都世田谷区豪徳寺",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "世田谷区",
+     "豪徳寺",
+     "親戚の家"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 34,
+    "historicalAddress": "日本 神奈川県 鎌倉市 二階堂",
+    "modernAddress": "神奈川県鎌倉市二階堂325",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "二階堂",
+     "川端康成旧宅"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 35,
+    "historicalAddress": "日本 東京都 板橋区 豊玉中二丁目19番地",
+    "modernAddress": "東京都練馬区豊玉中二丁目19",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "練馬区",
+     "豊玉中二丁目",
+     "清水家別宅"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 36,
+    "historicalAddress": "日本 東京都 新宿区 四谷第三小学校 大蔵省銀行局国民貯蓄課",
+    "modernAddress": "東京都新宿区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "四谷地区",
+     "大蔵省銀行局国民貯蓄課仮庁舎跡"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 37,
+    "historicalAddress": "日本 大阪府 豊中市",
+    "modernAddress": "大阪府豊中市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "豊中市",
+     "豊中",
+     "取材旅行"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 38,
+    "historicalAddress": "日本 神奈川県 足柄下郡 箱根町 強羅",
+    "modernAddress": "神奈川県足柄下郡箱根町強羅",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "足柄下郡箱根町",
+     "強羅",
+     "執筆滞在地"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 39,
+    "historicalAddress": "日本 東京都 目黒区 緑ケ丘2323番地",
+    "modernAddress": "東京都目黒区緑が丘一丁目17-24",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "目黒区",
+     "緑が丘一丁目",
+     "平岡家"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 40,
+    "historicalAddress": "日本 神奈川県 横浜市 横浜港",
+    "modernAddress": "神奈川県横浜市中区海岸通一丁目1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "海岸通一丁目",
+     "横浜港"
+    ],
+    "confidence": 0.59
+   },
+   {
+    "i": 41,
+    "historicalAddress": "フランス共和国 セーヌ県 パリ市 ぼたんや",
+    "modernAddress": "Paris, France",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス",
+     "イル＝ド＝フランス地域圏",
+     "パリ市",
+     "パリ",
+     "ぼたんや"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 42,
+    "historicalAddress": "日本 三重県 志摩郡 鳥羽町 神島",
+    "modernAddress": "三重県鳥羽市神島町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "三重県",
+     "鳥羽市",
+     "神島町",
+     "神島"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 43,
+    "historicalAddress": "日本 群馬県 利根郡 水上町 須田貝ダム",
+    "modernAddress": "群馬県利根郡みなかみ町藤原",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "群馬県",
+     "利根郡みなかみ町",
+     "藤原",
+     "須田貝ダム"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 44,
+    "historicalAddress": "日本 神奈川県 横浜市 横浜港外",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.95
+   },
+   {
+    "i": 45,
+    "historicalAddress": "日本 京都府 京都市 上京区 金閣寺町 鹿苑寺",
+    "modernAddress": "京都府京都市北区金閣寺町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市北区",
+     "金閣寺町",
+     "鹿苑寺（金閣寺）"
+    ],
+    "confidence": 0.74
+   },
+   {
+    "i": 46,
+    "historicalAddress": "日本 長野県 北佐久郡 軽井沢町",
+    "modernAddress": "長野県北佐久郡軽井沢町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "長野県",
+     "北佐久郡軽井沢町",
+     "軽井沢",
+     "避暑・執筆滞在地"
+    ],
+    "confidence": 0.75
+   },
+   {
+    "i": 47,
+    "historicalAddress": "日本 静岡県 熱海市 熱海ホテル",
+    "modernAddress": "静岡県熱海市桃山町26-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "桃山町",
+     "熱海ホテル跡"
+    ],
+    "confidence": 0.52
+   },
+   {
+    "i": 48,
+    "historicalAddress": "アメリカ合衆国 ニューヨーク州 ニューヨーク市",
+    "modernAddress": "New York, NY, USA",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "ニューヨーク州",
+     "ニューヨーク市",
+     "ニューヨーク",
+     "渡米滞在地"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 49,
+    "historicalAddress": "スペイン国 マドリード県 マドリード市",
+    "modernAddress": "Madrid, Spain",
+    "modernPath": [
+     "ヨーロッパ",
+     "スペイン",
+     "マドリード州",
+     "マドリード市",
+     "マドリード",
+     "帰国途上滞在地"
+    ],
+    "confidence": 0.67
+   },
+   {
+    "i": 50,
+    "historicalAddress": "日本 神奈川県 足柄下郡 箱根町",
+    "modernAddress": "神奈川県足柄下郡箱根町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "足柄下郡箱根町",
+     "箱根",
+     "新婚旅行"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 51,
+    "historicalAddress": "日本 山梨県 南都留郡 上九一色村 青木ヶ原",
+    "modernAddress": "山梨県南都留郡富士河口湖町西湖 青木ヶ原",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "山梨県",
+     "南都留郡富士河口湖町",
+     "青木ヶ原",
+     "青木ヶ原樹海"
+    ],
+    "confidence": 0.86
+   },
+   {
+    "i": 52,
+    "historicalAddress": "日本 東京都 大田区 馬込東一丁目1333番地",
+    "modernAddress": "東京都大田区南馬込四丁目32-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "大田区",
+     "南馬込四丁目",
+     "三島邸"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 53,
+    "historicalAddress": "日本 東京都 港区 赤坂葵町 虎の門病院",
+    "modernAddress": "東京都港区虎ノ門二丁目2-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "虎ノ門二丁目",
+     "虎の門病院"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 54,
+    "historicalAddress": "日本 静岡県 浜松市 航空自衛隊浜松基地",
+    "modernAddress": "静岡県浜松市中央区西山町無番地",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "浜松市中央区",
+     "西山町",
+     "航空自衛隊浜松基地"
+    ],
+    "confidence": 0.66
+   },
+   {
+    "i": 55,
+    "historicalAddress": "アメリカ合衆国 カリフォルニア州 ロサンゼルス市",
+    "modernAddress": "Los Angeles, CA, USA",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "カリフォルニア州",
+     "ロサンゼルス市",
+     "ロサンゼルス",
+     "世界旅行滞在地"
+    ],
+    "confidence": 0.61
+   },
+   {
+    "i": 56,
+    "historicalAddress": "アメリカ合衆国 カリフォルニア州 サンフランシスコ市",
+    "modernAddress": "San Francisco, CA, USA",
+    "modernPath": [
+     "北アメリカ",
+     "アメリカ合衆国",
+     "カリフォルニア州",
+     "サンフランシスコ市",
+     "サンフランシスコ",
+     "日本シンポジウム"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 57,
+    "historicalAddress": "日本 石川県 金沢市",
+    "modernAddress": "石川県金沢市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "石川県",
+     "金沢市",
+     "金沢",
+     "取材旅行"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 58,
+    "historicalAddress": "日本 滋賀県 彦根市",
+    "modernAddress": "滋賀県彦根市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "滋賀県",
+     "彦根市",
+     "彦根",
+     "取材旅行"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 59,
+    "historicalAddress": "日本 静岡県 下田市",
+    "modernAddress": "静岡県下田市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "下田市",
+     "下田",
+     "家族旅行"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "i": 60,
+    "historicalAddress": "日本 奈良県 奈良市 帯解",
+    "modernAddress": "奈良県奈良市今市町734",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "奈良市",
+     "今市町",
+     "帯解寺"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 61,
+    "historicalAddress": "イギリス",
+    "modernAddress": "United Kingdom",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イギリス",
+     "渡英滞在地"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 62,
+    "historicalAddress": "タイ王国 バンコク都",
+    "modernAddress": "Bangkok, Thailand",
+    "modernPath": [
+     "アジア",
+     "タイ",
+     "バンコク都",
+     "バンコク",
+     "バンコク",
+     "取材旅行"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 63,
+    "historicalAddress": "日本 奈良県 奈良市 本子守町 率川神社",
+    "modernAddress": "奈良県奈良市本子守町18",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "奈良市",
+     "本子守町",
+     "率川神社"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 64,
+    "historicalAddress": "日本 広島県 安芸郡 江田島町 海上自衛隊第一術科学校",
+    "modernAddress": "広島県江田島市江田島町国有無番地",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "広島県",
+     "江田島市",
+     "江田島町",
+     "海上自衛隊第一術科学校"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 65,
+    "historicalAddress": "日本 熊本県 熊本市 小島下町 新開大神宮",
+    "modernAddress": "熊本県熊本市西区小島下町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市西区",
+     "小島下町",
+     "新開大神宮"
+    ],
+    "confidence": 0.76
+   },
+   {
+    "i": 66,
+    "historicalAddress": "日本 奈良県 桜井市 三輪 大神神社",
+    "modernAddress": "奈良県桜井市三輪1422",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "奈良県",
+     "桜井市",
+     "三輪",
+     "大神神社"
+    ],
+    "confidence": 0.91
+   },
+   {
+    "i": 67,
+    "historicalAddress": "日本 静岡県 御殿場市 陸上自衛隊富士学校",
+    "modernAddress": "静岡県駿東郡小山町須走481-27",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "駿東郡小山町",
+     "須走",
+     "陸上自衛隊富士学校"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 68,
+    "historicalAddress": "日本 北海道 恵庭市 陸上自衛隊北恵庭駐屯地",
+    "modernAddress": "北海道恵庭市柏木町531",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "北海道",
+     "恵庭市",
+     "柏木町",
+     "陸上自衛隊北恵庭駐屯地"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 69,
+    "historicalAddress": "インド共和国 ウッタル・プラデーシュ州 ベナレス",
+    "modernAddress": "Varanasi, Uttar Pradesh, India",
+    "modernPath": [
+     "アジア",
+     "インド",
+     "ウッタル・プラデーシュ州",
+     "ヴァーラーナシー市",
+     "ヴァーラーナシー",
+     "取材旅行"
+    ],
+    "confidence": 0.58
+   },
+   {
+    "i": 70,
+    "historicalAddress": "日本 静岡県 御殿場市 中畑 陸上自衛隊滝ヶ原駐屯地",
+    "modernAddress": "静岡県御殿場市中畑2092-2",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "御殿場市",
+     "中畑",
+     "陸上自衛隊滝ヶ原駐屯地"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 71,
+    "historicalAddress": "日本 東京都 新宿区 新宿",
+    "modernAddress": "東京都新宿区新宿三丁目38-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "新宿三丁目",
+     "新宿駅"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 72,
+    "historicalAddress": "日本 京都府 京都市 右京区 太秦多藪町 大映京都撮影所",
+    "modernAddress": "京都府京都市右京区太秦多藪町14-5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市右京区",
+     "太秦多藪町",
+     "大映京都撮影所跡"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 73,
+    "historicalAddress": "日本 東京都 新宿区 新宿",
+    "modernAddress": "東京都新宿区新宿三丁目38-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "新宿三丁目",
+     "新宿駅"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 74,
+    "historicalAddress": "日本 静岡県 清水市 清水港",
+    "modernAddress": "静岡県静岡市清水区港町一丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "静岡市清水区",
+     "港町一丁目",
+     "清水港"
+    ],
+    "confidence": 0.76
+   },
+   {
+    "i": 75,
+    "historicalAddress": "日本 静岡県 清水市 三保",
+    "modernAddress": "静岡県静岡市清水区三保1338-45",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "静岡市清水区",
+     "三保",
+     "三保松原"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 76,
+    "historicalAddress": "日本 静岡県 下田市",
+    "modernAddress": "静岡県下田市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "下田市",
+     "下田",
+     "最後の家族旅行"
+    ],
+    "confidence": 0.82
+   },
+   {
+    "i": 77,
+    "historicalAddress": "日本 東京都 港区 新橋",
+    "modernAddress": "東京都港区新橋二丁目17-14",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "港区",
+     "新橋二丁目",
+     "新橋駅"
+    ],
+    "confidence": 0.58
+   },
+   {
+    "i": 78,
+    "historicalAddress": "日本 東京都 新宿区 市谷本村町1番地 陸上自衛隊市ヶ谷駐屯地 東部方面総監部",
+    "modernAddress": "東京都新宿区市谷本村町5-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "市谷本村町",
+     "市ヶ谷記念館"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 79,
+    "historicalAddress": "日本 東京都 新宿区 市谷本村町1番地 陸上自衛隊市ヶ谷駐屯地",
+    "modernAddress": "東京都新宿区市谷本村町5-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "市谷本村町",
+     "防衛省市ヶ谷地区"
+    ],
+    "confidence": 0.99
+   }
+  ]
+ }
+}

@@ -1,0 +1,2131 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "夏目漱石",
+   "birth": "慶応3年正月5日（1867年2月9日）",
+   "death": "1916年〈大正5年〉12月9日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": "生家",
+    "start": "慶応3年正月5日（1867年2月9日）",
+    "end": "1867年頃",
+    "place": "江戸牛込馬場下横町",
+    "modernNote": "現：東京都新宿区馬場下町",
+    "source": "S1",
+    "quote": "江戸牛込馬場下横町に生まれる"
+   },
+   {
+    "category": "residence",
+    "subtype": "里子",
+    "name": "里子先（古道具屋）",
+    "start": "1867年頃",
+    "end": "1867年頃",
+    "place": "四谷",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "生後間もなく四谷の古道具屋に里子に出された"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "生家",
+    "start": "1867年頃",
+    "end": "明治元年11月（1868年）",
+    "place": "江戸牛込馬場下横町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "すぐに連れ戻される"
+   },
+   {
+    "category": "residence",
+    "subtype": "養家",
+    "name": "塩原昌之助邸",
+    "start": "明治元年11月（1868年）",
+    "end": "明治2年（1869年）",
+    "place": "新宿",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "新宿の名主・塩原昌之助の養子となり、塩原姓を名乗る"
+   },
+   {
+    "category": "residence",
+    "subtype": "養家",
+    "name": "塩原家",
+    "start": "明治2年（1869年）",
+    "end": "1874年（明治7年）",
+    "place": "浅草三間町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "養父・昌之助、浅草の添年寄となり浅草三間町へ移転"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "生家（仮住まい）",
+    "start": "1874年（明治7年）",
+    "end": "1876年（明治9年）",
+    "place": "喜久井町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "一時喜久井町の生家に引き取られた"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "生家",
+    "start": "1876年（明治9年）",
+    "end": "1884年（明治17年）",
+    "place": "牛込馬場下横町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "塩原家在籍のまま養母とともに生家に移った"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "新福寺二階（橋本左五郎と同居）",
+    "start": "1884年（明治17年）",
+    "end": "1885年（明治18年）",
+    "place": "小石川極楽水",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "小石川極楽水の新福寺二階に橋本左五郎と下宿"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "末富屋",
+    "start": "1885年（明治18年）",
+    "end": "1886年（明治19年）7月",
+    "place": "猿楽町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "中村是公、橋本左五郎ら約10人と猿楽町の末富屋に下宿"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "江東義塾寄宿舎",
+    "start": "1886年（明治19年）7月",
+    "end": "1887年（明治20年）",
+    "place": "本所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "中村是公と本所江東義塾の教師となり、塾の寄宿舎に転居"
+   },
+   {
+    "category": "residence",
+    "subtype": "実家",
+    "name": "自宅",
+    "start": "1887年（明治20年）",
+    "end": "1895年（明治28年）4月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "急性トラホームを患い、自宅に帰る"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "愚陀仏庵",
+    "start": "1895年（明治28年）",
+    "end": "1896年（明治29年）4月",
+    "place": "松山市二番町",
+    "modernNote": null,
+    "source": "S3",
+    "quote": "夏目漱石が愛媛県松山市に赴任していた時の下宿先"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "菅虎雄邸",
+    "start": "1896年（明治29年）4月",
+    "end": "1896年（明治29年）",
+    "place": "熊本市",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "菅虎雄の家に寄寓しながら"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "敗屋",
+    "start": "1896年（明治29年）",
+    "end": "1896年（明治29年）",
+    "place": "熊本市",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "漱石が「敗屋」と呼んだ荒れ果てた家を見つけると、そこにしばらく住んだ"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "光琳寺の家",
+    "start": "1896年（明治29年）",
+    "end": "1896年（明治29年）9月",
+    "place": "下通町103番地",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "光琳寺の家と呼ばれる、下通町103番地の住宅に移った"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "合羽町の家",
+    "start": "1896年（明治29年）9月",
+    "end": "1897年（明治30年）夏",
+    "place": "合羽町237番地",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "合羽町237番地の住宅に1896年9月に転居した"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "大江村の家",
+    "start": "1897年（明治30年）9月",
+    "end": "1898年（明治31年）3月",
+    "place": "飽託郡大江村401番地",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "大江村の家と呼ばれる、飽託郡大江村401番地の住宅に移った"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "井川淵町の家",
+    "start": "1898年（明治31年）3月",
+    "end": "1898年（明治31年）7月25日ごろ",
+    "place": "井川淵町8番地",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "井川淵町の家と呼ばれる、井川淵町8番地の住宅に移った"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "内坪井町の家",
+    "start": "1898年（明治31年）7月25日ごろ",
+    "end": "1900年（明治33年）4月",
+    "place": "熊本市内坪井町78番地",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "内坪井町78番地の住宅を借りて1898年7月25日ごろに移り住んだ"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "北千反畑の家",
+    "start": "1900年（明治33年）4月",
+    "end": "1900年（明治33年）9月",
+    "place": "北千反畑町78番地",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "北千反畑の家と呼ばれる、北千反畑町78番地の2階建ての住宅に転居した"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "ロンドンの下宿",
+    "start": "1900年10月末",
+    "end": "1902年12月5日",
+    "place": "大ロンドン（カムデン区、ランベス区など）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "何度も下宿を転々とした"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "猫の家",
+    "start": "1903年（明治36年）3月3日",
+    "end": "1906年（明治39年）12月",
+    "place": "本郷区駒込千駄木町57番地",
+    "modernNote": "現在の文京区向丘2-20-7",
+    "source": "S1",
+    "quote": "東京の本郷区駒込千駄木町57番地に転入"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "西片町の家",
+    "start": "1906年（明治39年）12月",
+    "end": "1907年（明治40年）9月",
+    "place": "本郷区西片町10番地ろノ七",
+    "modernNote": "現在の文京区西片1-12-8",
+    "source": "S1",
+    "quote": "千駄木の家から本郷区西片町10番地ろノ七に転居"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "漱石山房",
+    "start": "1907年（明治40年）9月",
+    "end": "1916年（大正5年）12月9日",
+    "place": "牛込区早稲田南町7番地",
+    "modernNote": "現在の新宿区早稲田南町",
+    "source": "S1",
+    "quote": "牛込区早稲田南町7番地（漱石山房）に転居"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "戸田学校下等小学第八級",
+    "start": "1874年（明治7年）",
+    "end": "1876年（明治9年）",
+    "place": "浅草寿町",
+    "modernNote": "のち台東区立精華小学校、現・台東区立蔵前小学校",
+    "source": "S1",
+    "quote": "浅草寿町戸田学校下等小学第八級に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "市ケ谷学校",
+    "start": "1876年（明治9年）",
+    "end": "1878年頃",
+    "place": "市ケ谷柳町",
+    "modernNote": "現・新宿区立愛日小学校",
+    "source": "S1",
+    "quote": "市ケ谷柳町市ケ谷学校に転校"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "錦華小学校",
+    "start": "1878年頃",
+    "end": "1878年（明治11年）10月",
+    "place": "錦華",
+    "modernNote": "現・千代田区立お茶の水小学校",
+    "source": "S1",
+    "quote": "錦華小学校・小学尋常科二級後期卒業"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京府第一中学校正則科",
+    "start": "1879年（明治12年）",
+    "end": "1881年（明治14年）1月",
+    "place": "東京",
+    "modernNote": "東京都立日比谷高等学校の前身",
+    "source": "S1",
+    "quote": "東京府第一中学校正則科第七級に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "二松學舍",
+    "start": "1881年（明治14年）",
+    "end": "1882年頃",
+    "place": "東京",
+    "modernNote": "現・二松學舍大学",
+    "source": "S1",
+    "quote": "私立二松學舍に転校"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "成立学舎",
+    "start": "1883年（明治16年）9月",
+    "end": "1884年（明治17年）9月",
+    "place": "神田駿河台",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "神田駿河台の成立学舎に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "大学予備門予科",
+    "start": "1884年（明治17年）9月",
+    "end": "1888年（明治21年）7月",
+    "place": "東京",
+    "modernNote": "のち第一高等中学校",
+    "source": "S1",
+    "quote": "大学予備門予科入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "第一高等中学校本科一部",
+    "start": "1888年（明治21年）9月",
+    "end": "1890年（明治23年）7月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "英文学専攻を決意し本科一部に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "帝国大学文科大学英文科",
+    "start": "1890年（明治23年）9月",
+    "end": "1893年（明治26年）7月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "帝国大学文科大学英文科入学"
+   },
+   {
+    "category": "education",
+    "subtype": "研究",
+    "name": "帝国大学大学院研究科",
+    "start": "1893年（明治26年）7月",
+    "end": "1895年（明治28年）4月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "帝国大学卒業、大学院に入学"
+   },
+   {
+    "category": "education",
+    "subtype": "研究",
+    "name": "文部省留学（英語研究）",
+    "start": "1900年10月末",
+    "end": "1902年（明治35年）12月5日",
+    "place": "大ロンドン（カムデン区、ランベス区など）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "文部省より英語研究のため、2年間の英国留学を命じられた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京専門学校講師",
+    "start": "1892年（明治25年）5月",
+    "end": "1895年（明治28年）4月",
+    "place": "東京専門学校",
+    "modernNote": "現在の早稲田大学",
+    "source": "S1",
+    "quote": "東京専門学校の講師をして自ら学費を稼ぎ始めた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "高等師範学校英語教師",
+    "start": "1893年（明治26年）10月",
+    "end": "1895年（明治28年）4月",
+    "place": "高等師範学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "高等師範学校の英語教師となる"
+   },
+   {
+    "category": "employment",
+    "subtype": "嘱託",
+    "name": "愛媛県尋常中学校（松山中学）英語教師",
+    "start": "1895年（明治28年）4月",
+    "end": "1896年（明治29年）4月",
+    "place": "愛媛県尋常中学校",
+    "modernNote": "現在の松山東高校",
+    "source": "S1",
+    "quote": "愛媛県尋常中学校に英語教師として赴任した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "第五高等学校講師・教授",
+    "start": "1896年（明治29年）4月",
+    "end": "1903年（明治36年）3月",
+    "place": "第五高等学校",
+    "modernNote": "熊本大学の前身",
+    "source": "S1",
+    "quote": "熊本市の第五高等学校の英語教師に赴任した"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "第一高等学校講師",
+    "start": "1903年（明治36年）4月",
+    "end": "1907年（明治40年）2月",
+    "place": "第一高等学校",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第一高等学校講師になった"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "東京帝国大学文科大学講師",
+    "start": "1903年（明治36年）4月",
+    "end": "1907年（明治40年）2月",
+    "place": "東京帝国大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京帝国大学の講師になった"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "明治大学講師",
+    "start": "1904年（明治37年）",
+    "end": "1907年（明治40年）2月",
+    "place": "明治大学",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "明治大学の講師も務めた"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "朝日新聞社",
+    "start": "1907年（明治40年）2月",
+    "end": "1916年（大正5年）12月9日",
+    "place": "朝日新聞社",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "池辺三山に請われて朝日新聞社に入社した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "富士登山",
+    "start": "1887年（明治20年）夏",
+    "end": "1887年（明治20年）夏",
+    "place": "富士山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "夏に初めての富士登山"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "房総旅行",
+    "start": "1889年（明治22年）8月",
+    "end": "1889年（明治22年）8月",
+    "place": "房州（房総半島）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "友人らと房総を旅行し"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "富士登山（二度目）",
+    "start": "1891年（明治24年）7月",
+    "end": "1891年（明治24年）7月",
+    "place": "富士山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "二度目の富士登山"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "京都",
+    "start": "1892年7月8日",
+    "end": "1892年7月10日",
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "8日に京都に到着して二泊し"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "片岡機邸",
+    "start": "1892年7月11日",
+    "end": "1892年8月10日",
+    "place": "岡山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "片岡機邸に1か月あまり逗留した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "子規宅訪問",
+    "start": "1892年8月10日ごろ",
+    "end": null,
+    "place": "松山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "松山の子規の元に向かった"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "静養",
+    "name": "円覚寺参禅",
+    "start": "1894年（明治27年）12月",
+    "end": null,
+    "place": "鎌倉の円覚寺",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "鎌倉の円覚寺で釈宗演の下に参禅"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "修学旅行（山鹿・菊池方面）",
+    "start": "1898年（明治31年）11月16日",
+    "end": "1898年（明治31年）11月18日",
+    "place": "山鹿・菊池方面",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "山鹿・菊池方面への修学旅行に参加した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "宇佐・耶馬渓・日田旅行",
+    "start": "1899年（明治32年）元日",
+    "end": "1899年（明治32年）1月",
+    "place": "宇佐・耶馬渓・日田",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "奥太一郎とともに宇佐や耶馬渓のほか日田を巡る旅行"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "阿蘇山登山旅行",
+    "start": "1899年8月30日",
+    "end": "1899年9月2日",
+    "place": "阿蘇（戸下温泉・内牧温泉・阿蘇神社・阿蘇山）",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "阿蘇山登山を含む3泊4日の旅行をしている"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "実父訃報による上京",
+    "start": "1897年（明治30年）夏",
+    "end": "1897年（明治30年）9月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S4",
+    "quote": "実父、直克の訃報に接し上京する"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "渡英航路（パリ万博経由）",
+    "start": "1900年（明治33年）9月10日",
+    "end": "1900年10月末",
+    "place": "パリ（途上）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "途上でパリ万国博覧会を訪問"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "航路",
+    "name": "帰国航路",
+    "start": "1902年（明治35年）12月5日",
+    "end": "1903年（明治36年）1月20日",
+    "place": "航路（ロンドンより）",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同年12月5日にロンドンを発つことになった"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "満韓旅行",
+    "start": "1909年",
+    "end": "1909年10月",
+    "place": "満州・朝鮮半島",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "満州と、日韓併合直前の朝鮮半島を旅行した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "大阪訪問（浜寺）",
+    "start": "1909年10月",
+    "end": "1909年10月",
+    "place": "大阪・浜寺",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "浜寺の料理店にも行く"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "長与胃腸病院入院",
+    "start": "1910年（明治43年）6月",
+    "end": "1910年（明治43年）8月",
+    "place": "内幸町の長与胃腸病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "内幸町の長与胃腸病院に入院"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "湯治",
+    "name": "修善寺転地療養（菊屋旅館）",
+    "start": "1910年（明治43年）8月",
+    "end": "1910年（明治43年）10月",
+    "place": "伊豆の修善寺温泉",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "修善寺温泉に転地。同月24日夜、大吐血"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "長与病院再入院",
+    "start": "1910年（明治43年）10月",
+    "end": null,
+    "place": "長与胃腸病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "長与病院に戻り再入院した"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "講演旅行（明石・和歌山・堺・大阪）",
+    "start": "1911年（明治44年）8月",
+    "end": "1911年（明治44年）8月",
+    "place": "明石、和歌山、堺、大阪",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "講演会のために明石、和歌山、堺、大阪に行き"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "湯川胃腸病院入院",
+    "start": "1911年（明治44年）8月",
+    "end": null,
+    "place": "大阪・湯川胃腸病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "大阪で胃潰瘍が再発し、湯川胃腸病院に入院"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "京都旅行",
+    "start": "1915年（大正4年）3月",
+    "end": "1915年（大正4年）3月",
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "京都へ旅行し、そこで5度目の胃潰瘍で倒れた"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": "湯ヶ原（中村是公と）",
+    "start": "1915年（大正4年）11月",
+    "end": "1915年（大正4年）11月",
+    "place": "湯ヶ原",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "中村是公と湯ヶ原に遊ぶ"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "湯治",
+    "name": "湯ヶ原天野屋転地（リウマチ治療）",
+    "start": "1916年（大正5年）1月",
+    "end": null,
+    "place": "湯ヶ原天野屋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "湯ヶ原天野屋の中村是公のもとに転地"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "吾輩は猫である",
+    "date": "1905年1月",
+    "description": "『ホトトギス』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "倫敦塔",
+    "date": "1905年1月",
+    "description": "『帝国文学』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "坊っちやん",
+    "date": "1906年4月",
+    "description": "『ホトトギス』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "草枕",
+    "date": "1906年9月",
+    "description": "『新小説』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "二百十日",
+    "date": "1906年10月",
+    "description": "『中央公論』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "野分",
+    "date": "1907年1月",
+    "description": "『ホトトギス』に発表。"
+   },
+   {
+    "type": "work",
+    "title": "虞美人草",
+    "date": "1907年6月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "坑夫",
+    "date": "1908年1月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "三四郎",
+    "date": "1908年9月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "それから",
+    "date": "1909年6月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "門",
+    "date": "1910年3月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "彼岸過迄",
+    "date": "1912年1月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "行人",
+    "date": "1912年12月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "こゝろ",
+    "date": "1914年4月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "道草",
+    "date": "1915年6月",
+    "description": "『朝日新聞』に連載開始。"
+   },
+   {
+    "type": "work",
+    "title": "明暗",
+    "date": "1916年5月",
+    "description": "『朝日新聞』に連載開始。未完。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 武蔵国 豊島郡 四谷",
+    "modernAddress": "東京都新宿区四谷1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "四谷",
+     "里子先(古道具屋)"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 139.728607,
+     "lat": 35.685921,
+     "label": "東京都新宿区四谷一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 武蔵国 豊島郡 牛込馬場下横町",
+    "modernAddress": "東京都新宿区喜久井町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "喜久井町",
+     "夏目家生家"
+    ],
+    "confidence": 0.9,
+    "geo": {
+     "lon": 139.722061,
+     "lat": 35.703728,
+     "label": "東京都新宿区喜久井町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 武蔵国 豊島郡 内藤新宿",
+    "modernAddress": "東京都新宿区新宿3丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "新宿",
+     "塩原昌之助邸"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 139.703568,
+     "lat": 35.691227,
+     "label": "東京都新宿区新宿三丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 東京府 第四十一番組 浅草三間町",
+    "modernAddress": "東京都台東区雷門2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "雷門",
+     "塩原家"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.796555,
+     "lat": 35.709717,
+     "label": "東京都台東区雷門二丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 牛込喜久井町",
+    "modernAddress": "東京都新宿区喜久井町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "喜久井町",
+     "夏目家(仮住まい)"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.722061,
+     "lat": 35.703728,
+     "label": "東京都新宿区喜久井町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 東京府 浅草寿町",
+    "modernAddress": "東京都台東区寿2丁目16",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "台東区",
+     "寿",
+     "台東区立蔵前小学校"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.789719,
+     "lat": 35.709263,
+     "label": "東京都台東区寿二丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 東京府 牛込喜久井町",
+    "modernAddress": "東京都新宿区喜久井町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "喜久井町",
+     "夏目家生家"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.722061,
+     "lat": 35.703728,
+     "label": "東京都新宿区喜久井町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 市ケ谷柳町",
+    "modernAddress": "東京都新宿区市谷柳町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "市谷柳町",
+     "(旧市ケ谷学校跡)"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.72641,
+     "lat": 35.699272,
+     "label": "東京都新宿区市谷柳町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 神田区 猿楽町",
+    "modernAddress": "東京都千代田区猿楽町2丁目5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "猿楽町",
+     "千代田区立お茶の水小学校"
+    ],
+    "confidence": 0.5,
+    "geo": null
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "東京府第一中学校(所在地不詳)"
+    ],
+    "confidence": 0.25,
+    "geo": {
+     "lon": 139.691727,
+     "lat": 35.689503,
+     "label": "東京都",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 麹町区 一番町",
+    "modernAddress": "東京都千代田区一番町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一番町",
+     "二松學舍(創立地)"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 139.741516,
+     "lat": 35.687351,
+     "label": "東京都千代田区一番町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 東京府 神田区 駿河台",
+    "modernAddress": "東京都千代田区神田駿河台1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田駿河台",
+     "成立学舎"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.762436,
+     "lat": 35.698002,
+     "label": "東京都千代田区神田駿河台一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 東京府 小石川区 極楽水",
+    "modernAddress": "東京都文京区小石川4丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "小石川",
+     "新福寺"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.742691,
+     "lat": 35.714264,
+     "label": "東京都文京区小石川四丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 東京府 神田区 一ツ橋通町",
+    "modernAddress": "東京都千代田区一ツ橋2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "一ツ橋",
+     "大学予備門跡(学士会館)"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.757339,
+     "lat": 35.693172,
+     "label": "東京都千代田区一ツ橋二丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 東京府 神田区 猿楽町",
+    "modernAddress": "東京都千代田区神田猿楽町2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田猿楽町",
+     "末富屋"
+    ],
+    "confidence": 0.45,
+    "geo": {
+     "lon": 139.759232,
+     "lat": 35.699696,
+     "label": "東京都千代田区神田猿楽町二丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 15,
+    "historicalAddress": "大日本帝国 東京府 本所区",
+    "modernAddress": "東京都墨田区本所1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "墨田区",
+     "本所",
+     "江東義塾寄宿舎"
+    ],
+    "confidence": 0.35,
+    "geo": {
+     "lon": 139.797272,
+     "lat": 35.703739,
+     "label": "東京都墨田区本所一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 16,
+    "historicalAddress": "大日本帝国 東京府 牛込喜久井町",
+    "modernAddress": "東京都新宿区喜久井町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "喜久井町",
+     "夏目家"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.722061,
+     "lat": 35.703728,
+     "label": "東京都新宿区喜久井町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 静岡県 駿東郡 御殿場",
+    "modernAddress": "静岡県御殿場市富士山",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "御殿場市",
+     "富士山",
+     "富士山頂"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 138.913513,
+     "lat": 35.23954,
+     "label": "静岡県御殿場市富士見原",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 東京府 本郷区 向ヶ岡弥生町",
+    "modernAddress": "東京都文京区弥生1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "弥生",
+     "東京大学弥生キャンパス(旧一高跡)"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.760498,
+     "lat": 35.717957,
+     "label": "東京都文京区弥生一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 千葉県 安房国",
+    "modernAddress": "千葉県富津市金谷",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "千葉県",
+     "富津市",
+     "金谷",
+     "鋸山"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 139.836441,
+     "lat": 35.173904,
+     "label": "千葉県富津市金谷",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 東京府 本郷区 本郷",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.8,
+    "geo": {
+     "lon": 139.763214,
+     "lat": 35.714146,
+     "label": "東京都文京区本郷七丁目３番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 静岡県 駿東郡 御殿場",
+    "modernAddress": "静岡県御殿場市富士山",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "御殿場市",
+     "富士山",
+     "富士山頂"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 138.913513,
+     "lat": 35.23954,
+     "label": "静岡県御殿場市富士見原",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 東京府 牛込区 戸塚町",
+    "modernAddress": "東京都新宿区西早稲田1丁目6-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "西早稲田",
+     "早稲田大学"
+    ],
+    "confidence": 0.7,
+    "geo": {
+     "lon": 139.719025,
+     "lat": 35.708836,
+     "label": "東京都新宿区西早稲田一丁目６番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 京都府 京都市",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市",
+     "京都訪問"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 135.768112,
+     "lat": 35.011669,
+     "label": "京都府京都市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大日本帝国 岡山県 岡山市",
+    "modernAddress": "岡山県岡山市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岡山県",
+     "岡山市",
+     "片岡机邸"
+    ],
+    "confidence": 0.25,
+    "geo": {
+     "lon": 133.919754,
+     "lat": 34.655186,
+     "label": "岡山県岡山市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 25,
+    "historicalAddress": "大日本帝国 愛媛県 松山市 花園町",
+    "modernAddress": "愛媛県松山市花園町10",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "松山市",
+     "花園町",
+     "子規堂(正岡子規生家跡)"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 132.761765,
+     "lat": 33.837673,
+     "label": "愛媛県松山市花園町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 東京府 本郷区 本郷",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.8,
+    "geo": {
+     "lon": 139.763214,
+     "lat": 35.714146,
+     "label": "東京都文京区本郷七丁目３番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 27,
+    "historicalAddress": "大日本帝国 東京府 本郷区 湯島",
+    "modernAddress": "東京都文京区湯島1丁目4-25",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "湯島",
+     "湯島聖堂(高等師範学校跡)"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 139.766891,
+     "lat": 35.699715,
+     "label": "東京都文京区湯島一丁目４番２５号",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 28,
+    "historicalAddress": "大日本帝国 神奈川県 鎌倉郡 山ノ内村",
+    "modernAddress": "神奈川県鎌倉市山ノ内409",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "鎌倉市",
+     "山ノ内",
+     "円覚寺"
+    ],
+    "confidence": 0.8,
+    "geo": {
+     "lon": 139.545715,
+     "lat": 35.337715,
+     "label": "神奈川県鎌倉市山ノ内４０９番地",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 愛媛県 松山市 二番町",
+    "modernAddress": "愛媛県松山市二番町4丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "松山市",
+     "二番町",
+     "愚陀仏庵"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 132.766296,
+     "lat": 33.83955,
+     "label": "愛媛県松山市二番町四丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 愛媛県 松山市 持田町",
+    "modernAddress": "愛媛県松山市持田町2丁目2-3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "松山市",
+     "持田町",
+     "愛媛県立松山東高等学校"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 132.780045,
+     "lat": 33.842396,
+     "label": "愛媛県松山市持田町二丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 愛媛県 松山市 二番町",
+    "modernAddress": "愛媛県松山市二番町4丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "愛媛県",
+     "松山市",
+     "二番町",
+     "愚陀仏庵"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 132.766296,
+     "lat": 33.83955,
+     "label": "愛媛県松山市二番町四丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 熊本県 熊本市",
+    "modernAddress": "熊本県熊本市中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "敗屋(仮寓)"
+    ],
+    "confidence": 0.25,
+    "geo": {
+     "lon": 130.70813,
+     "lat": 32.803284,
+     "label": "熊本県熊本市中央区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 33,
+    "historicalAddress": "大日本帝国 熊本県 熊本市 下通町103番地",
+    "modernAddress": "熊本県熊本市中央区下通1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "下通",
+     "光琳寺の家跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 130.708328,
+     "lat": 32.801311,
+     "label": "熊本県熊本市中央区下通一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 34,
+    "historicalAddress": "大日本帝国 熊本県 熊本市",
+    "modernAddress": "熊本県熊本市中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "菅虎雄邸"
+    ],
+    "confidence": 0.2,
+    "geo": {
+     "lon": 130.70813,
+     "lat": 32.803284,
+     "label": "熊本県熊本市中央区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 35,
+    "historicalAddress": "大日本帝国 熊本県 熊本市 黒髪町",
+    "modernAddress": "熊本県熊本市中央区黒髪2丁目40-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "黒髪",
+     "熊本大学(旧第五高等学校)"
+    ],
+    "confidence": 0.7,
+    "geo": {
+     "lon": 130.727325,
+     "lat": 32.814938,
+     "label": "熊本県熊本市中央区黒髪二丁目４０番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 36,
+    "historicalAddress": "大日本帝国 熊本県 熊本市 合羽町237番地",
+    "modernAddress": "熊本県熊本市中央区合羽町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "合羽町",
+     "合羽町の家跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 130.70813,
+     "lat": 32.803284,
+     "label": "熊本県熊本市中央区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 37,
+    "historicalAddress": "大日本帝国 東京府 牛込区 喜久井町",
+    "modernAddress": "東京都新宿区喜久井町1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "喜久井町",
+     "夏目家"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.722061,
+     "lat": 35.703728,
+     "label": "東京都新宿区喜久井町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 38,
+    "historicalAddress": "大日本帝国 熊本県 飽託郡 大江村401番地",
+    "modernAddress": "熊本県熊本市中央区大江5丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "大江",
+     "大江村の家跡"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 130.722595,
+     "lat": 32.7971,
+     "label": "熊本県熊本市中央区大江五丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 39,
+    "historicalAddress": "大日本帝国 熊本県 熊本市 井川淵町8番地",
+    "modernAddress": "熊本県熊本市中央区井川淵町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "井川淵町",
+     "井川淵町の家跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 130.718765,
+     "lat": 32.808319,
+     "label": "熊本県熊本市中央区井川淵町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 40,
+    "historicalAddress": "大日本帝国 熊本県 熊本市 内坪井町78番地",
+    "modernAddress": "熊本県熊本市中央区内坪井町4-22",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "内坪井町",
+     "夏目漱石内坪井旧居"
+    ],
+    "confidence": 0.9,
+    "geo": {
+     "lon": 130.709274,
+     "lat": 32.810379,
+     "label": "熊本県熊本市中央区内坪井町４番２２号",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 41,
+    "historicalAddress": "大日本帝国 熊本県 山鹿郡・菊池郡",
+    "modernAddress": "熊本県山鹿市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "山鹿市",
+     "修学旅行(山鹿・菊池)"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 130.69136,
+     "lat": 33.017574,
+     "label": "熊本県山鹿市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 42,
+    "historicalAddress": "大日本帝国 大分県 宇佐郡・下毛郡・日田郡",
+    "modernAddress": "大分県中津市耶馬渓町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大分県",
+     "中津市",
+     "耶馬渓町",
+     "耶馬渓"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 131.125168,
+     "lat": 33.415237,
+     "label": "大分県中津市耶馬溪町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 43,
+    "historicalAddress": "大日本帝国 熊本県 阿蘇郡",
+    "modernAddress": "熊本県阿蘇市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "阿蘇市",
+     "阿蘇山",
+     "阿蘇山"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 131.121277,
+     "lat": 32.952099,
+     "label": "熊本県阿蘇市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 44,
+    "historicalAddress": "大日本帝国 熊本県 熊本市 北千反畑町78番地",
+    "modernAddress": "熊本県熊本市中央区北千反畑町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "熊本県",
+     "熊本市中央区",
+     "北千反畑町",
+     "北千反畑の家跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 130.716431,
+     "lat": 32.809399,
+     "label": "熊本県熊本市中央区北千反畑町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 45,
+    "historicalAddress": "仏蘭西共和国 パリ",
+    "modernAddress": "Champ de Mars, Paris, France",
+    "modernPath": [
+     "ヨーロッパ",
+     "フランス",
+     "イル・ド・フランス",
+     "パリ",
+     "7区",
+     "パリ万博会場跡(シャン・ド・マルス)"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lat": 48.8561447,
+     "lon": 2.2978204,
+     "label": "Champ de Mars, Avenue Bosquet, Quartier du Gros-Caillou, Paris 7e Arrondissement, Paris, Île-de-France, France métropoli",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 46,
+    "historicalAddress": "大英帝国 イングランド ロンドン州 ハムステッド区 85 Priory Road",
+    "modernAddress": "85 Priory Road, West Hampstead, London",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン",
+     "ウェスト・ハムステッド",
+     "ハーバート下宿"
+    ],
+    "confidence": 0.55,
+    "geo": {
+     "lat": 51.5439914,
+     "lon": -0.1892502,
+     "label": "85, Priory Road, South Hampstead, London Borough of Camden, Greater London, England, NW6 3NL, United Kingdom",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 47,
+    "historicalAddress": "大英帝国 イングランド ロンドン州 ハムステッド区 85 Priory Road",
+    "modernAddress": "85 Priory Road, West Hampstead, London",
+    "modernPath": [
+     "ヨーロッパ",
+     "イギリス",
+     "イングランド",
+     "ロンドン",
+     "ウェスト・ハムステッド",
+     "ハーバート下宿"
+    ],
+    "confidence": 0.55,
+    "geo": {
+     "lat": 51.5439914,
+     "lon": -0.1892502,
+     "label": "85, Priory Road, South Hampstead, London Borough of Camden, Greater London, England, NW6 3NL, United Kingdom",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 48,
+    "historicalAddress": "大英帝国 イングランド ロンドン（出航）",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.2,
+    "geo": null
+   },
+   {
+    "i": 49,
+    "historicalAddress": "大日本帝国 東京府 本郷区 駒込千駄木町57番地",
+    "modernAddress": "東京都文京区向丘2-20-7",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "向丘",
+     "猫の家(夏目漱石旧居)"
+    ],
+    "confidence": 0.9,
+    "geo": {
+     "lon": 139.758331,
+     "lat": 35.721802,
+     "label": "東京都文京区向丘二丁目２０番７号",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 50,
+    "historicalAddress": "大日本帝国 東京府 本郷区 向ヶ岡弥生町",
+    "modernAddress": "東京都文京区弥生1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "弥生",
+     "東京大学弥生キャンパス(旧一高跡)"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.760498,
+     "lat": 35.717957,
+     "label": "東京都文京区弥生一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 51,
+    "historicalAddress": "大日本帝国 東京府 本郷区 本郷",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.8,
+    "geo": {
+     "lon": 139.763214,
+     "lat": 35.714146,
+     "label": "東京都文京区本郷七丁目３番",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 52,
+    "historicalAddress": "大日本帝国 東京府 神田区 駿河台",
+    "modernAddress": "東京都千代田区神田駿河台1丁目1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "神田駿河台",
+     "明治大学"
+    ],
+    "confidence": 0.6,
+    "geo": {
+     "lon": 139.761398,
+     "lat": 35.697712,
+     "label": "東京都千代田区神田駿河台一丁目１番地",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 53,
+    "historicalAddress": "大日本帝国 東京府 本郷区 西片町10番地ろノ七",
+    "modernAddress": "東京都文京区西片1-12-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "西片",
+     "西片町の家跡"
+    ],
+    "confidence": 0.8,
+    "geo": {
+     "lon": 139.753204,
+     "lat": 35.71418,
+     "label": "東京都文京区西片一丁目１２番８号",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 54,
+    "historicalAddress": "大日本帝国 東京府 京橋区 滝山町",
+    "modernAddress": "東京都中央区京橋1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "京橋",
+     "東京朝日新聞社(旧社屋跡)"
+    ],
+    "confidence": 0.55,
+    "geo": {
+     "lon": 139.772171,
+     "lat": 35.67815,
+     "label": "東京都中央区京橋一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 55,
+    "historicalAddress": "大日本帝国 東京府 牛込区 早稲田南町7番地",
+    "modernAddress": "東京都新宿区早稲田南町7",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "新宿区",
+     "早稲田南町",
+     "新宿区立漱石山房記念館"
+    ],
+    "confidence": 0.9,
+    "geo": {
+     "lon": 139.723251,
+     "lat": 35.704369,
+     "label": "東京都新宿区早稲田南町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 56,
+    "historicalAddress": "大日本帝国 関東州 大連",
+    "modernAddress": "中国遼寧省大連市",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "遼寧省",
+     "大連市",
+     "満韓旅行"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lat": 39.740278,
+     "lon": 122.255833,
+     "label": "大连市, 辽宁省, 中国",
+     "source": "nominatim"
+    }
+   },
+   {
+    "i": 57,
+    "historicalAddress": "大日本帝国 大阪府 堺市 浜寺",
+    "modernAddress": "大阪府堺市西区浜寺公園町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "堺市西区",
+     "浜寺",
+     "浜寺公園"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 135.443848,
+     "lat": 34.544964,
+     "label": "大阪府堺市西区浜寺公園町一丁",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 58,
+    "historicalAddress": "大日本帝国 東京府 麹町区 内幸町",
+    "modernAddress": "東京都千代田区内幸町1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "内幸町",
+     "長与胃腸病院跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.758118,
+     "lat": 35.670837,
+     "label": "東京都千代田区内幸町一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 59,
+    "historicalAddress": "大日本帝国 静岡県 田方郡 修善寺町",
+    "modernAddress": "静岡県伊豆市修善寺",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "伊豆市",
+     "修善寺",
+     "菊屋旅館"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 138.886063,
+     "lat": 34.968681,
+     "label": "静岡県伊豆市修善寺",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 60,
+    "historicalAddress": "大日本帝国 東京府 麹町区 内幸町",
+    "modernAddress": "東京都千代田区内幸町1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "内幸町",
+     "長与胃腸病院跡"
+    ],
+    "confidence": 0.5,
+    "geo": {
+     "lon": 139.758118,
+     "lat": 35.670837,
+     "label": "東京都千代田区内幸町一丁目",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 61,
+    "historicalAddress": "大日本帝国 兵庫県・和歌山県・大阪府",
+    "modernAddress": "大阪府大阪市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市",
+     "講演旅行"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 135.502228,
+     "lat": 34.69389,
+     "label": "大阪府大阪市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 62,
+    "historicalAddress": "大日本帝国 大阪府 大阪市",
+    "modernAddress": "大阪府大阪市中央区",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "大阪市中央区",
+     "湯川胃腸病院跡"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 135.50972,
+     "lat": 34.68111,
+     "label": "大阪府大阪市中央区",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 63,
+    "historicalAddress": "大日本帝国 京都府 京都市",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市",
+     "京都旅行"
+    ],
+    "confidence": 0.3,
+    "geo": {
+     "lon": 135.768112,
+     "lat": 35.011669,
+     "label": "京都府京都市",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 64,
+    "historicalAddress": "大日本帝国 神奈川県 足柄下郡 湯河原村",
+    "modernAddress": "神奈川県足柄下郡湯河原町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "足柄下郡湯河原町",
+     "湯河原温泉",
+     "(中村是公との宿)"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 139.108337,
+     "lat": 35.147778,
+     "label": "神奈川県足柄下郡湯河原町",
+     "source": "gsi"
+    }
+   },
+   {
+    "i": 65,
+    "historicalAddress": "大日本帝国 神奈川県 足柄下郡 湯河原村",
+    "modernAddress": "神奈川県足柄下郡湯河原町宮下",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "足柄下郡湯河原町",
+     "宮下",
+     "天野屋旅館"
+    ],
+    "confidence": 0.4,
+    "geo": {
+     "lon": 139.090836,
+     "lat": 35.148899,
+     "label": "神奈川県湯河原町宮下",
+     "source": "gsi"
+    }
+   }
+  ]
+ }
+}

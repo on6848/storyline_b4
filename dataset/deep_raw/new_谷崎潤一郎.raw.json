@@ -1,0 +1,1436 @@
+{
+ "pass1": {
+  "entity": {
+   "name": "谷崎潤一郎",
+   "birth": "1886年7月24日",
+   "death": "1965年7月30日"
+  },
+  "stays": [
+   {
+    "category": "residence",
+    "subtype": "生家",
+    "name": null,
+    "start": "1886年7月24日",
+    "end": "1902年（明治35年）",
+    "place": "東京市日本橋区蛎殻町二丁目14番地",
+    "modernNote": "現：東京都中央区日本橋人形町一丁目7番10号",
+    "source": "S1",
+    "quote": "東京市日本橋区蛎殻町二丁目14番地（現：東京都中央区日本橋人形町一丁目7番10号）に誕生。"
+   },
+   {
+    "category": "residence",
+    "subtype": "下宿",
+    "name": "北村家",
+    "start": "1902年（明治35年）",
+    "end": "1907年（明治40年）",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "住込みの書生で家庭教師となり、学業を行う。"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "第一高等学校学生寮",
+    "start": "1907年（明治40年）",
+    "end": "1908年（明治41年）",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "北村家を追い出されて学生寮に入る。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1908年（明治41年）",
+    "end": "1919年（大正8年）",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京帝国大学国文科に進むが、後に学費未納により中退。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1919年（大正8年）",
+    "end": "1920年頃",
+    "place": "神奈川県小田原十字町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "神奈川県小田原十字町に転居。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": null,
+    "start": "1920年頃",
+    "end": "1923年9月1日",
+    "place": "横浜山の手",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜山の手の自宅は頑丈に造られており無事だったが、類焼してしまう。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1923年9月27日",
+    "end": "1923年頃",
+    "place": "京都市上京区等持院中町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "震災後、京都市上京区等持院中町や、左京区三条東山通要法寺を経て"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "要法寺",
+    "start": "1923年頃",
+    "end": "1923年12月",
+    "place": "左京区三条東山通要法寺",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "左京区三条東山通要法寺を経て、兵庫県武庫郡大社村越木に移住。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "万象館",
+    "start": "1923年12月",
+    "end": "1924年3月",
+    "place": "兵庫県武庫郡大社村越木",
+    "modernNote": "現：西宮市苦楽園四番町6",
+    "source": "S1",
+    "quote": "兵庫県武庫郡大社村越木『万象館』（現：西宮市苦楽園四番町6） ─ 1923年12月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1924年3月",
+    "end": "1926年10月",
+    "place": "兵庫県武庫郡本山村北畑字戸政249-1",
+    "modernNote": "現：神戸市東灘区本山北町3丁目9-11",
+    "source": "S1",
+    "quote": "本山村北畑字戸政249-1（現：神戸市東灘区本山北町3丁目9-11） ─ 1924年3月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "好文園二号",
+    "start": "1926年10月",
+    "end": "1927年1月",
+    "place": "兵庫県武庫郡本山村栄田259-1",
+    "modernNote": "現：神戸市東灘区岡本7丁目5",
+    "source": "S1",
+    "quote": "本山村栄田259-1【好文園二号】（現：東灘区岡本7丁目5） ─ 1926年10月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "好文園四号",
+    "start": "1927年1月",
+    "end": "1928年10月",
+    "place": "兵庫県武庫郡本山村栄田",
+    "modernNote": "現：神戸市東灘区岡本",
+    "source": "S1",
+    "quote": "本山村栄田【好文園四号】（現：東灘区岡本） ─ 1927年1月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "鎖瀾閣",
+    "start": "1928年10月",
+    "end": "1931年頃",
+    "place": "兵庫県武庫郡本山村梅ノ谷1055",
+    "modernNote": "現：神戸市東灘区岡本7丁目13-8",
+    "source": "S1",
+    "quote": "本山村梅ノ谷1055『鎖瀾閣』（現：東灘区岡本7丁目13-8） ─ 1928年10月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "寄宿舎",
+    "name": "根津商店寮",
+    "start": "1931年頃",
+    "end": "1931年11月",
+    "place": "大阪府中河内郡孔舎衙村",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "中河内郡孔舎衙村の根津商店社員寮に身を寄せ"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "根津別荘別棟",
+    "start": "1931年11月",
+    "end": "1932年2月",
+    "place": "兵庫県武庫郡大社村森具字北蓮毛847",
+    "modernNote": "現：西宮市相生町12-14～16",
+    "source": "S1",
+    "quote": "大社村森具字北蓮毛847「根津別荘別棟」 ─ 1931年11月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1932年2月",
+    "end": "1932年4月",
+    "place": "兵庫県武庫郡魚崎町横屋川井550番地",
+    "modernNote": "現：神戸市東灘区魚崎北町4丁目7-9",
+    "source": "S1",
+    "quote": "魚崎町横屋川井550番地（現：神戸市東灘区魚崎北町4丁目7-9） ─ 1932年2月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1932年4月",
+    "end": "1932年12月",
+    "place": "兵庫県武庫郡魚崎町横屋川井（西田）431-3",
+    "modernNote": "現：神戸市東灘区魚崎北町4丁目6-13",
+    "source": "S1",
+    "quote": "魚崎町横屋川井（西田）431-3（現：東灘区魚崎北町4丁目6-13） ─ 1932年4月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1932年12月",
+    "end": "1933年7月",
+    "place": "兵庫県武庫郡本山村北畑字天王通り547-2",
+    "modernNote": "現：神戸市東灘区本山北町5丁目11-6",
+    "source": "S1",
+    "quote": "本山村北畑字天王通り547-2（現：東灘区本山北町5丁目11-6） ─ 1932年12月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1933年7月",
+    "end": "1934年3月",
+    "place": "兵庫県武庫郡本山村北畑西ノ町448",
+    "modernNote": "現：神戸市東灘区本山北町5丁目10-24～26",
+    "source": "S1",
+    "quote": "本山村北畑西ノ町448（現：東灘区本山北町5丁目10-24～26） ─ 1933年7月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1934年3月",
+    "end": "1936年11月",
+    "place": "兵庫県武庫郡精道村打出下宮塚16",
+    "modernNote": "現：芦屋市宮川町4-12",
+    "source": "S1",
+    "quote": "精道村打出下宮塚16（現：芦屋市宮川町4-12） ─ 1934年3月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "倚松庵",
+    "start": "1936年11月",
+    "end": "1943年11月",
+    "place": "武庫郡住吉村反高林1876-203",
+    "modernNote": "現：神戸市東灘区住吉東町1丁目7-35",
+    "source": "S2",
+    "quote": "谷崎潤一郎は1936年11月から1943年11月まで居住した。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": null,
+    "start": "1943年11月",
+    "end": "1944年（昭和19年）",
+    "place": "兵庫県武庫郡魚崎町魚崎728-37",
+    "modernNote": "現：神戸市東灘区魚崎中町4丁目9-16",
+    "source": "S1",
+    "quote": "魚崎町魚崎728-37（現：東灘区魚崎中町4丁目9-16） ─ 1943年11月～"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "別荘",
+    "start": "1944年（昭和19年）",
+    "end": "1945年（昭和20年）",
+    "place": "熱海市西山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "一家で熱海疎開。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1945年（昭和20年）",
+    "end": "1945年（昭和20年）",
+    "place": "岡山県津山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "岡山県津山、ついで真庭郡勝山町に再疎開。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": null,
+    "start": "1945年（昭和20年）",
+    "end": "1946年（昭和21年）",
+    "place": "真庭郡勝山町",
+    "modernNote": "現：真庭市",
+    "source": "S1",
+    "quote": "ついで真庭郡勝山町（現：真庭市）に再疎開。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "前の潺湲亭",
+    "start": "1946年（昭和21年）",
+    "end": "1949年（昭和24年）",
+    "place": "京都市左京区南禅寺下河原町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "京都市左京区南禅寺下河原町に転居する（前の潺湲亭）。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "後の潺湲亭",
+    "start": "1949年（昭和24年）",
+    "end": "1956年（昭和31年）",
+    "place": "左京区下鴨泉川町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "左京区下鴨泉川町に転居（後の潺湲亭）。"
+   },
+   {
+    "category": "residence",
+    "subtype": "自宅",
+    "name": "前の雪後庵",
+    "start": "1950年（昭和25年）",
+    "end": "1954年（昭和29年）",
+    "place": "熱海市仲田",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "熱海市仲田にふたたび別荘を購入（前の雪後庵）。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "後の雪後庵",
+    "start": "1954年（昭和29年）",
+    "end": "1963年（昭和38年）",
+    "place": "熱海市伊豆山鳴沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "熱海市伊豆山鳴沢に新たに別荘を借り転居（後の雪後庵）。"
+   },
+   {
+    "category": "residence",
+    "subtype": "借家",
+    "name": "吉川英治別邸",
+    "start": "1963年（昭和38年）",
+    "end": "1963年（昭和38年）",
+    "place": "熱海市西山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "熱海市西山（吉川英治別邸）に転居。"
+   },
+   {
+    "category": "residence",
+    "subtype": "仮寓",
+    "name": "アパート",
+    "start": "1963年（昭和38年）",
+    "end": "1964年（昭和39年）",
+    "place": "東京都文京区関口町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "新宅造成のため東京都文京区関口町のアパートに住む。"
+   },
+   {
+    "category": "residence",
+    "subtype": "終の棲家",
+    "name": "湘碧山房",
+    "start": "1964年（昭和39年）",
+    "end": "1965年7月30日",
+    "place": "神奈川県足柄下郡湯河原町吉浜字蓬ヶ平",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "神奈川県足柄下郡湯河原町吉浜字蓬ヶ平の新宅に転居（湘碧山房）。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "日本橋阪本小学校尋常科",
+    "start": "1892年（明治25年）",
+    "end": "1897年（明治30年）",
+    "place": "日本橋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "日本橋阪本小学校尋常科へ入学（一年繰上げの変則入学）。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "日本橋阪本小学校高等科",
+    "start": "1897年（明治30年）",
+    "end": "1901年（明治34年）",
+    "place": "日本橋",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "同小学校尋常科卒業、高等科に進む。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "欧文正鴻学館（通称サンマー塾）",
+    "start": "1899年（明治32年）",
+    "end": "1899年（明治32年）頃",
+    "place": "京橋区築地明石町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "京橋区築地明石町の欧文正鴻学館（通称サンマー塾）に通い英語を習う。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "貫輪秋香塾",
+    "start": "1899年（明治32年）",
+    "end": "1899年（明治32年）頃",
+    "place": "日本橋亀嶋町",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "日本橋亀嶋町の貫輪秋香塾で漢文の素読を受ける。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京府立第一中学校",
+    "start": "1901年（明治34年）",
+    "end": "1905年（明治38年）",
+    "place": "東京",
+    "modernNote": "現・日比谷高等学校",
+    "source": "S1",
+    "quote": "東京府立第一中学校（現・日比谷高等学校）へ進む。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "第一高等学校英法科・英文科",
+    "start": "1905年（明治38年）",
+    "end": "1908年（明治41年）",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "第一高等学校英法科に進む。"
+   },
+   {
+    "category": "education",
+    "subtype": "通学",
+    "name": "東京帝国大学文科大学国文科",
+    "start": "1908年（明治41年）",
+    "end": "1911年（明治44年）7月",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京帝国大学文科大学国文科に進むが、後に学費未納により中退。"
+   },
+   {
+    "category": "employment",
+    "subtype": "勤務",
+    "name": "北村家",
+    "start": "1902年（明治35年）",
+    "end": "1907年（明治40年）",
+    "place": "東京",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "住込みの書生で家庭教師となり、学業を行う。"
+   },
+   {
+    "category": "employment",
+    "subtype": "嘱託",
+    "name": "大正活映株式会社脚本部",
+    "start": "1920年（大正9年）",
+    "end": "1921年頃",
+    "place": "横浜",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "横浜の大正活映株式会社脚本部顧問に就任。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "静養",
+    "name": "偕楽園",
+    "start": "1909年（明治42年）",
+    "end": "1909年（明治42年）頃",
+    "place": "偕楽園",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "転地療養先の偕楽園で、永井荷風の『あめりか物語』を愛読。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1912年（明治45年）4月",
+    "end": "1912年（明治45年）頃",
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "4月、京都旅行をはじめ各地を放浪、神経衰弱が再発する。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1912年（明治45年）4月",
+    "end": "1912年（明治45年）頃",
+    "place": "各地",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "京都旅行をはじめ各地を放浪、神経衰弱が再発する。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1918年（大正7年）",
+    "end": "1918年（大正7年）",
+    "place": "朝鮮",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "朝鮮、満洲、中国に旅行。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1918年（大正7年）",
+    "end": "1918年（大正7年）",
+    "place": "満洲",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "朝鮮、満洲、中国に旅行。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1918年（大正7年）",
+    "end": "1918年（大正7年）",
+    "place": "中国",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "朝鮮、満洲、中国に旅行。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1923年（大正12年）9月1日",
+    "end": "1923年（大正12年）9月1日",
+    "place": "箱根の山道",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "当時箱根の山道でバスに乗車中で、その谷側の道が崩れるのを見る。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1926年（大正15年）1月",
+    "end": "1926年（大正15年）頃",
+    "place": "中国の上海",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "1月再び中国の上海へ旅行。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": null,
+    "start": "1931年（昭和6年）",
+    "end": "1931年（昭和6年）頃",
+    "place": "高野山",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "借金のため一時期高野山にこもる。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "滞在",
+    "name": "京都大宮御所",
+    "start": "1947年（昭和22年）6月9日",
+    "end": "1947年（昭和22年）6月9日",
+    "place": "京都大宮御所",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "京都大宮御所に召し出され座談会に参加した。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "静養",
+    "name": null,
+    "start": "1951年（昭和26年）",
+    "end": "1954年（昭和29年）",
+    "place": "熱海市仲田",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "この年以降再び高血圧症悪化、静養を専らとする。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "静養",
+    "name": null,
+    "start": "1958年（昭和33年）11月",
+    "end": "1959年（昭和34年）2月頃",
+    "place": "熱海市伊豆山鳴沢",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "医者から3か月の静養を勧告される。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": null,
+    "start": "1960年（昭和35年）",
+    "end": "1960年（昭和35年）頃",
+    "place": null,
+    "modernNote": null,
+    "source": "S1",
+    "quote": "狭心症発作で入院。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "入院",
+    "name": "東京医科歯科大学附属病院",
+    "start": "1965年（昭和40年）",
+    "end": "1965年（昭和40年）",
+    "place": "東京医科歯科大学附属病院",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "東京医科歯科大学附属病院に入院。"
+   },
+   {
+    "category": "travel_retreat",
+    "subtype": "旅行",
+    "name": null,
+    "start": "1965年（昭和40年）",
+    "end": "1965年（昭和40年）",
+    "place": "京都",
+    "modernNote": null,
+    "source": "S1",
+    "quote": "退院後、京都に遊ぶ。"
+   }
+  ],
+  "events": [
+   {
+    "type": "work",
+    "title": "誕生",
+    "date": "1910年9月",
+    "description": "第二次新思潮に発表。"
+   },
+   {
+    "type": "work",
+    "title": "刺青",
+    "date": "1910年11月",
+    "description": "第二次新思潮に発表。"
+   },
+   {
+    "type": "work",
+    "title": "痴人の愛",
+    "date": "1924年3月-1925年7月",
+    "description": "大阪朝日新聞、のち「女性」に発表。"
+   },
+   {
+    "type": "work",
+    "title": "卍",
+    "date": "1928年3月-1930年4月",
+    "description": "「改造」に断続的に発表。"
+   },
+   {
+    "type": "work",
+    "title": "蓼喰ふ虫",
+    "date": "1928年12月-1929年6月",
+    "description": "大阪毎日新聞・東京日日新聞に発表。"
+   },
+   {
+    "type": "work",
+    "title": "春琴抄",
+    "date": "1933年6月",
+    "description": "「中央公論」に発表。"
+   },
+   {
+    "type": "work",
+    "title": "陰翳礼讃",
+    "date": "1933年12月-1934年1月",
+    "description": "「経済往来」に発表。"
+   },
+   {
+    "type": "work",
+    "title": "細雪",
+    "date": "1943年1月・3月。婦人公論 1947年3月-1948年10月",
+    "description": "「中央公論」、のち「婦人公論」に発表。"
+   },
+   {
+    "type": "work",
+    "title": "少将滋幹の母",
+    "date": "1949年11月-1950年2月",
+    "description": "毎日新聞に発表。"
+   },
+   {
+    "type": "work",
+    "title": "鍵",
+    "date": "1956年1月-12月",
+    "description": "「中央公論」に発表。"
+   },
+   {
+    "type": "work",
+    "title": "瘋癲老人日記",
+    "date": "1961年11月-1962年5月",
+    "description": "「中央公論」に発表。"
+   }
+  ]
+ },
+ "pass2": {
+  "places": [
+   {
+    "i": 0,
+    "historicalAddress": "大日本帝国 東京府 日本橋区 蛎殻町二丁目14番地",
+    "modernAddress": "東京都中央区日本橋人形町1丁目7-10",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "日本橋人形町一丁目"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 1,
+    "historicalAddress": "大日本帝国 東京府 東京市 日本橋区 兜町 阪本尋常小学校",
+    "modernAddress": "東京都中央区日本橋兜町15-18",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "日本橋兜町",
+     "中央区立阪本小学校"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 2,
+    "historicalAddress": "大日本帝国 東京府 東京市 日本橋区 兜町 阪本尋常高等小学校",
+    "modernAddress": "東京都中央区日本橋兜町15-18",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "日本橋兜町",
+     "中央区立阪本小学校"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 3,
+    "historicalAddress": "大日本帝国 東京府 東京市 京橋区 明石町 欧文正鴻学館",
+    "modernAddress": "東京都中央区明石町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "明石町",
+     "欧文正鴻学館跡"
+    ],
+    "confidence": 0.62
+   },
+   {
+    "i": 4,
+    "historicalAddress": "大日本帝国 東京府 東京市 日本橋区 亀島町 貫輪秋香塾",
+    "modernAddress": "東京都中央区日本橋茅場町2丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "日本橋茅場町二丁目",
+     "貫輪秋香塾跡"
+    ],
+    "confidence": 0.55
+   },
+   {
+    "i": 5,
+    "historicalAddress": "大日本帝国 東京府 東京市 麹町区 西日比谷町 東京府立第一中学校",
+    "modernAddress": "東京都千代田区霞が関1丁目1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "千代田区",
+     "霞が関一丁目",
+     "東京府立第一中学校跡"
+    ],
+    "confidence": 0.91
+   },
+   {
+    "i": 6,
+    "historicalAddress": "大日本帝国 東京府 東京市 京橋区 采女町33番地 北村家",
+    "modernAddress": "東京都中央区銀座5丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "中央区",
+     "銀座五丁目",
+     "北村家跡"
+    ],
+    "confidence": 0.83
+   },
+   {
+    "i": 7,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 向ヶ岡弥生町 第一高等学校",
+    "modernAddress": "東京都文京区弥生1丁目1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "弥生一丁目",
+     "第一高等学校跡"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "i": 8,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 向ヶ岡弥生町 第一高等学校朶寮",
+    "modernAddress": "東京都文京区弥生1丁目1-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "弥生一丁目",
+     "第一高等学校朶寮跡"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 9,
+    "historicalAddress": "大日本帝国 東京府 東京市",
+    "modernAddress": "東京都",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 10,
+    "historicalAddress": "大日本帝国 東京府 東京市 本郷区 本富士町 東京帝国大学文科大学",
+    "modernAddress": "東京都文京区本郷7丁目3-1",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "本郷七丁目",
+     "東京大学本郷キャンパス"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 11,
+    "historicalAddress": "大日本帝国 茨城県 多賀郡 助川町 偕楽園別荘",
+    "modernAddress": "茨城県日立市助川町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "茨城県",
+     "日立市",
+     "助川町",
+     "偕楽園別荘跡"
+    ],
+    "confidence": 0.73
+   },
+   {
+    "i": 12,
+    "historicalAddress": "大日本帝国 京都府 京都市",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市"
+    ],
+    "confidence": 0.45
+   },
+   {
+    "i": 13,
+    "historicalAddress": "大日本帝国 各地",
+    "modernAddress": "日本",
+    "modernPath": [
+     "アジア",
+     "日本"
+    ],
+    "confidence": 0.15
+   },
+   {
+    "i": 14,
+    "historicalAddress": "大日本帝国 朝鮮",
+    "modernAddress": "大韓民国",
+    "modernPath": [
+     "アジア",
+     "大韓民国"
+    ],
+    "confidence": 0.35
+   },
+   {
+    "i": 15,
+    "historicalAddress": "中華民国 満洲",
+    "modernAddress": "中国東北部",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "中国東北部"
+    ],
+    "confidence": 0.3
+   },
+   {
+    "i": 16,
+    "historicalAddress": "中華民国",
+    "modernAddress": "中国",
+    "modernPath": [
+     "アジア",
+     "中国"
+    ],
+    "confidence": 0.4
+   },
+   {
+    "i": 17,
+    "historicalAddress": "大日本帝国 神奈川県 足柄下郡 小田原町 十字町",
+    "modernAddress": "神奈川県小田原市南町1丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "小田原市",
+     "南町一丁目"
+    ],
+    "confidence": 0.68
+   },
+   {
+    "i": 18,
+    "historicalAddress": "大日本帝国 神奈川県 横浜市 山手町",
+    "modernAddress": "神奈川県横浜市中区山手町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "山手町"
+    ],
+    "confidence": 0.71
+   },
+   {
+    "i": 19,
+    "historicalAddress": "大日本帝国 神奈川県 横浜市 中区 元町 大正活映株式会社撮影所",
+    "modernAddress": "神奈川県横浜市中区元町1丁目77-4",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "横浜市中区",
+     "元町一丁目",
+     "大正活映撮影所跡"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 20,
+    "historicalAddress": "大日本帝国 京都府 京都市 上京区 法皇寺町 要法寺",
+    "modernAddress": "京都府京都市左京区法皇寺町448",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市左京区",
+     "法皇寺町",
+     "要法寺"
+    ],
+    "confidence": 0.91
+   },
+   {
+    "i": 21,
+    "historicalAddress": "大日本帝国 神奈川県 足柄下郡 箱根村 箱根山中",
+    "modernAddress": "神奈川県足柄下郡箱根町芦之湯",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "箱根町",
+     "芦之湯"
+    ],
+    "confidence": 0.51
+   },
+   {
+    "i": 22,
+    "historicalAddress": "大日本帝国 京都府 京都市 上京区 等持院中町",
+    "modernAddress": "京都府京都市北区等持院中町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市北区",
+     "等持院中町"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 23,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 大社村 越木 万象館",
+    "modernAddress": "兵庫県西宮市苦楽園四番町6",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "西宮市",
+     "苦楽園四番町",
+     "万象館跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 24,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 本山村 北畑字戸政249番地ノ1",
+    "modernAddress": "兵庫県神戸市東灘区本山北町3丁目9-11",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "本山北町三丁目"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 25,
+    "historicalAddress": "中華民国 上海",
+    "modernAddress": "中国 上海市",
+    "modernPath": [
+     "アジア",
+     "中国",
+     "上海市",
+     "上海市"
+    ],
+    "confidence": 0.65
+   },
+   {
+    "i": 26,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 本山村 栄田259番地ノ1 好文園二号",
+    "modernAddress": "兵庫県神戸市東灘区岡本7丁目5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "岡本七丁目",
+     "好文園二号跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 27,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 本山村 栄田 好文園四号",
+    "modernAddress": "兵庫県神戸市東灘区岡本7丁目",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "岡本七丁目",
+     "好文園四号跡"
+    ],
+    "confidence": 0.78
+   },
+   {
+    "i": 28,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 本山村 梅ノ谷1055番地 鎖瀾閣",
+    "modernAddress": "兵庫県神戸市東灘区岡本7丁目13-8",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "岡本七丁目",
+     "鎖瀾閣跡"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 29,
+    "historicalAddress": "大日本帝国 大阪府 中河内郡 孔舎衙村 根津商店寮",
+    "modernAddress": "大阪府東大阪市日下町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "大阪府",
+     "東大阪市",
+     "日下町",
+     "根津商店寮跡"
+    ],
+    "confidence": 0.48
+   },
+   {
+    "i": 30,
+    "historicalAddress": "大日本帝国 和歌山県 伊都郡 高野町 高野山",
+    "modernAddress": "和歌山県伊都郡高野町高野山",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "和歌山県",
+     "高野町",
+     "高野山"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "i": 31,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 大社村 森具字北蓮毛847番地 根津別荘別棟",
+    "modernAddress": "兵庫県西宮市相生町12-14",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "西宮市",
+     "相生町",
+     "根津別荘別棟跡"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 32,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 魚崎町 横屋字川井550番地",
+    "modernAddress": "兵庫県神戸市東灘区魚崎北町4丁目7-9",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "魚崎北町四丁目"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 33,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 魚崎町 横屋字川井431番地ノ3",
+    "modernAddress": "兵庫県神戸市東灘区魚崎北町4丁目6-13",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "魚崎北町四丁目"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 34,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 本山村 北畑字天王通547番地ノ2",
+    "modernAddress": "兵庫県神戸市東灘区本山北町5丁目11-6",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "本山北町五丁目"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 35,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 本山村 北畑字西ノ町448番地",
+    "modernAddress": "兵庫県神戸市東灘区本山北町5丁目10-24",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "本山北町五丁目"
+    ],
+    "confidence": 0.94
+   },
+   {
+    "i": 36,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 精道村 打出字下宮塚16番地",
+    "modernAddress": "兵庫県芦屋市宮川町4-12",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "芦屋市",
+     "宮川町"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 37,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 住吉村 反高林1876番地ノ203 倚松庵",
+    "modernAddress": "兵庫県神戸市東灘区住吉東町1丁目7-35",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "住吉東町一丁目",
+     "倚松庵"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 38,
+    "historicalAddress": "大日本帝国 兵庫県 武庫郡 魚崎町 魚崎728番地ノ37",
+    "modernAddress": "兵庫県神戸市東灘区魚崎中町4丁目9-16",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "兵庫県",
+     "神戸市東灘区",
+     "魚崎中町四丁目"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 39,
+    "historicalAddress": "大日本帝国 静岡県 熱海市 西山598番地 別荘",
+    "modernAddress": "静岡県熱海市西山町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "西山町",
+     "谷崎潤一郎旧別荘跡"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 40,
+    "historicalAddress": "大日本帝国 岡山県 津山市",
+    "modernAddress": "岡山県津山市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岡山県",
+     "津山市"
+    ],
+    "confidence": 0.72
+   },
+   {
+    "i": 41,
+    "historicalAddress": "大日本帝国 岡山県 真庭郡 勝山町",
+    "modernAddress": "岡山県真庭市勝山",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "岡山県",
+     "真庭市",
+     "勝山"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 42,
+    "historicalAddress": "日本 京都府 京都市 左京区 南禅寺下河原町 前の潺湲亭",
+    "modernAddress": "京都府京都市左京区南禅寺下河原町",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市左京区",
+     "南禅寺下河原町",
+     "前の潺湲亭跡"
+    ],
+    "confidence": 0.88
+   },
+   {
+    "i": 43,
+    "historicalAddress": "日本 京都府 京都市 上京区 京都御苑 京都大宮御所",
+    "modernAddress": "京都府京都市上京区京都御苑3",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市上京区",
+     "京都御苑",
+     "京都大宮御所"
+    ],
+    "confidence": 0.99
+   },
+   {
+    "i": 44,
+    "historicalAddress": "日本 京都府 京都市 左京区 下鴨泉川町 後の潺湲亭",
+    "modernAddress": "京都府京都市左京区下鴨泉川町5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市左京区",
+     "下鴨泉川町",
+     "石村亭"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 45,
+    "historicalAddress": "日本 静岡県 熱海市 仲田805番地 前の雪後庵",
+    "modernAddress": "静岡県熱海市水口町3-9",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "水口町",
+     "前の雪後庵跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 46,
+    "historicalAddress": "日本 静岡県 熱海市 仲田805番地",
+    "modernAddress": "静岡県熱海市水口町3-9",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "水口町",
+     "前の雪後庵跡"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 47,
+    "historicalAddress": "日本 京都府 京都市 左京区 下鴨泉川町 後の潺湲亭",
+    "modernAddress": "京都府京都市左京区下鴨泉川町5",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市左京区",
+     "下鴨泉川町",
+     "石村亭"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "i": 48,
+    "historicalAddress": "日本 静岡県 熱海市 伊豆山字鳴沢1135番地 後の雪後庵",
+    "modernAddress": "静岡県熱海市伊豆山1135",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "伊豆山",
+     "後の雪後庵跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 49,
+    "historicalAddress": "日本 静岡県 熱海市 伊豆山字鳴沢1135番地",
+    "modernAddress": "静岡県熱海市伊豆山1135",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "伊豆山",
+     "後の雪後庵跡"
+    ],
+    "confidence": 0.96
+   },
+   {
+    "i": 50,
+    "historicalAddress": "",
+    "modernAddress": "",
+    "modernPath": [],
+    "confidence": 0.0
+   },
+   {
+    "i": 51,
+    "historicalAddress": "日本 静岡県 熱海市 西山町614番地 吉川英治別邸",
+    "modernAddress": "静岡県熱海市西山町614",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "静岡県",
+     "熱海市",
+     "西山町",
+     "吉川英治別邸跡"
+    ],
+    "confidence": 0.87
+   },
+   {
+    "i": 52,
+    "historicalAddress": "日本 東京都 文京区 関口台町 目白アパート",
+    "modernAddress": "東京都文京区関口",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "関口",
+     "目白アパート跡"
+    ],
+    "confidence": 0.7
+   },
+   {
+    "i": 53,
+    "historicalAddress": "日本 神奈川県 足柄下郡 湯河原町 吉浜字蓬ヶ平1895番地ノ104 湘碧山房",
+    "modernAddress": "神奈川県足柄下郡湯河原町吉浜1895-104",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "神奈川県",
+     "湯河原町",
+     "吉浜",
+     "湘碧山房跡"
+    ],
+    "confidence": 0.97
+   },
+   {
+    "i": 54,
+    "historicalAddress": "日本 東京都 文京区 湯島一丁目 東京医科歯科大学医学部附属病院",
+    "modernAddress": "東京都文京区湯島1丁目5-45",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "東京都",
+     "文京区",
+     "湯島一丁目",
+     "東京科学大学病院"
+    ],
+    "confidence": 0.98
+   },
+   {
+    "i": 55,
+    "historicalAddress": "日本 京都府 京都市",
+    "modernAddress": "京都府京都市",
+    "modernPath": [
+     "アジア",
+     "日本",
+     "京都府",
+     "京都市"
+    ],
+    "confidence": 0.45
+   }
+  ]
+ }
+}

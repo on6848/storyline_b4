@@ -109,6 +109,38 @@
     .previewBar select { border: 1px solid #bdcbd2; background: white; border-radius: 4px; padding: 5px 7px; }
     .previewBar button { margin-left: auto; border: 1px solid #bdcbd2; background: white; border-radius: 4px; padding: 5px 9px; white-space: nowrap; }
     iframe { flex: 1; width: 100%; min-height: 610px; border: 0; background: white; }
+    #autoDialog { width: min(460px, calc(100vw - 32px)); border: 0; border-radius: 8px; padding: 20px; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+    #autoDialog::backdrop { background: rgba(23,34,45,.45); }
+    #autoDialog h2 { font-size: 18px; margin: 0 0 14px; }
+    #autoSteps { list-style: none; padding: 0; margin: 4px 0 16px; }
+    #autoSteps li { padding: 7px 0 7px 28px; position: relative; font-size: 14px; color: #8a979f; }
+    #autoSteps li::before { content: "○"; position: absolute; left: 4px; }
+    #autoSteps li.active { color: #17222d; font-weight: 700; } #autoSteps li.active::before { content: "◌"; color: #1c987a; }
+    #autoSteps li.done { color: #17222d; } #autoSteps li.done::before { content: "✓"; color: #1c987a; }
+    #autoSteps li.warn::before { content: "!"; color: #b07a12; }
+    #autoSteps li.error { color: #a3262c; } #autoSteps li.error::before { content: "×"; color: #a3262c; }
+    #autoSteps small { display: block; font-weight: 400; color: #5e7380; margin-top: 2px; }
+    .checkField { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 12px; font-size: 14px; color: #485b66; }
+    .checkField input { margin-top: 3px; }
+    .checkField small { display: block; color: #6c7d87; }
+    #autoSources { min-height: 56px; }
+    .autoProgress { display: flex; align-items: center; gap: 10px; margin: 2px 0 6px; }
+    .autoProgress[hidden] { display: none; }
+    .autoProgressTrack { flex: 1; height: 8px; border-radius: 4px; background: #e3ebee; overflow: hidden; }
+    .autoProgressFill { height: 100%; width: 0; border-radius: 4px; background: #1c987a; transition: width .6s ease, background-color .3s; }
+    .autoProgress.warn .autoProgressFill { background: #c9921d; }
+    .autoProgress.error .autoProgressFill { background: #b4383e; }
+    .autoProgress output { min-width: 3.2em; text-align: right; font-size: 14px; font-weight: 700; color: #126e62; font-variant-numeric: tabular-nums; }
+    #autoDone { margin: 0 0 12px; padding: 8px 10px; border-radius: 4px; background: #dff3eb; color: #126e62; font-size: 14px; font-weight: 700; }
+    #autoDone[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { .autoProgressFill { transition: none; } }
+    #autoHandoff { border-top: 1px solid #e1e7eb; margin: 0 0 14px; padding-top: 12px; }
+    #autoHandoff[hidden] { display: none; }
+    #autoHandoff textarea { width: 100%; min-height: 120px; margin: 8px 0; border: 1px solid #cbd6dc; border-radius: 4px; padding: 7px; font: 12px/1.4 ui-monospace, monospace; resize: vertical; }
+    #autoHandoff code { font-size: 12px; background: #eef3f4; padding: 1px 4px; border-radius: 3px; }
+    .dialogActions { display: flex; justify-content: flex-end; gap: 8px; }
+    .dialogActions button { border: 1px solid #b8c8d0; background: white; border-radius: 4px; padding: 7px 12px; }
+    .dialogActions button.primaryAction { background: #1c987a; border-color: #1c987a; color: white; font-weight: 700; }
     @media (max-width: 1000px) { main { display: block; } .editor { border-right: 0; } .editorBody { height: 510px; min-height: 0; } .preview { border-top: 1px solid #d8e0e5; height: 650px; } }
     @media (max-width: 1000px) { main:has(.chronologyMode) { display: block; } }
     @media (max-width: 700px) { .editor.chronologyMode .editorBody { display: block; height: auto; } .editor.chronologyMode .records { max-height: 190px; border-right: 0; border-bottom: 1px solid #d8e0e5; } .editor.chronologyMode .details { max-height: none; overflow: visible; } }
@@ -120,6 +152,7 @@
     <strong>Storyline データ編集</strong>
     <span class="spacer"></span>
     <span id="status" role="status"></span>
+    <button id="autoOpen" title="Wikipediaの記事から人物のセッションを自動生成">AIで年譜からセッション生成</button>
     <button id="reload" title="保存済みデータを再読込">再読込</button>
     <button id="save" class="primary">保存して図に反映</button>
   </header>
@@ -132,15 +165,45 @@
       </div>
     </section>
     <section class="preview" aria-label="図のプレビュー">
-      <div class="previewBar"><span>プレビュー</span><select id="granularity" aria-label="粒度"><option value="country">国</option><option value="region" selected>地方</option><option value="prefecture">都道府県</option><option value="city">市区町村</option><option value="facility">施設</option></select><button id="showPreview" title="図を表示・更新">図を表示</button><button id="openPreview" title="図を別タブで開く" style="margin-left:0">別タブで開く</button></div>
+      <div class="previewBar"><span>プレビュー</span><select id="granularity" aria-label="粒度"><option value="continent">大州</option><option value="country">国</option><option value="region" selected>地方・州</option><option value="prefecture">都道府県・主要都市</option><option value="city">市区町村</option><option value="district">町丁・地区</option><option value="facility">施設・拠点</option><option value="subfacility">詳細部局</option></select><button id="showPreview" title="図を表示・更新">図を表示</button><button id="openPreview" title="図を別タブで開く" style="margin-left:0">別タブで開く</button><button id="openDrilldown" title="粒度を場所ごとに詳細化・集約できる図を別タブで開く" style="margin-left:0">ドリルダウン</button></div>
       <iframe id="preview" title="Storyline プレビュー" src="about:blank"></iframe>
     </section>
   </main>
+  <dialog id="autoDialog" aria-labelledby="autoTitle">
+    <form method="dialog" id="autoForm">
+      <h2 id="autoTitle">Wikipediaからセッションを自動生成</h2>
+      <p class="hint" id="autoMode"></p>
+      <label class="field">人物名またはWikipediaのURL<input id="autoQuery" value="尾崎紅葉" placeholder="尾崎紅葉 / https://ja.wikipedia.org/wiki/..." required></label>
+      <label class="checkField"><input type="checkbox" id="autoDeep" checked><span><b>高精度モード</b><small>記事全体・旧居などの関連記事・追加資料から、日付と地名を原文のまま抽出し、旧暦を新暦に変換、当時の地名・現在の住所・座標を比定します（AIを2回呼ぶため数分かかります）。</small></span></label>
+      <label class="field" id="autoSourcesField">追加資料のURL（任意・1行に1件。年譜・記念館のページなど）<textarea id="autoSources" placeholder="https://..."></textarea></label>
+      <div class="autoProgress" id="autoProgress" hidden>
+        <div class="autoProgressTrack" role="progressbar" aria-label="生成の進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="autoProgressBar"><div class="autoProgressFill" id="autoProgressFill"></div></div>
+        <output id="autoPercent" aria-hidden="true">0%</output>
+      </div>
+      <ol id="autoSteps">
+        <li data-step="fetch">Wikipedia記事を取得<small></small></li>
+        <li data-step="extract">AIで期間・日付・場所・作品を抽出<small></small></li>
+        <li data-step="resolve">当時の地名・現在の住所・座標を比定<small></small></li>
+        <li data-step="tree">場所ツリー・セッション・作品を構築<small></small></li>
+        <li data-step="storyline">図を更新<small></small></li>
+      </ol>
+      <p id="autoDone" role="status" hidden></p>
+      <div id="autoHandoff" hidden>
+        <p class="hint" id="autoHandoffReason"></p>
+        <p class="hint">Claude Code に引き継げます。プロンプトをコピーして Claude Code に貼り付け、出力されたJSONを下に貼り付けて読み込んでください。（シェルからは <code>python3 scripts/auto_sessions_cli.py 人物名</code> でも生成できます）</p>
+        <div class="dialogActions"><button type="button" id="autoCopy">Claude Code用プロンプトをコピー</button></div>
+        <textarea id="autoJson" aria-label="Claude Codeが生成したJSON" placeholder='{"entity": {...}, "sessions": [...], "events": [...]}'></textarea>
+        <div class="dialogActions"><button type="button" id="autoImport" class="primaryAction">JSONを読み込んで反映</button></div>
+      </div>
+      <p class="hint">結果はすぐに保存され、全粒度の図に反映されます。</p>
+      <div class="dialogActions"><button value="cancel" formnovalidate id="autoClose">閉じる</button><button id="autoRun" class="primaryAction" value="run">生成する</button></div>
+    </form>
+  </dialog>
   <script src="scripts/dates.js"></script>
   <script src="scripts/chronology.js"></script>
   <script>
     const tabNames = { characters: '人物', chronology: '年譜', locations: '場所ツリー', sessions: 'セッション', events: '作品' };
-    const state = { data: null, tab: 'characters', selected: null, dirty: false, sessionView: 'all', personId: null, chronologyRows: null, articleUrl: '', articleImport: null };
+    const state = { autoPersonId: null, data: null, tab: 'characters', selected: null, dirty: false, sessionView: 'all', personId: null, chronologyRows: null, articleUrl: '', articleImport: null };
     const $ = id => document.getElementById(id);
     const option = (value, label, selected) => `<option value="${value}"${selected ? ' selected' : ''}>${escapeHtml(label)}</option>`;
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -205,7 +268,7 @@
       rows.forEach(row => {
         const id = state.tab === 'events' ? row.index : row.id;
         const title = state.tab === 'locations' ? locationName(row.id) : state.tab === 'sessions' ? state.sessionView === 'person' ? locationName(row.location) : `${locationName(row.location)} · ${row.members.map(personName).join('、')}` : state.tab === 'events' ? row.title : row.name;
-        const sub = state.tab === 'sessions' ? `${yearOf(row,'start')}–${yearOf(row,'end')}${state.sessionView === 'person' && row.members.length > 1 ? ' · ' + row.members.filter(id => id !== state.personId).map(personName).join('、') : ''}` : state.tab === 'events' ? `${row.year} · ${personName(row.character)}` : state.tab === 'characters' || state.tab === 'chronology' ? `${row.birthYear}–${row.deathYear}` : '';
+        const sub = state.tab === 'locations' ? state.data.locations.find(x => x.id === row.id)?.historicalName || '' : state.tab === 'sessions' ? `${yearOf(row,'start')}–${yearOf(row,'end')}${state.sessionView === 'person' && row.members.length > 1 ? ' · ' + row.members.filter(id => id !== state.personId).map(personName).join('、') : ''}` : state.tab === 'events' ? `${row.year} · ${personName(row.character)}` : state.tab === 'characters' || state.tab === 'chronology' ? `${row.birthYear}–${row.deathYear}` : '';
         const button = document.createElement('button');
         button.className = 'record' + (state.selected === id ? ' active' : '');
         button.style.paddingLeft = state.tab === 'locations' ? `${11 + Math.min(row.depth, 4) * 13}px` : '';
@@ -453,14 +516,17 @@
         const autoColor = defaultCharacterColor(state.data.characters.findIndex(c => c.id === item.id), state.data.characters.length);
         html += field('名前','name',item.name) + '<div class="two">' + dateField('生年月日','birthYear',item.birthYear) + dateField('没年月日','deathYear',item.deathYear) + '</div>';
         html += `<label class="field">線の色<span class="colorRow"><input type="color" data-field="color" value="${item.color || autoColor}">${item.color ? '<button type="button" id="resetColor" class="relatedLink">自動に戻す</button>' : ''}</span></label>`;
+        html += field('Wikipedia URL','wikipediaUrl',item.wikipediaUrl || '','url','placeholder="https://ja.wikipedia.org/wiki/..."');
         html += '<button class="relatedLink" id="showPersonSessions">この人のセッション</button><button class="relatedLink" id="showPersonChronology">この人の年譜</button>';
+        html += '<p><button class="relatedLink" id="resyncPerson">Wikipediaから年譜を再評価・更新</button></p>';
       } else if (state.tab === 'locations') {
         const found = findNode(item.id);
         const excluded = new Set(descendants(found.node));
         const parents = [['root','所在地'], ...treeRows().filter(x => !excluded.has(x.id)).map(x => [x.id, `${'　'.repeat(x.depth)}${locationName(x.id)}`])];
         html += field('場所名','name',item.name) + selectField('親の場所','parent',parents,found.parent?.id ?? 'root');
-        if (['日本','海外'].includes(item.name)) html = html.replace('data-field="parent"','data-field="parent" disabled');
-        html += '<p class="hint">国内は国→地方→都道府県→市区町村→施設の順に配置します。海外の国は「海外」の子として追加できます。</p>';
+        if (item.formattedLink) html += `<p class="hint">旧地名: ${escapeHtml(item.formattedLink)}</p>`;
+        if (found.parent?.id === 'root') html = html.replace('data-field="parent"','data-field="parent" disabled');  // continents stay at the top
+        html += '<p class="hint">大州→国→都道府県・州→市区町村→町丁・地区→施設→部局（任意）の順に配置します。地方（関東地方など）は置かず、地方の図は都道府県から自動で作ります。最上位には大州（アジア・ヨーロッパ・北アメリカ・南アメリカ・アフリカ・オセアニア）だけを置けます。</p>';
       } else if (state.tab === 'sessions') {
         html += selectField('場所','location',treeRows().map(x => [x.id,`${'　'.repeat(x.depth)}${locationName(x.id)}`]),item.location);
         html += '<div class="two">' + dateField('開始日','startYear',yearOf(item,'start')) + dateField('終了日','endYear',yearOf(item,'end')) + '</div>';
@@ -470,12 +536,14 @@
       } else {
         html += selectField('人物','character',state.data.characters.map(x => [x.id,x.name]),item.character);
         html += dateField('発表日','year',item.year) + field('作品名','title',item.title);
+        if (item.description) html += `<p class="hint">${escapeHtml(item.description)}</p>`;
       }
       html += '<button class="danger" id="deleteItem">削除</button>';
       $('details').innerHTML = html;
       $('details').querySelectorAll('[data-field]').forEach(input => {
         input.onchange = () => {
           const key = input.dataset.field;
+          if (input.value === '' && key === 'wikipediaUrl') { delete item.wikipediaUrl; markDirty(); return; }
           if (input.value === '') { status('空欄の項目があります',true); return; }
           if (key === 'parent') {
             const found = findNode(item.id);
@@ -506,6 +574,8 @@
       if (related) related.onclick = () => {
         state.personId = item.id; state.sessionView = 'person'; state.tab = 'sessions'; selectFirstPersonSession(); render();
       };
+      const resync = $('resyncPerson');
+      if (resync) resync.onclick = () => openAutoDialog(item.id, item.wikipediaUrl || item.name);
       const chronologyLink = $('showPersonChronology');
       if (chronologyLink) chronologyLink.onclick = () => {
         state.tab = 'chronology'; state.selected = item.id; state.chronologyRows = null; render();
@@ -557,25 +627,168 @@
     }
     async function load() {
       if (state.dirty && !confirm('未保存の変更を破棄して再読込しますか？')) return;
-      try { const response = await fetch('/api/data'); if (!response.ok) throw new Error('編集サーバーに接続できません'); state.data = await response.json(); state.selected = null; state.chronologyRows = null; state.dirty = false; status('保存済み'); render(); }
+      try { const response = await fetch('/api/data'); if (!response.ok) throw new Error('編集サーバーに接続できません'); state.data = await response.json(); state.version = response.headers.get('X-Data-Version'); state.selected = null; state.chronologyRows = null; state.dirty = false; status('保存済み'); render(); }
       catch (error) { status(error.message,true); }
     }
     async function save() {
       try {
         prepareTimeIndices();
         status('保存中...'); $('save').disabled = true;
-        const response = await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state.data)});
+        // The version we loaded: the server refuses (409) if someone else saved since, instead of overwriting their work.
+        const response = await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json','X-Data-Version':state.version || ''},body:JSON.stringify(state.data)});
         const result = await response.json();
         if (!response.ok) throw new Error((result.errors || [result.error]).join(' / '));
+        state.version = response.headers.get('X-Data-Version');
         state.dirty = false; status('図を更新しました'); refreshPreview();
-      } catch(error) { status(error.message,true); } finally { $('save').disabled = false; }
+        return true;
+      } catch(error) { status(error.message,true); return false; } finally { $('save').disabled = false; }
+    }
+    function autoTarget() {
+      if (state.autoPersonId !== null) return state.data.characters.find(p => p.id === state.autoPersonId) || null;
+      const query = $('autoQuery').value.trim(), norm = s => String(s || '').replace(/\s/g, '');
+      const sameUrl = (a, b) => { try { return !!a && !!b && decodeURI(a).replace(/\/$/, '') === decodeURI(b).replace(/\/$/, ''); } catch { return false; } };
+      return state.data.characters.find(p => sameUrl(p.wikipediaUrl, query)) || state.data.characters.find(p => norm(p.name) === norm(query.split('/')[0])) || null;
+    }
+    function updateAutoMode() {
+      const person = autoTarget();
+      $('autoTitle').textContent = person ? `Wikipediaから年譜を再評価・更新（${person.name}）` : 'Wikipediaからセッションを自動生成';
+      $('autoMode').textContent = person
+        ? `既存の人物「${person.name}」（ID ${person.id}）を再評価・更新します。IDと名前・生没年・色は保持し、セッションと作品を最新の抽出結果で置き換え、使われなくなった場所を削除します。`
+        : '新しい人物として追加します。';
+      $('autoRun').textContent = person ? '再評価・更新' : '生成する';
+    }
+    function openAutoDialog(personId = null, query = null) {
+      state.autoPersonId = personId;
+      if (query) $('autoQuery').value = query;
+      resetAutoProgress();
+      $('autoHandoff').hidden = true;
+      updateAutoMode();
+      $('autoDialog').showModal();
+    }
+    const AUTO_PROGRESS = { fetch: { active: 2, done: 15 }, extract: { active: 15, done: 60 }, resolve: { active: 60, done: 82 }, tree: { active: 84, done: 92 }, storyline: { active: 93, done: 100 } };
+    let autoTimer = null;
+    function setAutoProgress(percent, tone = '') {
+      const value = Math.round(percent);
+      $('autoProgress').hidden = false;
+      $('autoProgress').className = `autoProgress ${tone}`;
+      $('autoProgressFill').style.width = `${value}%`;
+      $('autoProgressBar').setAttribute('aria-valuenow', value);
+      $('autoPercent').textContent = `${value}%`;
+    }
+    function stopAutoTimer() { clearInterval(autoTimer); autoTimer = null; }
+    function autoMark(step, cls, detail = '') {
+      const li = $('autoSteps').querySelector(`[data-step="${step}"]`);
+      li.className = cls; li.querySelector('small').textContent = detail;
+      if (step === 'extract' || step === 'resolve') stopAutoTimer();
+      if (!cls) return;
+      if (cls === 'error' || cls === 'warn') { setAutoProgress(parseFloat($('autoPercent').textContent) || 0, cls); return; }
+      setAutoProgress(AUTO_PROGRESS[step][cls]);
+      if ((step === 'extract' || step === 'resolve') && cls === 'active') {
+        // Each LLM call is one opaque 1-3 minute request: show elapsed time and creep toward the step's end (never reaching it).
+        const started = Date.now();
+        autoTimer = setInterval(() => {
+          const seconds = Math.round((Date.now() - started) / 1000);
+          li.querySelector('small').textContent = `抽出中... (${seconds}秒経過)`;
+          const {active, done} = AUTO_PROGRESS[step];
+          setAutoProgress(active + (done - active - 3) * (1 - Math.exp(-seconds / 60)));
+        }, 1000);
+        li.dataset.started = started;
+      }
+      if ((step === 'extract' || step === 'resolve') && cls === 'done' && li.dataset.started) {
+        li.querySelector('small').textContent = `${detail}（${Math.round((Date.now() - li.dataset.started) / 1000)}秒）`;
+        delete li.dataset.started;
+      }
+    }
+    function resetAutoProgress() {
+      ['fetch','extract','resolve','tree','storyline'].forEach(step => autoMark(step, ''));
+      $('autoSteps').querySelector('[data-step="resolve"]').hidden = $('autoSourcesField').hidden = !$('autoDeep').checked;
+      setAutoProgress(0);
+      $('autoProgress').hidden = true; $('autoDone').hidden = true;
+    }
+    async function autoGenerate() {
+      resetAutoProgress();
+      $('autoHandoff').hidden = true; state.autoHandoff = null;
+      $('autoRun').disabled = $('autoQuery').disabled = $('autoDeep').disabled = true;
+      let active = 'fetch';
+      try {
+        const response = await fetch('/api/autogen',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('autoQuery').value,personId:autoTarget()?.id ?? null,deep:$('autoDeep').checked,sources:$('autoSources').value.split('\n').map(s => s.trim()).filter(Boolean),data:state.data})});
+        if (!response.ok) { const result = await response.json(); throw new Error((result.errors || [result.error]).join(' / ')); }
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buffer = '', result = null;
+        for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+          const lines = (buffer + chunk.value).split('\n'); buffer = lines.pop();
+          for (const line of lines.filter(Boolean)) {
+            const event = JSON.parse(line);
+            if (event.error) throw new Error(event.error);
+            if (event.handoff) {
+              // No LLM worked (quota, CLI missing, ...): offer the prompt for Claude Code and a JSON import.
+              state.autoHandoff = event.handoff;
+              autoMark('extract', 'warn', 'Claude Code への引き継ぎが必要です');
+              $('autoHandoffReason').textContent = `自動実行できませんでした: ${event.handoff.reason}`;
+              $('autoHandoff').hidden = false;
+              return;
+            }
+            if (event.result) result = event.result;
+            else { active = event.step; autoMark(event.step, event.status, event.detail); }
+          }
+        }
+        if (!result) throw new Error('生成が途中で終了しました');
+        active = 'storyline';
+        await finishAutoGenerate(result);
+      } catch(error) { autoMark(active, 'error', error.message); status(error.message, true); }
+      finally { $('autoRun').disabled = $('autoQuery').disabled = $('autoDeep').disabled = false; }
+    }
+    async function finishAutoGenerate(result) {
+      autoMark('storyline', 'active');
+      const updated = state.data.characters.some(p => p.id === result.personId);
+      state.data = result.data;
+      state.selected = null; state.personId = result.personId; state.chronologyRows = null; state.articleImport = null;
+      if (updated) { state.tab = 'sessions'; state.sessionView = 'person'; selectFirstPersonSession(); } else state.tab = 'locations';
+      render();
+      if (!await save()) throw new Error($('status').textContent);
+      autoMark('storyline', 'done', 'プレビューを更新しました');
+      const person = state.data.characters.find(p => p.id === result.personId);
+      $('autoDone').textContent = `✓ 完了しました${person ? `：${person.name}` : ''}。図を更新しました。`;
+      $('autoDone').hidden = false;
+      setTimeout(() => { if (!$('autoDone').hidden) $('autoDialog').close(); }, 1600);
+    }
+    async function copyHandoffPrompt() {
+      try { await navigator.clipboard.writeText(state.autoHandoff.prompt); status('プロンプトをコピーしました'); }
+      catch(error) { status(`コピーできませんでした: ${error.message}`, true); }
+    }
+    async function importHandoffJson() {
+      const handoff = state.autoHandoff;
+      if (!$('autoJson').value.trim()) { status('JSONを貼り付けてください', true); return; }
+      $('autoImport').disabled = true;
+      let active = 'tree';
+      try {
+        autoMark('tree', 'active');
+        const response = await fetch('/api/autogen/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:handoff.name,url:handoff.url,personId:handoff.personId ?? null,json:$('autoJson').value,data:state.data})});
+        const result = await response.json();
+        if (!response.ok) throw new Error((result.errors || [result.error]).join(' / '));
+        autoMark('extract', 'done', 'Claude Code（手動）');
+        autoMark('tree', 'done', result.detail);
+        active = 'storyline';
+        await finishAutoGenerate(result);
+        $('autoHandoff').hidden = true;
+      } catch(error) { autoMark(active, 'error', error.message); status(error.message, true); }
+      finally { $('autoImport').disabled = false; }
     }
     function previewUrl() { return `storyline_${$('granularity').value}.html`; }
     function refreshPreview() { $('preview').src = `${previewUrl()}?t=${Date.now()}`; }
+    $('autoOpen').onclick = () => openAutoDialog();
+    $('autoQuery').oninput = updateAutoMode;
+    $('autoDeep').onchange = resetAutoProgress;
+    $('autoDialog').addEventListener('close', stopAutoTimer);
+    $('autoCopy').onclick = copyHandoffPrompt;
+    $('autoImport').onclick = importHandoffJson;
+    $('autoForm').onsubmit = event => { if (event.submitter?.value === 'run') { event.preventDefault(); autoGenerate(); } };
     $('add').onclick = addItem; $('reload').onclick = load; $('save').onclick = save;
     $('granularity').onchange = () => { if ($('preview').src !== 'about:blank') refreshPreview(); };
     $('showPreview').onclick = refreshPreview;
     $('openPreview').onclick = () => window.open(previewUrl(), '_blank', 'noopener');
+    // Opens at the granularity picked for the preview.
+    $('openDrilldown').onclick = () => window.open(`storyline_drilldown.html#level=${$('granularity').value}`, '_blank', 'noopener');
     window.addEventListener('beforeunload', event => { if (state.dirty) { event.preventDefault(); event.returnValue = ''; } });
     load();
   </script>
