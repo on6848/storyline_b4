@@ -102,6 +102,7 @@
     .cmpt th, .cmpt td { white-space: normal; vertical-align: top; padding: 6px 28px 6px 10px; cursor: default; position: static; }
     .cmpt td { width: 270px; } .cmpt tbody th { color: var(--sub); font-weight: 700; white-space: nowrap; } .cmpt thead th { color: var(--navy); font-size: 16px; }
     .cmpt tbody th { border-bottom: 0; } .cmpt tbody tr { cursor: default; } .cmpt tbody tr:hover { background: none; }
+    @media (max-width: 700px) { .cmp4 { font-size: 11.5px !important; width: 100% !important; min-width: 0 !important; table-layout: fixed; } .cmp4 th, .cmp4 td { padding: 3px 2px !important; white-space: normal !important; overflow-wrap: anywhere; } .cmp4 th:first-child { width: 22%; } .toc a { font-size: 12px; padding-left: 5px; padding-right: 5px; } }
   </style>
 </head>
 <body>
@@ -122,7 +123,7 @@
     <div class="tiles" id="tiles"></div>
     <p id="msg"></p>
   </header>
-  <nav class="toc" aria-label="ページ内の移動"><a href="#s-explain">手法の図説</a><a href="#s-trend">傾向</a><a href="#s-scatter">散布図</a><a href="#s-list">データの一覧</a><a href="#s-cmp">図の比較</a></nav>
+  <nav class="toc" aria-label="ページ内の移動"><a href="#s-explain">手法の図説</a><a href="#s-trend">傾向</a><a href="#s-sv">既存手法</a><a href="#s-scatter">散布図</a><a href="#s-list">データの一覧</a><a href="#s-cmp">図の比較</a></nav>
 
   <section class="band" id="s-explain">
     <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2"><rect x="3" y="4" width="18" height="6"/><rect x="3" y="14" width="18" height="6" stroke-dasharray="3 2"/></svg>手法の図説：地名の区間を何について共通にするか</h2>
@@ -153,6 +154,24 @@
       <li><b>交差数を最小に保ったまま、戻ってきた人を前の y 座標の近くに置ける。</b>区間固定に、戻った人の y 座標のずれを減らす項を足した（その項の重みが 1000 の場合。3 粒度の合計、73 データの中央値）。再訪時の y 座標のずれの合計は 1080px から 180px に減り、前と違う y 座標に戻る回数は 33 回から 8 回に減る（戻りは 63 回）。交差数は 73 データ全部で変わらない。その代わり、wiggle が 20px から 180px に増える。縦幅は 30 データで同じ、32 データで増え、11 データで減る。</li>
       <li><b>条件として必ず守らせると、交差数が増える。</b>「同じ並び順（必ず守る）」は、交差数が 183 から 186、wiggle が 60px になる。「同じ y 座標（必ず守る）」は、交差数が 186.5、wiggle が 480px になり、縦幅は 72 データ中 47 データで増え、1 データは解がない。下の「図の比較」で「戻ってきた人の条件」を選ぶと、4 つの図を見比べられる。</li>
         </ul>
+    <h3 id="s-sv" style="font-size:18px;margin-top:4px">y 座標を固定する既存手法（Arendt と Pirrung 2017）との比較</h3>
+    <div class="scroll"><table class="cmp4" style="border-collapse:collapse;font-size:15px;margin:6px 0 8px">
+      <caption class="note" style="caption-side:bottom;text-align:left;margin-top:6px">表2　4 つの手法の比較（3 粒度の合計、73 データの中央値）。Arendt と Pirrung（2017）は、著者が公開しているコード（pnnl/sven、公開デモと同じ 2017 年 10 月の版）をそのまま動かした。縦幅は、線の間隔と地名の間の隙間をこのページの値に合わせて測った。</caption>
+      <thead><tr><th style="text-align:left;padding:4px 6px;border-bottom:2px solid #1F4E79"></th><th style="padding:4px 6px;border-bottom:2px solid #1F4E79">StoryFlow</th><th style="padding:4px 6px;border-bottom:2px solid #1F4E79">Arendt と<br>Pirrung<br>（2017）</th><th style="padding:4px 6px;border-bottom:2px solid #1F4E79">提案手法<br>（区間固定）</th><th style="padding:4px 6px;border-bottom:2px solid #1F4E79">粒度ごと<br>の区間</th></tr></thead>
+      <tbody>
+        <tr><th style="text-align:left;padding:4px 6px">地名の y 座標</th><td style="padding:4px 6px;text-align:center">時刻で変わる</td><td style="padding:4px 6px;text-align:center">時刻で固定<br>粒度ごとに別</td><td style="padding:4px 6px;text-align:center">時刻と粒度で固定</td><td style="padding:4px 6px;text-align:center">時刻で固定<br>順番は粒度で共通</td></tr>
+        <tr><th style="text-align:left;padding:4px 6px">地名の階層</th><td style="padding:4px 6px;text-align:center">使う</td><td style="padding:4px 6px;text-align:center">使わない</td><td style="padding:4px 6px;text-align:center">使う</td><td style="padding:4px 6px;text-align:center">使う</td></tr>
+        <tr><th style="text-align:left;padding:4px 6px">交差数</th><td style="padding:4px 6px;text-align:right">208</td><td style="padding:4px 6px;text-align:right">226</td><td style="padding:4px 6px;text-align:right"><b>183</b></td><td style="padding:4px 6px;text-align:right"><b>183</b></td></tr>
+        <tr><th style="text-align:left;padding:4px 6px">wiggle</th><td style="padding:4px 6px;text-align:right">1180px</td><td style="padding:4px 6px;text-align:right">100px</td><td style="padding:4px 6px;text-align:right"><b>20px</b></td><td style="padding:4px 6px;text-align:right"><b>20px</b></td></tr>
+        <tr><th style="text-align:left;padding:4px 6px">縦幅</th><td style="padding:4px 6px;text-align:right">2180px</td><td style="padding:4px 6px;text-align:right">2050px</td><td style="padding:4px 6px;text-align:right">1940px</td><td style="padding:4px 6px;text-align:right"><b>1794px</b></td></tr>
+        <tr><th style="text-align:left;padding:4px 6px">再訪時の y 座標のずれ</th><td style="padding:4px 6px;text-align:right">5576px</td><td style="padding:4px 6px;text-align:right">1060px</td><td style="padding:4px 6px;text-align:right"><b>480px</b></td><td style="padding:4px 6px;text-align:right">1040px</td></tr>
+      </tbody></table></div>
+    <ul class="note" style="font-size:15px;color:var(--ink);margin-bottom:16px">
+      <li><b>提案手法（区間固定）は、交差数・wiggle・縦幅・再訪時の y 座標のずれの 4 つとも、Arendt と Pirrung（2017）より中央値が小さい。</b>データごとに比べると、交差数は 73 データ中 55 データで提案手法が少なく、16 データで Arendt と Pirrung が少ない。wiggle は 66 データ、縦幅は 59 データ、再訪時の y 座標のずれは 72 データで、提案手法が小さい。</li>
+      <li><b>Arendt と Pirrung（2017）は、同じ地方の市区町村が離れて並ぶ。</b>市区町村の図で、同じ地方の地名がひとまとまりに並ぶのは、73 データ中 4 データである。地名の階層を使わず、人の移動だけから地名の順番を決めるためである。提案手法は、全データでひとまとまりに並ぶ。</li>
+      <li><b>Arendt と Pirrung（2017）は、粒度ごとに別々に配置する。</b>粒度を切り替えたときに同じ地名が同じ y 座標に残ることは、保証されない。</li>
+      <li><b>Arendt と Pirrung（2017）のほうが交差数が少ない 16 データがある。</b>地名を地方ごとにまとめる制約がない分、線の交差を減らせる並びを選べるためである。</li>
+    </ul>
     <h3 style="font-size:18px;margin-top:4px">再訪時の y 座標のずれにかける重みの比較</h3>
     <img src="figures/revisit_weights.png?v=20261219-w9" alt="再訪時の y 座標のずれにかける重み（0、1、3、10、20、30、100、300、1000）ごとの 4 つの棒グラフ。再訪時の y 座標のずれの中央値は 1080、700、520、480、472、460、460、400、180px。全部の線の上下移動の増加の中央値は 0、80、380、540、540、540、540、680、600px。wiggle が増えたデータの数は 0、0、0、0、0、0、2、19、70。縦幅が増えたデータの数は 0、0、0、0、1、4、19、37、32。" style="max-width:100%;width:820px;height:auto;display:block">
     <p class="note" style="margin:0 0 10px">図2　再訪時の y 座標のずれにかける重みを変えたときの結果（区間固定、交差数は最小に固定、73 データ）。重み 0 は条件なしである。他の量の重みは、地名を移る線の移動が 1、縦幅が 30、wiggle が 1000 である。下の「図の比較」の「重みを動かす」で、重みごとの配置を見られる。提案手法（区間固定）の既定は、重み 10 である。</p>
@@ -190,13 +209,14 @@
     <p class="note" id="rnote" hidden style="margin:0 0 8px;color:var(--ink)"><b>戻ってきた人の条件</b>：地名に戻ってきた人の位置の扱いが違う 4 つの図を並べる。<b>条件なし</b>は、再訪時の y 座標のずれを目的に入れない。<b>既定（重み 10）</b>は、提案手法（区間固定）の配置で、交差数・wiggle・縦幅を変えずに、戻った人の線を離れる直前の y 座標に近づける。<b>同じ並び順（必ず守る）</b>は、再び一緒にいる 2 人の上下の順序を前と同じにする。<b>同じ y 座標（必ず守る）</b>は、戻った人の線を離れる直前と同じ y 座標に必ず置く（交差数が増えることがある）。点線は、人が地名を離れた位置と戻った位置を結ぶ。青の水平な点線は同じ y 座標に戻った人、橙の斜めの点線は違う y 座標に戻った人である。</p>
     <div><span class="key"><i style="background:#4E79A7;opacity:.3"></i>帯の色は地方ごと</span><span class="key"><i style="border:1px dashed #8A929C"></i>破線の枠：その地名の区間（人がいない時刻も確保している）</span><span class="key">線を押すと、同じ人物の線を全部の図で強調する（もう一度押すと戻る）</span></div>
     <p class="note" style="margin:2px 0 10px">横に並ぶ図は同じ縮尺である。図の縦の長さをそのまま比べられる。</p>
+    <p class="note" id="svnote" style="margin:0 0 8px;color:var(--ink)"><b>Arendt と Pirrung（2017）</b>：地名ごとに y 軸上の層を固定する既存手法である（論文 6.2 節の配置）。著者が公開しているコードをそのまま動かした。地名の階層を使わず、粒度ごとに別々に配置する。線の間隔と地名の間の隙間は、このページの値（20px、24・34・54px）に合わせて描いた。</p>
     <p class="note" id="minihint" hidden style="margin:0 0 8px;color:var(--ink)"><b>図を押すと、その図を地名つきで下に拡大する。</b>もう一度押すと閉じる。</p>
     <div id="cmp"></div>
   </section>
 
   <script>
     var K = [["municipality", "市区町村", 2], ["prefecture", "都道府県", 1], ["region", "地方", 0]];
-    var MN = { sf: "StoryFlow", px: "提案手法（区間固定）", pg: "粒度ごとの区間" }, MS = { sf: "StoryFlow", px: "区間固定", pg: "粒度ごと", ro: "同じ並び順", ry: "同じ y（必ず）", rs: "同じ y（優先）" }, zoom = null, vset = "m", WD = null, wi = 0;   // vset: "m" three methods, "r" the three conditions on people who come back
+    var MN = { sf: "StoryFlow", px: "提案手法（区間固定）", pg: "粒度ごとの区間", sv: "Arendt と Pirrung（2017）" }, MS = { sf: "StoryFlow", px: "区間固定", pg: "粒度ごと", sv: "A・P 2017", ro: "同じ並び順", ry: "同じ y（必ず）", rs: "同じ y（優先）" }, zoom = null, vset = "m", WD = null, wi = 0;   // vset: "m" three methods, "r" the three conditions on people who come back
     var MR = { p0: "条件なし（重み 0）", px: "既定（重み 10）", ro: "同じ並び順（必ず守る）", rs: "同じ y 座標を優先（交差数は最小のまま）", ry: "同じ y 座標（必ず守る）" };   // zoom: [scale, method] of the small figure opened below its row
     var HUE = ["#4E79A7", "#F28E2B", "#59A14F", "#B07AA1", "#9C755F", "#76B7B2"];
     var D, cur = 0, order = [], xk = "slotsPer", yk = "ratio", sortk = "ratio", sortdir = -1;
@@ -393,7 +413,7 @@
 
     function show(i, scroll) {
       cur = i; var d = D[i], box = document.getElementById("cmp"); box.innerHTML = "";
-      document.getElementById("dname").textContent = nm(d) + "（" + d.feat.people + " 人・" + d.feat.frames + " 時刻・市区町村 " + d.feat.cities + "）　縦幅の合計：StoryFlow " + d.hs + "px、区間固定 " + d.hp + "px、粒度ごとの区間 " + d.hg + "px（地名の中心のずれ 最大 " + d.shift[0] + "px）、区間固定の下界 " + (d.bound_status ? "未証明" : d.bound + "px");
+      document.getElementById("dname").textContent = nm(d) + "（" + d.feat.people + " 人・" + d.feat.frames + " 時刻・市区町村 " + d.feat.cities + "）　縦幅の合計：StoryFlow " + d.hs + "px、区間固定 " + d.hp + "px、粒度ごとの区間 " + d.hg + "px（地名の中心のずれ 最大 " + d.shift[0] + "px）、Arendt と Pirrung（2017） " + sum(d, "sv") + "px、区間固定の下界 " + (d.bound_status ? "未証明" : d.bound + "px");
       document.getElementById("wctl").hidden = vset !== "w";
       if (vset === "w" && !WD) {   // the layouts of every weight are loaded when this view is first opened
         box.textContent = "読み込み中";
@@ -402,10 +422,10 @@
         return;
       }
       if (vset === "w") { K.forEach(function (k) { d.scales[k[0]].wsel = wi ? WD.data[i][WD.weights[wi]][k[0]] : d.scales[k[0]].p0; }); wstat(d); }
-      var ms = vset === "r" ? ["p0", "px", "ro", "ry"] : vset === "w" ? ["p0", "wsel"] : ["sf", "px", "pg"]; box.style.gridTemplateColumns = "repeat(" + ms.length + ", 1fr)";
+      var ms = vset === "r" ? ["p0", "px", "ro", "ry"] : vset === "w" ? ["p0", "wsel"] : ["sf", "px", "pg", "sv"]; box.style.gridTemplateColumns = "repeat(" + ms.length + ", 1fr)";
       var gap = window.innerWidth <= 1100 ? 8 : 20, avail = (box.clientWidth - (ms.length - 1) * gap) / ms.length, mini = avail < 64 + 22 * d.feat.frames;
       document.getElementById("minihint").hidden = !mini;
-      document.getElementById("rnote").hidden = vset !== "r";
+      document.getElementById("rnote").hidden = vset !== "r"; document.getElementById("svnote").hidden = vset !== "m";
       K.forEach(function (k, ki) {
         if (kf >= 0 && kf !== ki) return;
         var sc = d.scales[k[0]]; CHG = {};
@@ -438,7 +458,7 @@
     }
     function step(k) { var p = order.indexOf(cur); show(order[(p + k + order.length) % order.length], false); }
 
-    fetch("gallery.json?v=20261219-w10").then(function (r) { if (!r.ok) throw new Error("gallery.json がない"); return r.json(); }).then(function (j) {
+    fetch("gallery.json?v=20261219-sv").then(function (r) { if (!r.ok) throw new Error("gallery.json がない"); return r.json(); }).then(function (j) {
       D = j; D.forEach(function (d) { d.hs = sum(d, "sf"); d.hp = sum(d, "px"); d.hg = sum(d, "pg"); d.xs = K.reduce(function (a, k) { return a + d.scales[k[0]].sf.crossings; }, 0); d.xp = K.reduce(function (a, k) { return a + d.scales[k[0]].px.crossings; }, 0); });
       var r = D.map(function (d) { return d.hp / d.hs; }).sort(function (a, b) { return a - b; }), less = r.filter(function (v) { return v < 1; }).length;
       var ob = D.filter(function (d) { return !d.bound_status; }).map(function (d) { return d.hp / d.bound; }).sort(function (a, b) { return a - b; });
