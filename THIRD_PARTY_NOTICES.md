@@ -9,6 +9,7 @@
 | storyflow-d3（元にしたコード。2015 年の授業の課題） | リポジトリ全体の元。2015 年のコミット | Sorin Davidoi、Andreea Muscalagiu。公開元は https://github.com/ksh-zimuzu/storyflow-d3 | GNU GPL v3 | `LICENSE` |
 | D3.js v3.5.5 | `lib/d3.v3.js` | Michael Bostock | BSD 3 条項 | `licenses/d3-BSD-3-Clause.txt` |
 | jQuery UI 1.11.4 | `lib/jquery-ui-1.11.4/`、`lib/jquery-ui-themes-1.11.4/` | jQuery Foundation and other contributors | MIT | `licenses/jquery-ui-MIT.txt` |
+| jQuery（jQuery UI に同梱） | `lib/jquery-ui-1.11.4/external/jquery/jquery.js` | jQuery Foundation and other contributors | MIT | `licenses/jquery-ui-MIT.txt`（同じ権利者・同じ条件） |
 | jquery.sumoselect 2.1.0 | `lib/jquery.sumoselect/` | Hemant Negi | MIT（元のリポジトリに LICENSE はなく、package.json の宣言による） | `licenses/jquery.sumoselect-MIT.txt` |
 | OSQP | `lib/osqp/osqp.js`、`lib/osqp/osqp.wasm`（OSQP を Emscripten で wasm にビルドしたもの）、サブモジュール `osqp/` | Bartolomeo Stellato、Goran Banjac ほか OSQP の作者 | Apache 2.0 | `licenses/osqp-Apache-2.0.txt` |
 | emsdk | サブモジュール `emsdk/`（ビルドにだけ使う） | Emscripten authors | MIT | `licenses/emsdk-MIT.txt` |
