@@ -8,6 +8,7 @@ Storyline 可視化を D3.js で描くページと、自分のデータで Story
 - サイト：[公開ページの一覧と StoryFlow のデモ](https://on6848.github.io/storyline_b4/)
 - 参考資料：[StoryFlow の元の実装（storyflow-d3）の作者による発表資料（2015 年）](https://github.com/on6848/storyline_b4/blob/main/report/StoryFlow%20-%20Final%20Presentation.pdf)
 <!-- readme-links:end -->
+
 <!-- readme-links:skip https://on6848.github.io/storyline_b4/sotsuken -->
 
 ![Storyline可視化メーカーの画面：粒度・横軸・背景帯・名前・終点の切り替え](docs/img/maker.png)
